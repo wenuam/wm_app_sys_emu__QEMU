@@ -20,7 +20,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Boundary Devices SABRE Lite (sabrelite)" href="sabrelite.html" />
+    <link rel="next" title="B-L475E-IOT01A IoT Node (b-l475e-iot01a)" href="b-l475e-iot01a.html" />
     <link rel="prev" title="Aspeed family boards (*-bmc, ast2500-evb, ast2600-evb)" href="aspeed.html" /> 
 </head>
 
@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -157,7 +157,10 @@ and last but not least, a SATA port.</p>
 <li><p>EMAC ethernet</p></li>
 <li><p>GMAC ethernet</p></li>
 <li><p>Clock Control Unit</p></li>
+<li><p>SATA</p></li>
 <li><p>TWI (I2C)</p></li>
+<li><p>USB 2.0</p></li>
+<li><p>Hardware Watchdog</p></li>
 </ul>
 </div></blockquote>
 </section>
@@ -167,9 +170,7 @@ and last but not least, a SATA port.</p>
 <ul class="simple">
 <li><p>Graphical output via HDMI, GPU and/or the Display Engine</p></li>
 <li><p>Audio output</p></li>
-<li><p>Hardware Watchdog</p></li>
 <li><p>Real Time Clock</p></li>
-<li><p>USB 2.0 interfaces</p></li>
 </ul>
 <p>Also see the ‘unimplemented’ array in the Allwinner R40 SoC module
 for a complete list of unimplemented I/O devices: <code class="docutils literal notranslate"><span class="pre">./hw/arm/allwinner-r40.c</span></code></p>
@@ -265,13 +266,13 @@ $<span class="w"> </span><span class="nv">AVOCADO_ALLOW_LARGE_STORAGE</span><spa
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="aspeed.html" class="btn btn-neutral float-left" title="Aspeed family boards (*-bmc, ast2500-evb, ast2600-evb)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="sabrelite.html" class="btn btn-neutral float-right" title="Boundary Devices SABRE Lite (sabrelite)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="b-l475e-iot01a.html" class="btn btn-neutral float-right" title="B-L475E-IOT01A IoT Node (b-l475e-iot01a)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -282,7 +283,7 @@ $<span class="w"> </span><span class="nv">AVOCADO_ALLOW_LARGE_STORAGE</span><spa
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

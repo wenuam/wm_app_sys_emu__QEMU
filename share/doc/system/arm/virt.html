@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -203,6 +203,16 @@ a system reset or system poweroff</p></li>
 </ul>
 <p>Note that the default is <code class="docutils literal notranslate"><span class="pre">cortex-a15</span></code>, so for an AArch64 guest you must
 specify a CPU type.</p>
+<p>Also, please note that passing <code class="docutils literal notranslate"><span class="pre">max</span></code> CPU (i.e. <code class="docutils literal notranslate"><span class="pre">-cpu</span> <span class="pre">max</span></code>) won’t
+enable all the CPU features for a given <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine. Where a CPU
+architectural feature requires support in both the CPU itself and in the
+wider system (e.g. the MTE feature), it may not be enabled by default,
+but instead requires a machine option to enable it.</p>
+<p>For example, MTE support must be enabled with <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">virt,mte=on</span></code>,
+as well as by selecting an MTE-capable CPU (e.g., <code class="docutils literal notranslate"><span class="pre">max</span></code>) with the
+<code class="docutils literal notranslate"><span class="pre">-cpu</span></code> option.</p>
+<p>See the machine-specific options below, or check them for a given machine
+by passing the <code class="docutils literal notranslate"><span class="pre">help</span></code> suboption, like: <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">virt-9.0,help</span></code>.</p>
 <p>Graphics output is available, but unlike the x86 PC machine types
 there is no default display device enabled: you should select one from
 the Display devices section of “-device help”. The recommended option
@@ -225,7 +235,13 @@ Arm Memory Tagging Extensions. The default is <code class="docutils literal notr
 </dd>
 <dt>highmem</dt><dd><p>Set <code class="docutils literal notranslate"><span class="pre">on</span></code>/<code class="docutils literal notranslate"><span class="pre">off</span></code> to enable/disable placing devices and RAM in physical
 address space above 32 bits. The default is <code class="docutils literal notranslate"><span class="pre">on</span></code> for machine types
-later than <code class="docutils literal notranslate"><span class="pre">virt-2.12</span></code>.</p>
+later than <code class="docutils literal notranslate"><span class="pre">virt-2.12</span></code> when the CPU supports an address space
+bigger than 32 bits (i.e. 64-bit CPUs, and 32-bit CPUs with the
+Large Physical Address Extension (LPAE) feature). If you want to
+boot a 32-bit kernel which does not have <code class="docutils literal notranslate"><span class="pre">CONFIG_LPAE</span></code> enabled on
+a CPU type which implements LPAE, you will need to manually set
+this to <code class="docutils literal notranslate"><span class="pre">off</span></code>; otherwise some devices, such as the PCI controller,
+will not be accessible.</p>
 </dd>
 <dt>compact-highmem</dt><dd><p>Set <code class="docutils literal notranslate"><span class="pre">on</span></code>/<code class="docutils literal notranslate"><span class="pre">off</span></code> to enable/disable the compact layout for high memory regions.
 The default is <code class="docutils literal notranslate"><span class="pre">on</span></code> for machine types later than <code class="docutils literal notranslate"><span class="pre">virt-7.2</span></code>.</p>
@@ -340,7 +356,7 @@ the DTB is at the start of RAM (0x4000_0000)</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -351,7 +367,7 @@ the DTB is at the start of RAM (0x4000_0000)</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

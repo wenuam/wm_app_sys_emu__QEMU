@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="ACPI/SMBIOS avocado tests using biosbits" href="acpi-bits.html" />
-    <link rel="prev" title="QEMU and Kconfig" href="kconfig.html" /> 
+    <link rel="prev" title="QEMU Documentation" href="docs.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -60,6 +60,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="build-system.html">The QEMU build system architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="kconfig.html">QEMU and Kconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="docs.html">QEMU Documentation</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Testing in QEMU</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#testing-with-make-check">Testing with “make check”</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#qemu-iotests">QEMU iotests</a></li>
@@ -741,7 +742,7 @@ chroot environment. This is triggered with the <code class="docutils literal not
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">DEB_</span></code> variables are substitutions used by
-<code class="docutils literal notranslate"><span class="pre">debian-boostrap.pre</span></code> which is called to do the initial debootstrap
+<code class="docutils literal notranslate"><span class="pre">debian-bootstrap.pre</span></code> which is called to do the initial debootstrap
 of the rootfs before it is copied into the container. The second stage
 is run as part of the build. The final image will be tagged as
 <code class="docutils literal notranslate"><span class="pre">qemu/debian-sid-hppa</span></code>.</p>
@@ -1280,6 +1281,16 @@ the environment.</p>
 <p>The definition of <em>large</em> is a bit arbitrary here, but it usually means an
 asset which occupies at least 1GB of size on disk when uncompressed.</p>
 </section>
+<section id="speed">
+<h4>SPEED<a class="headerlink" href="#speed" title="Permalink to this heading"></a></h4>
+<p>Tests which have a long runtime will not be run unless <code class="docutils literal notranslate"><span class="pre">SPEED=slow</span></code> is
+exported on the environment.</p>
+<p>The definition of <em>long</em> is a bit arbitrary here, and it depends on the
+usefulness of the test too. A unique test is worth spending more time on,
+small variations on existing tests perhaps less so. As a rough guide,
+a test or set of similar tests which take more than 100 seconds to
+complete.</p>
+</section>
 <section id="avocado-allow-untrusted-code">
 <h4>AVOCADO_ALLOW_UNTRUSTED_CODE<a class="headerlink" href="#avocado-allow-untrusted-code" title="Permalink to this heading"></a></h4>
 <p>There are tests which will boot a kernel image or firmware that can be
@@ -1440,14 +1451,14 @@ documentation for more information.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="kconfig.html" class="btn btn-neutral float-left" title="QEMU and Kconfig" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="docs.html" class="btn btn-neutral float-left" title="QEMU Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="acpi-bits.html" class="btn btn-neutral float-right" title="ACPI/SMBIOS avocado tests using biosbits" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1458,7 +1469,7 @@ documentation for more information.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

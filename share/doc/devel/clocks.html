@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -81,13 +81,13 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="ebpf_rss.html">eBPF RSS virtio-net support</a></li>
-<li class="toctree-l3"><a class="reference internal" href="migration.html">Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/index.html">Migration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="reset.html">Reset in QEMU: the Resettable interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vfio-migration.html">VFIO device Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
 </ul>
@@ -371,6 +371,9 @@ at 12MHz.</p>
 <p>You can change the multiplier and divider of a clock at runtime,
 so you can use this to model clock controller devices which
 have guest-programmable frequency multipliers or dividers.</p>
+<p>Similarly to <code class="docutils literal notranslate"><span class="pre">clock_set()</span></code>, <code class="docutils literal notranslate"><span class="pre">clock_set_mul_div()</span></code> returns <code class="docutils literal notranslate"><span class="pre">true</span></code> if
+the clock state was modified; that is, if the multiplier or the diviser
+or both were changed by the call.</p>
 <p>Note that <code class="docutils literal notranslate"><span class="pre">clock_set_mul_div()</span></code> does not automatically call
 <code class="docutils literal notranslate"><span class="pre">clock_propagate()</span></code>. If you make a runtime change to the
 multiplier or divider you must call clock_propagate() yourself.</p>
@@ -563,7 +566,7 @@ This is typically used to migrate an input clock state. For example:</p>
 
 <span class="n">VMStateDescription</span><span class="w"> </span><span class="n">my_device_vmstate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;my_device&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">VMStateField</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">VMStateField</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="p">[...],</span><span class="w"> </span><span class="cm">/* other migrated fields */</span>
 <span class="w">        </span><span class="n">VMSTATE_CLOCK</span><span class="p">(</span><span class="n">clk</span><span class="p">,</span><span class="w"> </span><span class="n">MyDeviceState</span><span class="p">),</span>
 <span class="w">        </span><span class="n">VMSTATE_END_OF_LIST</span><span class="p">()</span>
@@ -600,7 +603,7 @@ will trigger side effects to other devices in an unknown state.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -611,7 +614,7 @@ will trigger side effects to other devices in an unknown state.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -114,11 +114,12 @@
              
   <section id="keys-in-the-graphical-frontends">
 <span id="gui-keys"></span><h1>Keys in the graphical frontends<a class="headerlink" href="#keys-in-the-graphical-frontends" title="Permalink to this heading"></a></h1>
-<p>During the graphical emulation, you can use special key combinations to
-change modes. The default key mappings are shown below, but if you use
-<code class="docutils literal notranslate"><span class="pre">-alt-grab</span></code> then the modifier is Ctrl-Alt-Shift (instead of Ctrl-Alt)
-and if you use <code class="docutils literal notranslate"><span class="pre">-ctrl-grab</span></code> then the modifier is the right Ctrl key
-(instead of Ctrl-Alt):</p>
+<p>During the graphical emulation, you can use special key combinations from
+the following table to change modes. By default the modifier is Ctrl-Alt
+(used in the table below) which can be changed with <code class="docutils literal notranslate"><span class="pre">-display</span></code> suboption
+<code class="docutils literal notranslate"><span class="pre">mod=</span></code> where appropriate. For example, <code class="docutils literal notranslate"><span class="pre">-display</span> <span class="pre">sdl,</span>
+<span class="pre">grab-mod=lshift-lctrl-lalt</span></code> changes the modifier key to Ctrl-Alt-Shift,
+while <code class="docutils literal notranslate"><span class="pre">-display</span> <span class="pre">sdl,grab-mod=rctrl</span></code> changes it to the right Ctrl key.</p>
 <dl>
 <dt>Ctrl-Alt-f</dt><dd><p>Toggle full screen</p>
 </dd>
@@ -138,7 +139,7 @@ and if you use <code class="docutils literal notranslate"><span class="pre">-ctr
 </dd>
 </dl>
 </dd>
-<dt>Ctrl-Alt</dt><dd><p>Toggle mouse and keyboard grab.</p>
+<dt>Ctrl-Alt-g</dt><dd><p>Toggle mouse and keyboard grab.</p>
 </dd>
 </dl>
 <p>In the virtual consoles, you can use Ctrl-Up, Ctrl-Down, Ctrl-PageUp and
@@ -156,7 +157,7 @@ Ctrl-PageDown to move in the back log.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -167,7 +168,7 @@ Ctrl-PageDown to move in the back log.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

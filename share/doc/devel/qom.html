@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -72,13 +72,13 @@
 <li class="toctree-l3"><a class="reference internal" href="block-coroutine-wrapper.html">block-coroutine-wrapper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="clocks.html">Modelling a clock tree in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ebpf_rss.html">eBPF RSS virtio-net support</a></li>
-<li class="toctree-l3"><a class="reference internal" href="migration.html">Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/index.html">Migration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="reset.html">Reset in QEMU: the Resettable interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vfio-migration.html">VFIO device Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
 </ul>
@@ -437,10 +437,12 @@ struct, then the alternative OBJECT_DECLARE_TYPE() macro can be
 used. This does the same as OBJECT_DECLARE_SIMPLE_TYPE(), but without
 the ‘struct MyDeviceClass’ definition.</p>
 <p>To implement the type, the OBJECT_DEFINE macro family is available.
-In the simple case the OBJECT_DEFINE_TYPE macro is suitable:</p>
+For the simplest case of a leaf class which doesn’t need any of its
+own virtual functions (i.e. which was declared with OBJECT_DECLARE_SIMPLE_TYPE)
+the OBJECT_DEFINE_SIMPLE_TYPE macro is suitable:</p>
 <div class="literal-block-wrapper docutils container" id="id9">
 <div class="code-block-caption"><span class="caption-text">Defining a simple type</span><a class="headerlink" href="#id9" title="Permalink to this code"></a></div>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OBJECT_DEFINE_TYPE</span><span class="p">(</span><span class="n">MyDevice</span><span class="p">,</span><span class="w"> </span><span class="n">my_device</span><span class="p">,</span><span class="w"> </span><span class="n">MY_DEVICE</span><span class="p">,</span><span class="w"> </span><span class="n">DEVICE</span><span class="p">)</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OBJECT_DEFINE_SIMPLE_TYPE</span><span class="p">(</span><span class="n">MyDevice</span><span class="p">,</span><span class="w"> </span><span class="n">my_device</span><span class="p">,</span><span class="w"> </span><span class="n">MY_DEVICE</span><span class="p">,</span><span class="w"> </span><span class="n">DEVICE</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -457,7 +459,6 @@ In the simple case the OBJECT_DEFINE_TYPE macro is suitable:</p>
 <span class="w">    </span><span class="p">.</span><span class="n">instance_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">MyDevice</span><span class="p">),</span>
 <span class="w">    </span><span class="p">.</span><span class="n">instance_init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_device_init</span><span class="p">,</span>
 <span class="w">    </span><span class="p">.</span><span class="n">instance_finalize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_device_finalize</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">class_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">MyDeviceClass</span><span class="p">),</span>
 <span class="w">    </span><span class="p">.</span><span class="n">class_init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_device_class_init</span><span class="p">,</span>
 <span class="p">};</span>
 
@@ -473,11 +474,35 @@ In the simple case the OBJECT_DEFINE_TYPE macro is suitable:</p>
 <p>This is sufficient to get the type registered with the type
 system, and the three standard methods now need to be implemented
 along with any other logic required for the type.</p>
-<p>If the type needs to implement one or more interfaces, then the
-OBJECT_DEFINE_TYPE_WITH_INTERFACES() macro can be used instead.
-This accepts an array of interface type names.</p>
+<p>If the class needs its own virtual methods, or has some other
+per-class state it needs to store in its own class struct,
+then you can use the OBJECT_DEFINE_TYPE macro. This does the
+same thing as OBJECT_DEFINE_SIMPLE_TYPE, but it also sets the
+class_size of the type to the size of the class struct.</p>
 <div class="literal-block-wrapper docutils container" id="id11">
-<div class="code-block-caption"><span class="caption-text">Defining a simple type implementing interfaces</span><a class="headerlink" href="#id11" title="Permalink to this code"></a></div>
+<div class="code-block-caption"><span class="caption-text">Defining a type which needs a class struct</span><a class="headerlink" href="#id11" title="Permalink to this code"></a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OBJECT_DEFINE_TYPE</span><span class="p">(</span><span class="n">MyDevice</span><span class="p">,</span><span class="w"> </span><span class="n">my_device</span><span class="p">,</span><span class="w"> </span><span class="n">MY_DEVICE</span><span class="p">,</span><span class="w"> </span><span class="n">DEVICE</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>If the type needs to implement one or more interfaces, then the
+OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES() and
+OBJECT_DEFINE_TYPE_WITH_INTERFACES() macros can be used instead.
+These accept an array of interface type names. The difference between
+them is that the former is for simple leaf classes that don’t need
+a class struct, and the latter is for when you will be defining
+a class struct.</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-text">Defining a simple type implementing interfaces</span><a class="headerlink" href="#id12" title="Permalink to this code"></a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES</span><span class="p">(</span><span class="n">MyDevice</span><span class="p">,</span><span class="w"> </span><span class="n">my_device</span><span class="p">,</span>
+<span class="w">                                          </span><span class="n">MY_DEVICE</span><span class="p">,</span><span class="w"> </span><span class="n">DEVICE</span><span class="p">,</span>
+<span class="w">                                          </span><span class="p">{</span><span class="w"> </span><span class="n">TYPE_USER_CREATABLE</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                                          </span><span class="p">{</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-text">Defining a type implementing interfaces</span><a class="headerlink" href="#id13" title="Permalink to this code"></a></div>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OBJECT_DEFINE_TYPE_WITH_INTERFACES</span><span class="p">(</span><span class="n">MyDevice</span><span class="p">,</span><span class="w"> </span><span class="n">my_device</span><span class="p">,</span>
 <span class="w">                                   </span><span class="n">MY_DEVICE</span><span class="p">,</span><span class="w"> </span><span class="n">DEVICE</span><span class="p">,</span>
 <span class="w">                                   </span><span class="p">{</span><span class="w"> </span><span class="n">TYPE_USER_CREATABLE</span><span class="w"> </span><span class="p">},</span>
@@ -487,8 +512,8 @@ This accepts an array of interface type names.</p>
 </div>
 <p>If the type is not intended to be instantiated, then the
 OBJECT_DEFINE_ABSTRACT_TYPE() macro can be used instead:</p>
-<div class="literal-block-wrapper docutils container" id="id12">
-<div class="code-block-caption"><span class="caption-text">Defining a simple abstract type</span><a class="headerlink" href="#id12" title="Permalink to this code"></a></div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-text">Defining a simple abstract type</span><a class="headerlink" href="#id14" title="Permalink to this code"></a></div>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OBJECT_DEFINE_ABSTRACT_TYPE</span><span class="p">(</span><span class="n">MyDevice</span><span class="p">,</span><span class="w"> </span><span class="n">my_device</span><span class="p">,</span>
 <span class="w">                            </span><span class="n">MY_DEVICE</span><span class="p">,</span><span class="w"> </span><span class="n">DEVICE</span><span class="p">)</span>
 </pre></div>
@@ -531,7 +556,7 @@ documents for the complete API description.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -542,7 +567,7 @@ documents for the complete API description.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

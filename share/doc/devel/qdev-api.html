@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -1009,6 +1009,26 @@ unrealize phase. This requires storing the function call somewhere
 (usually in the instance structure) so you can eventually call
 dc-&gt;parent_unrealize(dev);</p>
 <dl class="c function">
+<dt class="sig sig-object c" id="c.qdev_get_human_name">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_human_name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_human_name" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Return a human-readable name for a device</p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">DeviceState</span> <span class="pre">*dev</span></code></dt><dd><p>The device. Must be a valid and non-NULL pointer.</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function is intended for user friendly error messages.</p>
+</div>
+<p>Use g_free() to free it.</p>
+<p><strong>Return</strong></p>
+<p>A newly allocated string containing the device id if not null,
+else the object canonical path.</p>
+<dl class="c function">
 <dt class="sig sig-object c" id="c.qbus_mark_full">
 <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qbus_mark_full</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qbus_mark_full" title="Permalink to this definition"></a><br /></dt>
 <dd><p>Mark this bus as full, so no more devices can be attached</p>
@@ -1066,7 +1086,7 @@ guest software expects them.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1077,7 +1097,7 @@ guest software expects them.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

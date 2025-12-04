@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-STORAGE-DAEMON-QMP-REF" "7" "Dec 24, 2023" "8.2.0" "QEMU"
+.TH "QEMU-STORAGE-DAEMON-QMP-REF" "7" "Apr 23, 2024" "9.0.0" "QEMU"
 .SH NAME
 qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .SS Contents
@@ -44,8 +44,6 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 \fI\%OnOffAuto (Enum)\fP
 .IP \(bu 2
 \fI\%OnOffSplit (Enum)\fP
-.IP \(bu 2
-\fI\%String (Object)\fP
 .IP \(bu 2
 \fI\%StrOrNull (Alternate)\fP
 .IP \(bu 2
@@ -77,13 +75,15 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .IP \(bu 2
 \fI\%VsockSocketAddress (Object)\fP
 .IP \(bu 2
+\fI\%FdSocketAddress (Object)\fP
+.IP \(bu 2
 \fI\%InetSocketAddressWrapper (Object)\fP
 .IP \(bu 2
 \fI\%UnixSocketAddressWrapper (Object)\fP
 .IP \(bu 2
 \fI\%VsockSocketAddressWrapper (Object)\fP
 .IP \(bu 2
-\fI\%StringWrapper (Object)\fP
+\fI\%FdSocketAddressWrapper (Object)\fP
 .IP \(bu 2
 \fI\%SocketAddressLegacy (Object)\fP
 .IP \(bu 2
@@ -459,6 +459,10 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .IP \(bu 2
 \fI\%VfioUserServerProperties (Object)\fP
 .IP \(bu 2
+\fI\%IOMMUFDProperties (Object)\fP
+.IP \(bu 2
+\fI\%AcpiGenericInitiatorProperties (Object)\fP
+.IP \(bu 2
 \fI\%RngProperties (Object)\fP
 .IP \(bu 2
 \fI\%RngEgdProperties (Object)\fP
@@ -531,18 +535,6 @@ Mixed
 .SS Since
 .sp
 2.6
-.SS \fBString\fP (Object)
-.sp
-A fat type wrapping \(aqstr\(aq, to be embedded in lists.
-.SS Members
-.INDENT 0.0
-.TP
-.B \fBstr\fP: \fBstring\fP
-Not documented
-.UNINDENT
-.SS Since
-.sp
-1.2
 .SS \fBStrOrNull\fP (Alternate)
 .sp
 This is a string value or the explicit lack of a string (null
@@ -610,6 +602,12 @@ An enumeration of PCIe link speeds in units of GT/s
 .TP
 .B \fB16\fP
 16.0GT/s
+.TP
+.B \fB32\fP
+32.0GT/s (since 9.0)
+.TP
+.B \fB64\fP
+64.0GT/s (since 9.0)
 .UNINDENT
 .SS Since
 .sp
@@ -790,7 +788,7 @@ enable keep\-alive when connecting to this socket.  Not
 supported for passive sockets.  (Since 4.2)
 .TP
 \fBmptcp\fP: \fBboolean\fP (optional) (\fBIf: \fP\fBHAVE_IPPROTO_MPTCP\fP)
-enable multi\-path TCP. (Since 6.1)
+enable multi\-path TCP.  (Since 6.1)
 .TP
 .B The members of \fBInetSocketAddressBase\fP
 .UNINDENT
@@ -838,12 +836,28 @@ service resolution support.
 .SS Since
 .sp
 2.8
+.SS \fBFdSocketAddress\fP (Object)
+.sp
+A file descriptor name or number.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBstr\fP: \fBstring\fP
+decimal is for file descriptor number, otherwise it\(aqs a file
+descriptor name.  Named file descriptors are permitted in
+monitor commands, in combination with the \(aqgetfd\(aq command.
+Decimal file descriptors are permitted at startup or other
+contexts where no monitor context is active.
+.UNINDENT
+.SS Since
+.sp
+1.2
 .SS \fBInetSocketAddressWrapper\fP (Object)
 .SS Members
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBInetSocketAddress\fP
-Not documented
+internet domain socket address
 .UNINDENT
 .SS Since
 .sp
@@ -853,7 +867,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBUnixSocketAddress\fP
-Not documented
+UNIX domain socket address
 .UNINDENT
 .SS Since
 .sp
@@ -863,17 +877,17 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBVsockSocketAddress\fP
-Not documented
+VSOCK domain socket address
 .UNINDENT
 .SS Since
 .sp
 2.8
-.SS \fBStringWrapper\fP (Object)
+.SS \fBFdSocketAddressWrapper\fP (Object)
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBdata\fP: \fBString\fP
-Not documented
+.B \fBdata\fP: \fBFdSocketAddress\fP
+file descriptor name or number
 .UNINDENT
 .SS Since
 .sp
@@ -886,7 +900,7 @@ descriptor
 .INDENT 0.0
 .TP
 .B \fBtype\fP: \fBSocketAddressType\fP
-Not documented
+Transport type
 .TP
 .B The members of \fBInetSocketAddressWrapper\fP when \fBtype\fP is \fB\(dqinet\(dq\fP
 .TP
@@ -894,7 +908,7 @@ Not documented
 .TP
 .B The members of \fBVsockSocketAddressWrapper\fP when \fBtype\fP is \fB\(dqvsock\(dq\fP
 .TP
-.B The members of \fBStringWrapper\fP when \fBtype\fP is \fB\(dqfd\(dq\fP
+.B The members of \fBFdSocketAddressWrapper\fP when \fBtype\fP is \fB\(dqfd\(dq\fP
 .UNINDENT
 .SS Note
 .sp
@@ -920,18 +934,14 @@ Unix domain socket
 VMCI address
 .TP
 .B \fBfd\fP
-decimal is for file descriptor number, otherwise a file
-descriptor name.  Named file descriptors are permitted in
-monitor commands, in combination with the \(aqgetfd\(aq command.
-Decimal file descriptors are permitted at startup or other
-contexts where no monitor context is active.
+Socket file descriptor
 .UNINDENT
 .SS Since
 .sp
 2.9
 .SS \fBSocketAddress\fP (Object)
 .sp
-Captures the address of a socket, which could also be a named file
+Captures the address of a socket, which could also be a socket file
 descriptor
 .SS Members
 .INDENT 0.0
@@ -945,7 +955,7 @@ Transport type
 .TP
 .B The members of \fBVsockSocketAddress\fP when \fBtype\fP is \fB\(dqvsock\(dq\fP
 .TP
-.B The members of \fBString\fP when \fBtype\fP is \fB\(dqfd\(dq\fP
+.B The members of \fBFdSocketAddress\fP when \fBtype\fP is \fB\(dqfd\(dq\fP
 .UNINDENT
 .SS Since
 .sp
@@ -997,19 +1007,19 @@ MD5. Should not be used in any new code, legacy compat only
 SHA\-1. Should not be used in any new code, legacy compat only
 .TP
 .B \fBsha224\fP
-SHA\-224. (since 2.7)
+SHA\-224.  (since 2.7)
 .TP
 .B \fBsha256\fP
 SHA\-256. Current recommended strong hash.
 .TP
 .B \fBsha384\fP
-SHA\-384. (since 2.7)
+SHA\-384.  (since 2.7)
 .TP
 .B \fBsha512\fP
-SHA\-512. (since 2.7)
+SHA\-512.  (since 2.7)
 .TP
 .B \fBripemd160\fP
-RIPEMD\-160. (since 2.7)
+RIPEMD\-160.  (since 2.7)
 .UNINDENT
 .SS Since
 .sp
@@ -1056,6 +1066,9 @@ Twofish with 192 bit / 24 byte keys
 .TP
 .B \fBtwofish\-256\fP
 Twofish with 256 bit / 32 byte keys
+.TP
+.B \fBsm4\fP
+SM4 with 128 bit / 16 byte keys (since 9.0)
 .UNINDENT
 .SS Since
 .sp
@@ -1187,7 +1200,10 @@ the master key hash algorithm Currently defaults to
 .TP
 .B \fBiter\-time\fP: \fBint\fP (optional)
 number of milliseconds to spend in PBKDF passphrase
-processing.  Currently defaults to 2000. (since 2.8)
+processing.  Currently defaults to 2000.  (since 2.8)
+.TP
+.B \fBdetached\-header\fP: \fBboolean\fP (optional)
+create a detached LUKS header.  (since 9.0)
 .TP
 .B The members of \fBQCryptoBlockOptionsLUKS\fP
 .UNINDENT
@@ -1280,6 +1296,9 @@ the initialization vector generator hash
 .TP
 .B \fBhash\-alg\fP: \fBQCryptoHashAlgorithm\fP
 the master key hash algorithm
+.TP
+.B \fBdetached\-header\fP: \fBboolean\fP
+whether the LUKS header is detached (Since 9.0)
 .TP
 .B \fBpayload\-offset\fP: \fBint\fP
 offset to the payload data in bytes
@@ -1630,7 +1649,7 @@ when creating a new QCryptoAkCipher.
 .INDENT 0.0
 .TP
 .B \fBalg\fP: \fBQCryptoAkCipherAlgorithm\fP
-Not documented
+encryption cipher algorithm
 .TP
 .B The members of \fBQCryptoAkCipherOptionsRSA\fP when \fBalg\fP is \fB\(dqrsa\(dq\fP
 .UNINDENT
@@ -2130,7 +2149,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBImageInfoSpecificQCow2\fP
-Not documented
+image information specific to QCOW2
 .UNINDENT
 .SS Since
 .sp
@@ -2140,7 +2159,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBImageInfoSpecificVmdk\fP
-Not documented
+image information specific to VMDK
 .UNINDENT
 .SS Since
 .sp
@@ -2150,7 +2169,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBQCryptoBlockInfoLUKS\fP
-Not documented
+image information specific to LUKS
 .UNINDENT
 .SS Since
 .sp
@@ -2160,7 +2179,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBImageInfoSpecificRbd\fP
-Not documented
+image information specific to RBD
 .UNINDENT
 .SS Since
 .sp
@@ -2170,7 +2189,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBImageInfoSpecificFile\fP
-Not documented
+image information specific to files
 .UNINDENT
 .SS Since
 .sp
@@ -2183,7 +2202,7 @@ structures.
 .INDENT 0.0
 .TP
 .B \fBtype\fP: \fBImageInfoSpecificKind\fP
-Not documented
+block driver name
 .TP
 .B The members of \fBImageInfoSpecificQCow2Wrapper\fP when \fBtype\fP is \fB\(dqqcow2\(dq\fP
 .TP
@@ -2647,8 +2666,7 @@ list of io request counts corresponding to histogram
 intervals, one more element than \fBboundaries\fP has.  For the
 example above, \fBbins\fP may be something like [3, 1, 5, 2], and
 corresponding histogram looks like:
-.UNINDENT
-.INDENT 0.0
+.INDENT 7.0
 .INDENT 3.5
 .sp
 .nf
@@ -2662,6 +2680,7 @@ corresponding histogram looks like:
      10   50   100
 .ft P
 .fi
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS Since
@@ -3120,7 +3139,7 @@ Block driver specific statistics
 .INDENT 0.0
 .TP
 .B \fBdriver\fP: \fBBlockdevDriver\fP
-Not documented
+block driver name
 .TP
 .B The members of \fBBlockStatsSpecificFile\fP when \fBdriver\fP is \fB\(dqfile\(dq\fP
 .TP
@@ -3408,7 +3427,9 @@ Whether the source is actively synced to the
 target, i.e. same data and new writes are done synchronously to
 both.
 .UNINDENT
-Since 8.2
+.SS Since
+.sp
+8.2
 .SS \fBBlockJobInfo\fP (Object)
 .sp
 Information about a long\-running block device operation.
@@ -3495,10 +3516,8 @@ graph node name to get the image resized (Since 2.0)
 .B \fBsize\fP: \fBint\fP
 new image size in bytes
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBdevice\fP is not a valid block device, DeviceNotFound
 .UNINDENT
@@ -3728,10 +3747,8 @@ the device name or node\-name of the backup target node.
 Takes a synchronous snapshot of a block device.
 .sp
 For the arguments, see the documentation of BlockdevSnapshotSync.
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBdevice\fP is not a valid block device, DeviceNotFound
 .UNINDENT
@@ -3822,10 +3839,8 @@ The string to write as the backing file.  This string
 is not validated, so care should be taken when specifying the
 string or the image chain may not be able to be reopened again.
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-Nothing on success
 .IP \(bu 2
 If \(dqdevice\(dq does not exist or cannot be determined,
 DeviceNotFound
@@ -3897,6 +3912,12 @@ file string to use, or error out if there is no obvious choice.
 Care should be taken when specifying the string, to specify a
 valid filename or protocol.  (Since 2.1)
 .TP
+.B \fBbacking\-mask\-protocol\fP: \fBboolean\fP (optional)
+If true, replace any protocol mentioned in
+the \(aqbacking file format\(aq with \(aqraw\(aq, rather than storing the
+protocol name as the backing format.  Can be used even when no
+image header will be updated (default false; since 9.0).
+.TP
 .B \fBspeed\fP: \fBint\fP (optional)
 the maximum speed, in bytes per second
 .TP
@@ -3931,10 +3952,8 @@ Defaults to true.  (Since 3.1)
 Members \fBbase\fP and \fBtop\fP are deprecated.  Use \fBbase\-node\fP
 and \fBtop\-node\fP instead.
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-Nothing on success
 .IP \(bu 2
 If \fBdevice\fP does not exist, DeviceNotFound
 .IP \(bu 2
@@ -3976,10 +3995,8 @@ the block\-job\-cancel command.
 This command is deprecated.  Use \fBblockdev\-backup\fP
 instead.
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBdevice\fP is not a valid block device, GenericError
 .UNINDENT
@@ -4013,10 +4030,8 @@ the block\-job\-cancel command.
 .TP
 .B The members of \fBBlockdevBackup\fP
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBdevice\fP is not a valid block device, DeviceNotFound
 .UNINDENT
@@ -4238,7 +4253,7 @@ This command is meant for debugging.
 Start mirroring a block device\(aqs writes to a new destination.
 target specifies the target of the new image.  If the file exists,
 or if it is a device, it will be used as the new destination for
-writes.  If it does not exist, a new file will be created.  format
+writes.  If it does not exist, a new file will be created.  \fBformat\fP
 specifies the format of the mirror image, default is to probe if
 mode=\(aqexisting\(aq, else the format of the source.
 .SS Arguments
@@ -4246,10 +4261,8 @@ mode=\(aqexisting\(aq, else the format of the source.
 .TP
 .B The members of \fBDriveMirror\fP
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBdevice\fP is not a valid block device, GenericError
 .UNINDENT
@@ -4442,10 +4455,8 @@ supported since 4.1.
 .sp
 Create a dirty bitmap with a name on the node, and start tracking
 the writes.
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBnode\fP is not a valid block device or node, DeviceNotFound
 .IP \(bu 2
@@ -4472,10 +4483,8 @@ If \fBname\fP is already taken, GenericError with an explanation
 Stop write tracking and remove the dirty bitmap that was created
 with block\-dirty\-bitmap\-add.  If the bitmap is persistent, remove it
 from its storage too.
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBnode\fP is not a valid block device or node, DeviceNotFound
 .IP \(bu 2
@@ -4504,10 +4513,8 @@ if \fBname\fP is frozen by an operation, GenericError
 Clear (reset) a dirty bitmap on the device, so that an incremental
 backup from this point in time forward will only backup clusters
 modified after this clear operation.
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
@@ -4532,10 +4539,8 @@ If \fBname\fP is not found, GenericError with an explanation
 .SS \fBblock\-dirty\-bitmap\-enable\fP (Command)
 .sp
 Enables a dirty bitmap so that it will begin tracking disk changes.
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
@@ -4560,10 +4565,8 @@ If \fBname\fP is not found, GenericError with an explanation
 .SS \fBblock\-dirty\-bitmap\-disable\fP (Command)
 .sp
 Disables a dirty bitmap so that it will stop tracking disk changes.
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
@@ -4596,10 +4599,8 @@ the target.  On error, \fBtarget\fP is unchanged.
 The resulting bitmap will count as dirty any clusters that were
 dirty in any of the source bitmaps.  This can be used to achieve
 backup checkpoints, or in simpler usages, to copy bitmaps.
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
@@ -4648,9 +4649,10 @@ Get bitmap SHA256.
 This command is meant for debugging.
 .UNINDENT
 .SS Returns
+.sp
+BlockDirtyBitmapSha256
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-BlockDirtyBitmapSha256 on success
 .IP \(bu 2
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
@@ -4735,9 +4737,6 @@ after it has completely ceased all work, and awaits
 disappear from the query list without user intervention.
 Defaults to true.  (Since 3.1)
 .UNINDENT
-.SS Returns
-.sp
-nothing on success.
 .SS Since
 .sp
 2.6
@@ -4812,32 +4811,32 @@ bytes (Since 1.7)
 .B \fBbps_max_length\fP: \fBint\fP (optional)
 maximum length of the \fBbps_max\fP burst period, in
 seconds.  It must only be set if \fBbps_max\fP is set as well.
-Defaults to 1. (Since 2.6)
+Defaults to 1.  (Since 2.6)
 .TP
 .B \fBbps_rd_max_length\fP: \fBint\fP (optional)
 maximum length of the \fBbps_rd_max\fP burst period,
 in seconds.  It must only be set if \fBbps_rd_max\fP is set as well.
-Defaults to 1. (Since 2.6)
+Defaults to 1.  (Since 2.6)
 .TP
 .B \fBbps_wr_max_length\fP: \fBint\fP (optional)
 maximum length of the \fBbps_wr_max\fP burst period,
 in seconds.  It must only be set if \fBbps_wr_max\fP is set as well.
-Defaults to 1. (Since 2.6)
+Defaults to 1.  (Since 2.6)
 .TP
 .B \fBiops_max_length\fP: \fBint\fP (optional)
 maximum length of the \fBiops\fP burst period, in
 seconds.  It must only be set if \fBiops_max\fP is set as well.
-Defaults to 1. (Since 2.6)
+Defaults to 1.  (Since 2.6)
 .TP
 .B \fBiops_rd_max_length\fP: \fBint\fP (optional)
 maximum length of the \fBiops_rd_max\fP burst
 period, in seconds.  It must only be set if \fBiops_rd_max\fP is set
-as well.  Defaults to 1. (Since 2.6)
+as well.  Defaults to 1.  (Since 2.6)
 .TP
 .B \fBiops_wr_max_length\fP: \fBint\fP (optional)
 maximum length of the \fBiops_wr_max\fP burst
 period, in seconds.  It must only be set if \fBiops_wr_max\fP is set
-as well.  Defaults to 1. (Since 2.6)
+as well.  Defaults to 1.  (Since 2.6)
 .TP
 .B \fBiops_size\fP: \fBint\fP (optional)
 an I/O size in bytes (Since 1.7)
@@ -5079,6 +5078,12 @@ file string to use, or error out if there is no obvious choice.
 Care should be taken when specifying the string, to specify a
 valid filename or protocol.  (Since 2.1)
 .TP
+.B \fBbacking\-mask\-protocol\fP: \fBboolean\fP (optional)
+If true, replace any protocol mentioned in
+the \(aqbacking file format\(aq with \(aqraw\(aq, rather than storing the
+protocol name as the backing format.  Can be used even when no
+image header will be updated (default false; since 9.0).
+.TP
 .B \fBspeed\fP: \fBint\fP (optional)
 the maximum speed, in bytes per second
 .TP
@@ -5107,10 +5112,8 @@ after it has completely ceased all work, and awaits
 disappear from the query list without user intervention.
 Defaults to true.  (Since 3.1)
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-Nothing on success.
 .IP \(bu 2
 If \fBdevice\fP does not exist, DeviceNotFound.
 .UNINDENT
@@ -5150,10 +5153,8 @@ values.
 the maximum speed, in bytes per second, or 0 for unlimited.
 Defaults to 0.
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-Nothing on success
 .IP \(bu 2
 If no background operation is active on this device,
 DeviceNotActive
@@ -5198,10 +5199,8 @@ BLOCK_JOB_READY, abandon the job immediately (even if it is
 paused) instead of waiting for the destination to complete its
 final synchronization (since 1.3)
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-Nothing on success
 .IP \(bu 2
 If no background operation is active on this device,
 DeviceNotActive
@@ -5228,10 +5227,8 @@ The job identifier.  This used to be a device name (hence
 the name of the parameter), but since QEMU 2.7 it can have other
 values.
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-Nothing on success
 .IP \(bu 2
 If no background operation is active on this device,
 DeviceNotActive
@@ -5256,10 +5253,8 @@ The job identifier.  This used to be a device name (hence
 the name of the parameter), but since QEMU 2.7 it can have other
 values.
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-Nothing on success
 .IP \(bu 2
 If no background operation is active on this device,
 DeviceNotActive
@@ -5291,10 +5286,8 @@ The job identifier.  This used to be a device name (hence
 the name of the parameter), but since QEMU 2.7 it can have other
 values.
 .UNINDENT
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-Nothing on success
 .IP \(bu 2
 If no background operation is active on this device,
 DeviceNotActive
@@ -5319,9 +5312,6 @@ block\-job\-complete will still need to be used as appropriate.
 .B \fBid\fP: \fBstring\fP
 The job identifier.
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success
 .SS Since
 .sp
 2.12
@@ -5339,9 +5329,6 @@ finalize.
 .B \fBid\fP: \fBstring\fP
 The job identifier.
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success
 .SS Since
 .sp
 2.12
@@ -5370,7 +5357,9 @@ The job type
 .TP
 .B The members of \fBBlockJobChangeOptionsMirror\fP when \fBtype\fP is \fB\(dqmirror\(dq\fP
 .UNINDENT
-Since 8.2
+.SS Since
+.sp
+8.2
 .SS \fBblock\-job\-change\fP (Command)
 .sp
 Change the block job\(aqs options.
@@ -5754,6 +5743,9 @@ the ID of a QCryptoSecret object providing the
 decryption key (since 2.6). Mandatory except when doing a
 metadata\-only probe of the image.
 .TP
+.B \fBheader\fP: \fBBlockdevRef\fP (optional)
+block device holding a detached LUKS header.  (since 9.0)
+.TP
 .B The members of \fBBlockdevOptionsGenericFormat\fP
 .UNINDENT
 .SS Since
@@ -5802,9 +5794,10 @@ Perform all available overlap checks
 .SS \fBQcow2OverlapCheckFlags\fP (Object)
 .sp
 Structure of flags for each metadata structure.  Setting a field to
-\(aqtrue\(aq makes qemu guard that structure against unintended
-overwriting.  The default value is chosen according to the template
-given.
+\(aqtrue\(aq makes QEMU guard that Qcow2 format structure against
+unintended overwriting.  See Qcow2 format specification for detailed
+information on these structures.  The default value is chosen
+according to the template given.
 .SS Members
 .INDENT 0.0
 .TP
@@ -5812,32 +5805,32 @@ given.
 Specifies a template mode which can be adjusted using the
 other flags, defaults to \(aqcached\(aq
 .TP
-.B \fBbitmap\-directory\fP: \fBboolean\fP (optional)
-since 3.0
-.TP
 .B \fBmain\-header\fP: \fBboolean\fP (optional)
-Not documented
+Qcow2 format header
 .TP
 .B \fBactive\-l1\fP: \fBboolean\fP (optional)
-Not documented
+Qcow2 active L1 table
 .TP
 .B \fBactive\-l2\fP: \fBboolean\fP (optional)
-Not documented
+Qcow2 active L2 table
 .TP
 .B \fBrefcount\-table\fP: \fBboolean\fP (optional)
-Not documented
+Qcow2 refcount table
 .TP
 .B \fBrefcount\-block\fP: \fBboolean\fP (optional)
-Not documented
+Qcow2 refcount blocks
 .TP
 .B \fBsnapshot\-table\fP: \fBboolean\fP (optional)
-Not documented
+Qcow2 snapshot table
 .TP
 .B \fBinactive\-l1\fP: \fBboolean\fP (optional)
-Not documented
+Qcow2 inactive L1 tables
 .TP
 .B \fBinactive\-l2\fP: \fBboolean\fP (optional)
-Not documented
+Qcow2 inactive L2 tables
+.TP
+.B \fBbitmap\-directory\fP: \fBboolean\fP (optional)
+Qcow2 bitmap directory (since 3.0)
 .UNINDENT
 .SS Since
 .sp
@@ -5874,7 +5867,7 @@ AES\-CBC with plain64 initialization vectors
 .INDENT 0.0
 .TP
 .B \fBformat\fP: \fBBlockdevQcowEncryptionFormat\fP
-Not documented
+encryption format
 .TP
 .B The members of \fBQCryptoBlockOptionsQCow\fP when \fBformat\fP is \fB\(dqaes\(dq\fP
 .UNINDENT
@@ -5914,7 +5907,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBformat\fP: \fBBlockdevQcow2EncryptionFormat\fP
-Not documented
+encryption format
 .TP
 .B The members of \fBQCryptoBlockOptionsQCow\fP when \fBformat\fP is \fB\(dqaes\(dq\fP
 .TP
@@ -5976,10 +5969,10 @@ fragmentation that would otherwise be caused by freeing and
 re\-allocating them later.  Besides potential performance
 degradation, such fragmentation can lead to increased allocation
 of clusters past the end of the image file, resulting in image
-files whose file length can grow much larger than their guest disk
-size would suggest.  If image file length is of concern (e.g. when
-storing qcow2 images directly on block devices), you should
-consider enabling this option.  (since 8.1)
+files whose file length can grow much larger than their guest
+disk size would suggest.  If image file length is of concern
+(e.g. when storing qcow2 images directly on block devices), you
+should consider enabling this option.  (since 8.1)
 .TP
 .B \fBoverlap\-check\fP: \fBQcow2OverlapChecks\fP (optional)
 which overlap checks to perform for writes to the
@@ -6074,7 +6067,7 @@ The expected hash value
 .INDENT 0.0
 .TP
 .B \fBmode\fP: \fBSshHostKeyCheckMode\fP
-Not documented
+How to check the host key
 .TP
 .B The members of \fBSshHostKeyHash\fP when \fBmode\fP is \fB\(dqhash\(dq\fP
 .UNINDENT
@@ -6647,6 +6640,8 @@ Not documented
 .sp
 2.9
 .SS \fBBlockdevOptionsIscsi\fP (Object)
+.sp
+Driver specific block device options for iscsi
 .SS Members
 .INDENT 0.0
 .TP
@@ -6683,7 +6678,6 @@ The desired header digest.  Defaults to none\-crc32c.
 Timeout in seconds after which a request will timeout.  0
 means no timeout and is the default.
 .UNINDENT
-Driver specific block device options for iscsi
 .SS Since
 .sp
 2.9
@@ -6811,7 +6805,7 @@ formatted) or if its parent image is not encrypted.  (Since 8.0)
 .INDENT 0.0
 .TP
 .B \fBformat\fP: \fBRbdImageEncryptionFormat\fP
-Not documented
+Encryption format.
 .TP
 .B The members of \fBRbdEncryptionCreateOptionsLUKS\fP when \fBformat\fP is \fB\(dqluks\(dq\fP
 .TP
@@ -7234,7 +7228,7 @@ Zero means no limit.  Non\-zero sets the timeout in
 seconds for copy\-before\-write operation.  When a timeout occurs,
 the respective copy\-before\-write operation will fail, and the
 \fBon\-cbw\-error\fP parameter will decide how this failure is handled.
-Default 0. (Since 7.1)
+Default 0.  (Since 7.1)
 .TP
 .B The members of \fBBlockdevOptionsGenericFormat\fP
 .UNINDENT
@@ -7381,7 +7375,6 @@ The members of \fBBlockdevOptionsVirtioBlkVhostVdpa\fP when \fBdriver\fP is \fB\
 .TP
 .B The members of \fBBlockdevOptionsVVFAT\fP when \fBdriver\fP is \fB\(dqvvfat\(dq\fP
 .UNINDENT
-Remaining options are determined by the block driver.
 .SS Since
 .sp
 2.9
@@ -7622,8 +7615,12 @@ Driver specific image creation options for LUKS.
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBfile\fP: \fBBlockdevRef\fP
-Node to create the image format on
+.B \fBfile\fP: \fBBlockdevRef\fP (optional)
+Node to create the image format on, mandatory except when
+\(aqpreallocation\(aq is not requested
+.TP
+.B \fBheader\fP: \fBBlockdevRef\fP (optional)
+Block device holding a detached LUKS header.  (since 9.0)
 .TP
 .B \fBsize\fP: \fBint\fP
 Size of the virtual disk in bytes
@@ -8841,10 +8838,8 @@ fail.
 .sp
 For the arguments, see the documentation of
 BlockdevSnapshotInternal.
-.SS Returns
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-nothing on success
 .IP \(bu 2
 If \fBdevice\fP is not a valid block device, GenericError
 .IP \(bu 2
@@ -8892,9 +8887,10 @@ optional the snapshot\(aqs ID to be deleted
 optional the snapshot\(aqs name to be deleted
 .UNINDENT
 .SS Returns
+.sp
+SnapshotInfo
+.SS Errors
 .INDENT 0.0
-.IP \(bu 2
-SnapshotInfo on success
 .IP \(bu 2
 If \fBdevice\fP is not a valid block device, GenericError
 .IP \(bu 2
@@ -9008,9 +9004,11 @@ same time, 0 for unlimited.  Setting this to 1 also stops the
 server from advertising multiple client support (since 5.2;
 default: 0).
 .UNINDENT
-.SS Returns
-.sp
-error if the server is already running.
+.SS Errors
+.INDENT 0.0
+.IP \(bu 2
+if the server is already running
+.UNINDENT
 .SS Since
 .sp
 1.3
@@ -9198,10 +9196,13 @@ export.
 This command is deprecated.  Use \fBblock\-export\-add\fP
 instead.
 .UNINDENT
-.SS Returns
-.sp
-error if the server is not running, or export with the same
-name already exists.
+.SS Errors
+.INDENT 0.0
+.IP \(bu 2
+if the server is not running
+.IP \(bu 2
+if an export with the same name already exists
+.UNINDENT
 .SS Since
 .sp
 1.3
@@ -9218,13 +9219,6 @@ otherwise.
 .B \fBhard\fP
 Drop all connections immediately and remove export.
 .UNINDENT
-Potential additional modes to be added in the future:
-.sp
-hide: Just hide export from new clients, leave existing connections
-as is.  Remove export after all clients are disconnected.
-.sp
-soft: Hide export from new clients, answer with ESHUTDOWN for all
-further requests from existing clients.
 .SS Since
 .sp
 2.12
@@ -9248,16 +9242,14 @@ description.  Default is \(aqsafe\(aq.
 This command is deprecated.  Use \fBblock\-export\-del\fP
 instead.
 .UNINDENT
-.SS Returns
-.sp
-error if
+.SS Errors
 .INDENT 0.0
 .IP \(bu 2
-the server is not running
+if the server is not running
 .IP \(bu 2
-export is not found
+if export is not found
 .IP \(bu 2
-mode is \(aqsafe\(aq and there are existing connections
+if mode is \(aqsafe\(aq and there are existing connections
 .UNINDENT
 .SS Since
 .sp
@@ -9297,6 +9289,9 @@ an external interface.
 .SS Members
 .INDENT 0.0
 .TP
+.B \fBtype\fP: \fBBlockExportType\fP
+Block export type
+.TP
 .B \fBid\fP: \fBstring\fP
 A unique identifier for the block export (across all export
 types)
@@ -9325,9 +9320,6 @@ another thread while the export is active.  If true and
 \fBiothread\fP is given, export creation fails if the block node
 cannot be moved to the iothread.  The default is false.
 (since: 5.2)
-.TP
-.B \fBtype\fP: \fBBlockExportType\fP
-Not documented
 .TP
 .B The members of \fBBlockExportOptionsNbd\fP when \fBtype\fP is \fB\(dqnbd\(dq\fP
 .TP
@@ -9366,10 +9358,14 @@ Block export id.
 Mode of command operation.  See \fBBlockExportRemoveMode\fP
 description.  Default is \(aqsafe\(aq.
 .UNINDENT
-.SS Returns
-.sp
-Error if the export is not found or \fBmode\fP is \(aqsafe\(aq and the
-export is still in use (e.g. by existing client connections)
+.SS Errors
+.INDENT 0.0
+.IP \(bu 2
+if the export is not found
+.IP \(bu 2
+if \fBmode\fP is \(aqsafe\(aq and the export is still in use (e.g. by
+existing client connections)
+.UNINDENT
 .SS Since
 .sp
 5.2
@@ -9566,9 +9562,6 @@ data itself is always Unicode regardless of format, like any
 other string.
 .UNINDENT
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success
 .SS Since
 .sp
 1.4
@@ -9859,8 +9852,8 @@ console height, in chars
 .SS Note
 .sp
 the options are only effective when the VNC or SDL graphical
-display backend is active. They are ignored with the GTK, Spice, VNC
-and D\-Bus display backends.
+display backend is active.  They are ignored with the GTK,
+Spice, VNC and D\-Bus display backends.
 .SS Since
 .sp
 1.5
@@ -9917,7 +9910,7 @@ Since 1.5
 .B \fBwctablet\fP
 Since 2.9
 .TP
-.B \fBbraille\fP
+\fBbraille\fP (\fBIf: \fP\fBCONFIG_BRLAPI\fP)
 Since 1.5
 .TP
 .B \fBtestdev\fP
@@ -9926,7 +9919,7 @@ Since 2.2
 .B \fBstdio\fP
 Since 1.5
 .TP
-.B \fBconsole\fP
+\fBconsole\fP (\fBIf: \fP\fBCONFIG_WIN32\fP)
 Since 1.5
 .TP
 \fBspicevmc\fP (\fBIf: \fP\fBCONFIG_SPICE\fP)
@@ -9953,10 +9946,10 @@ Since 1.5
 .B \fBfile\fP
 Not documented
 .TP
-.B \fBserial\fP
+\fBserial\fP (\fBIf: \fP\fBHAVE_CHARDEV_SERIAL\fP)
 Not documented
 .TP
-.B \fBparallel\fP
+\fBparallel\fP (\fBIf: \fP\fBHAVE_CHARDEV_PARALLEL\fP)
 Not documented
 .TP
 .B \fBsocket\fP
@@ -9968,6 +9961,12 @@ Not documented
 .B \fBnull\fP
 Not documented
 .UNINDENT
+.SS Features
+.INDENT 0.0
+.TP
+.B \fBdeprecated\fP
+Member \fBmemory\fP is deprecated.  Use \fBringbuf\fP instead.
+.UNINDENT
 .SS Since
 .sp
 1.4
@@ -9976,7 +9975,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevFile\fP
-Not documented
+Configuration info for file chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -9986,7 +9985,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevHostdev\fP
-Not documented
+Configuration info for device and pipe chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -9996,7 +9995,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevSocket\fP
-Not documented
+Configuration info for (stream) socket chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10006,7 +10005,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevUdp\fP
-Not documented
+Configuration info for datagram socket chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10016,7 +10015,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevCommon\fP
-Not documented
+Configuration shared across all chardev backends
 .UNINDENT
 .SS Since
 .sp
@@ -10026,7 +10025,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevMux\fP
-Not documented
+Configuration info for mux chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10036,7 +10035,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevStdio\fP
-Not documented
+Configuration info for stdio chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10046,7 +10045,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevSpiceChannel\fP
-Not documented
+Configuration info for spice vm channel chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10059,7 +10058,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevSpicePort\fP
-Not documented
+Configuration info for spice port chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10072,7 +10071,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevQemuVDAgent\fP
-Not documented
+Configuration info for qemu vdagent implementation
 .UNINDENT
 .SS Since
 .sp
@@ -10085,7 +10084,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevDBus\fP
-Not documented
+Configuration info for DBus chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10098,7 +10097,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevVC\fP
-Not documented
+Configuration info for virtual console chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10108,7 +10107,7 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBdata\fP: \fBChardevRingbuf\fP
-Not documented
+Configuration info for ring buffer chardevs
 .UNINDENT
 .SS Since
 .sp
@@ -10120,13 +10119,13 @@ Configuration info for the new chardev backend.
 .INDENT 0.0
 .TP
 .B \fBtype\fP: \fBChardevBackendKind\fP
-Not documented
+backend type
 .TP
 .B The members of \fBChardevFileWrapper\fP when \fBtype\fP is \fB\(dqfile\(dq\fP
 .TP
-.B The members of \fBChardevHostdevWrapper\fP when \fBtype\fP is \fB\(dqserial\(dq\fP
+The members of \fBChardevHostdevWrapper\fP when \fBtype\fP is \fB\(dqserial\(dq\fP (\fBIf: \fP\fBHAVE_CHARDEV_SERIAL\fP)
 .TP
-.B The members of \fBChardevHostdevWrapper\fP when \fBtype\fP is \fB\(dqparallel\(dq\fP
+The members of \fBChardevHostdevWrapper\fP when \fBtype\fP is \fB\(dqparallel\(dq\fP (\fBIf: \fP\fBHAVE_CHARDEV_PARALLEL\fP)
 .TP
 .B The members of \fBChardevHostdevWrapper\fP when \fBtype\fP is \fB\(dqpipe\(dq\fP
 .TP
@@ -10144,13 +10143,13 @@ Not documented
 .TP
 .B The members of \fBChardevCommonWrapper\fP when \fBtype\fP is \fB\(dqwctablet\(dq\fP
 .TP
-.B The members of \fBChardevCommonWrapper\fP when \fBtype\fP is \fB\(dqbraille\(dq\fP
+The members of \fBChardevCommonWrapper\fP when \fBtype\fP is \fB\(dqbraille\(dq\fP (\fBIf: \fP\fBCONFIG_BRLAPI\fP)
 .TP
 .B The members of \fBChardevCommonWrapper\fP when \fBtype\fP is \fB\(dqtestdev\(dq\fP
 .TP
 .B The members of \fBChardevStdioWrapper\fP when \fBtype\fP is \fB\(dqstdio\(dq\fP
 .TP
-.B The members of \fBChardevCommonWrapper\fP when \fBtype\fP is \fB\(dqconsole\(dq\fP
+The members of \fBChardevCommonWrapper\fP when \fBtype\fP is \fB\(dqconsole\(dq\fP (\fBIf: \fP\fBCONFIG_WIN32\fP)
 .TP
 The members of \fBChardevSpiceChannelWrapper\fP when \fBtype\fP is \fB\(dqspicevmc\(dq\fP (\fBIf: \fP\fBCONFIG_SPICE\fP)
 .TP
@@ -10282,9 +10281,6 @@ Remove a character device backend
 .B \fBid\fP: \fBstring\fP
 the chardev\(aqs ID, must exist and not be in use
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success
 .SS Since
 .sp
 1.4
@@ -10309,9 +10305,6 @@ Send a break to a character device
 .B \fBid\fP: \fBstring\fP
 the chardev\(aqs ID, must exist
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success
 .SS Since
 .sp
 2.10
@@ -10646,7 +10639,7 @@ A discriminated record of operations that can be performed with
 .INDENT 0.0
 .TP
 .B \fBtype\fP: \fBTransactionActionKind\fP
-Not documented
+the operation to be performed
 .TP
 .B The members of \fBAbortWrapper\fP when \fBtype\fP is \fB\(dqabort\(dq\fP
 .TP
@@ -10729,11 +10722,9 @@ structure of additional options to control the
 execution of the transaction.  See \fBTransactionProperties\fP for
 additional detail.
 .UNINDENT
-.SS Returns
+.SS Errors
 .sp
-nothing on success
-.sp
-Errors depend on the operations of the transaction
+Any errors from commands in the transaction
 .SS Note
 .sp
 The transaction aborts on the first failure.  Therefore, there
@@ -10775,8 +10766,6 @@ attempted.
 .SS \fBqmp_capabilities\fP (Command)
 .sp
 Enable QMP capabilities.
-.sp
-Arguments:
 .SS Arguments
 .INDENT 0.0
 .TP
@@ -11102,7 +11091,6 @@ commands, 5.0 for the rest)
 .TP
 .B The members of \fBSchemaInfoEvent\fP when \fBmeta\-type\fP is \fB\(dqevent\(dq\fP
 .UNINDENT
-Additional members depend on the value of \fBmeta\-type\fP\&.
 .SS Since
 .sp
 2.5
@@ -11282,7 +11270,7 @@ Additional SchemaInfo members for meta\-type \(aqalternate\(aq.
 .B \fBmembers\fP: \fBarray of SchemaInfoAlternateMember\fP
 the alternate type\(aqs members, in no particular order.  The
 members\(aq wire encoding is distinct, see
-docs/devel/qapi\-code\-gen.txt section Alternate types.
+\fI\%How to use the QAPI code generator\fP section Alternate types.
 .UNINDENT
 On the wire, this can be any of the members.
 .SS Since
@@ -12006,7 +11994,7 @@ selects a default alignment (currently the page size).
 .B \fBoffset\fP: \fBint\fP (optional)
 the offset into the target file that the region starts at.
 You can use this option to back multiple regions with a single
-file. Must be a multiple of the page size.
+file.  Must be a multiple of the page size.
 (default: 0) (since 8.1)
 .TP
 .B \fBdiscard\-data\fP: \fBboolean\fP (optional)
@@ -12014,7 +12002,7 @@ if true, the file contents can be destroyed when QEMU
 exits, to avoid unnecessarily flushing data to the backing file.
 Note that \fBdiscard\-data\fP is only an optimization, and QEMU might
 not discard file contents if it aborts unexpectedly or is
-terminated using SIGKILL. (default: false)
+terminated using SIGKILL.  (default: false)
 .TP
 .B \fBmem\-path\fP: \fBstring\fP
 the path to either a shared memory or huge page
@@ -12030,19 +12018,20 @@ if true, the backing file is opened read\-only; if false,
 it is opened read\-write.  (default: false)
 .TP
 .B \fBrom\fP: \fBOnOffAuto\fP (optional)
-whether to create Read Only Memory (ROM) that cannot be modified
-by the VM.  Any write attempts to such ROM will be denied.  Most
-use cases want writable RAM instead of ROM.  However, selected use
-cases, like R/O NVDIMMs, can benefit from ROM.  If set to \(aqon\(aq,
-create ROM; if set to \(aqoff\(aq, create writable RAM;  if set to
-\(aqauto\(aq, the value of the \fBreadonly\fP property is used.  This
-property is primarily helpful when we want to have proper RAM in
-configurations that would traditionally create ROM before this
-property was introduced: VM templating, where we want to open a
-file readonly (\fBreadonly\fP set to true) and mark the memory to be
-private for QEMU (\fBshare\fP set to false).  For this use case, we need
-writable RAM instead of ROM, and want to set this property to \(aqoff\(aq.
-(default: auto, since 8.2)
+whether to create Read Only Memory (ROM) that cannot be
+modified by the VM.  Any write attempts to such ROM will be
+denied.  Most use cases want writable RAM instead of ROM.
+However, selected use cases, like R/O NVDIMMs, can benefit from
+ROM.  If set to \(aqon\(aq, create ROM; if set to \(aqoff\(aq, create
+writable RAM; if set to \(aqauto\(aq, the value of the \fBreadonly\fP
+property is used.  This property is primarily helpful when we
+want to have proper RAM in configurations that would
+traditionally create ROM before this property was introduced: VM
+templating, where we want to open a file readonly (\fBreadonly\fP set
+to true) and mark the memory to be private for QEMU (\fBshare\fP set
+to false).  For this use case, we need writable RAM instead of
+ROM, and want to set this property to \(aqoff\(aq.  (default: auto,
+since 8.2)
 .TP
 .B The members of \fBMemoryBackendProperties\fP
 .UNINDENT
@@ -12152,6 +12141,37 @@ the ID of the device to be emulated at the server
 .SS Since
 .sp
 7.1
+.SS \fBIOMMUFDProperties\fP (Object)
+.sp
+Properties for iommufd objects.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBfd\fP: \fBstring\fP (optional)
+file descriptor name previously passed via \(aqgetfd\(aq command,
+which represents a pre\-opened /dev/iommu.  This allows the
+iommufd object to be shared across several subsystems (VFIO,
+VDPA, ...), and the file descriptor to be shared with other
+process, e.g. DPDK.  (default: QEMU opens /dev/iommu by itself)
+.UNINDENT
+.SS Since
+.sp
+9.0
+.SS \fBAcpiGenericInitiatorProperties\fP (Object)
+.sp
+Properties for acpi\-generic\-initiator objects.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBpci\-dev\fP: \fBstring\fP
+PCI device ID to be associated with the node
+.TP
+.B \fBnode\fP: \fBint\fP
+NUMA node associated with the PCI device
+.UNINDENT
+.SS Since
+.sp
+9.0
 .SS \fBRngProperties\fP (Object)
 .sp
 Properties for objects of classes derived from rng.
@@ -12265,6 +12285,9 @@ to the host nodes manually by setting \fBcpu\-affinity\fP\&.
 .SS Values
 .INDENT 0.0
 .TP
+.B \fBacpi\-generic\-initiator\fP
+Not documented
+.TP
 .B \fBauthz\-list\fP
 Not documented
 .TP
@@ -12323,6 +12346,9 @@ Not documented
 Not documented
 .TP
 \fBinput\-linux\fP (\fBIf: \fP\fBCONFIG_LINUX\fP)
+Not documented
+.TP
+.B \fBiommufd\fP
 Not documented
 .TP
 .B \fBiothread\fP
@@ -12418,6 +12444,8 @@ the class name for the object to be created
 .B \fBid\fP: \fBstring\fP
 the name of the new object
 .TP
+.B The members of \fBAcpiGenericInitiatorProperties\fP when \fBqom\-type\fP is \fB\(dqacpi\-generic\-initiator\(dq\fP
+.TP
 .B The members of \fBAuthZListProperties\fP when \fBqom\-type\fP is \fB\(dqauthz\-list\(dq\fP
 .TP
 .B The members of \fBAuthZListFileProperties\fP when \fBqom\-type\fP is \fB\(dqauthz\-listfile\(dq\fP
@@ -12455,6 +12483,8 @@ The members of \fBCryptodevVhostUserProperties\fP when \fBqom\-type\fP is \fB\(d
 .B The members of \fBInputBarrierProperties\fP when \fBqom\-type\fP is \fB\(dqinput\-barrier\(dq\fP
 .TP
 The members of \fBInputLinuxProperties\fP when \fBqom\-type\fP is \fB\(dqinput\-linux\(dq\fP (\fBIf: \fP\fBCONFIG_LINUX\fP)
+.TP
+.B The members of \fBIOMMUFDProperties\fP when \fBqom\-type\fP is \fB\(dqiommufd\(dq\fP
 .TP
 .B The members of \fBIothreadProperties\fP when \fBqom\-type\fP is \fB\(dqiothread\(dq\fP
 .TP
@@ -12511,10 +12541,11 @@ Create a QOM object.
 .TP
 .B The members of \fBObjectOptions\fP
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success Error if \fBqom\-type\fP is not a valid class
-name
+.SS Errors
+.INDENT 0.0
+.IP \(bu 2
+Error if \fBqom\-type\fP is not a valid class name
+.UNINDENT
 .SS Since
 .sp
 2.0
@@ -12541,10 +12572,11 @@ Remove a QOM object.
 .B \fBid\fP: \fBstring\fP
 the name of the QOM object to remove
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success Error if \fBid\fP is not a valid id for a QOM
-object
+.SS Errors
+.INDENT 0.0
+.IP \(bu 2
+Error if \fBid\fP is not a valid id for a QOM object
+.UNINDENT
 .SS Since
 .sp
 2.0
@@ -12561,6 +12593,6 @@ object
 .UNINDENT
 .UNINDENT
 .SH COPYRIGHT
-2023, The QEMU Project Developers
+2024, The QEMU Project Developers
 .\" Generated by docutils manpage writer.
 .

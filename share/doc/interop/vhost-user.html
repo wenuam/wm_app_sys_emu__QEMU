@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -378,7 +378,6 @@ is not wrapped by the ring size.</p></li>
 <tbody>
 <tr class="row-odd"><td><p>index</p></td>
 <td><p>flags</p></td>
-<td><p>size</p></td>
 <td><p>descriptor</p></td>
 <td><p>used</p></td>
 <td><p>available</p></td>
@@ -1250,7 +1249,7 @@ be incorrect),</p>
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">old_used_wrap_counter</span></code> to calculate the available flags</p></li>
 <li><p>If <code class="docutils literal notranslate"><span class="pre">d.flags</span></code> is not equal to the calculated flags value (means
 back-end has submitted the buffer to guest driver before crash, so
-it has to commit the in-progres update), set <code class="docutils literal notranslate"><span class="pre">old_free_head</span></code>,
+it has to commit the in-progress update), set <code class="docutils literal notranslate"><span class="pre">old_free_head</span></code>,
 <code class="docutils literal notranslate"><span class="pre">old_used_idx</span></code>, <code class="docutils literal notranslate"><span class="pre">old_used_wrap_counter</span></code> to <code class="docutils literal notranslate"><span class="pre">free_head</span></code>,
 <code class="docutils literal notranslate"><span class="pre">used_idx</span></code>, <code class="docutils literal notranslate"><span class="pre">used_wrap_counter</span></code></p></li>
 </ol>
@@ -2462,7 +2461,9 @@ otherwise.</p>
 <p>When the <code class="docutils literal notranslate"><span class="pre">VHOST_USER_PROTOCOL_F_SHARED_OBJECT</span></code> protocol
 feature has been successfully negotiated, this message can be submitted
 by the backend to remove themselves from to the virtio-dmabuf shared
-table API. The shared table will remove the back-end device associated with
+table API. Only the back-end owning the entry (i.e., the one that first added
+it) will have permission to remove it. Otherwise, the message is ignored.
+The shared table will remove the back-end device associated with
 the UUID. If <code class="docutils literal notranslate"><span class="pre">VHOST_USER_PROTOCOL_F_REPLY_ACK</span></code> is negotiated, and the
 back-end sets the <code class="docutils literal notranslate"><span class="pre">VHOST_USER_NEED_REPLY</span></code> flag, the front-end must respond
 with zero when operation is successfully completed, or non-zero otherwise.</p>
@@ -2625,7 +2626,7 @@ capabilities.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -2636,7 +2637,7 @@ capabilities.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

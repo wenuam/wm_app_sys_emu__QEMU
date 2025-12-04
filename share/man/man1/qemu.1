@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU" "1" "Dec 24, 2023" "8.2.0" "QEMU"
+.TH "QEMU" "1" "Apr 23, 2024" "9.0.0" "QEMU"
 .SH NAME
 qemu \- QEMU User Documentation
 .SH SYNOPSIS
@@ -146,6 +146,11 @@ south bridge. Default: \fBPIIX3\fP)
 .sp
 disk_image is a raw hard disk image for IDE hard disk 0. Some targets do
 not need a disk image.
+.sp
+When dealing with options parameters as arbitrary strings containing
+commas, such as in \(dqfile=my,file\(dq and \(dqstring=a,b\(dq, it\(aqs necessary to
+double the commas. For instance,\(dq\-fw_cfg name=z,string=a,,b\(dq will be
+parsed as \(dq\-fw_cfg name=z,string=a,b\(dq.
 .SS Standard options
 .INDENT 0.0
 .TP
@@ -282,8 +287,8 @@ target index from 0.
 platform and configuration dependent.
 .sp
 \fBinterleave\-granularity=granularity\fP sets the granularity of
-interleave. Default 256KiB. Only 256KiB, 512KiB, 1024KiB, 2048KiB
-4096KiB, 8192KiB and 16384KiB granularities supported.
+interleave. Default 256 (bytes). Only 256, 512, 1k, 2k,
+4k, 8k and 16k granularities supported.
 .sp
 Example:
 .INDENT 7.0
@@ -291,7 +296,7 @@ Example:
 .sp
 .nf
 .ft C
-\-machine cxl\-fmw.0.targets.0=cxl.0,cxl\-fmw.0.targets.1=cxl.1,cxl\-fmw.0.size=128G,cxl\-fmw.0.interleave\-granularity=512k
+\-machine cxl\-fmw.0.targets.0=cxl.0,cxl\-fmw.0.targets.1=cxl.1,cxl\-fmw.0.size=128G,cxl\-fmw.0.interleave\-granularity=512
 .ft P
 .fi
 .UNINDENT
@@ -384,6 +389,11 @@ It raises a internal error. \fBdisable\fP option doesn\(aqt enable the feature.
 This feature can mitigate the CPU stuck issue due to event windows don\(aqt
 open up for a specified of time (i.e. notify\-window).
 Default: notify\-vmexit=run,notify\-window=0.
+.TP
+.B \fBdevice=path\fP
+Sets the path to the KVM device node. Defaults to \fB/dev/kvm\fP\&. This
+option can be used to pass the KVM device to use via a file descriptor
+by setting the value to \fB/dev/fdset/NN\fP\&.
 .UNINDENT
 .TP
 .B \fB\-smp [[cpus=]n][,maxcpus=maxcpus][,sockets=sockets][,dies=dies][,clusters=clusters][,cores=cores][,threads=threads]\fP
@@ -1222,6 +1232,19 @@ space has 39 bits width for 3\-level IOMMU page tables, and 48 bits for
 .sp
 Please also refer to the wiki page for general scenarios of VT\-d
 emulation in QEMU: \fI\%https://wiki.qemu.org/Features/VT\-d\fP\&.
+.TP
+.B \fB\-device virtio\-iommu\-pci[,option=...]\fP
+This is only supported by \fB\-machine q35\fP (x86_64) and \fB\-machine virt\fP (ARM).
+It supports below options:
+.INDENT 7.0
+.TP
+.B \fBgranule=val\fP (possible values are 4k, 8k, 16k, 64k and host; default: host)
+This decides the default granule to be be exposed by the
+virtio\-iommu. If host, the granule matches the host page size.
+.TP
+.B \fBaw\-bits=val\fP (val between 32 and 64, default depends on machine)
+This decides the address width of the IOVA address space.
+.UNINDENT
 .TP
 .B \fB\-name name\fP
 Sets the name of the guest. This name will be displayed in the SDL
@@ -2249,10 +2272,33 @@ specified with the \fBcharset\fP option, for example
 Display video output in a Cocoa window. Mac only. This interface
 provides drop\-down menus and other UI elements to configure and
 control the VM during runtime. Valid parameters are:
+.INDENT 7.0
+.TP
+.B \fBfull\-grab=on|off\fP
+Capture all key presses, including system combos.
+This requires accessibility permissions, since it
+performs a global grab on key events.
+(default: off) See
+\fI\%https://support.apple.com/en\-in/guide/mac\-help/mh32356/mac\fP
+.TP
+.B \fBswap\-opt\-cmd=on|off\fP
+Swap the Option and Command keys so that their
+key codes match their position on non\-Mac
+keyboards and you can use Meta/Super and Alt
+where you expect them.  (default: off)
+.UNINDENT
 .sp
 \fBshow\-cursor=on|off\fP :  Force showing the mouse cursor
 .sp
 \fBleft\-command\-key=on|off\fP : Disable forwarding left command key to host
+.sp
+\fBfull\-screen=on|off\fP : Start in fullscreen mode
+.INDENT 7.0
+.TP
+.B \fBzoom\-to\-fit=on|off\fP
+Expand video output to the window size,
+defaults to \(dqoff\(dq
+.UNINDENT
 .TP
 .B \fBegl\-headless[,rendernode=<file>]\fP
 Offload all OpenGL operations to a local DRI device. For any
@@ -2450,7 +2496,7 @@ layout if you are not using en\-us. Valid syntax for the display is
 .TP
 .B \fBto=L\fP
 With this option, QEMU will try next available VNC displays,
-until the number L, if the origianlly defined \(dq\-vnc display\(dq is
+until the number L, if the originally defined \(dq\-vnc display\(dq is
 not available, e.g. port 5900+display is already used by another
 application. By default, to=0.
 .TP
@@ -2620,19 +2666,12 @@ control requests.
 .B \fB\-win2k\-hack\fP
 Use it when installing Windows 2000 to avoid a disk full bug. After
 Windows 2000 is installed, you no longer need this option (this
-option slows down the IDE transfers).
+option slows down the IDE transfers).  Synonym of \fB\-global
+ide\-device.win2k\-install\-hack=on\fP\&.
 .TP
 .B \fB\-no\-fd\-bootchk\fP
 Disable boot signature checking for floppy disks in BIOS. May be
-needed to boot from old floppy disks.
-.TP
-.B \fB\-no\-acpi\fP
-Disable ACPI (Advanced Configuration and Power Interface) support.
-Use it if your guest OS complains about ACPI problems (PC target
-machine only).
-.TP
-.B \fB\-no\-hpet\fP
-Disable HPET support. Deprecated, use \(aq\-machine hpet=off\(aq instead.
+needed to boot from old floppy disks.  Synonym of \fB\-m fd\-bootchk=off\fP\&.
 .TP
 .B \fB\-acpitable [sig=str][,rev=n][,oem_id=str][,oem_table_id=str][,oem_rev=n] [,asl_compiler_id=str][,asl_compiler_rev=n][,data=file1[:file2]...]\fP
 Add ACPI table with specified header fields and context from
@@ -2660,8 +2699,11 @@ Specify SMBIOS type 2 fields
 .B \fB\-smbios type=3[,manufacturer=str][,version=str][,serial=str][,asset=str][,sku=str]\fP
 Specify SMBIOS type 3 fields
 .TP
-.B \fB\-smbios type=4[,sock_pfx=str][,manufacturer=str][,version=str][,serial=str][,asset=str][,part=str][,processor\-id=%d]\fP
+.B \fB\-smbios type=4[,sock_pfx=str][,manufacturer=str][,version=str][,serial=str][,asset=str][,part=str][,processor\-family=%d][,processor\-id=%d]\fP
 Specify SMBIOS type 4 fields
+.TP
+.B \fB\-smbios type=9[,slot_designation=str][,slot_type=%d][,slot_data_bus_width=%d][,current_usage=%d][,slot_length=%d][,slot_id=%d][,slot_characteristics1=%d][,slot_characteristics12=%d][,pci_device=str]\fP
+Specify SMBIOS type 9 fields
 .TP
 .B \fB\-smbios type=11[,value=str][,path=filename]\fP
 Specify SMBIOS type 11 fields
@@ -2875,6 +2917,8 @@ When using the user mode network stack, activate a built\-in TFTP
 server. The files in dir will be exposed as the root of a TFTP
 server. The TFTP client on the guest must be configured in
 binary mode (use the command \fBbin\fP of the Unix TFTP client).
+The built\-in TFTP server is read\-only; it does not implement any
+command for writing files. QEMU will not write to this directory.
 .TP
 .B \fBtftp\-server\-name=name\fP
 In BOOTP reply, broadcast name as the \(dqTFTP server name\(dq
@@ -3855,6 +3899,8 @@ or in multiboot format.
 .TP
 .B \fB\-append cmdline\fP
 Use cmdline as kernel command line
+.UNINDENT
+.INDENT 0.0
 .TP
 .B \fB\-initrd file\fP
 Use file as initial ram disk.
@@ -3939,9 +3985,13 @@ Limitation: covers only syntactic aspects of QMP.
 .TP
 .B \fB\-fw_cfg [name=]name,file=file\fP
 Add named fw_cfg entry with contents from file file.
+If the filename contains comma, you must double it (for instance,
+\(dqfile=my,,file\(dq to use file \(dqmy,file\(dq).
 .TP
 .B \fB\-fw_cfg [name=]name,string=str\fP
 Add named fw_cfg entry with contents from string str.
+If the string contains comma, you must double it (for instance,
+\(dqstring=my,,string\(dq to use file \(dqmy,string\(dq).
 .sp
 The terminating NUL character of the contents of str will not be
 included as part of the fw_cfg item data. To insert contents with
@@ -3969,10 +4019,11 @@ Redirect the virtual serial port to host character device dev. The
 default device is \fBvc\fP in graphical mode and \fBstdio\fP in non
 graphical mode.
 .sp
-This option can be used several times to simulate up to 4 serial
+This option can be used several times to simulate multiple serial
 ports.
 .sp
-Use \fB\-serial none\fP to disable all serial ports.
+You can use \fB\-serial none\fP to suppress the creation of default
+serial devices.
 .sp
 Available character devices are:
 .INDENT 7.0
@@ -4007,10 +4058,17 @@ vc:80Cx24C
 [Linux only] Pseudo TTY (a new PTY is automatically allocated)
 .TP
 .B \fBnone\fP
-No device is allocated.
+No device is allocated. Note that for machine types which
+emulate systems where a serial device is always present in
+real hardware, this may be equivalent to the \fBnull\fP option,
+in that the serial device is still present but all output
+is discarded. For boards where the number of serial ports is
+truly variable, this suppresses the creation of the device.
 .TP
 .B \fBnull\fP
-void device
+A guest will see the UART or serial device as present in the
+machine, but all output is discarded, and there is no input.
+Conceptually equivalent to redirecting the output to \fB/dev/null\fP\&.
 .TP
 .B \fBchardev:id\fP
 Use a named character device defined with the \fB\-chardev\fP
@@ -4208,10 +4266,6 @@ graphical mode.
 .B \fB\-pidfile file\fP
 Store the QEMU process PID in file. It is useful if you launch QEMU
 from a script.
-.TP
-.B \fB\-singlestep\fP
-This is a deprecated synonym for the TCG accelerator property
-\fBone\-insn\-per\-tb\fP\&.
 .TP
 .B \fB\-\-preconfig\fP
 Pause QEMU for interactive configuration before the machine is
@@ -4495,12 +4549,6 @@ devices like serial port, parallel port, virtual console, monitor
 device, VGA adapter, floppy and CD\-ROM drive and others. The
 \fB\-nodefaults\fP option will disable all those default devices.
 .TP
-.B \fB\-chroot dir\fP
-Deprecated, use \(aq\-run\-with chroot=...\(aq instead.
-Immediately before starting guest execution, chroot to the specified
-directory. Especially useful in combination with \-runas.
-This option is not supported for Windows hosts.
-.TP
 .B \fB\-runas user\fP
 Immediately before starting guest execution, drop root privileges,
 switching to the specified user.
@@ -4663,10 +4711,6 @@ Load the given plugin from a shared library file.
 .B \fBargname=argvalue\fP
 Argument passed to the plugin. (Can be given multiple times.)
 .UNINDENT
-.TP
-.B \fB\-async\-teardown\fP
-This option is deprecated and should no longer be used. The new option
-\fB\-run\-with async\-teardown=on\fP is a replacement.
 .TP
 .B \fB\-run\-with [async\-teardown=on|off][,chroot=dir]\fP
 Set QEMU process lifecycle options.
@@ -4859,6 +4903,18 @@ Please refer to \fBmemory\-backend\-file\fP for a description of the
 other options.
 .sp
 The \fBshare\fP boolean option is on by default with memfd.
+.TP
+.B \fB\-object iommufd,id=id[,fd=fd]\fP
+Creates an iommufd backend which allows control of DMA mapping
+through the \fB/dev/iommu\fP device.
+.sp
+The \fBid\fP parameter is a unique ID which frontends (such as
+vfio\-pci of vdpa) will use to connect with the iommufd backend.
+.sp
+The \fBfd\fP parameter is an optional pre\-opened file descriptor
+resulting from \fB/dev/iommu\fP opening. Usually the iommufd is shared
+across all subsystems, bringing the benefit of centralized
+reference counting.
 .TP
 .B \fB\-object rng\-builtin,id=id\fP
 Creates a random number generator backend which obtains entropy
@@ -5113,7 +5169,7 @@ filter\-redirector and filter\-rewriter.
 KVM COLO
 
 primary:
-\-netdev tap,id=hn0,vhost=off,script=/etc/qemu\-ifup,downscript=/etc/qemu\-ifdown
+\-netdev tap,id=hn0,vhost=off
 \-device e1000,id=e0,netdev=hn0,mac=52:a4:00:12:78:66
 \-chardev socket,id=mirror0,host=3.3.3.3,port=9003,server=on,wait=off
 \-chardev socket,id=compare1,host=3.3.3.3,port=9004,server=on,wait=off
@@ -5128,7 +5184,7 @@ primary:
 \-object colo\-compare,id=comp0,primary_in=compare0\-0,secondary_in=compare1,outdev=compare_out0,iothread=iothread1
 
 secondary:
-\-netdev tap,id=hn0,vhost=off,script=/etc/qemu\-ifup,down script=/etc/qemu\-ifdown
+\-netdev tap,id=hn0,vhost=off
 \-device e1000,netdev=hn0,mac=52:a4:00:12:78:66
 \-chardev socket,id=red0,host=3.3.3.3,port=9003
 \-chardev socket,id=red1,host=3.3.3.3,port=9004
@@ -5139,7 +5195,7 @@ secondary:
 Xen COLO
 
 primary:
-\-netdev tap,id=hn0,vhost=off,script=/etc/qemu\-ifup,downscript=/etc/qemu\-ifdown
+\-netdev tap,id=hn0,vhost=off
 \-device e1000,id=e0,netdev=hn0,mac=52:a4:00:12:78:66
 \-chardev socket,id=mirror0,host=3.3.3.3,port=9003,server=on,wait=off
 \-chardev socket,id=compare1,host=3.3.3.3,port=9004,server=on,wait=off
@@ -5152,10 +5208,10 @@ primary:
 \-object filter\-redirector,netdev=hn0,id=redire0,queue=rx,indev=compare_out
 \-object filter\-redirector,netdev=hn0,id=redire1,queue=rx,outdev=compare0
 \-object iothread,id=iothread1
-\-object colo\-compare,id=comp0,primary_in=compare0\-0,secondary_in=compare1,outdev=compare_out0,notify_dev=nofity_way,iothread=iothread1
+\-object colo\-compare,id=comp0,primary_in=compare0\-0,secondary_in=compare1,outdev=compare_out0,notify_dev=notify_way,iothread=iothread1
 
 secondary:
-\-netdev tap,id=hn0,vhost=off,script=/etc/qemu\-ifup,down script=/etc/qemu\-ifdown
+\-netdev tap,id=hn0,vhost=off
 \-device e1000,netdev=hn0,mac=52:a4:00:12:78:66
 \-chardev socket,id=red0,host=3.3.3.3,port=9003
 \-chardev socket,id=red1,host=3.3.3.3,port=9004
@@ -5585,11 +5641,12 @@ The IOThread parameters can be modified at run\-time using the
 .UNINDENT
 .UNINDENT
 .sp
-During the graphical emulation, you can use special key combinations to
-change modes. The default key mappings are shown below, but if you use
-\fB\-alt\-grab\fP then the modifier is Ctrl\-Alt\-Shift (instead of Ctrl\-Alt)
-and if you use \fB\-ctrl\-grab\fP then the modifier is the right Ctrl key
-(instead of Ctrl\-Alt):
+During the graphical emulation, you can use special key combinations from
+the following table to change modes. By default the modifier is Ctrl\-Alt
+(used in the table below) which can be changed with \fB\-display\fP suboption
+\fBmod=\fP where appropriate. For example, \fB\-display sdl,
+grab\-mod=lshift\-lctrl\-lalt\fP changes the modifier key to Ctrl\-Alt\-Shift,
+while \fB\-display sdl,grab\-mod=rctrl\fP changes it to the right Ctrl key.
 .INDENT 0.0
 .TP
 .B Ctrl\-Alt\-f
@@ -5618,7 +5675,7 @@ Monitor
 Serial port
 .UNINDENT
 .TP
-.B Ctrl\-Alt
+.B Ctrl\-Alt\-g
 Toggle mouse and keyboard grab.
 .UNINDENT
 .sp
@@ -5950,6 +6007,6 @@ user mode emulator invocation.
 .SH AUTHOR
 Fabrice Bellard
 .SH COPYRIGHT
-2023, The QEMU Project Developers
+2024, The QEMU Project Developers
 .\" Generated by docutils manpage writer.
 .

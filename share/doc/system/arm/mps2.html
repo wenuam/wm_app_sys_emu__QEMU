@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arm MPS2 and MPS3 boards (mps2-an385, mps2-an386, mps2-an500, mps2-an505, mps2-an511, mps2-an521, mps3-an524, mps3-an547) &mdash; QEMU  documentation</title>
+  <title>Arm MPS2 and MPS3 boards (mps2-an385, mps2-an386, mps2-an500, mps2-an505, mps2-an511, mps2-an521, mps3-an524, mps3-an536, mps3-an547) &mdash; QEMU  documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -125,7 +125,7 @@
           <li class="breadcrumb-item"><a href="../index.html">System Emulation</a></li>
           <li class="breadcrumb-item"><a href="../targets.html">QEMU System Emulator Targets</a></li>
           <li class="breadcrumb-item"><a href="../target-arm.html">Arm System emulator</a></li>
-      <li class="breadcrumb-item active">Arm MPS2 and MPS3 boards (<code class="docutils literal notranslate"><span class="pre">mps2-an385</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an386</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an500</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an505</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an511</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an521</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an524</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an547</span></code>)</li>
+      <li class="breadcrumb-item active">Arm MPS2 and MPS3 boards (<code class="docutils literal notranslate"><span class="pre">mps2-an385</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an386</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an500</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an505</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an511</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an521</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an524</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an536</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an547</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/arm/mps2.rst" class="fa fa-gitlab"> Edit on GitLab</a>
       </li>
@@ -135,9 +135,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="arm-mps2-and-mps3-boards-mps2-an385-mps2-an386-mps2-an500-mps2-an505-mps2-an511-mps2-an521-mps3-an524-mps3-an547">
-<h1>Arm MPS2 and MPS3 boards (<code class="docutils literal notranslate"><span class="pre">mps2-an385</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an386</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an500</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an505</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an511</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an521</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an524</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an547</span></code>)<a class="headerlink" href="#arm-mps2-and-mps3-boards-mps2-an385-mps2-an386-mps2-an500-mps2-an505-mps2-an511-mps2-an521-mps3-an524-mps3-an547" title="Permalink to this heading"></a></h1>
-<p>These board models all use Arm M-profile CPUs.</p>
+  <section id="arm-mps2-and-mps3-boards-mps2-an385-mps2-an386-mps2-an500-mps2-an505-mps2-an511-mps2-an521-mps3-an524-mps3-an536-mps3-an547">
+<h1>Arm MPS2 and MPS3 boards (<code class="docutils literal notranslate"><span class="pre">mps2-an385</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an386</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an500</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an505</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an511</span></code>, <code class="docutils literal notranslate"><span class="pre">mps2-an521</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an524</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an536</span></code>, <code class="docutils literal notranslate"><span class="pre">mps3-an547</span></code>)<a class="headerlink" href="#arm-mps2-and-mps3-boards-mps2-an385-mps2-an386-mps2-an500-mps2-an505-mps2-an511-mps2-an521-mps3-an524-mps3-an536-mps3-an547" title="Permalink to this heading"></a></h1>
+<p>These board models use Arm M-profile or R-profile CPUs.</p>
 <p>The Arm MPS2, MPS2+ and MPS3 dev boards are FPGA based (the 2+ has a
 bigger FPGA but is otherwise the same as the 2; the 3 has a bigger
 FPGA again, can handle 4GB of RAM and has a USB controller and QSPI flash).</p>
@@ -145,6 +145,7 @@ FPGA again, can handle 4GB of RAM and has a USB controller and QSPI flash).</p>
 details of the board as seen by the guest depend significantly on the
 FPGA image.</p>
 <p>QEMU models the following FPGA images:</p>
+<p>FPGA images using M-profile CPUs:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">mps2-an385</span></code></dt><dd><p>Cortex-M3 as documented in Arm Application Note AN385</p>
 </dd>
@@ -163,6 +164,11 @@ FPGA image.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">mps3-an547</span></code></dt><dd><p>Cortex-M55 on an MPS3, as documented in Arm Application Note AN547</p>
 </dd>
 </dl>
+<p>FPGA images using R-profile CPUs:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">mps3-an536</span></code></dt><dd><p>Dual Cortex-R52 on an MPS3, as documented in Arm Application Note AN536</p>
+</dd>
+</dl>
 <p>Differences between QEMU and real hardware:</p>
 <ul class="simple">
 <li><p>AN385/AN386 remapping of low 16K of memory to either ZBT SSRAM1 or to
@@ -178,7 +184,30 @@ offloading</p></li>
 flash, but only as simple ROM, so attempting to rewrite the flash
 from the guest will fail</p></li>
 <li><p>QEMU does not model the USB controller in MPS3 boards</p></li>
+<li><p>AN536 does not support runtime control of CPU reset and halt via
+the SCC CFG_REG0 register.</p></li>
+<li><p>AN536 does not support enabling or disabling the flash and ATCM
+interfaces via the SCC CFG_REG1 register.</p></li>
+<li><p>AN536 does not support setting of the initial vector table
+base address via the SCC CFG_REG6 and CFG_REG7 register config,
+and does not provide a mechanism for specifying these values at
+startup, so all guest images must be built to start from TCM
+(i.e. to expect the interrupt vector base at 0 from reset).</p></li>
+<li><p>AN536 defaults to only creating a single CPU; this is the equivalent
+of the way the real FPGA image usually runs with the second Cortex-R52
+held in halt via the initial SCC CFG_REG0 register setting. You can
+create the second CPU with <code class="docutils literal notranslate"><span class="pre">-smp</span> <span class="pre">2</span></code>; both CPUs will then start
+execution immediately on startup.</p></li>
 </ul>
+<p>Note that for the AN536 the first UART is accessible only by
+CPU0, and the second UART is accessible only by CPU1. The
+first UART accessible shared between both CPUs is the third
+UART. Guest software might therefore be built to use either
+the first UART or the third UART; if you don’t see any output
+from the UART you are looking at, try one of the others.
+(Even if the AN536 machine is started with a single CPU and so
+no “CPU1-only UART”, the UART numbering remains the same,
+with the third UART being the first of the shared ones.)</p>
 <section id="machine-specific-options">
 <h2>Machine-specific options<a class="headerlink" href="#machine-specific-options" title="Permalink to this heading"></a></h2>
 <p>The following machine-specific options are supported:</p>
@@ -202,7 +231,7 @@ default is <code class="docutils literal notranslate"><span class="pre">BRAM</sp
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -213,7 +242,7 @@ default is <code class="docutils literal notranslate"><span class="pre">BRAM</sp
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

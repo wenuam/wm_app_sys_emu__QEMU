@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-GA-REF" "7" "Dec 24, 2023" "8.2.0" "QEMU"
+.TH "QEMU-GA-REF" "7" "Apr 23, 2024" "9.0.0" "QEMU"
 .SH NAME
 qemu-ga-ref \- QEMU Guest Agent Protocol Reference
 .SS Contents
@@ -341,9 +341,6 @@ value.
 time of nanoseconds, relative to the Epoch of 1970\-01\-01 in
 UTC.
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success.
 .SS Since
 .sp
 1.5
@@ -421,7 +418,7 @@ open mode, as per fopen(), \(dqr\(dq is the default.
 .UNINDENT
 .SS Returns
 .sp
-Guest file handle on success.
+Guest file handle
 .SS Since
 .sp
 0.15.0
@@ -434,9 +431,6 @@ Close an open file in the guest
 .B \fBhandle\fP: \fBint\fP
 filehandle returned by guest\-file\-open
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success.
 .SS Since
 .sp
 0.15.0
@@ -476,7 +470,7 @@ maximum number of bytes to read (default is 4KB, maximum is
 .UNINDENT
 .SS Returns
 .sp
-\fBGuestFileRead\fP on success.
+\fBGuestFileRead\fP
 .SS Since
 .sp
 0.15.0
@@ -514,7 +508,7 @@ is all content in buf\-b64 buffer after base64 decoding
 .UNINDENT
 .SS Returns
 .sp
-\fBGuestFileWrite\fP on success.
+\fBGuestFileWrite\fP
 .SS Since
 .sp
 0.15.0
@@ -587,7 +581,7 @@ Symbolic or numeric code for interpreting offset
 .UNINDENT
 .SS Returns
 .sp
-\fBGuestFileSeek\fP on success.
+\fBGuestFileSeek\fP
 .SS Since
 .sp
 0.15.0
@@ -600,9 +594,6 @@ Write file changes buffered in userspace to disk/kernel buffers
 .B \fBhandle\fP: \fBint\fP
 filehandle returned by guest\-file\-open
 .UNINDENT
-.SS Returns
-.sp
-Nothing on success.
 .SS Since
 .sp
 0.15.0
@@ -640,17 +631,18 @@ of some other guest processes having issued an fs freeze/thaw.
 Sync and freeze all freezable, local guest filesystems.  If this
 command succeeded, you may call \fBguest\-fsfreeze\-thaw\fP later to
 unfreeze.
+.sp
+On error, all filesystems will be thawed.  If no filesystems are
+frozen as a result of this call, then \fBguest\-fsfreeze\-status\fP will
+remain \(dqthawed\(dq and calling \fBguest\-fsfreeze\-thaw\fP is not necessary.
+.SS Returns
+.sp
+Number of file systems currently frozen.
 .SS Note
 .sp
 On Windows, the command is implemented with the help of a
 Volume Shadow\-copy Service DLL helper.  The frozen state is
 limited for up to 10 seconds by VSS.
-.SS Returns
-.sp
-Number of file systems currently frozen.  On error, all
-filesystems will be thawed.  If no filesystems are frozen as a
-result of this call, then \fBguest\-fsfreeze\-status\fP will remain
-\(dqthawed\(dq and calling \fBguest\-fsfreeze\-thaw\fP is not necessary.
 .SS Since
 .sp
 0.15.0
@@ -658,6 +650,8 @@ result of this call, then \fBguest\-fsfreeze\-status\fP will remain
 .sp
 Sync and freeze specified guest filesystems.  See also
 \fBguest\-fsfreeze\-freeze\fP\&.
+.sp
+On error, all filesystems will be thawed.
 .SS Arguments
 .INDENT 0.0
 .TP
@@ -668,8 +662,7 @@ points are ignored.
 .UNINDENT
 .SS Returns
 .sp
-Number of file systems currently frozen.  On error, all
-filesystems will be thawed.
+Number of file systems currently frozen.
 .SS Since
 .sp
 2.2
@@ -760,8 +753,7 @@ or, when running with \-\-no\-shutdown, by issuing the query\-status QMP
 command to to confirm the VM status is \(dqshutdown\(dq. However, the VM
 could also exit (or set its status to \(dqshutdown\(dq) due to other
 reasons.
-.sp
-The following errors may be returned:
+.SS Errors
 .INDENT 0.0
 .IP \(bu 2
 If suspend to disk is not supported, Unsupported
@@ -804,8 +796,7 @@ Wait for the SUSPEND QMP event from QEMU
 Issue the query\-status QMP command to confirm the VM status is
 \(dqsuspended\(dq
 .UNINDENT
-.sp
-The following errors may be returned:
+.SS Errors
 .INDENT 0.0
 .IP \(bu 2
 If suspend to ram is not supported, Unsupported
@@ -846,8 +837,7 @@ Wait for the SUSPEND QMP event from QEMU
 Issue the query\-status QMP command to confirm the VM status is
 \(dqsuspended\(dq
 .UNINDENT
-.sp
-The following errors may be returned:
+.SS Errors
 .INDENT 0.0
 .IP \(bu 2
 If hybrid suspend is not supported, Unsupported
@@ -946,7 +936,7 @@ various statistic counters related to \fBname\fP (since
 Get list of guest IP addresses, MAC addresses and netmasks.
 .SS Returns
 .sp
-List of GuestNetworkInterface on success.
+List of GuestNetworkInterface
 .SS Since
 .sp
 1.1
@@ -985,20 +975,19 @@ put on the list exactly once, but their order is unspecified.
 .sp
 Attempt to reconfigure (currently: enable/disable) logical
 processors inside the guest.
-.sp
-The input list is processed node by node in order.  In each node
-\fBlogical\-id\fP is used to look up the guest VCPU, for which \fBonline\fP
-specifies the requested state.  The set of distinct \fBlogical\-id\fP\(aqs is
-only required to be a subset of the guest\-supported identifiers.
-There\(aqs no restriction on list length or on repeating the same
-\fBlogical\-id\fP (with possibly different \fBonline\fP field). Preferably the
-input list should describe a modified subset of \fBguest\-get\-vcpus\fP\(aq
-return value.
 .SS Arguments
 .INDENT 0.0
 .TP
 .B \fBvcpus\fP: \fBarray of GuestLogicalProcessor\fP
-Not documented
+The logical processors to be reconfigured.  This list is
+processed node by node in order.  In each node \fBlogical\-id\fP is
+used to look up the guest VCPU, for which \fBonline\fP specifies the
+requested state.  The set of distinct \fBlogical\-id\fP\(aqs is only
+required to be a subset of the guest\-supported identifiers.
+There\(aqs no restriction on list length or on repeating the same
+\fBlogical\-id\fP (with possibly different \fBonline\fP field).  Preferably
+the input list should describe a modified subset of
+\fBguest\-get\-vcpus\fP\(aq return value.
 .UNINDENT
 .SS Returns
 .sp
@@ -1011,10 +1000,6 @@ Possible cases:
 if the \fBvcpus\fP list was empty on input.  Guest state has not
 been changed.  Otherwise,
 .IP \(bu 2
-Error:
-processing the first node of \fBvcpus\fP failed for the reason
-returned.  Guest state has not been changed.  Otherwise,
-.IP \(bu 2
 < length(\fBvcpus\fP):
 more than zero initial nodes have been processed, but not the
 entire \fBvcpus\fP list.  Guest state has changed accordingly.  To
@@ -1024,6 +1009,12 @@ Otherwise,
 .IP \(bu 2
 length(\fBvcpus\fP):
 call successful.
+.UNINDENT
+.SS Errors
+.INDENT 0.0
+.IP \(bu 2
+If the reconfiguration of the first node in \fBvcpus\fP failed.
+Guest state has not been changed.
 .UNINDENT
 .SS Since
 .sp
@@ -1255,15 +1246,11 @@ Not documented
 .SS \fBGuestDiskSmart\fP (Object)
 .sp
 Disk type related smart information.
-.INDENT 0.0
-.IP \(bu 2
-\fBnvme\fP: NVMe disk smart
-.UNINDENT
 .SS Members
 .INDENT 0.0
 .TP
 .B \fBtype\fP: \fBGuestDiskBusType\fP
-Not documented
+disk bus type
 .TP
 .B The members of \fBGuestNVMeSmart\fP when \fBtype\fP is \fB\(dqnvme\(dq\fP
 .UNINDENT
@@ -1369,9 +1356,6 @@ flag, as they may require the clear\-text password
 The \fBpassword\fP parameter must always be base64 encoded before
 transmission, even if already crypt()d, to ensure it is 8\-bit safe
 when passed as JSON.
-.SS Returns
-.sp
-Nothing on success.
 .SS Since
 .sp
 2.3
@@ -1455,20 +1439,20 @@ goes wrong.  When the operation succeeds, it will be omitted.
 .sp
 Attempt to reconfigure (currently: enable/disable) state of memory
 blocks inside the guest.
-.sp
-The input list is processed node by node in order.  In each node
-\fBphys\-index\fP is used to look up the guest MEMORY BLOCK, for which
-\fBonline\fP specifies the requested state.  The set of distinct
-\fBphys\-index\fP\(aqs is only required to be a subset of the guest\-supported
-identifiers.  There\(aqs no restriction on list length or on repeating
-the same \fBphys\-index\fP (with possibly different \fBonline\fP field).
-Preferably the input list should describe a modified subset of
-\fBguest\-get\-memory\-blocks\fP\(aq return value.
 .SS Arguments
 .INDENT 0.0
 .TP
 .B \fBmem\-blks\fP: \fBarray of GuestMemoryBlock\fP
-Not documented
+The memory blocks to be reconfigured.  This list is
+processed node by node in order.  In each node \fBphys\-index\fP is
+used to look up the guest MEMORY BLOCK, for which \fBonline\fP
+specifies the requested state.  The set of distinct
+\fBphys\-index\fP\(aqs is only required to be a subset of the
+guest\-supported identifiers.  There\(aqs no restriction on list
+length or on repeating the same \fBphys\-index\fP (with possibly
+different \fBonline\fP field).  Preferably the input list should
+describe a modified subset of \fBguest\-get\-memory\-blocks\fP\(aq return
+value.
 .UNINDENT
 .SS Returns
 .sp
@@ -1476,9 +1460,9 @@ The operation results, it is a list of
 \fBGuestMemoryBlockResponse\fP, which is corresponding to the input
 list.
 .sp
-Note: it will return NULL if the \fBmem\-blks\fP list was empty on
-input, or there is an error, and in this case, guest state will
-not be changed.
+Note: it will return an empty list if the \fBmem\-blks\fP list was
+empty on input, or there is an error, and in this case, guest
+state will not be changed.
 .SS Since
 .sp
 2.3
@@ -1518,14 +1502,14 @@ signal number (linux) or unhandled exception code (windows)
 if the process was abnormally terminated.
 .TP
 .B \fBout\-data\fP: \fBstring\fP (optional)
-base64\-encoded stdout of the process. This field will only
-be populated after the process exits.
+base64\-encoded stdout of the process.  This field will
+only be populated after the process exits.
 .TP
 .B \fBerr\-data\fP: \fBstring\fP (optional)
-base64\-encoded stderr of the process. Note: \fBout\-data\fP and
-\fBerr\-data\fP are present only if \(aqcapture\-output\(aq was specified for
-\(aqguest\-exec\(aq. This field will only be populated after the process
-exits.
+base64\-encoded stderr of the process.  Note: \fBout\-data\fP
+and \fBerr\-data\fP are present only if \(aqcapture\-output\(aq was specified
+for \(aqguest\-exec\(aq.  This field will only be populated after the
+process exits.
 .TP
 .B \fBout\-truncated\fP: \fBboolean\fP (optional)
 true if stdout was not fully captured due to size
@@ -1551,7 +1535,7 @@ pid returned from guest\-exec
 .UNINDENT
 .SS Returns
 .sp
-GuestExecStatus on success.
+GuestExecStatus
 .SS Since
 .sp
 2.5
@@ -1585,8 +1569,8 @@ capture both stdout and stderr, but separated into
 GuestExecStatus out\-data and err\-data, respectively
 .TP
 \fBmerged\fP (\fBIf: \fP\fBnot CONFIG_WIN32\fP)
-capture both stdout and stderr, but merge together
-into out\-data. not effective on windows guests.
+capture both stdout and stderr, but merge together into
+out\-data.  Not effective on windows guests.
 .UNINDENT
 .SS Since
 .sp
@@ -1598,8 +1582,8 @@ Controls what guest\-exec output gets captures.
 .INDENT 0.0
 .TP
 .B \fBflag\fP: \fBboolean\fP
-captures both stdout and stderr if true. Equivalent
-to GuestExecCaptureOutputMode::all. (since 2.5)
+captures both stdout and stderr if true.  Equivalent to
+GuestExecCaptureOutputMode::all.  (since 2.5)
 .TP
 .B \fBmode\fP: \fBGuestExecCaptureOutputMode\fP
 capture mode; preferred interface
@@ -1627,11 +1611,11 @@ data to be passed to process stdin (base64 encoded)
 .TP
 .B \fBcapture\-output\fP: \fBGuestExecCaptureOutput\fP (optional)
 bool flag to enable capture of stdout/stderr of
-running process.  defaults to false.
+running process.  Defaults to false.
 .UNINDENT
 .SS Returns
 .sp
-PID on success.
+PID
 .SS Since
 .sp
 2.5
@@ -1654,7 +1638,7 @@ or even present in DNS or some other name service at all.  It need
 not even be unique on your local network or site, but usually it is.
 .SS Returns
 .sp
-the host name of the machine on success
+the host name of the machine
 .SS Since
 .sp
 2.10
@@ -1824,7 +1808,7 @@ Retrieve guest operating system information
 .INDENT 0.0
 .TP
 .B \fBpci\fP
-Not documented
+PCI device
 .UNINDENT
 .SS \fBGuestDeviceIdPCI\fP (Object)
 .SS Members
@@ -1841,12 +1825,12 @@ device ID
 5.2
 .SS \fBGuestDeviceId\fP (Object)
 .sp
-Id of the device \- \fBpci\fP: PCI ID, since: 5.2
+Id of the device
 .SS Members
 .INDENT 0.0
 .TP
 .B \fBtype\fP: \fBGuestDeviceType\fP
-Not documented
+device type
 .TP
 .B The members of \fBGuestDeviceIdPCI\fP when \fBtype\fP is \fB\(dqpci\(dq\fP
 .UNINDENT
@@ -1895,14 +1879,15 @@ public keys (in OpenSSH/sshd(8) authorized_keys format)
 .sp
 \fBCONFIG_POSIX\fP
 .SS \fBguest\-ssh\-get\-authorized\-keys\fP (Command)
+.sp
+Return the public keys from user .ssh/authorized_keys on Unix
+systems (not implemented for other systems).
 .SS Arguments
 .INDENT 0.0
 .TP
 .B \fBusername\fP: \fBstring\fP
 the user account to add the authorized keys
 .UNINDENT
-Return the public keys from user .ssh/authorized_keys on Unix
-systems (not implemented for other systems).
 .SS Returns
 .sp
 \fBGuestAuthorizedKeys\fP
@@ -1913,6 +1898,9 @@ systems (not implemented for other systems).
 .sp
 \fBCONFIG_POSIX\fP
 .SS \fBguest\-ssh\-add\-authorized\-keys\fP (Command)
+.sp
+Append public keys to user .ssh/authorized_keys on Unix systems (not
+implemented for other systems).
 .SS Arguments
 .INDENT 0.0
 .TP
@@ -1926,11 +1914,6 @@ format)
 .B \fBreset\fP: \fBboolean\fP (optional)
 ignore the existing content, set it with the given keys only
 .UNINDENT
-Append public keys to user .ssh/authorized_keys on Unix systems (not
-implemented for other systems).
-.SS Returns
-.sp
-Nothing on success.
 .SS Since
 .sp
 5.2
@@ -1938,6 +1921,10 @@ Nothing on success.
 .sp
 \fBCONFIG_POSIX\fP
 .SS \fBguest\-ssh\-remove\-authorized\-keys\fP (Command)
+.sp
+Remove public keys from the user .ssh/authorized_keys on Unix
+systems (not implemented for other systems). It\(aqs not an error if
+the key is already missing.
 .SS Arguments
 .INDENT 0.0
 .TP
@@ -1948,12 +1935,6 @@ the user account to remove the authorized keys
 the public keys to remove (in OpenSSH/sshd(8) authorized_keys
 format)
 .UNINDENT
-Remove public keys from the user .ssh/authorized_keys on Unix
-systems (not implemented for other systems). It\(aqs not an error if
-the key is already missing.
-.SS Returns
-.sp
-Nothing on success.
 .SS Since
 .sp
 5.2
@@ -2033,7 +2014,7 @@ major device number of disk
 minor device number of disk
 .TP
 .B \fBstats\fP: \fBGuestDiskStats\fP
-Not documented
+I/O statistics
 .UNINDENT
 .SS \fBguest\-get\-diskstats\fP (Command)
 .sp
@@ -2046,12 +2027,12 @@ List of disk stats of guest.
 7.1
 .SS \fBGuestCpuStatsType\fP (Enum)
 .sp
-An enumeration of OS type
+Guest operating systems supporting CPU statistics
 .SS Values
 .INDENT 0.0
 .TP
 .B \fBlinux\fP
-Not documented
+Linux
 .UNINDENT
 .SS Since
 .sp
@@ -2102,15 +2083,11 @@ Time spent running a niced guest (since Linux 2.6.33)
 .SS \fBGuestCpuStats\fP (Object)
 .sp
 Get statistics of each CPU in millisecond.
-.INDENT 0.0
-.IP \(bu 2
-\fBlinux\fP: Linux style CPU statistics
-.UNINDENT
 .SS Members
 .INDENT 0.0
 .TP
 .B \fBtype\fP: \fBGuestCpuStatsType\fP
-Not documented
+guest operating system
 .TP
 .B The members of \fBGuestLinuxCpuStats\fP when \fBtype\fP is \fB\(dqlinux\(dq\fP
 .UNINDENT
@@ -2127,6 +2104,6 @@ List of CPU stats of guest.
 .sp
 7.1
 .SH COPYRIGHT
-2023, The QEMU Project Developers
+2024, The QEMU Project Developers
 .\" Generated by docutils manpage writer.
 .

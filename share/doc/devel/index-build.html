@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -60,6 +60,7 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">QEMU Build and Test System</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="build-system.html">The QEMU build system architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="kconfig.html">QEMU and Kconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="docs.html">QEMU Documentation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="testing.html">Testing in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS avocado tests using biosbits</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a></li>
@@ -138,6 +139,10 @@ the basics if you are adding new files and targets to the build.</p>
 <li class="toctree-l2"><a class="reference internal" href="kconfig.html#kconfig-host"><code class="docutils literal notranslate"><span class="pre">Kconfig.host</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="docs.html">QEMU Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="docs.html#hxtool-and-hx-files">hxtool and .hx files</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="testing.html">Testing in QEMU</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="testing.html#testing-with-make-check">Testing with “make check”</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="testing.html#unit-tests">Unit tests</a></li>
@@ -212,7 +217,11 @@ the basics if you are adding new files and targets to the build.</p>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS avocado tests using biosbits</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="acpi-bits.html#references">References:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="acpi-bits.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="acpi-bits.html#description-of-the-test-framework">Description of the test framework</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="acpi-bits.html#references">References:</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a><ul>
@@ -327,7 +336,7 @@ the basics if you are adding new files and targets to the build.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -338,7 +347,7 @@ the basics if you are adding new files and targets to the build.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

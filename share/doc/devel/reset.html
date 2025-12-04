@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -65,19 +65,20 @@
 <li class="toctree-l3"><a class="reference internal" href="block-coroutine-wrapper.html">block-coroutine-wrapper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="clocks.html">Modelling a clock tree in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ebpf_rss.html">eBPF RSS virtio-net support</a></li>
-<li class="toctree-l3"><a class="reference internal" href="migration.html">Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/index.html">Migration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Reset in QEMU: the Resettable interface</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#triggering-reset">Triggering reset</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#multi-phase-mechanism">Multi-phase mechanism</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#handling-reset-in-a-resettable-object">Handling reset in a resettable object</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#base-class-handling-of-reset">Base class handling of reset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reset-of-the-complete-system">Reset of the complete system</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vfio-migration.html">VFIO device Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
 </ul>
@@ -121,12 +122,13 @@ in <code class="docutils literal notranslate"><span class="pre">include/hw/reset
 whole group can be reset consistently. Each individual member object does not
 have to care about others; in particular, problems of order (which object is
 reset first) are addressed.</p>
-<p>As of now DeviceClass and BusClass implement this interface.</p>
+<p>The main object types which implement this interface are DeviceClass
+and BusClass.</p>
 <section id="triggering-reset">
 <h2>Triggering reset<a class="headerlink" href="#triggering-reset" title="Permalink to this heading"></a></h2>
 <p>This section documents the APIs which “users” of a resettable object should use
 to control it. All resettable control functions must be called while holding
-the iothread lock.</p>
+the BQL.</p>
 <p>You can apply a reset to an object using <code class="docutils literal notranslate"><span class="pre">resettable_assert_reset()</span></code>. You need
 to call <code class="docutils literal notranslate"><span class="pre">resettable_release_reset()</span></code> to release the object from reset. To
 instantly reset an object, without keeping it in reset state, just call
@@ -361,6 +363,41 @@ machines for changing the sdbus used by sd card.</p></li>
 </ol>
 </section>
 </section>
+<section id="reset-of-the-complete-system">
+<h2>Reset of the complete system<a class="headerlink" href="#reset-of-the-complete-system" title="Permalink to this heading"></a></h2>
+<p>Reset of the complete system is a little complicated. The typical
+flow is:</p>
+<ol class="arabic simple">
+<li><p>Code which wishes to reset the entire system does so by calling
+<code class="docutils literal notranslate"><span class="pre">qemu_system_reset_request()</span></code>. This schedules a reset, but the
+reset will happen asynchronously after the function returns.
+That makes this safe to call from, for example, device models.</p></li>
+<li><p>The function which is called to make the reset happen is
+<code class="docutils literal notranslate"><span class="pre">qemu_system_reset()</span></code>. Generally only core system code should
+call this directly.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qemu_system_reset()</span></code> calls the <code class="docutils literal notranslate"><span class="pre">MachineClass::reset</span></code> method of
+the current machine, if it has one. That method must call
+<code class="docutils literal notranslate"><span class="pre">qemu_devices_reset()</span></code>. If the machine has no reset method,
+<code class="docutils literal notranslate"><span class="pre">qemu_system_reset()</span></code> calls <code class="docutils literal notranslate"><span class="pre">qemu_devices_reset()</span></code> directly.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qemu_devices_reset()</span></code> performs a reset of the system, using
+the three-phase mechanism listed above. It resets all objects
+that were registered with it using <code class="docutils literal notranslate"><span class="pre">qemu_register_resettable()</span></code>.
+It also calls all the functions registered with it using
+<code class="docutils literal notranslate"><span class="pre">qemu_register_reset()</span></code>. Those functions are called during the
+“hold” phase of this reset.</p></li>
+<li><p>The most important object that this reset resets is the
+‘sysbus’ bus. The sysbus bus is the root of the qbus tree. This
+means that all devices on the sysbus are reset, and all their
+child buses, and all the devices on those child buses.</p></li>
+<li><p>Devices which are not on the qbus tree are <em>not</em> automatically
+reset! (The most obvious example of this is CPU objects, but
+anything that directly inherits from <code class="docutils literal notranslate"><span class="pre">TYPE_OBJECT</span></code> or <code class="docutils literal notranslate"><span class="pre">TYPE_DEVICE</span></code>
+rather than from <code class="docutils literal notranslate"><span class="pre">TYPE_SYS_BUS_DEVICE</span></code> or some other plugs-into-a-bus
+type will be in this category.) You need to therefore arrange for these
+to be reset in some other way (e.g. using <code class="docutils literal notranslate"><span class="pre">qemu_register_resettable()</span></code>
+or <code class="docutils literal notranslate"><span class="pre">qemu_register_reset()</span></code>).</p></li>
+</ol>
+</section>
 </section>
 
 
@@ -374,7 +411,7 @@ machines for changing the sdbus used by sd card.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -385,7 +422,7 @@ machines for changing the sdbus used by sd card.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

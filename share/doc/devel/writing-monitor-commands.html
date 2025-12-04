@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Writing VirtIO backends for QEMU" href="virtio-backends.html" />
-    <link rel="prev" title="VFIO device Migration" href="vfio-migration.html" /> 
+    <link rel="prev" title="IOMMUFD BACKEND usage with VFIO" href="vfio-iommufd.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -65,13 +65,13 @@
 <li class="toctree-l3"><a class="reference internal" href="block-coroutine-wrapper.html">block-coroutine-wrapper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="clocks.html">Modelling a clock tree in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ebpf_rss.html">eBPF RSS virtio-net support</a></li>
-<li class="toctree-l3"><a class="reference internal" href="migration.html">Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/index.html">Migration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="reset.html">Reset in QEMU: the Resettable interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vfio-migration.html">VFIO device Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">How to write monitor commands</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#overview">Overview</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#testing">Testing</a></li>
@@ -121,8 +121,8 @@ the QAPI framework and HMP commands.</p>
 <p>This document doesn’t discuss QMP protocol level details, nor does it dive
 into the QAPI framework implementation.</p>
 <p>For an in-depth introduction to the QAPI framework, please refer to
-docs/devel/qapi-code-gen.txt. For documentation about the QMP protocol,
-start with docs/interop/qmp-intro.txt.</p>
+<a class="reference internal" href="qapi-code-gen.html"><span class="doc">How to use the QAPI code generator</span></a>.  For the QMP protocol, see the
+<a class="reference internal" href="../interop/qmp-spec.html"><span class="doc">QEMU Machine Protocol Specification</span></a>.</p>
 <p>New commands may be implemented in QMP only.  New HMP commands should be
 implemented on top of QMP.  The typical HMP command wraps around an
 equivalent QMP command, but HMP convenience commands built from QMP
@@ -169,12 +169,13 @@ Escape character is &#39;^]&#39;.
         &quot;version&quot;: {
             &quot;qemu&quot;: {
                 &quot;micro&quot;: 50,
-                &quot;minor&quot;: 15,
-                &quot;major&quot;: 0
+                &quot;minor&quot;: 2,
+                &quot;major&quot;: 8
             },
-            &quot;package&quot;: &quot;&quot;
+            &quot;package&quot;: ...
         },
         &quot;capabilities&quot;: [
+            &quot;oob&quot;
         ]
     }
 }
@@ -206,11 +207,15 @@ return any data.</p>
 <p>The first step is defining the command in the appropriate QAPI schema
 module.  We pick module qapi/misc.json, and add the following line at
 the bottom:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;hello-world&#39;</span> <span class="p">}</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
+<span class="c1"># @hello-world:</span>
+<span class="c1">#</span>
+<span class="c1"># Since: 9.0</span>
+<span class="c1">##</span>
+<span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;hello-world&#39;</span> <span class="p">}</span>
 </pre></div>
 </div>
-<p>The “command” keyword defines a new QMP command. It’s an JSON object. All
-schema entries are JSON objects. The line above will instruct the QAPI to
+<p>The “command” keyword defines a new QMP command. It instructs QAPI to
 generate any prototypes and the necessary code to marshal and unmarshal
 protocol data.</p>
 <p>The next step is to write the “hello-world” implementation. As explained
@@ -231,52 +236,65 @@ command doesn’t return any data</p></li>
 <li><p>It takes an “Error **” argument. This is required. Later we will see how to
 return errors and take additional arguments. The Error argument should not
 be touched if the command doesn’t return errors</p></li>
-<li><p>We won’t add the function’s prototype. That’s automatically done by the QAPI</p></li>
+<li><p>We won’t add the function’s prototype. That’s automatically done by QAPI</p></li>
 <li><p>Printing to the terminal is discouraged for QMP commands, we do it here
 because it’s the easiest way to demonstrate a QMP command</p></li>
 </ol>
-<p>You’re done. Now build qemu, run it as suggested in the “Testing” section,
+<p>You’re done. Now build QEMU, run it as suggested in the “Testing” section,
 and then type the following QMP command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="s2">&quot;hello-world&quot;</span> <span class="p">}</span>
 </pre></div>
 </div>
-<p>Then check the terminal running qemu and look for the “Hello, world” string. If
+<p>Then check the terminal running QEMU and look for the “Hello, world” string. If
 you don’t see it then something went wrong.</p>
 <section id="arguments">
 <h3>Arguments<a class="headerlink" href="#arguments" title="Permalink to this heading"></a></h3>
-<p>Let’s add an argument called “message” to our “hello-world” command. The new
-argument will contain the string to be printed to stdout. It’s an optional
-argument, if it’s not present we print our default “Hello, World” string.</p>
+<p>Let’s add arguments to our “hello-world” command.</p>
 <p>The first change we have to do is to modify the command specification in the
 schema file to the following:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;hello-world&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;*message&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span> <span class="p">}</span> <span class="p">}</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
+<span class="c1"># @hello-world:</span>
+<span class="c1">#</span>
+<span class="c1"># @message: message to be printed (default: &quot;Hello, world!&quot;)</span>
+<span class="c1">#</span>
+<span class="c1"># @times: how many times to print the message (default: 1)</span>
+<span class="c1">#</span>
+<span class="c1"># Since: 9.0</span>
+<span class="c1">##</span>
+<span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;hello-world&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;*message&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span><span class="p">,</span> <span class="s1">&#39;*times&#39;</span><span class="p">:</span> <span class="s1">&#39;int&#39;</span> <span class="p">}</span> <span class="p">}</span>
 </pre></div>
 </div>
-<p>Notice the new ‘data’ member in the schema. It’s an JSON object whose each
-element is an argument to the command in question. Also notice the asterisk,
-it’s used to mark the argument optional (that means that you shouldn’t use it
-for mandatory arguments). Finally, ‘str’ is the argument’s type, which
-stands for “string”. The QAPI also supports integers, booleans, enumerations
-and user defined types.</p>
+<p>Notice the new ‘data’ member in the schema. It specifies an argument
+‘message’ of QAPI type ‘str’, and an argument ‘times’ of QAPI type
+‘int’.  Also notice the asterisk, it’s used to mark the argument
+optional.</p>
 <p>Now, let’s update our C implementation in monitor/qmp-cmds.c:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">qmp_hello_world</span><span class="p">(</span><span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">message</span><span class="p">,</span> <span class="n">Error</span> <span class="o">**</span><span class="n">errp</span><span class="p">)</span>
-<span class="p">{</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">message</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">printf</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">message</span><span class="p">);</span>
-    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
-        <span class="n">printf</span><span class="p">(</span><span class="s2">&quot;Hello, world</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">);</span>
-    <span class="p">}</span>
-<span class="p">}</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>void qmp_hello_world(const char *message, bool has_times, int64_t times,
+                     Error **errp)
+{
+    if (!message) {
+        message = &quot;Hello, world&quot;;
+    }
+    if (!has_times) {
+        times = 1;
+    }
+
+    for (int i = 0; i &lt; times; i++) {
+        printf(&quot;%s\n&quot;, message);
+    }
+}
 </pre></div>
 </div>
 <p>There are two important details to be noticed:</p>
 <ol class="arabic simple">
-<li><p>All optional arguments are accompanied by a ‘has_’ boolean, which is set
-if the optional argument is present or false otherwise</p></li>
+<li><p>Optional arguments other than pointers are accompanied by a ‘has_’
+boolean, which is set if the optional argument is present or false
+otherwise</p></li>
 <li><p>The C implementation signature must follow the schema’s argument ordering,
 which is defined by the “data” member</p></li>
 </ol>
-<p>Time to test our new version of the “hello-world” command. Build qemu, run it as
+<p>Time to test our new version of the “hello-world” command. Build QEMU, run it as
 described in the “Testing” section and then send two commands:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="s2">&quot;hello-world&quot;</span> <span class="p">}</span>
 <span class="p">{</span>
@@ -284,14 +302,14 @@ described in the “Testing” section and then send two commands:</p>
     <span class="p">}</span>
 <span class="p">}</span>
 
-<span class="p">{</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="s2">&quot;hello-world&quot;</span><span class="p">,</span> <span class="s2">&quot;arguments&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;We love qemu&quot;</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">{</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="s2">&quot;hello-world&quot;</span><span class="p">,</span> <span class="s2">&quot;arguments&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;We love QEMU&quot;</span> <span class="p">}</span> <span class="p">}</span>
 <span class="p">{</span>
     <span class="s2">&quot;return&quot;</span><span class="p">:</span> <span class="p">{</span>
     <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>You should see “Hello, world” and “We love qemu” in the terminal running qemu,
+<p>You should see “Hello, world” and “We love QEMU” in the terminal running QEMU,
 if you don’t see these strings, then something went wrong.</p>
 </section>
 <section id="errors">
@@ -317,7 +335,7 @@ it does contain it, we want the “hello-world” command to return an error:</p
 <p>The first argument to the error_setg() function is the Error pointer
 to pointer, which is passed to all QMP functions. The next argument is a human
 description of the error, this is a free-form printf-like string.</p>
-<p>Let’s test the example above. Build qemu, run it as defined in the “Testing”
+<p>Let’s test the example above. Build QEMU, run it as defined in the “Testing”
 section, and then issue the following command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="s2">&quot;hello-world&quot;</span><span class="p">,</span> <span class="s2">&quot;arguments&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;all you need is love&quot;</span> <span class="p">}</span> <span class="p">}</span>
 </pre></div>
@@ -344,39 +362,12 @@ error for special handling</p></li>
 <p>If the failure you want to report falls into one of the two cases above,
 use error_set() with a second argument of an ErrorClass value.</p>
 </section>
-<section id="command-documentation">
-<h3>Command Documentation<a class="headerlink" href="#command-documentation" title="Permalink to this heading"></a></h3>
-<p>There’s only one step missing to make “hello-world“‘s implementation complete,
-and that’s its documentation in the schema file.</p>
-<p>There are many examples of such documentation in the schema file already, but
-here goes “hello-world“‘s new entry for qapi/misc.json:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
-<span class="c1"># @hello-world:</span>
-<span class="c1">#</span>
-<span class="c1"># Print a client provided string to the standard output stream.</span>
-<span class="c1">#</span>
-<span class="c1"># @message: string to be printed</span>
-<span class="c1">#</span>
-<span class="c1"># Returns: Nothing on success.</span>
-<span class="c1">#</span>
-<span class="c1"># Notes: if @message is not provided, the &quot;Hello, world&quot; string will</span>
-<span class="c1">#        be printed instead</span>
-<span class="c1">#</span>
-<span class="c1"># Since: &lt;next qemu stable release, eg. 1.0&gt;</span>
-<span class="c1">##</span>
-<span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;hello-world&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;*message&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span> <span class="p">}</span> <span class="p">}</span>
-</pre></div>
-</div>
-<p>Please, note that the “Returns” clause is optional if a command doesn’t return
-any data nor any errors.</p>
-</section>
 <section id="implementing-the-hmp-command">
 <h3>Implementing the HMP command<a class="headerlink" href="#implementing-the-hmp-command" title="Permalink to this heading"></a></h3>
 <p>Now that the QMP command is in place, we can also make it available in the human
 monitor (HMP).</p>
-<p>With the introduction of the QAPI, HMP commands make QMP calls. Most of the
-time HMP commands are simple wrappers. All HMP commands implementation exist in
-the monitor/hmp-cmds.c file.</p>
+<p>With the introduction of QAPI, HMP commands make QMP calls. Most of the
+time HMP commands are simple wrappers.</p>
 <p>Here’s the implementation of the “hello-world” HMP command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>void hmp_hello_world(Monitor *mon, const QDict *qdict)
 {
@@ -390,12 +381,14 @@ the monitor/hmp-cmds.c file.</p>
 }
 </pre></div>
 </div>
-<p>Also, you have to add the function’s prototype to the hmp.h file.</p>
-<p>There are three important points to be noticed:</p>
+<p>Add it to monitor/hmp-cmds.c.  Also, add its prototype to
+include/monitor/hmp.h.</p>
+<p>There are four important points to be noticed:</p>
 <ol class="arabic simple">
 <li><p>The “mon” and “qdict” arguments are mandatory for all HMP functions. The
 former is the monitor object. The latter is how the monitor passes
 arguments entered by the user to the command implementation</p></li>
+<li><p>We chose not to support the “times” argument in HMP</p></li>
 <li><p>hmp_hello_world() performs error checking. In this example we just call
 hmp_handle_error() which prints a message to the user, but we could do
 more, like taking different actions depending on the error
@@ -422,15 +415,15 @@ ERST
 <p>To test this you have to open a user monitor and issue the “hello-world”
 command. It might be instructive to check the command’s documentation with
 HMP’s “help” command.</p>
-<p>Please, check the “-monitor” command-line option to know how to open a user
+<p>Please check the “-monitor” command-line option to know how to open a user
 monitor.</p>
 </section>
 </section>
 <section id="writing-more-complex-commands">
 <h2>Writing more complex commands<a class="headerlink" href="#writing-more-complex-commands" title="Permalink to this heading"></a></h2>
-<p>A QMP command is capable of returning any data the QAPI supports like integers,
+<p>A QMP command is capable of returning any data QAPI supports like integers,
 strings, booleans, enumerations and user defined types.</p>
-<p>In this section we will focus on user defined types. Please, check the QAPI
+<p>In this section we will focus on user defined types. Please check the QAPI
 documentation for information about the other types.</p>
 <section id="modelling-data-in-qapi">
 <h3>Modelling data in QAPI<a class="headerlink" href="#modelling-data-in-qapi" title="Permalink to this heading"></a></h3>
@@ -448,7 +441,7 @@ data, it is not expected that machines will need to parse the result.
 The overhead of defining a fine grained QAPI type for the data may not
 be justified by the potential benefit. In such cases, it is permitted
 to have a command return a simple string that contains formatted data,
-however, it is mandatory for the command to use the ‘x-’ name prefix.
+however, it is mandatory for the command to be marked unstable.
 This indicates that the command is not guaranteed to be long term
 stable / liable to change in future and is not following QAPI design
 best practices. An example where this approach is taken is the QMP
@@ -461,255 +454,154 @@ an illustration.</p>
 </section>
 <section id="user-defined-types">
 <h3>User Defined Types<a class="headerlink" href="#user-defined-types" title="Permalink to this heading"></a></h3>
-<p>FIXME This example needs to be redone after commit 6d32717</p>
-<p>For this example we will write the query-alarm-clock command, which returns
-information about QEMU’s timer alarm. For more information about it, please
-check the “-clock” command-line option.</p>
-<p>We want to return two pieces of information. The first one is the alarm clock’s
-name. The second one is when the next alarm will fire. The former information is
-returned as a string, the latter is an integer in nanoseconds (which is not
-very useful in practice, as the timer has probably already fired when the
-information reaches the client).</p>
-<p>The best way to return that data is to create a new QAPI type, as shown below:</p>
+<p>For this example we will write the query-option-roms command, which
+returns information about ROMs loaded into the option ROM space. For
+more information about it, please check the “-option-rom” command-line
+option.</p>
+<p>For each option ROM, we want to return two pieces of information: the
+ROM image’s file name, and its bootindex, if any.  We need to create a
+new QAPI type for that, as shown below:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
-<span class="c1"># @QemuAlarmClock</span>
+<span class="c1"># @OptionRomInfo:</span>
 <span class="c1">#</span>
-<span class="c1"># QEMU alarm clock information.</span>
+<span class="c1"># @filename: option ROM image file name</span>
 <span class="c1">#</span>
-<span class="c1"># @clock-name: The alarm clock method&#39;s name.</span>
+<span class="c1"># @bootindex: option ROM&#39;s bootindex</span>
 <span class="c1">#</span>
-<span class="c1"># @next-deadline: The time (in nanoseconds) the next alarm will fire.</span>
-<span class="c1">#</span>
-<span class="c1"># Since: 1.0</span>
+<span class="c1"># Since: 9.0</span>
 <span class="c1">##</span>
-<span class="p">{</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;QemuAlarmClock&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;clock-name&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span><span class="p">,</span> <span class="s1">&#39;*next-deadline&#39;</span><span class="p">:</span> <span class="s1">&#39;int&#39;</span> <span class="p">}</span> <span class="p">}</span>
+<span class="p">{</span> <span class="s1">&#39;struct&#39;</span><span class="p">:</span> <span class="s1">&#39;OptionRomInfo&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;filename&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span><span class="p">,</span> <span class="s1">&#39;*bootindex&#39;</span><span class="p">:</span> <span class="s1">&#39;int&#39;</span> <span class="p">}</span> <span class="p">}</span>
 </pre></div>
 </div>
-<p>The “type” keyword defines a new QAPI type. Its “data” member contains the
-type’s members. In this example our members are the “clock-name” and the
-“next-deadline” one, which is optional.</p>
-<p>Now let’s define the query-alarm-clock command:</p>
+<p>The “struct” keyword defines a new QAPI type. Its “data” member
+contains the type’s members. In this example our members are
+“filename” and “bootindex”. The latter is optional.</p>
+<p>Now let’s define the query-option-roms command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
-<span class="c1"># @query-alarm-clock</span>
+<span class="c1"># @query-option-roms:</span>
 <span class="c1">#</span>
-<span class="c1"># Return information about QEMU&#39;s alarm clock.</span>
+<span class="c1"># Query information on ROMs loaded into the option ROM space.</span>
 <span class="c1">#</span>
-<span class="c1"># Returns a @QemuAlarmClock instance describing the alarm clock method</span>
-<span class="c1"># being currently used by QEMU (this is usually set by the &#39;-clock&#39;</span>
-<span class="c1"># command-line option).</span>
+<span class="c1"># Returns: OptionRomInfo</span>
 <span class="c1">#</span>
-<span class="c1"># Since: 1.0</span>
+<span class="c1"># Since: 9.0</span>
 <span class="c1">##</span>
-<span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;query-alarm-clock&#39;</span><span class="p">,</span> <span class="s1">&#39;returns&#39;</span><span class="p">:</span> <span class="s1">&#39;QemuAlarmClock&#39;</span> <span class="p">}</span>
+<span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;query-option-roms&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;returns&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;OptionRomInfo&#39;</span><span class="p">]</span> <span class="p">}</span>
 </pre></div>
 </div>
 <p>Notice the “returns” keyword. As its name suggests, it’s used to define the
 data returned by a command.</p>
-<p>It’s time to implement the qmp_query_alarm_clock() function, you can put it
-in the qemu-timer.c file:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">QemuAlarmClock</span> <span class="o">*</span><span class="n">qmp_query_alarm_clock</span><span class="p">(</span><span class="n">Error</span> <span class="o">**</span><span class="n">errp</span><span class="p">)</span>
+<p>Notice the syntax [‘OptionRomInfo’]”. This should be read as “returns
+a list of OptionRomInfo”.</p>
+<p>It’s time to implement the qmp_query_option_roms() function.  Add to
+monitor/qmp-cmds.c:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">OptionRomInfoList</span> <span class="o">*</span><span class="n">qmp_query_option_roms</span><span class="p">(</span><span class="n">Error</span> <span class="o">**</span><span class="n">errp</span><span class="p">)</span>
 <span class="p">{</span>
-    <span class="n">QemuAlarmClock</span> <span class="o">*</span><span class="n">clock</span><span class="p">;</span>
-    <span class="n">int64_t</span> <span class="n">deadline</span><span class="p">;</span>
+    <span class="n">OptionRomInfoList</span> <span class="o">*</span><span class="n">info_list</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">;</span>
+    <span class="n">OptionRomInfoList</span> <span class="o">**</span><span class="n">tailp</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">info_list</span><span class="p">;</span>
+    <span class="n">OptionRomInfo</span> <span class="o">*</span><span class="n">info</span><span class="p">;</span>
 
-    <span class="n">clock</span> <span class="o">=</span> <span class="n">g_malloc0</span><span class="p">(</span><span class="n">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">clock</span><span class="p">));</span>
-
-    <span class="n">deadline</span> <span class="o">=</span> <span class="n">qemu_next_alarm_deadline</span><span class="p">();</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">deadline</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">clock</span><span class="o">-&gt;</span><span class="n">has_next_deadline</span> <span class="o">=</span> <span class="n">true</span><span class="p">;</span>
-        <span class="n">clock</span><span class="o">-&gt;</span><span class="n">next_deadline</span> <span class="o">=</span> <span class="n">deadline</span><span class="p">;</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">nb_option_roms</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="n">g_malloc0</span><span class="p">(</span><span class="n">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">info</span><span class="p">));</span>
+        <span class="n">info</span><span class="o">-&gt;</span><span class="n">filename</span> <span class="o">=</span> <span class="n">g_strdup</span><span class="p">(</span><span class="n">option_rom</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">);</span>
+        <span class="n">info</span><span class="o">-&gt;</span><span class="n">has_bootindex</span> <span class="o">=</span> <span class="n">option_rom</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">bootindex</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">has_bootindex</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">info</span><span class="o">-&gt;</span><span class="n">bootindex</span> <span class="o">=</span> <span class="n">option_rom</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">bootindex</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="n">QAPI_LIST_APPEND</span><span class="p">(</span><span class="n">tailp</span><span class="p">,</span> <span class="n">info</span><span class="p">);</span>
     <span class="p">}</span>
-    <span class="n">clock</span><span class="o">-&gt;</span><span class="n">clock_name</span> <span class="o">=</span> <span class="n">g_strdup</span><span class="p">(</span><span class="n">alarm_timer</span><span class="o">-&gt;</span><span class="n">name</span><span class="p">);</span>
 
-    <span class="k">return</span> <span class="n">clock</span><span class="p">;</span>
+    <span class="k">return</span> <span class="n">info_list</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>There are a number of things to be noticed:</p>
 <ol class="arabic simple">
-<li><p>The QemuAlarmClock type is automatically generated by the QAPI framework,
-its members correspond to the type’s specification in the schema file</p></li>
-<li><p>As specified in the schema file, the function returns a QemuAlarmClock
-instance and takes no arguments (besides the “errp” one, which is mandatory
-for all QMP functions)</p></li>
-<li><p>The “clock” variable (which will point to our QAPI type instance) is
-allocated by the regular g_malloc0() function. Note that we chose to
-initialize the memory to zero. This is recommended for all QAPI types, as
-it helps avoiding bad surprises (specially with booleans)</p></li>
-<li><p>Remember that “next_deadline” is optional? Non-pointer optional
-members have a ‘has_TYPE_NAME’ member that should be properly set
+<li><p>Type OptionRomInfo is automatically generated by the QAPI framework,
+its members correspond to the type’s specification in the schema
+file</p></li>
+<li><p>Type OptionRomInfoList is also generated.  It’s a singly linked
+list.</p></li>
+<li><p>As specified in the schema file, the function returns a
+OptionRomInfoList, and takes no arguments (besides the “errp” one,
+which is mandatory for all QMP functions)</p></li>
+<li><p>The returned object is dynamically allocated</p></li>
+<li><p>All strings are dynamically allocated. This is so because QAPI also
+generates a function to free its types and it cannot distinguish
+between dynamically or statically allocated strings</p></li>
+<li><p>Remember that “bootindex” is optional? As a non-pointer optional
+member, it comes with a ‘has_bootindex’ member that needs to be set
 by the implementation, as shown above</p></li>
-<li><p>Even static strings, such as “alarm_timer-&gt;name”, should be dynamically
-allocated by the implementation. This is so because the QAPI also generates
-a function to free its types and it cannot distinguish between dynamically
-or statically allocated strings</p></li>
-<li><p>You have to include “qapi/qapi-commands-misc.h” in qemu-timer.c</p></li>
 </ol>
-<p>Time to test the new command. Build qemu, run it as described in the “Testing”
+<p>Time to test the new command. Build QEMU, run it as described in the “Testing”
 section and try this:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="s2">&quot;query-alarm-clock&quot;</span> <span class="p">}</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="s2">&quot;query-option-rom&quot;</span> <span class="p">}</span>
 <span class="p">{</span>
-    <span class="s2">&quot;return&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;next-deadline&quot;</span><span class="p">:</span> <span class="mi">2368219</span><span class="p">,</span>
-        <span class="s2">&quot;clock-name&quot;</span><span class="p">:</span> <span class="s2">&quot;dynticks&quot;</span>
-    <span class="p">}</span>
+    <span class="s2">&quot;return&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;filename&quot;</span><span class="p">:</span> <span class="s2">&quot;kvmvapic.bin&quot;</span>
+        <span class="p">}</span>
+    <span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
 <section id="the-hmp-command">
 <h3>The HMP command<a class="headerlink" href="#the-hmp-command" title="Permalink to this heading"></a></h3>
-<p>Here’s the HMP counterpart of the query-alarm-clock command:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">hmp_info_alarm_clock</span><span class="p">(</span><span class="n">Monitor</span> <span class="o">*</span><span class="n">mon</span><span class="p">)</span>
+<p>Here’s the HMP counterpart of the query-option-roms command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">hmp_info_option_roms</span><span class="p">(</span><span class="n">Monitor</span> <span class="o">*</span><span class="n">mon</span><span class="p">,</span> <span class="n">const</span> <span class="n">QDict</span> <span class="o">*</span><span class="n">qdict</span><span class="p">)</span>
 <span class="p">{</span>
-    <span class="n">QemuAlarmClock</span> <span class="o">*</span><span class="n">clock</span><span class="p">;</span>
     <span class="n">Error</span> <span class="o">*</span><span class="n">err</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">;</span>
+    <span class="n">OptionRomInfoList</span> <span class="o">*</span><span class="n">info_list</span><span class="p">,</span> <span class="o">*</span><span class="n">tail</span><span class="p">;</span>
+    <span class="n">OptionRomInfo</span> <span class="o">*</span><span class="n">info</span><span class="p">;</span>
 
-    <span class="n">clock</span> <span class="o">=</span> <span class="n">qmp_query_alarm_clock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">err</span><span class="p">);</span>
+    <span class="n">info_list</span> <span class="o">=</span> <span class="n">qmp_query_option_roms</span><span class="p">(</span><span class="o">&amp;</span><span class="n">err</span><span class="p">);</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">hmp_handle_error</span><span class="p">(</span><span class="n">mon</span><span class="p">,</span> <span class="n">err</span><span class="p">))</span> <span class="p">{</span>
         <span class="k">return</span><span class="p">;</span>
     <span class="p">}</span>
 
-    <span class="n">monitor_printf</span><span class="p">(</span><span class="n">mon</span><span class="p">,</span> <span class="s2">&quot;Alarm clock method in use: &#39;</span><span class="si">%s</span><span class="s2">&#39;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">clock</span><span class="o">-&gt;</span><span class="n">clock_name</span><span class="p">);</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">clock</span><span class="o">-&gt;</span><span class="n">has_next_deadline</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">monitor_printf</span><span class="p">(</span><span class="n">mon</span><span class="p">,</span> <span class="s2">&quot;Next alarm will fire in %&quot;</span> <span class="n">PRId64</span> <span class="s2">&quot; nanoseconds</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
-                       <span class="n">clock</span><span class="o">-&gt;</span><span class="n">next_deadline</span><span class="p">);</span>
-    <span class="p">}</span>
-
-   <span class="n">qapi_free_QemuAlarmClock</span><span class="p">(</span><span class="n">clock</span><span class="p">);</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>It’s important to notice that hmp_info_alarm_clock() calls
-qapi_free_QemuAlarmClock() to free the data returned by qmp_query_alarm_clock().
-For user defined types, the QAPI will generate a qapi_free_QAPI_TYPE_NAME()
-function and that’s what you have to use to free the types you define and
-qapi_free_QAPI_TYPE_NAMEList() for list types (explained in the next section).
-If the QMP call returns a string, then you should g_free() to free it.</p>
-<p>Also note that hmp_info_alarm_clock() performs error handling. That’s not
-strictly required if you’re sure the QMP function doesn’t return errors, but
-it’s good practice to always check for errors.</p>
-<p>Another important detail is that HMP’s “info” commands don’t go into the
-hmp-commands.hx. Instead, they go into the info_cmds[] table, which is defined
-in the monitor/misc.c file. The entry for the “info alarmclock” follows:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-    <span class="o">.</span><span class="n">name</span>       <span class="o">=</span> <span class="s2">&quot;alarmclock&quot;</span><span class="p">,</span>
-    <span class="o">.</span><span class="n">args_type</span>  <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
-    <span class="o">.</span><span class="n">params</span>     <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
-    <span class="o">.</span><span class="n">help</span>       <span class="o">=</span> <span class="s2">&quot;show information about the alarm clock&quot;</span><span class="p">,</span>
-    <span class="o">.</span><span class="n">cmd</span>        <span class="o">=</span> <span class="n">hmp_info_alarm_clock</span><span class="p">,</span>
-<span class="p">},</span>
-</pre></div>
-</div>
-<p>To test this, run qemu and type “info alarmclock” in the user monitor.</p>
-</section>
-<section id="returning-lists">
-<h3>Returning Lists<a class="headerlink" href="#returning-lists" title="Permalink to this heading"></a></h3>
-<p>For this example, we’re going to return all available methods for the timer
-alarm, which is pretty much what the command-line option “-clock ?” does,
-except that we’re also going to inform which method is in use.</p>
-<p>This first step is to define a new type:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
-<span class="c1"># @TimerAlarmMethod</span>
-<span class="c1">#</span>
-<span class="c1"># Timer alarm method information.</span>
-<span class="c1">#</span>
-<span class="c1"># @method-name: The method&#39;s name.</span>
-<span class="c1">#</span>
-<span class="c1"># @current: true if this alarm method is currently in use, false otherwise</span>
-<span class="c1">#</span>
-<span class="c1"># Since: 1.0</span>
-<span class="c1">##</span>
-<span class="p">{</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;TimerAlarmMethod&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;method-name&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span><span class="p">,</span> <span class="s1">&#39;current&#39;</span><span class="p">:</span> <span class="s1">&#39;bool&#39;</span> <span class="p">}</span> <span class="p">}</span>
-</pre></div>
-</div>
-<p>The command will be called “query-alarm-methods”, here is its schema
-specification:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
-<span class="c1"># @query-alarm-methods</span>
-<span class="c1">#</span>
-<span class="c1"># Returns information about available alarm methods.</span>
-<span class="c1">#</span>
-<span class="c1"># Returns: a list of @TimerAlarmMethod for each method</span>
-<span class="c1">#</span>
-<span class="c1"># Since: 1.0</span>
-<span class="c1">##</span>
-<span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;query-alarm-methods&#39;</span><span class="p">,</span> <span class="s1">&#39;returns&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;TimerAlarmMethod&#39;</span><span class="p">]</span> <span class="p">}</span>
-</pre></div>
-</div>
-<p>Notice the syntax for returning lists “‘returns’: [‘TimerAlarmMethod’]”, this
-should be read as “returns a list of TimerAlarmMethod instances”.</p>
-<p>The C implementation follows:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">TimerAlarmMethodList</span> <span class="o">*</span><span class="n">qmp_query_alarm_methods</span><span class="p">(</span><span class="n">Error</span> <span class="o">**</span><span class="n">errp</span><span class="p">)</span>
-<span class="p">{</span>
-    <span class="n">TimerAlarmMethodList</span> <span class="o">*</span><span class="n">method_list</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">;</span>
-    <span class="n">const</span> <span class="n">struct</span> <span class="n">qemu_alarm_timer</span> <span class="o">*</span><span class="n">p</span><span class="p">;</span>
-    <span class="nb">bool</span> <span class="n">current</span> <span class="o">=</span> <span class="n">true</span><span class="p">;</span>
-
-    <span class="k">for</span> <span class="p">(</span><span class="n">p</span> <span class="o">=</span> <span class="n">alarm_timers</span><span class="p">;</span> <span class="n">p</span><span class="o">-&gt;</span><span class="n">name</span><span class="p">;</span> <span class="n">p</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">TimerAlarmMethod</span> <span class="o">*</span><span class="n">value</span> <span class="o">=</span> <span class="n">g_malloc0</span><span class="p">(</span><span class="o">*</span><span class="n">value</span><span class="p">);</span>
-        <span class="n">value</span><span class="o">-&gt;</span><span class="n">method_name</span> <span class="o">=</span> <span class="n">g_strdup</span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">name</span><span class="p">);</span>
-        <span class="n">value</span><span class="o">-&gt;</span><span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="p">;</span>
-        <span class="n">QAPI_LIST_PREPEND</span><span class="p">(</span><span class="n">method_list</span><span class="p">,</span> <span class="n">value</span><span class="p">);</span>
-        <span class="n">current</span> <span class="o">=</span> <span class="n">false</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="k">return</span> <span class="n">method_list</span><span class="p">;</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>The most important difference from the previous examples is the
-TimerAlarmMethodList type, which is automatically generated by the QAPI from
-the TimerAlarmMethod type.</p>
-<p>Each list node is represented by a TimerAlarmMethodList instance. We have to
-allocate it, and that’s done inside the for loop: the “info” pointer points to
-an allocated node. We also have to allocate the node’s contents, which is
-stored in its “value” member. In our example, the “value” member is a pointer
-to an TimerAlarmMethod instance.</p>
-<p>Notice that the “current” variable is used as “true” only in the first
-iteration of the loop. That’s because the alarm timer method in use is the
-first element of the alarm_timers array. Also notice that QAPI lists are handled
-by hand and we return the head of the list.</p>
-<p>Now Build qemu, run it as explained in the “Testing” section and try our new
-command:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;execute&quot;</span><span class="p">:</span> <span class="s2">&quot;query-alarm-methods&quot;</span> <span class="p">}</span>
-<span class="p">{</span>
-    <span class="s2">&quot;return&quot;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="p">{</span>
-            <span class="s2">&quot;current&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
-            <span class="s2">&quot;method-name&quot;</span><span class="p">:</span> <span class="s2">&quot;unix&quot;</span>
-        <span class="p">},</span>
-        <span class="p">{</span>
-            <span class="s2">&quot;current&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
-            <span class="s2">&quot;method-name&quot;</span><span class="p">:</span> <span class="s2">&quot;dynticks&quot;</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">tail</span> <span class="o">=</span> <span class="n">info_list</span><span class="p">;</span> <span class="n">tail</span><span class="p">;</span> <span class="n">tail</span> <span class="o">=</span> <span class="n">tail</span><span class="o">-&gt;</span><span class="nb">next</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="n">tail</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">;</span>
+        <span class="n">monitor_printf</span><span class="p">(</span><span class="n">mon</span><span class="p">,</span> <span class="s2">&quot;</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">info</span><span class="o">-&gt;</span><span class="n">filename</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">has_bootindex</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">monitor_printf</span><span class="p">(</span><span class="n">mon</span><span class="p">,</span> <span class="s2">&quot; %&quot;</span> <span class="n">PRId64</span><span class="p">,</span> <span class="n">info</span><span class="o">-&gt;</span><span class="n">bootindex</span><span class="p">);</span>
         <span class="p">}</span>
-    <span class="p">]</span>
+        <span class="n">monitor_printf</span><span class="p">(</span><span class="n">mon</span><span class="p">,</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="n">qapi_free_OptionRomInfoList</span><span class="p">(</span><span class="n">info_list</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The HMP counterpart is a bit more complex than previous examples because it
-has to traverse the list, it’s shown below for reference:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>void hmp_info_alarm_methods(Monitor *mon)
-{
-    TimerAlarmMethodList *method_list, *method;
-    Error *err = NULL;
-
-    method_list = qmp_query_alarm_methods(&amp;err);
-    if (hmp_handle_error(mon, err)) {
-        return;
-    }
-
-    for (method = method_list; method; method = method-&gt;next) {
-        monitor_printf(mon, &quot;%c %s\n&quot;, method-&gt;value-&gt;current ? &#39;*&#39; : &#39; &#39;,
-                                       method-&gt;value-&gt;method_name);
-    }
-
-    qapi_free_TimerAlarmMethodList(method_list);
-}
+<p>It’s important to notice that hmp_info_option_roms() calls
+qapi_free_OptionRomInfoList() to free the data returned by
+qmp_query_option_roms().  For user defined types, QAPI will generate a
+qapi_free_QAPI_TYPE_NAME() function, and that’s what you have to use to
+free the types you define and qapi_free_QAPI_TYPE_NAMEList() for list
+types (explained in the next section). If the QMP function returns a
+string, then you should g_free() to free it.</p>
+<p>Also note that hmp_info_option_roms() performs error handling. That’s
+not strictly required when you’re sure the QMP function doesn’t return
+errors; you could instead pass it &amp;error_abort then.</p>
+<p>Another important detail is that HMP’s “info” commands go into
+hmp-commands-info.hx, not hmp-commands.hx. The entry for the “info
+option-roms” follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    {
+        .name       = &quot;option-roms&quot;,
+        .args_type  = &quot;&quot;,
+        .params     = &quot;&quot;,
+        .help       = &quot;show roms&quot;,
+        .cmd        = hmp_info_option_roms,
+    },
+SRST
+``info option-roms``
+  Show the option ROMs.
+ERST
 </pre></div>
 </div>
+<p>To test this, run QEMU and type “info option-roms” in the user monitor.</p>
 </section>
 </section>
 <section id="writing-a-debugging-aid-returning-unstructured-text">
@@ -717,29 +609,41 @@ has to traverse the list, it’s shown below for reference:</p>
 <p>As discussed in section <a class="reference internal" href="#modelling-data-in-qapi">Modelling data in QAPI</a>, it is required that
 commands expecting machine usage be using fine-grained QAPI data types.
 The exception to this rule applies when the command is solely intended
-as a debugging aid and allows for returning unstructured text. This is
-commonly needed for query commands that report aspects of QEMU’s
-internal state that are useful to human operators.</p>
-<p>In this example we will consider a simplified variant of the HMP
-command <code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">roms</span></code>. Following the earlier rules, this command will
-need to live under the <code class="docutils literal notranslate"><span class="pre">x-</span></code> name prefix, so its QMP implementation
-will be called <code class="docutils literal notranslate"><span class="pre">x-query-roms</span></code>. It will have no parameters and will
-return a single text string:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s1">&#39;struct&#39;</span><span class="p">:</span> <span class="s1">&#39;HumanReadableText&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;human-readable-text&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span> <span class="p">}</span> <span class="p">}</span>
-
+as a debugging aid and allows for returning unstructured text, such as
+a query command that report aspects of QEMU’s internal state that are
+useful only to human operators.</p>
+<p>In this example we will consider the existing QMP command
+<code class="docutils literal notranslate"><span class="pre">x-query-roms</span></code> in qapi/machine.json.  It has no parameters and
+returns a <code class="docutils literal notranslate"><span class="pre">HumanReadableText</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
+<span class="c1"># @x-query-roms:</span>
+<span class="c1">#</span>
+<span class="c1"># Query information on the registered ROMS</span>
+<span class="c1">#</span>
+<span class="c1"># Features:</span>
+<span class="c1">#</span>
+<span class="c1"># @unstable: This command is meant for debugging.</span>
+<span class="c1">#</span>
+<span class="c1"># Returns: registered ROMs</span>
+<span class="c1">#</span>
+<span class="c1"># Since: 6.2</span>
+<span class="c1">##</span>
 <span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;x-query-roms&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;returns&#39;</span><span class="p">:</span> <span class="s1">&#39;HumanReadableText&#39;</span> <span class="p">}</span>
+  <span class="s1">&#39;returns&#39;</span><span class="p">:</span> <span class="s1">&#39;HumanReadableText&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;features&#39;</span><span class="p">:</span> <span class="p">[</span> <span class="s1">&#39;unstable&#39;</span> <span class="p">]</span> <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">HumanReadableText</span></code> struct is intended to be used for all
-commands, under the <code class="docutils literal notranslate"><span class="pre">x-</span></code> name prefix that are returning unstructured
-text targeted at humans. It should never be used for commands outside
-the <code class="docutils literal notranslate"><span class="pre">x-</span></code> name prefix, as those should be using structured QAPI types.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">HumanReadableText</span></code> struct is defined in qapi/common.json as a
+struct with a string member. It is intended to be used for all
+commands that are returning unstructured text targeted at
+humans. These should all have feature ‘unstable’.  Note that the
+feature’s documentation states why the command is unstable.  We
+commonly use a <code class="docutils literal notranslate"><span class="pre">x-</span></code> command name prefix to make lack of stability
+obvious to human users.</p>
 <section id="implementing-the-qmp-command">
 <h3>Implementing the QMP command<a class="headerlink" href="#implementing-the-qmp-command" title="Permalink to this heading"></a></h3>
 <p>The QMP implementation will typically involve creating a <code class="docutils literal notranslate"><span class="pre">GString</span></code>
-object and printing formatted data into it:</p>
+object and printing formatted data into it, like this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">HumanReadableText</span> <span class="o">*</span><span class="n">qmp_x_query_roms</span><span class="p">(</span><span class="n">Error</span> <span class="o">**</span><span class="n">errp</span><span class="p">)</span>
 <span class="p">{</span>
     <span class="n">g_autoptr</span><span class="p">(</span><span class="n">GString</span><span class="p">)</span> <span class="n">buf</span> <span class="o">=</span> <span class="n">g_string_new</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">);</span>
@@ -756,6 +660,8 @@ object and printing formatted data into it:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
+<p>The actual implementation emits more information.  You can find it in
+hw/core/loader.c.</p>
 </section>
 <section id="id1">
 <h3>Implementing the HMP command<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
@@ -763,7 +669,7 @@ object and printing formatted data into it:</p>
 the human monitor (HMP) as shown in previous examples. The HMP
 implementations will all look fairly similar, as all they need do is
 invoke the QMP command and then print the resulting text or error
-message. Here’s the implementation of the “info roms” HMP command:</p>
+message. Here’s an implementation of the “info roms” HMP command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">hmp_info_roms</span><span class="p">(</span><span class="n">Monitor</span> <span class="o">*</span><span class="n">mon</span><span class="p">,</span> <span class="n">const</span> <span class="n">QDict</span> <span class="o">*</span><span class="n">qdict</span><span class="p">)</span>
 <span class="p">{</span>
     <span class="n">Error</span> <span class="n">err</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">;</span>
@@ -803,6 +709,7 @@ field NULL:</p>
 <span class="p">},</span>
 </pre></div>
 </div>
+<p>This is how the actual HMP command is done.</p>
 </section>
 </section>
 </section>
@@ -811,14 +718,14 @@ field NULL:</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="vfio-migration.html" class="btn btn-neutral float-left" title="VFIO device Migration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="vfio-iommufd.html" class="btn btn-neutral float-left" title="IOMMUFD BACKEND usage with VFIO" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="virtio-backends.html" class="btn btn-neutral float-right" title="Writing VirtIO backends for QEMU" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -829,7 +736,7 @@ field NULL:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

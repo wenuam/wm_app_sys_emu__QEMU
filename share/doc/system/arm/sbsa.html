@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -137,11 +137,17 @@
              
   <section id="arm-server-base-system-architecture-reference-board-sbsa-ref">
 <h1>Arm Server Base System Architecture Reference board (<code class="docutils literal notranslate"><span class="pre">sbsa-ref</span></code>)<a class="headerlink" href="#arm-server-base-system-architecture-reference-board-sbsa-ref" title="Permalink to this heading"></a></h1>
-<p>While the <code class="docutils literal notranslate"><span class="pre">virt</span></code> board is a generic board platform that doesn’t match
-any real hardware the <code class="docutils literal notranslate"><span class="pre">sbsa-ref</span></code> board intends to look like real
-hardware. The <a class="reference external" href="https://developer.arm.com/documentation/den0029/latest">Server Base System Architecture</a> defines a
-minimum base line of hardware support and importantly how the firmware
-reports that to any operating system.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">sbsa-ref</span></code> board intends to look like real hardware (while the <code class="docutils literal notranslate"><span class="pre">virt</span></code>
+board is a generic board platform that doesn’t match any real hardware).</p>
+<p>The hardware part is defined by two specifications:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://developer.arm.com/documentation/den0094/">Base System Architecture</a> (BSA)</p></li>
+<li><p><a class="reference external" href="https://developer.arm.com/documentation/den0029/">Server Base System Architecture</a> (SBSA)</p></li>
+</ul>
+</div></blockquote>
+<p>The <a class="reference external" href="https://developer.arm.com/documentation/den0044/">Arm Base Boot Requirements</a> (BBR)
+specification defines how the firmware reports that to any operating system.</p>
 <p>It is intended to be a machine for developing firmware and testing
 standards compliance with operating systems.</p>
 <section id="supported-devices">
@@ -167,16 +173,26 @@ firmware for non-discoverable information about system components. This
 includes both internal hardware and parts affected by the qemu command line
 (i.e. CPUs and memory). As a result it must have a firmware specifically built
 to expect a certain hardware layout (as you would in a real machine).</p>
+<section id="note">
+<h3>Note<a class="headerlink" href="#note" title="Permalink to this heading"></a></h3>
+<p>QEMU provides the guest EL3 firmware with minimal information about hardware
+platform using minimalistic devicetree. This is not a Linux devicetree. It is
+not even a firmware devicetree.</p>
+<p>It is information passed from QEMU to describe the information a hardware
+platform would have other mechanisms to discover at runtime, that are affected
+by the QEMU command line.</p>
+<p>Ultimately this devicetree may be replaced by IPC calls to an emulated SCP.</p>
+</section>
 <section id="devicetree-information">
 <h3>DeviceTree information<a class="headerlink" href="#devicetree-information" title="Permalink to this heading"></a></h3>
-<p>The devicetree provided by the board model to the firmware is not intended
-to be a complete compliant DT. It currently reports:</p>
+<p>The devicetree reports:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>CPUs</p></li>
 <li><p>memory</p></li>
 <li><p>platform version</p></li>
 <li><p>GIC addresses</p></li>
+<li><p>NUMA node id for CPUs and memory</p></li>
 </ul>
 </div></blockquote>
 </section>
@@ -197,7 +213,7 @@ is updated when features are added that don’t break fw compatibility.</p>
 </dd>
 <dt>0.2</dt><dd><p>GIC ITS information is present in devicetree.</p>
 </dd>
-<dt>0.3</dt><dd><p>The USB controller is an XHCI device, not EHCI</p>
+<dt>0.3</dt><dd><p>The USB controller is an XHCI device, not EHCI.</p>
 </dd>
 </dl>
 </section>
@@ -215,7 +231,7 @@ is updated when features are added that don’t break fw compatibility.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -226,7 +242,7 @@ is updated when features are added that don’t break fw compatibility.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

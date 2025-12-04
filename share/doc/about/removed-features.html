@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -111,6 +111,16 @@
 <li class="toctree-l4"><a class="reference internal" href="#spice-password-string-removed-in-8-0"><code class="docutils literal notranslate"><span class="pre">-spice</span> <span class="pre">password=string</span></code> (removed in 8.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#qemu-audio-environment-variables-and-audio-help-removed-in-8-2"><code class="docutils literal notranslate"><span class="pre">QEMU_AUDIO_</span></code> environment variables and <code class="docutils literal notranslate"><span class="pre">-audio-help</span></code> (removed in 8.2)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#using-audiodev-to-define-the-default-audio-backend-removed-in-8-2">Using <code class="docutils literal notranslate"><span class="pre">-audiodev</span></code> to define the default audio backend (removed in 8.2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-hpet-removed-in-9-0"><code class="docutils literal notranslate"><span class="pre">-no-hpet</span></code> (removed in 9.0)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#no-acpi-removed-in-9-0"><code class="docutils literal notranslate"><span class="pre">-no-acpi</span></code> (removed in 9.0)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#async-teardown-removed-in-9-0"><code class="docutils literal notranslate"><span class="pre">-async-teardown</span></code> (removed in 9.0)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#chroot-removed-in-9-0"><code class="docutils literal notranslate"><span class="pre">-chroot</span></code> (removed in 9.0)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#singlestep-removed-in-9-0"><code class="docutils literal notranslate"><span class="pre">-singlestep</span></code> (removed in 9.0)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#smp-parameter-0-smp-configurations-removed-in-9-0"><code class="docutils literal notranslate"><span class="pre">-smp</span></code> (“parameter=0” SMP configurations) (removed in 9.0)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#user-mode-emulator-command-line-arguments">User-mode emulator command line arguments</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">-singlestep</span></code> (removed in 9.0)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#qemu-machine-protocol-qmp-commands">QEMU Machine Protocol (QMP) commands</a><ul>
@@ -136,12 +146,17 @@
 <li class="toctree-l4"><a class="reference internal" href="#usb-add-and-usb-remove-removed-in-2-12"><code class="docutils literal notranslate"><span class="pre">usb_add</span></code> and <code class="docutils literal notranslate"><span class="pre">usb_remove</span></code> (removed in 2.12)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#host-net-add-and-host-net-remove-removed-in-2-12"><code class="docutils literal notranslate"><span class="pre">host_net_add</span></code> and <code class="docutils literal notranslate"><span class="pre">host_net_remove</span></code> (removed in 2.12)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#the-hub-id-parameter-of-hostfwd-add-hostfwd-remove-removed-in-5-0">The <code class="docutils literal notranslate"><span class="pre">hub_id</span></code> parameter of <code class="docutils literal notranslate"><span class="pre">hostfwd_add</span></code> / <code class="docutils literal notranslate"><span class="pre">hostfwd_remove</span></code> (removed in 5.0)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">cpu-add</span></code> (removed in 5.2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">cpu-add</span></code> (removed in 5.2)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#change-vnc-target-removed-in-6-0"><code class="docutils literal notranslate"><span class="pre">change</span> <span class="pre">vnc</span> <span class="pre">TARGET</span></code> (removed in 6.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#acl-show-acl-reset-acl-policy-acl-add-acl-remove-removed-in-6-0"><code class="docutils literal notranslate"><span class="pre">acl_show</span></code>, <code class="docutils literal notranslate"><span class="pre">acl_reset</span></code>, <code class="docutils literal notranslate"><span class="pre">acl_policy</span></code>, <code class="docutils literal notranslate"><span class="pre">acl_add</span></code>, <code class="docutils literal notranslate"><span class="pre">acl_remove</span></code> (removed in 6.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#migrate-set-cache-size-and-info-migrate-cache-size-removed-in-6-0"><code class="docutils literal notranslate"><span class="pre">migrate-set-cache-size</span></code> and <code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">migrate-cache-size</span></code> (removed in 6.0)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">migrate_set_downtime</span></code> and <code class="docutils literal notranslate"><span class="pre">migrate_set_speed</span></code> (removed in 6.0)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">migrate_set_downtime</span></code> and <code class="docutils literal notranslate"><span class="pre">migrate_set_speed</span></code> (removed in 6.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#info-cpustats-removed-in-6-1"><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">cpustats</span></code> (removed in 6.1)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">singlestep</span></code> (removed in 9.0)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#host-architectures">Host Architectures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#system-emulation-on-32-bit-windows-hosts-removed-in-9-0">System emulation on 32-bit Windows hosts (removed in 9.0)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#guest-emulator-isas">Guest Emulator ISAs</a><ul>
@@ -640,6 +655,52 @@ in this case.</p>
 <p>Note that the default audio backend must be configured on the command
 line if the <code class="docutils literal notranslate"><span class="pre">-nodefaults</span></code> options is used.</p>
 </section>
+<section id="no-hpet-removed-in-9-0">
+<h3><code class="docutils literal notranslate"><span class="pre">-no-hpet</span></code> (removed in 9.0)<a class="headerlink" href="#no-hpet-removed-in-9-0" title="Permalink to this heading"></a></h3>
+<p>The HPET setting has been turned into a machine property.
+Use <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">hpet=off</span></code> instead.</p>
+</section>
+<section id="no-acpi-removed-in-9-0">
+<h3><code class="docutils literal notranslate"><span class="pre">-no-acpi</span></code> (removed in 9.0)<a class="headerlink" href="#no-acpi-removed-in-9-0" title="Permalink to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">-no-acpi</span></code> setting has been turned into a machine property.
+Use <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">acpi=off</span></code> instead.</p>
+</section>
+<section id="async-teardown-removed-in-9-0">
+<h3><code class="docutils literal notranslate"><span class="pre">-async-teardown</span></code> (removed in 9.0)<a class="headerlink" href="#async-teardown-removed-in-9-0" title="Permalink to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">async-teardown=on</span></code> instead.</p>
+</section>
+<section id="chroot-removed-in-9-0">
+<h3><code class="docutils literal notranslate"><span class="pre">-chroot</span></code> (removed in 9.0)<a class="headerlink" href="#chroot-removed-in-9-0" title="Permalink to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">chroot=dir</span></code> instead.</p>
+</section>
+<section id="singlestep-removed-in-9-0">
+<h3><code class="docutils literal notranslate"><span class="pre">-singlestep</span></code> (removed in 9.0)<a class="headerlink" href="#singlestep-removed-in-9-0" title="Permalink to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">-singlestep</span></code> option has been turned into an accelerator property,
+and given a name that better reflects what it actually does.
+Use <code class="docutils literal notranslate"><span class="pre">-accel</span> <span class="pre">tcg,one-insn-per-tb=on</span></code> instead.</p>
+</section>
+<section id="smp-parameter-0-smp-configurations-removed-in-9-0">
+<h3><code class="docutils literal notranslate"><span class="pre">-smp</span></code> (“parameter=0” SMP configurations) (removed in 9.0)<a class="headerlink" href="#smp-parameter-0-smp-configurations-removed-in-9-0" title="Permalink to this heading"></a></h3>
+<p>Specified CPU topology parameters must be greater than zero.</p>
+<p>In the SMP configuration, users should either provide a CPU topology
+parameter with a reasonable value (greater than zero) or just omit it
+and QEMU will compute the missing value.</p>
+<p>However, historically it was implicitly allowed for users to provide
+a parameter with zero value, which is meaningless and could also possibly
+cause unexpected results in the -smp parsing. So support for this kind of
+configurations (e.g. -smp 8,sockets=0) is removed since 9.0, users have
+to ensure that all the topology members described with -smp are greater
+than zero.</p>
+</section>
+</section>
+<section id="user-mode-emulator-command-line-arguments">
+<h2>User-mode emulator command line arguments<a class="headerlink" href="#user-mode-emulator-command-line-arguments" title="Permalink to this heading"></a></h2>
+<section id="id1">
+<h3><code class="docutils literal notranslate"><span class="pre">-singlestep</span></code> (removed in 9.0)<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">-singlestep</span></code> option has been given a name that better reflects
+what it actually does. For both linux-user and bsd-user, use the
+<code class="docutils literal notranslate"><span class="pre">-one-insn-per-tb</span></code> option instead.</p>
+</section>
 </section>
 <section id="qemu-machine-protocol-qmp-commands">
 <h2>QEMU Machine Protocol (QMP) commands<a class="headerlink" href="#qemu-machine-protocol-qmp-commands" title="Permalink to this heading"></a></h2>
@@ -738,8 +799,8 @@ list of available devices).</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">[hub_id</span> <span class="pre">name]</span></code> parameter tuple of the ‘hostfwd_add’ and
 ‘hostfwd_remove’ HMP commands has been replaced by <code class="docutils literal notranslate"><span class="pre">netdev_id</span></code>.</p>
 </section>
-<section id="id1">
-<h3><code class="docutils literal notranslate"><span class="pre">cpu-add</span></code> (removed in 5.2)<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<section id="id2">
+<h3><code class="docutils literal notranslate"><span class="pre">cpu-add</span></code> (removed in 5.2)<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">device_add</span></code> for hotplugging vCPUs instead of <code class="docutils literal notranslate"><span class="pre">cpu-add</span></code>.  See
 documentation of <code class="docutils literal notranslate"><span class="pre">query-hotpluggable-cpus</span></code> for additional details.</p>
 </section>
@@ -758,13 +819,32 @@ for VNC should be performed using the pluggable QAuthZ objects.</p>
 <h3><code class="docutils literal notranslate"><span class="pre">migrate-set-cache-size</span></code> and <code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">migrate-cache-size</span></code> (removed in 6.0)<a class="headerlink" href="#migrate-set-cache-size-and-info-migrate-cache-size-removed-in-6-0" title="Permalink to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">migrate-set-parameters</span></code> and <code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">migrate-parameters</span></code> instead.</p>
 </section>
-<section id="id2">
-<h3><code class="docutils literal notranslate"><span class="pre">migrate_set_downtime</span></code> and <code class="docutils literal notranslate"><span class="pre">migrate_set_speed</span></code> (removed in 6.0)<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h3>
+<section id="id3">
+<h3><code class="docutils literal notranslate"><span class="pre">migrate_set_downtime</span></code> and <code class="docutils literal notranslate"><span class="pre">migrate_set_speed</span></code> (removed in 6.0)<a class="headerlink" href="#id3" title="Permalink to this heading"></a></h3>
 <p>Use <code class="docutils literal notranslate"><span class="pre">migrate-set-parameters</span></code> instead.</p>
 </section>
 <section id="info-cpustats-removed-in-6-1">
 <h3><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">cpustats</span></code> (removed in 6.1)<a class="headerlink" href="#info-cpustats-removed-in-6-1" title="Permalink to this heading"></a></h3>
 <p>This command didn’t produce any output already. Removed with no replacement.</p>
+</section>
+<section id="id4">
+<h3><code class="docutils literal notranslate"><span class="pre">singlestep</span></code> (removed in 9.0)<a class="headerlink" href="#id4" title="Permalink to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">singlestep</span></code> command has been replaced by the <code class="docutils literal notranslate"><span class="pre">one-insn-per-tb</span></code>
+command, which has the same behaviour but a less misleading name.</p>
+</section>
+</section>
+<section id="host-architectures">
+<h2>Host Architectures<a class="headerlink" href="#host-architectures" title="Permalink to this heading"></a></h2>
+<section id="system-emulation-on-32-bit-windows-hosts-removed-in-9-0">
+<h3>System emulation on 32-bit Windows hosts (removed in 9.0)<a class="headerlink" href="#system-emulation-on-32-bit-windows-hosts-removed-in-9-0" title="Permalink to this heading"></a></h3>
+<p>Windows 11 has no support for 32-bit host installs, and Windows 10 did
+not support new 32-bit installs, only upgrades. 32-bit Windows support
+has now been dropped by the MSYS2 project. QEMU also is deprecating
+and dropping support for 32-bit x86 host deployments in
+general. 32-bit Windows is therefore no longer a supported host for
+QEMU.  Since all recent x86 hardware from the past &gt;10 years is
+capable of the 64-bit x86 extensions, a corresponding 64-bit OS should
+be used instead.</p>
 </section>
 </section>
 <section id="guest-emulator-isas">
@@ -1055,7 +1135,7 @@ C implementation.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1066,7 +1146,7 @@ C implementation.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="license.html">QEMU and this manual are released under the

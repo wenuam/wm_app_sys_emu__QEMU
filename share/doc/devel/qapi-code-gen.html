@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -60,6 +60,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="build-system.html">The QEMU build system architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="kconfig.html">QEMU and Kconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="docs.html">QEMU Documentation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="testing.html">Testing in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS avocado tests using biosbits</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a></li>
@@ -300,6 +301,7 @@ prevent incomplete include files.</p>
                <span class="s1">&#39;*doc-required&#39;</span><span class="p">:</span> <span class="n">BOOL</span><span class="p">,</span>
                <span class="s1">&#39;*command-name-exceptions&#39;</span><span class="p">:</span> <span class="p">[</span> <span class="n">STRING</span><span class="p">,</span> <span class="o">...</span> <span class="p">],</span>
                <span class="s1">&#39;*command-returns-exceptions&#39;</span><span class="p">:</span> <span class="p">[</span> <span class="n">STRING</span><span class="p">,</span> <span class="o">...</span> <span class="p">],</span>
+               <span class="s1">&#39;*documentation-exceptions&#39;</span><span class="p">:</span> <span class="p">[</span> <span class="n">STRING</span><span class="p">,</span> <span class="o">...</span> <span class="p">],</span>
                <span class="s1">&#39;*member-name-exceptions&#39;</span><span class="p">:</span> <span class="p">[</span> <span class="n">STRING</span><span class="p">,</span> <span class="o">...</span> <span class="p">]</span> <span class="p">}</span> <span class="p">}</span>
 </pre></div>
 </div>
@@ -312,6 +314,9 @@ is required.  Default is false.</p>
 may contain <code class="docutils literal notranslate"><span class="pre">&quot;_&quot;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&quot;-&quot;</span></code>.  Default is none.</p>
 <p>Pragma ‘command-returns-exceptions’ takes a list of commands that may
 violate the rules on permitted return types.  Default is none.</p>
+<p>Pragma ‘documentation-exceptions’ takes a list of types, commands, and
+events whose members / arguments need not be documented.  Default is
+none.</p>
 <p>Pragma ‘member-name-exceptions’ takes a list of types whose member
 names may contain uppercase letters, and <code class="docutils literal notranslate"><span class="pre">&quot;_&quot;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&quot;-&quot;</span></code>.
 Default is none.</p>
@@ -655,7 +660,7 @@ blocking the guest and other background operations.</p>
 <p>Coroutine safety can be hard to prove, similar to thread safety.  Common
 pitfalls are:</p>
 <ul class="simple">
-<li><p>The global mutex isn’t held across <code class="docutils literal notranslate"><span class="pre">qemu_coroutine_yield()</span></code>, so
+<li><p>The BQL isn’t held across <code class="docutils literal notranslate"><span class="pre">qemu_coroutine_yield()</span></code>, so
 operations that used to assume that they execute atomically may have
 to be more careful to protect against changes in the global state.</p></li>
 <li><p>Nested event loops (<code class="docutils literal notranslate"><span class="pre">AIO_WAIT_WHILE()</span></code> etc.) are problematic in
@@ -770,9 +775,8 @@ becomes <code class="docutils literal notranslate"><span class="pre">q_default</
 <p>Types, commands, and events share a common namespace.  Therefore,
 generally speaking, type definitions should always use CamelCase for
 user-defined type names, while built-in types are lowercase.</p>
-<p>Type names ending with <code class="docutils literal notranslate"><span class="pre">Kind</span></code> or <code class="docutils literal notranslate"><span class="pre">List</span></code> are reserved for the
-generator, which uses them for implicit union enums and array types,
-respectively.</p>
+<p>Type names ending with <code class="docutils literal notranslate"><span class="pre">List</span></code> are reserved for the generator, which
+uses them for array types.</p>
 <p>Command names, member names within a type, and feature names should be
 all lower case with words separated by a hyphen.  However, some
 existing older commands and complex types use underscore; when
@@ -966,7 +970,7 @@ followed by an optional overview, a description of each argument (for
 commands and events), member (for structs and unions), branch (for
 alternates), or value (for enums), a description of each feature (if
 any), and finally optional tagged sections.</p>
-<p>Descriptions start with ‘&#64;name:’.  The description text should be
+<p>Descriptions start with ‘&#64;name:’.  The description text must be
 indented like this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># @name: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed</span>
 <span class="c1">#     do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>
@@ -974,18 +978,20 @@ indented like this:</p>
 </div>
 <p>Extensions added after the definition was first released carry a
 “(since x.y.z)” comment.</p>
-<p>The feature descriptions must be preceded by a line “Features:”, like
-this:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Features:</span>
+<p>The feature descriptions must be preceded by a blank line and then a
+line “Features:”, like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
+<span class="c1"># Features:</span>
 <span class="c1">#</span>
 <span class="c1"># @feature: Description text</span>
 </pre></div>
 </div>
-<p>A tagged section starts with one of the following words:
-“Note:”/”Notes:”, “Since:”, “Example”/”Examples”, “Returns:”, “TODO:”.
-The section ends with the start of a new section.</p>
-<p>The second and subsequent lines of sections other than
-“Example”/”Examples” should be indented like this:</p>
+<p>A tagged section begins with a paragraph that starts with one of the
+following words: “Note:”/”Notes:”, “Since:”, “Example:”/”Examples:”,
+“Returns:”, “Errors:”, “TODO:”.  It ends with the start of a new
+section.</p>
+<p>The second and subsequent lines of tagged sections must be indented
+like this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Note: Ut enim ad minim veniam, quis nostrud exercitation ullamco</span>
 <span class="c1">#     laboris nisi ut aliquip ex ea commodo consequat.</span>
 <span class="c1">#</span>
@@ -993,6 +999,8 @@ The section ends with the start of a new section.</p>
 <span class="c1">#     cillum dolore eu fugiat nulla pariatur.</span>
 </pre></div>
 </div>
+<p>“Returns” and “Errors” sections are only valid for commands.  They
+document the success and the error response, respectively.</p>
 <p>A “Since: x.y.z” tagged section lists the release that introduced the
 definition.</p>
 <p>An “Example” or “Examples” section is rendered entirely
@@ -1008,11 +1016,11 @@ text is formatted, and rST markup can be used.</p>
 <span class="c1"># @device: If the stats are for a virtual block device, the name</span>
 <span class="c1">#     corresponding to the virtual block device.</span>
 <span class="c1">#</span>
-<span class="c1"># @node-name: The node name of the device. (since 2.3)</span>
+<span class="c1"># @node-name: The node name of the device.  (Since 2.3)</span>
 <span class="c1">#</span>
 <span class="c1"># ... more members ...</span>
 <span class="c1">#</span>
-<span class="c1"># Since: 0.14.0</span>
+<span class="c1"># Since: 0.14</span>
 <span class="c1">##</span>
 <span class="p">{</span> <span class="s1">&#39;struct&#39;</span><span class="p">:</span> <span class="s1">&#39;BlockStats&#39;</span><span class="p">,</span>
   <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;*device&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span><span class="p">,</span> <span class="s1">&#39;*node-name&#39;</span><span class="p">:</span> <span class="s1">&#39;str&#39;</span><span class="p">,</span>
@@ -1024,19 +1032,19 @@ text is formatted, and rST markup can be used.</p>
 <span class="c1"># Query the @BlockStats for all virtual block devices.</span>
 <span class="c1">#</span>
 <span class="c1"># @query-nodes: If true, the command will query all the block nodes</span>
-<span class="c1">#     ... explain, explain ...  (since 2.3)</span>
+<span class="c1">#     ... explain, explain ...</span>
+<span class="c1">#     (Since 2.3)</span>
 <span class="c1">#</span>
 <span class="c1"># Returns: A list of @BlockStats for each virtual block devices.</span>
 <span class="c1">#</span>
-<span class="c1"># Since: 0.14.0</span>
+<span class="c1"># Since: 0.14</span>
 <span class="c1">#</span>
 <span class="c1"># Example:</span>
 <span class="c1">#</span>
-<span class="c1"># -&gt; { &quot;execute&quot;: &quot;query-blockstats&quot; }</span>
-<span class="c1"># &lt;- {</span>
-<span class="c1">#      ... lots of output ...</span>
-<span class="c1">#    }</span>
-<span class="c1">#</span>
+<span class="c1">#     -&gt; { &quot;execute&quot;: &quot;query-blockstats&quot; }</span>
+<span class="c1">#     &lt;- {</span>
+<span class="c1">#          ... lots of output ...</span>
+<span class="c1">#        }</span>
 <span class="c1">##</span>
 <span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;query-blockstats&#39;</span><span class="p">,</span>
   <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">{</span> <span class="s1">&#39;*query-nodes&#39;</span><span class="p">:</span> <span class="s1">&#39;bool&#39;</span> <span class="p">},</span>
@@ -1069,8 +1077,10 @@ need to line up with each other, like this:</p>
 <span class="c1">#     (since 5.0)</span>
 </pre></div>
 </div>
-<p>Section tags are case-sensitive and end with a colon.  Good example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Since: 7.1</span>
+<p>Section tags are case-sensitive and end with a colon.  They are only
+recognized after a blank line.  Good example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
+<span class="c1"># Since: 7.1</span>
 </pre></div>
 </div>
 <p>Bad examples (all ordinary paragraphs):</p>
@@ -1973,7 +1983,7 @@ const QLitObject example_qmp_schema_qlit = QLIT_QLIST(((QLitObject[]) {
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1984,7 +1994,7 @@ const QLitObject example_qmp_schema_qlit = QLIT_QLIST(((QLitObject[]) {
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -36,7 +36,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -66,6 +66,8 @@
 <li class="toctree-l3"><a class="reference internal" href="multi-thread-tcg.html">Multi-threaded TCG</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tcg-icount.html">TCG Instruction Counting</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html">QEMU TCG Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html#example-plugins">Example Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html#plugin-api">Plugin API</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Execution Record/Replay</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#core-concepts">Core concepts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#virtual-devices">Virtual devices</a></li>
@@ -269,7 +271,7 @@ modes.</p>
 <p>Reading and writing requests are created by CPU thread of QEMU. Later these
 requests proceed to block layer which creates “bottom halves”. Bottom
 halves consist of callback and its parameters. They are processed when
-main loop locks the global mutex. These locks are not synchronized with
+main loop locks the BQL. These locks are not synchronized with
 replaying process because main loop also processes the events that do not
 affect the virtual machine state (like user interaction with monitor).</p>
 <p>That is why we had to implement saving and replaying bottom halves callbacks
@@ -429,7 +431,7 @@ CPU, internal threads, and asynchronous input events.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -440,7 +442,7 @@ CPU, internal threads, and asynchronous input events.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

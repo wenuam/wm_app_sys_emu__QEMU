@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -80,6 +80,8 @@
 <li class="toctree-l3"><a class="reference internal" href="multi-thread-tcg.html">Multi-threaded TCG</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tcg-icount.html">TCG Instruction Counting</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html">QEMU TCG Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html#example-plugins">Example Plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html#plugin-api">Plugin API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="replay.html">Execution Record/Replay</a></li>
 </ul>
 </li>
@@ -344,6 +346,8 @@ mov_i32 t0, $1
 <div class="line"><code class="docutils literal notranslate"><span class="pre">TCG_COND_GEU</span> <span class="pre">/*</span> <span class="pre">unsigned</span> <span class="pre">*/</span></code></div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">TCG_COND_LEU</span> <span class="pre">/*</span> <span class="pre">unsigned</span> <span class="pre">*/</span></code></div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">TCG_COND_GTU</span> <span class="pre">/*</span> <span class="pre">unsigned</span> <span class="pre">*/</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">TCG_COND_TSTEQ</span> <span class="pre">/*</span> <span class="pre">t1</span> <span class="pre">&amp;</span> <span class="pre">t2</span> <span class="pre">==</span> <span class="pre">0</span> <span class="pre">*/</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">TCG_COND_TSTNE</span> <span class="pre">/*</span> <span class="pre">t1</span> <span class="pre">&amp;</span> <span class="pre">t2</span> <span class="pre">!=</span> <span class="pre">0</span> <span class="pre">*/</span></code></div>
 </div>
 </div>
 </td>
@@ -1214,7 +1218,7 @@ x86 guest uses it to improve the condition codes optimisation.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1225,7 +1229,7 @@ x86 guest uses it to improve the condition codes optimisation.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

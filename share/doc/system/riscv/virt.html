@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -218,6 +218,10 @@ the first flash device (pflash0) by additionally passing <code class="docutils l
 SiFive CLINT. When not specified, this option is assumed to be “off”.
 This option is restricted to the TCG accelerator.</p>
 </li>
+<li><p>acpi=[on|off|auto]</p>
+<p>When this option is “on” (which is the default), ACPI tables are generated and
+exposed as firmware tables etc/acpi/rsdp and etc/acpi/tables.</p>
+</li>
 <li><p>aia=[none|aplic|aplic-imsic]</p>
 <p>This option allows selecting interrupt controller defined by the AIA
 (advanced interrupt architecture) specification. The “aia=aplic” selects
@@ -334,7 +338,7 @@ tree and should be accessible from the guest software.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -345,7 +349,7 @@ tree and should be accessible from the guest software.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

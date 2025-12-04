@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -319,7 +319,7 @@ command line options with <code class="docutils literal notranslate"><span class
 </section>
 <section id="running-u-boot">
 <h2>Running U-Boot<a class="headerlink" href="#running-u-boot" title="Permalink to this heading"></a></h2>
-<p>U-Boot mainline v2021.07 release is tested at the time of writing. To build a
+<p>U-Boot mainline v2024.01 release is tested at the time of writing. To build a
 U-Boot mainline bootloader that can be booted by the <code class="docutils literal notranslate"><span class="pre">sifive_u</span></code> machine, use
 the sifive_unleashed_defconfig with similar commands as described above for
 Linux:</p>
@@ -415,21 +415,12 @@ way can be used, which is to create a U-Boot S-mode image by modifying the
 configuration of U-Boot:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">CROSS_COMPILE</span><span class="o">=</span>riscv64-linux-
 $<span class="w"> </span>make<span class="w"> </span>sifive_unleashed_defconfig
-$<span class="w"> </span>make<span class="w"> </span>menuconfig
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--enable<span class="w"> </span>OF_BOARD
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--disable<span class="w"> </span>BINMAN_FDT
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--disable<span class="w"> </span>SPL
+$<span class="w"> </span>make<span class="w"> </span>olddefconfig
 </pre></div>
 </div>
-<p>then manually select the following configuration:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>Device Tree Control —&gt; Provider of DTB for DT Control —&gt; Prior Stage bootloader DTB</p></li>
-</ul>
-</div></blockquote>
-<p>and unselect the following configuration:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>Library routines —&gt; Allow access to binman information in the device tree</p></li>
-</ul>
-</div></blockquote>
 <p>This changes U-Boot to use the QEMU generated device tree blob, and bypass
 running the U-Boot SPL stage.</p>
 <p>Boot the 64-bit U-Boot S-mode image directly:</p>
@@ -441,23 +432,15 @@ running the U-Boot SPL stage.</p>
 <p>It’s possible to create a 32-bit U-Boot S-mode image as well.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">CROSS_COMPILE</span><span class="o">=</span>riscv64-linux-
 $<span class="w"> </span>make<span class="w"> </span>sifive_unleashed_defconfig
-$<span class="w"> </span>make<span class="w"> </span>menuconfig
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--disable<span class="w"> </span>ARCH_RV64I
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--enable<span class="w"> </span>ARCH_RV32I
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--set-val<span class="w"> </span>TEXT_BASE<span class="w"> </span>0x80400000
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--enable<span class="w"> </span>OF_BOARD
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--disable<span class="w"> </span>BINMAN_FDT
+$<span class="w"> </span>./scripts/config<span class="w"> </span>--disable<span class="w"> </span>SPL
+$<span class="w"> </span>make<span class="w"> </span>olddefconfig
 </pre></div>
 </div>
-<p>then manually update the following configuration in U-Boot:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>Device Tree Control —&gt; Provider of DTB for DT Control —&gt; Prior Stage bootloader DTB</p></li>
-<li><p>RISC-V architecture —&gt; Base ISA —&gt; RV32I</p></li>
-<li><p>Boot options —&gt; Boot images —&gt; Text Base —&gt; 0x80400000</p></li>
-</ul>
-</div></blockquote>
-<p>and unselect the following configuration:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>Library routines —&gt; Allow access to binman information in the device tree</p></li>
-</ul>
-</div></blockquote>
 <p>Use the same command line options to boot the 32-bit U-Boot S-mode image:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-riscv32<span class="w"> </span>-M<span class="w"> </span>sifive_u<span class="w"> </span>-smp<span class="w"> </span><span class="m">5</span><span class="w"> </span>-m<span class="w"> </span>2G<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-display<span class="w"> </span>none<span class="w"> </span>-serial<span class="w"> </span>stdio<span class="w"> </span><span class="se">\</span>
@@ -478,7 +461,7 @@ $<span class="w"> </span>make<span class="w"> </span>menuconfig
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -489,7 +472,7 @@ $<span class="w"> </span>make<span class="w"> </span>menuconfig
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

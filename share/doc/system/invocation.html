@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -131,6 +131,10 @@
 <pre class="literal-block">qemu-system-x86_64 [options] [disk_image]</pre>
 <p>disk_image is a raw hard disk image for IDE hard disk 0. Some targets do
 not need a disk image.</p>
+<p>When dealing with options parameters as arbitrary strings containing
+commas, such as in “file=my,file” and “string=a,b”, it’s necessary to
+double the commas. For instance,”-fw_cfg name=z,string=a,,b” will be
+parsed as “-fw_cfg name=z,string=a,b”.</p>
 <section id="hxtool-0">
 <h2>Standard options<a class="headerlink" href="#hxtool-0" title="Permalink to this heading"></a></h2>
 <dl>
@@ -225,10 +229,10 @@ target index from 0.</p>
 256MiB. The region will be aligned to 256MiB but the location is
 platform and configuration dependent.</p>
 <p><code class="docutils literal notranslate"><span class="pre">interleave-granularity=granularity</span></code> sets the granularity of
-interleave. Default 256KiB. Only 256KiB, 512KiB, 1024KiB, 2048KiB
-4096KiB, 8192KiB and 16384KiB granularities supported.</p>
+interleave. Default 256 (bytes). Only 256, 512, 1k, 2k,
+4k, 8k and 16k granularities supported.</p>
 <p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">machine</span> <span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">targets</span><span class="mf">.0</span><span class="o">=</span><span class="n">cxl</span><span class="mf">.0</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">targets</span><span class="mf">.1</span><span class="o">=</span><span class="n">cxl</span><span class="mf">.1</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">size</span><span class="o">=</span><span class="mi">128</span><span class="n">G</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">interleave</span><span class="o">-</span><span class="n">granularity</span><span class="o">=</span><span class="mi">512</span><span class="n">k</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">machine</span> <span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">targets</span><span class="mf">.0</span><span class="o">=</span><span class="n">cxl</span><span class="mf">.0</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">targets</span><span class="mf">.1</span><span class="o">=</span><span class="n">cxl</span><span class="mf">.1</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">size</span><span class="o">=</span><span class="mi">128</span><span class="n">G</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">interleave</span><span class="o">-</span><span class="n">granularity</span><span class="o">=</span><span class="mi">512</span>
 </pre></div>
 </div>
 </dd>
@@ -306,6 +310,10 @@ It raises a internal error. <code class="docutils literal notranslate"><span cla
 This feature can mitigate the CPU stuck issue due to event windows don’t
 open up for a specified of time (i.e. notify-window).
 Default: notify-vmexit=run,notify-window=0.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">device=path</span></code></dt><dd><p>Sets the path to the KVM device node. Defaults to <code class="docutils literal notranslate"><span class="pre">/dev/kvm</span></code>. This
+option can be used to pass the KVM device to use via a file descriptor
+by setting the value to <code class="docutils literal notranslate"><span class="pre">/dev/fdset/NN</span></code>.</p>
 </dd>
 </dl>
 </dd>
@@ -890,6 +898,16 @@ space has 39 bits width for 3-level IOMMU page tables, and 48 bits for
 </dl>
 <p>Please also refer to the wiki page for general scenarios of VT-d
 emulation in QEMU: <a class="reference external" href="https://wiki.qemu.org/Features/VT-d">https://wiki.qemu.org/Features/VT-d</a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">virtio-iommu-pci[,option=...]</span></code></dt><dd><p>This is only supported by <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">q35</span></code> (x86_64) and <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">virt</span></code> (ARM).
+It supports below options:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">granule=val</span></code> (possible values are 4k, 8k, 16k, 64k and host; default: host)</dt><dd><p>This decides the default granule to be be exposed by the
+virtio-iommu. If host, the granule matches the host page size.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">aw-bits=val</span></code> (val between 32 and 64, default depends on machine)</dt><dd><p>This decides the address width of the IOVA address space.</p>
+</dd>
+</dl>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-name</span> <span class="pre">name</span></code></dt><dd><p>Sets the name of the guest. This name will be displayed in the SDL
 window caption. The name will also be used for the VNC server. Also
@@ -1614,8 +1632,24 @@ specified with the <code class="docutils literal notranslate"><span class="pre">
 <dt><code class="docutils literal notranslate"><span class="pre">cocoa</span></code></dt><dd><p>Display video output in a Cocoa window. Mac only. This interface
 provides drop-down menus and other UI elements to configure and
 control the VM during runtime. Valid parameters are:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">full-grab=on|off</span></code><span class="classifier">Capture all key presses, including system combos.</span></dt><dd><p>This requires accessibility permissions, since it
+performs a global grab on key events.
+(default: off) See
+<a class="reference external" href="https://support.apple.com/en-in/guide/mac-help/mh32356/mac">https://support.apple.com/en-in/guide/mac-help/mh32356/mac</a></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">swap-opt-cmd=on|off</span></code><span class="classifier">Swap the Option and Command keys so that their</span></dt><dd><p>key codes match their position on non-Mac
+keyboards and you can use Meta/Super and Alt
+where you expect them.  (default: off)</p>
+</dd>
+</dl>
 <p><code class="docutils literal notranslate"><span class="pre">show-cursor=on|off</span></code> :  Force showing the mouse cursor</p>
 <p><code class="docutils literal notranslate"><span class="pre">left-command-key=on|off</span></code> : Disable forwarding left command key to host</p>
+<p><code class="docutils literal notranslate"><span class="pre">full-screen=on|off</span></code> : Start in fullscreen mode</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">zoom-to-fit=on|off</span></code><span class="classifier">Expand video output to the window size,</span></dt><dd><p>defaults to “off”</p>
+</dd>
+</dl>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">egl-headless[,rendernode=&lt;file&gt;]</span></code></dt><dd><p>Offload all OpenGL operations to a local DRI device. For any
 graphical display, this display needs to be paired with either
@@ -1770,7 +1804,7 @@ VNC display, you must use the <code class="docutils literal notranslate"><span c
 layout if you are not using en-us. Valid syntax for the display is</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">to=L</span></code></dt><dd><p>With this option, QEMU will try next available VNC displays,
-until the number L, if the origianlly defined “-vnc display” is
+until the number L, if the originally defined “-vnc display” is
 not available, e.g. port 5900+display is already used by another
 application. By default, to=0.</p>
 </dd>
@@ -1917,16 +1951,11 @@ control requests.</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-win2k-hack</span></code></dt><dd><p>Use it when installing Windows 2000 to avoid a disk full bug. After
 Windows 2000 is installed, you no longer need this option (this
-option slows down the IDE transfers).</p>
+option slows down the IDE transfers).  Synonym of <code class="docutils literal notranslate"><span class="pre">-global</span>
+<span class="pre">ide-device.win2k-install-hack=on</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-no-fd-bootchk</span></code></dt><dd><p>Disable boot signature checking for floppy disks in BIOS. May be
-needed to boot from old floppy disks.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-no-acpi</span></code></dt><dd><p>Disable ACPI (Advanced Configuration and Power Interface) support.
-Use it if your guest OS complains about ACPI problems (PC target
-machine only).</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-no-hpet</span></code></dt><dd><p>Disable HPET support. Deprecated, use ‘-machine hpet=off’ instead.</p>
+needed to boot from old floppy disks.  Synonym of <code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">fd-bootchk=off</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-acpitable</span> <span class="pre">[sig=str][,rev=n][,oem_id=str][,oem_table_id=str][,oem_rev=n]</span> <span class="pre">[,asl_compiler_id=str][,asl_compiler_rev=n][,data=file1[:file2]...]</span></code></dt><dd><p>Add ACPI table with specified header fields and context from
 specified files. For file=, take whole ACPI table from the specified
@@ -1948,7 +1977,9 @@ Microsoft SLIC spec and the ACPI spec.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-smbios</span> <span class="pre">type=3[,manufacturer=str][,version=str][,serial=str][,asset=str][,sku=str]</span></code></dt><dd><p>Specify SMBIOS type 3 fields</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-smbios</span> <span class="pre">type=4[,sock_pfx=str][,manufacturer=str][,version=str][,serial=str][,asset=str][,part=str][,processor-id=%d]</span></code></dt><dd><p>Specify SMBIOS type 4 fields</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-smbios</span> <span class="pre">type=4[,sock_pfx=str][,manufacturer=str][,version=str][,serial=str][,asset=str][,part=str][,processor-family=%d][,processor-id=%d]</span></code></dt><dd><p>Specify SMBIOS type 4 fields</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-smbios</span> <span class="pre">type=9[,slot_designation=str][,slot_type=%d][,slot_data_bus_width=%d][,current_usage=%d][,slot_length=%d][,slot_id=%d][,slot_characteristics1=%d][,slot_characteristics12=%d][,pci_device=str]</span></code></dt><dd><p>Specify SMBIOS type 9 fields</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-smbios</span> <span class="pre">type=11[,value=str][,path=filename]</span></code></dt><dd><p>Specify SMBIOS type 11 fields</p>
 <p>This argument can be repeated multiple times, and values are added in the order they are parsed.
@@ -2077,7 +2108,9 @@ server.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">tftp=dir</span></code></dt><dd><p>When using the user mode network stack, activate a built-in TFTP
 server. The files in dir will be exposed as the root of a TFTP
 server. The TFTP client on the guest must be configured in
-binary mode (use the command <code class="docutils literal notranslate"><span class="pre">bin</span></code> of the Unix TFTP client).</p>
+binary mode (use the command <code class="docutils literal notranslate"><span class="pre">bin</span></code> of the Unix TFTP client).
+The built-in TFTP server is read-only; it does not implement any
+command for writing files. QEMU will not write to this directory.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">tftp-server-name=name</span></code></dt><dd><p>In BOOTP reply, broadcast name as the “TFTP server name”
 (RFC2132 option 66). This can be used to advise the guest to
@@ -2688,12 +2721,14 @@ what if any information is passed to it via CPU registers, the state
 of the hardware when it is started, and so on) is also architecture
 specific. Typically it follows the specification laid down by the
 Linux kernel for how kernels for that architecture must be started.</p>
-<dl>
+<dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">-kernel</span> <span class="pre">bzImage</span></code></dt><dd><p>Use bzImage as kernel image. The kernel can be either a Linux kernel
 or in multiboot format.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-append</span> <span class="pre">cmdline</span></code></dt><dd><p>Use cmdline as kernel command line</p>
 </dd>
+</dl>
+<dl id="system-invocation-qemu-options-initrd">
 <dt><code class="docutils literal notranslate"><span class="pre">-initrd</span> <span class="pre">file</span></code></dt><dd><p>Use file as initial ram disk.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-initrd</span> <span class="pre">&quot;file1</span> <span class="pre">arg=foo,file2&quot;</span></code></dt><dd><p>This syntax is only available with multiboot.</p>
@@ -2753,9 +2788,13 @@ the guest image is:</p>
 </dl>
 <p>Limitation: covers only syntactic aspects of QMP.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-fw_cfg</span> <span class="pre">[name=]name,file=file</span></code></dt><dd><p>Add named fw_cfg entry with contents from file file.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-fw_cfg</span> <span class="pre">[name=]name,file=file</span></code></dt><dd><p>Add named fw_cfg entry with contents from file file.
+If the filename contains comma, you must double it (for instance,
+“file=my,,file” to use file “my,file”).</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-fw_cfg</span> <span class="pre">[name=]name,string=str</span></code></dt><dd><p>Add named fw_cfg entry with contents from string str.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-fw_cfg</span> <span class="pre">[name=]name,string=str</span></code></dt><dd><p>Add named fw_cfg entry with contents from string str.
+If the string contains comma, you must double it (for instance,
+“string=my,,string” to use file “my,string”).</p>
 <p>The terminating NUL character of the contents of str will not be
 included as part of the fw_cfg item data. To insert contents with
 embedded NUL characters, you have to use the file parameter.</p>
@@ -2770,9 +2809,10 @@ from ./my_blob.bin.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">-serial</span> <span class="pre">dev</span></code></dt><dd><p>Redirect the virtual serial port to host character device dev. The
 default device is <code class="docutils literal notranslate"><span class="pre">vc</span></code> in graphical mode and <code class="docutils literal notranslate"><span class="pre">stdio</span></code> in non
 graphical mode.</p>
-<p>This option can be used several times to simulate up to 4 serial
+<p>This option can be used several times to simulate multiple serial
 ports.</p>
-<p>Use <code class="docutils literal notranslate"><span class="pre">-serial</span> <span class="pre">none</span></code> to disable all serial ports.</p>
+<p>You can use <code class="docutils literal notranslate"><span class="pre">-serial</span> <span class="pre">none</span></code> to suppress the creation of default
+serial devices.</p>
 <p>Available character devices are:</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">vc[:WxH]</span></code></dt><dd><p>Virtual console. Optionally, a width and height can be given in
@@ -2787,9 +2827,16 @@ pixel with</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">pty</span></code></dt><dd><p>[Linux only] Pseudo TTY (a new PTY is automatically allocated)</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">none</span></code></dt><dd><p>No device is allocated.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">none</span></code></dt><dd><p>No device is allocated. Note that for machine types which
+emulate systems where a serial device is always present in
+real hardware, this may be equivalent to the <code class="docutils literal notranslate"><span class="pre">null</span></code> option,
+in that the serial device is still present but all output
+is discarded. For boards where the number of serial ports is
+truly variable, this suppresses the creation of the device.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">null</span></code></dt><dd><p>void device</p>
+<dt><code class="docutils literal notranslate"><span class="pre">null</span></code></dt><dd><p>A guest will see the UART or serial device as present in the
+machine, but all output is discarded, and there is no input.
+Conceptually equivalent to redirecting the output to <code class="docutils literal notranslate"><span class="pre">/dev/null</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">chardev:id</span></code></dt><dd><p>Use a named character device defined with the <code class="docutils literal notranslate"><span class="pre">-chardev</span></code>
 option.</p>
@@ -2937,9 +2984,6 @@ graphical mode.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-pidfile</span> <span class="pre">file</span></code></dt><dd><p>Store the QEMU process PID in file. It is useful if you launch QEMU
 from a script.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-singlestep</span></code></dt><dd><p>This is a deprecated synonym for the TCG accelerator property
-<code class="docutils literal notranslate"><span class="pre">one-insn-per-tb</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">--preconfig</span></code></dt><dd><p>Pause QEMU for interactive configuration before the machine is
 created, which allows querying and configuring properties that will
@@ -3149,11 +3193,6 @@ devices like serial port, parallel port, virtual console, monitor
 device, VGA adapter, floppy and CD-ROM drive and others. The
 <code class="docutils literal notranslate"><span class="pre">-nodefaults</span></code> option will disable all those default devices.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-chroot</span> <span class="pre">dir</span></code></dt><dd><p>Deprecated, use ‘-run-with chroot=…’ instead.
-Immediately before starting guest execution, chroot to the specified
-directory. Especially useful in combination with -runas.
-This option is not supported for Windows hosts.</p>
-</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-runas</span> <span class="pre">user</span></code></dt><dd><p>Immediately before starting guest execution, drop root privileges,
 switching to the specified user.</p>
 </dd>
@@ -3264,9 +3303,6 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
 <dt><code class="docutils literal notranslate"><span class="pre">argname=argvalue</span></code></dt><dd><p>Argument passed to the plugin. (Can be given multiple times.)</p>
 </dd>
 </dl>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-async-teardown</span></code></dt><dd><p>This option is deprecated and should no longer be used. The new option
-<code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">async-teardown=on</span></code> is a replacement.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">[async-teardown=on|off][,chroot=dir]</span></code></dt><dd><p>Set QEMU process lifecycle options.</p>
 <p><code class="docutils literal notranslate"><span class="pre">async-teardown=on</span></code> enables asynchronous teardown. A new process called
@@ -3420,6 +3456,15 @@ incompatible with the <code class="docutils literal notranslate"><span class="pr
 <p>Please refer to <code class="docutils literal notranslate"><span class="pre">memory-backend-file</span></code> for a description of the
 other options.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">share</span></code> boolean option is on by default with memfd.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">iommufd,id=id[,fd=fd]</span></code></dt><dd><p>Creates an iommufd backend which allows control of DMA mapping
+through the <code class="docutils literal notranslate"><span class="pre">/dev/iommu</span></code> device.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">id</span></code> parameter is a unique ID which frontends (such as
+vfio-pci of vdpa) will use to connect with the iommufd backend.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">fd</span></code> parameter is an optional pre-opened file descriptor
+resulting from <code class="docutils literal notranslate"><span class="pre">/dev/iommu</span></code> opening. Usually the iommufd is shared
+across all subsystems, bringing the benefit of centralized
+reference counting.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">rng-builtin,id=id</span></code></dt><dd><p>Creates a random number generator backend which obtains entropy
 from QEMU builtin functions. The <code class="docutils literal notranslate"><span class="pre">id</span></code> parameter is a unique ID
@@ -3623,7 +3668,7 @@ filter-redirector and filter-rewriter.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">KVM</span> <span class="n">COLO</span>
 
 <span class="n">primary</span><span class="p">:</span>
-<span class="o">-</span><span class="n">netdev</span> <span class="n">tap</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">vhost</span><span class="o">=</span><span class="n">off</span><span class="p">,</span><span class="n">script</span><span class="o">=/</span><span class="n">etc</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">ifup</span><span class="p">,</span><span class="n">downscript</span><span class="o">=/</span><span class="n">etc</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">ifdown</span>
+<span class="o">-</span><span class="n">netdev</span> <span class="n">tap</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">vhost</span><span class="o">=</span><span class="n">off</span>
 <span class="o">-</span><span class="n">device</span> <span class="n">e1000</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">e0</span><span class="p">,</span><span class="n">netdev</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">mac</span><span class="o">=</span><span class="mi">52</span><span class="p">:</span><span class="n">a4</span><span class="p">:</span><span class="mi">00</span><span class="p">:</span><span class="mi">12</span><span class="p">:</span><span class="mi">78</span><span class="p">:</span><span class="mi">66</span>
 <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">mirror0</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">3.3.3.3</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">9003</span><span class="p">,</span><span class="n">server</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">wait</span><span class="o">=</span><span class="n">off</span>
 <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">compare1</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">3.3.3.3</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">9004</span><span class="p">,</span><span class="n">server</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">wait</span><span class="o">=</span><span class="n">off</span>
@@ -3638,7 +3683,7 @@ filter-redirector and filter-rewriter.</p>
 <span class="o">-</span><span class="nb">object</span> <span class="n">colo</span><span class="o">-</span><span class="n">compare</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">comp0</span><span class="p">,</span><span class="n">primary_in</span><span class="o">=</span><span class="n">compare0</span><span class="o">-</span><span class="mi">0</span><span class="p">,</span><span class="n">secondary_in</span><span class="o">=</span><span class="n">compare1</span><span class="p">,</span><span class="n">outdev</span><span class="o">=</span><span class="n">compare_out0</span><span class="p">,</span><span class="n">iothread</span><span class="o">=</span><span class="n">iothread1</span>
 
 <span class="n">secondary</span><span class="p">:</span>
-<span class="o">-</span><span class="n">netdev</span> <span class="n">tap</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">vhost</span><span class="o">=</span><span class="n">off</span><span class="p">,</span><span class="n">script</span><span class="o">=/</span><span class="n">etc</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">ifup</span><span class="p">,</span><span class="n">down</span> <span class="n">script</span><span class="o">=/</span><span class="n">etc</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">ifdown</span>
+<span class="o">-</span><span class="n">netdev</span> <span class="n">tap</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">vhost</span><span class="o">=</span><span class="n">off</span>
 <span class="o">-</span><span class="n">device</span> <span class="n">e1000</span><span class="p">,</span><span class="n">netdev</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">mac</span><span class="o">=</span><span class="mi">52</span><span class="p">:</span><span class="n">a4</span><span class="p">:</span><span class="mi">00</span><span class="p">:</span><span class="mi">12</span><span class="p">:</span><span class="mi">78</span><span class="p">:</span><span class="mi">66</span>
 <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">red0</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">3.3.3.3</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">9003</span>
 <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">red1</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">3.3.3.3</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">9004</span>
@@ -3649,7 +3694,7 @@ filter-redirector and filter-rewriter.</p>
 <span class="n">Xen</span> <span class="n">COLO</span>
 
 <span class="n">primary</span><span class="p">:</span>
-<span class="o">-</span><span class="n">netdev</span> <span class="n">tap</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">vhost</span><span class="o">=</span><span class="n">off</span><span class="p">,</span><span class="n">script</span><span class="o">=/</span><span class="n">etc</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">ifup</span><span class="p">,</span><span class="n">downscript</span><span class="o">=/</span><span class="n">etc</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">ifdown</span>
+<span class="o">-</span><span class="n">netdev</span> <span class="n">tap</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">vhost</span><span class="o">=</span><span class="n">off</span>
 <span class="o">-</span><span class="n">device</span> <span class="n">e1000</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">e0</span><span class="p">,</span><span class="n">netdev</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">mac</span><span class="o">=</span><span class="mi">52</span><span class="p">:</span><span class="n">a4</span><span class="p">:</span><span class="mi">00</span><span class="p">:</span><span class="mi">12</span><span class="p">:</span><span class="mi">78</span><span class="p">:</span><span class="mi">66</span>
 <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">mirror0</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">3.3.3.3</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">9003</span><span class="p">,</span><span class="n">server</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">wait</span><span class="o">=</span><span class="n">off</span>
 <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">compare1</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">3.3.3.3</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">9004</span><span class="p">,</span><span class="n">server</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">wait</span><span class="o">=</span><span class="n">off</span>
@@ -3662,10 +3707,10 @@ filter-redirector and filter-rewriter.</p>
 <span class="o">-</span><span class="nb">object</span> <span class="nb">filter</span><span class="o">-</span><span class="n">redirector</span><span class="p">,</span><span class="n">netdev</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">redire0</span><span class="p">,</span><span class="n">queue</span><span class="o">=</span><span class="n">rx</span><span class="p">,</span><span class="n">indev</span><span class="o">=</span><span class="n">compare_out</span>
 <span class="o">-</span><span class="nb">object</span> <span class="nb">filter</span><span class="o">-</span><span class="n">redirector</span><span class="p">,</span><span class="n">netdev</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">redire1</span><span class="p">,</span><span class="n">queue</span><span class="o">=</span><span class="n">rx</span><span class="p">,</span><span class="n">outdev</span><span class="o">=</span><span class="n">compare0</span>
 <span class="o">-</span><span class="nb">object</span> <span class="n">iothread</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">iothread1</span>
-<span class="o">-</span><span class="nb">object</span> <span class="n">colo</span><span class="o">-</span><span class="n">compare</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">comp0</span><span class="p">,</span><span class="n">primary_in</span><span class="o">=</span><span class="n">compare0</span><span class="o">-</span><span class="mi">0</span><span class="p">,</span><span class="n">secondary_in</span><span class="o">=</span><span class="n">compare1</span><span class="p">,</span><span class="n">outdev</span><span class="o">=</span><span class="n">compare_out0</span><span class="p">,</span><span class="n">notify_dev</span><span class="o">=</span><span class="n">nofity_way</span><span class="p">,</span><span class="n">iothread</span><span class="o">=</span><span class="n">iothread1</span>
+<span class="o">-</span><span class="nb">object</span> <span class="n">colo</span><span class="o">-</span><span class="n">compare</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">comp0</span><span class="p">,</span><span class="n">primary_in</span><span class="o">=</span><span class="n">compare0</span><span class="o">-</span><span class="mi">0</span><span class="p">,</span><span class="n">secondary_in</span><span class="o">=</span><span class="n">compare1</span><span class="p">,</span><span class="n">outdev</span><span class="o">=</span><span class="n">compare_out0</span><span class="p">,</span><span class="n">notify_dev</span><span class="o">=</span><span class="n">notify_way</span><span class="p">,</span><span class="n">iothread</span><span class="o">=</span><span class="n">iothread1</span>
 
 <span class="n">secondary</span><span class="p">:</span>
-<span class="o">-</span><span class="n">netdev</span> <span class="n">tap</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">vhost</span><span class="o">=</span><span class="n">off</span><span class="p">,</span><span class="n">script</span><span class="o">=/</span><span class="n">etc</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">ifup</span><span class="p">,</span><span class="n">down</span> <span class="n">script</span><span class="o">=/</span><span class="n">etc</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">ifdown</span>
+<span class="o">-</span><span class="n">netdev</span> <span class="n">tap</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">vhost</span><span class="o">=</span><span class="n">off</span>
 <span class="o">-</span><span class="n">device</span> <span class="n">e1000</span><span class="p">,</span><span class="n">netdev</span><span class="o">=</span><span class="n">hn0</span><span class="p">,</span><span class="n">mac</span><span class="o">=</span><span class="mi">52</span><span class="p">:</span><span class="n">a4</span><span class="p">:</span><span class="mi">00</span><span class="p">:</span><span class="mi">12</span><span class="p">:</span><span class="mi">78</span><span class="p">:</span><span class="mi">66</span>
 <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">red0</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">3.3.3.3</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">9003</span>
 <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">red1</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">3.3.3.3</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">9004</span>
@@ -4084,7 +4129,7 @@ qemu-system-x86_64 -drive file=/tmp/test.qcow2</pre>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -4095,7 +4140,7 @@ qemu-system-x86_64 -drive file=/tmp/test.qcow2</pre>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

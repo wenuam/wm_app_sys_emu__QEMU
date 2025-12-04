@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="VFIO device Migration" href="vfio-migration.html" />
+    <link rel="next" title="IOMMUFD BACKEND usage with VFIO" href="vfio-iommufd.html" />
     <link rel="prev" title="Booting from real channel-attached devices on s390x" href="s390-dasd-ipl.html" /> 
 </head>
 
@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -65,7 +65,7 @@
 <li class="toctree-l3"><a class="reference internal" href="block-coroutine-wrapper.html">block-coroutine-wrapper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="clocks.html">Modelling a clock tree in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ebpf_rss.html">eBPF RSS virtio-net support</a></li>
-<li class="toctree-l3"><a class="reference internal" href="migration.html">Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration/index.html">Migration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="reset.html">Reset in QEMU: the Resettable interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
@@ -79,7 +79,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#trace-event-properties">Trace event properties</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="vfio-migration.html">VFIO device Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
 </ul>
@@ -437,8 +437,7 @@ performed manually after a build in order to change the binary name in the .stp
 probes:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">scripts</span><span class="o">/</span><span class="n">tracetool</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">backends</span><span class="o">=</span><span class="n">dtrace</span> <span class="o">--</span><span class="nb">format</span><span class="o">=</span><span class="n">stap</span> \
                      <span class="o">--</span><span class="n">binary</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">qemu</span><span class="o">-</span><span class="n">binary</span> \
-                     <span class="o">--</span><span class="n">target</span><span class="o">-</span><span class="nb">type</span> <span class="n">system</span> \
-                     <span class="o">--</span><span class="n">target</span><span class="o">-</span><span class="n">name</span> <span class="n">x86_64</span> \
+                     <span class="o">--</span><span class="n">probe</span><span class="o">-</span><span class="n">prefix</span> <span class="n">qemu</span><span class="o">.</span><span class="n">system</span><span class="o">.</span><span class="n">x86_64</span> \
                      <span class="o">--</span><span class="n">group</span><span class="o">=</span><span class="nb">all</span> \
                      <span class="n">trace</span><span class="o">-</span><span class="n">events</span><span class="o">-</span><span class="nb">all</span> \
                      <span class="n">qemu</span><span class="o">.</span><span class="n">stp</span>
@@ -497,13 +496,13 @@ disabled, this check will have no performance impact.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="s390-dasd-ipl.html" class="btn btn-neutral float-left" title="Booting from real channel-attached devices on s390x" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="vfio-migration.html" class="btn btn-neutral float-right" title="VFIO device Migration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="vfio-iommufd.html" class="btn btn-neutral float-right" title="IOMMUFD BACKEND usage with VFIO" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -514,7 +513,7 @@ disabled, this check will have no performance impact.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

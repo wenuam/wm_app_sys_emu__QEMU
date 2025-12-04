@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -60,9 +60,11 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="build-system.html">The QEMU build system architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="kconfig.html">QEMU and Kconfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="docs.html">QEMU Documentation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="testing.html">Testing in QEMU</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ACPI/SMBIOS avocado tests using biosbits</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#references">References:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#description-of-the-test-framework">Description of the test framework</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a></li>
@@ -107,25 +109,45 @@
              
   <section id="acpi-smbios-avocado-tests-using-biosbits">
 <h1>ACPI/SMBIOS avocado tests using biosbits<a class="headerlink" href="#acpi-smbios-avocado-tests-using-biosbits" title="Permalink to this heading"></a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h2>
 <p>Biosbits is a software written by Josh Triplett that can be downloaded
 from <a class="reference external" href="https://biosbits.org/">https://biosbits.org/</a>. The github codebase can be found
-<a class="reference external" href="https://github.com/biosbits/bits/tree/master">here</a>. It is a software that executes
-the bios components such as acpi and smbios tables directly through acpica
-bios interpreter (a freely available C based library written by Intel,
+<a class="reference external" href="https://github.com/biosbits/bits/tree/master">here</a>. It is a software that
+executes the bios components such as acpi and smbios tables directly through
+acpica bios interpreter (a freely available C based library written by Intel,
 downloadable from <a class="reference external" href="https://acpica.org/">https://acpica.org/</a> and is included with biosbits) without an
-operating system getting involved in between.
+operating system getting involved in between. Bios-bits has python integration
+with grub so actual routines that executes bios components can be written in
+python instead of bash-ish (grub’s native scripting language).
 There are several advantages to directly testing the bios in a real physical
-machine or VM as opposed to indirectly discovering bios issues through the
-operating system. For one thing, the OSes tend to hide bios problems from the
-end user. The other is that we have more control of what we wanted to test
-and how by directly using acpica interpreter on top of the bios on a running
-system. More details on the inspiration for developing biosbits and its real
-life uses can be found in <a class="footnote-reference brackets" href="#a" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#b" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.
-For QEMU, we maintain a fork of bios bits in gitlab along with all the
-dependent submodules here: <a class="reference external" href="https://gitlab.com/qemu-project/biosbits-bits">https://gitlab.com/qemu-project/biosbits-bits</a>
+machine or in a VM as opposed to indirectly discovering bios issues through the
+operating system (the OS). Operating systems tend to bypass bios problems and
+hide them from the end user. We have more control of what we wanted to test and
+how by being as close to the bios on a running system as possible without a
+complicated software component such as an operating system coming in between.
+Another issue is that we cannot exercise bios components such as ACPI and
+SMBIOS without being in the highest hardware privilege level, ring 0 for
+example in case of x86. Since the OS executes from ring 0 whereas normal user
+land software resides in unprivileged ring 3, operating system must be modified
+in order to write our test routines that exercise and test the bios. This is
+not possible in all cases. Lastly, test frameworks and routines are preferably
+written using a high level scripting language such as python. OSes and
+OS modules are generally written using low level languages such as C and
+low level assembly machine language. Writing test routines in a low level
+language makes things more cumbersome. These and other reasons makes using
+bios-bits very attractive for testing bioses. More details on the inspiration
+for developing biosbits and its real life uses can be found in <a class="footnote-reference brackets" href="#a" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> and <a class="footnote-reference brackets" href="#b" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
+<p>For QEMU, we maintain a fork of bios bits in gitlab along with all the
+dependent submodules <a class="reference external" href="https://gitlab.com/qemu-project/biosbits-bits">here</a>.
 This fork contains numerous fixes, a newer acpica and changes specific to
 running this avocado QEMU tests using bits. The author of this document
-is the sole maintainer of the QEMU fork of bios bits repo.</p>
+is the sole maintainer of the QEMU fork of bios bits repository. For more
+information, please see author’s <a class="reference external" href="https://fosdem.org/2024/schedule/event/fosdem-2024-2262-exercising-qemu-generated-acpi-smbios-tables-using-biosbits-from-within-a-guest-vm-/">FOSDEM talk on this bios-bits based test
+framework</a>.</p>
+</section>
+<section id="description-of-the-test-framework">
+<h2>Description of the test framework<a class="headerlink" href="#description-of-the-test-framework" title="Permalink to this heading"></a></h2>
 <p>Under the directory <code class="docutils literal notranslate"><span class="pre">tests/avocado/</span></code>, <code class="docutils literal notranslate"><span class="pre">acpi-bits.py</span></code> is a QEMU avocado
 test that drives all this.</p>
 <p>A brief description of the various test files follows.</p>
@@ -220,8 +242,9 @@ Then make your additions and changes here. Therefore, the steps are:</p>
 <li><p>Perform modifications to the test.</p></li>
 </ol>
 </div></blockquote>
-<p>Commits (a), (b) and (c) should go under separate commits so that the original
-test script and the changes we have made are separated and clear.</p>
+<p>Commits (a), (b) and (c) preferably should go under separate commits so that
+the original test script and the changes we have made are separated and
+clear. (a) and (b) can sometimes be combined into a single step.</p>
 <p>The test framework will then use your modified test script to run the test.
 No further changes would be needed. Please check the logs to make sure that
 appropriate changes have taken effect.</p>
@@ -237,7 +260,7 @@ build/test python script maintenance and dependency resolutions.</p></li>
 </ul>
 <p>Author: Ani Sinha &lt;<a class="reference external" href="mailto:anisinha&#37;&#52;&#48;redhat&#46;com">anisinha<span>&#64;</span>redhat<span>&#46;</span>com</a>&gt;</p>
 <section id="references">
-<h2>References:<a class="headerlink" href="#references" title="Permalink to this heading"></a></h2>
+<h3>References:<a class="headerlink" href="#references" title="Permalink to this heading"></a></h3>
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="a" role="note">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
@@ -247,7 +270,12 @@ build/test python script maintenance and dependency resolutions.</p></li>
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="https://www.youtube.com/watch?v=36QIepyUuhg">https://www.youtube.com/watch?v=36QIepyUuhg</a></p>
 </aside>
+<aside class="footnote brackets" id="c" role="note">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://fosdem.org/2024/schedule/event/fosdem-2024-2262-exercising-qemu-generated-acpi-smbios-tables-using-biosbits-from-within-a-guest-vm-/">https://fosdem.org/2024/schedule/event/fosdem-2024-2262-exercising-qemu-generated-acpi-smbios-tables-using-biosbits-from-within-a-guest-vm-/</a></p>
 </aside>
+</aside>
+</section>
 </section>
 </section>
 
@@ -262,7 +290,7 @@ build/test python script maintenance and dependency resolutions.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -273,7 +301,7 @@ build/test python script maintenance and dependency resolutions.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

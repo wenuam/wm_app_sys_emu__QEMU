@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raspberry Pi boards (raspi0, raspi1ap, raspi2b, raspi3ap, raspi3b) &mdash; QEMU  documentation</title>
+  <title>Raspberry Pi boards (raspi0, raspi1ap, raspi2b, raspi3ap, raspi3b, raspi4b) &mdash; QEMU  documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.2.0
+                9.0.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -125,7 +125,7 @@
           <li class="breadcrumb-item"><a href="../index.html">System Emulation</a></li>
           <li class="breadcrumb-item"><a href="../targets.html">QEMU System Emulator Targets</a></li>
           <li class="breadcrumb-item"><a href="../target-arm.html">Arm System emulator</a></li>
-      <li class="breadcrumb-item active">Raspberry Pi boards (<code class="docutils literal notranslate"><span class="pre">raspi0</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi1ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi2b</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3b</span></code>)</li>
+      <li class="breadcrumb-item active">Raspberry Pi boards (<code class="docutils literal notranslate"><span class="pre">raspi0</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi1ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi2b</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3b</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi4b</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/arm/raspi.rst" class="fa fa-gitlab"> Edit on GitLab</a>
       </li>
@@ -135,8 +135,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="raspberry-pi-boards-raspi0-raspi1ap-raspi2b-raspi3ap-raspi3b">
-<h1>Raspberry Pi boards (<code class="docutils literal notranslate"><span class="pre">raspi0</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi1ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi2b</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3b</span></code>)<a class="headerlink" href="#raspberry-pi-boards-raspi0-raspi1ap-raspi2b-raspi3ap-raspi3b" title="Permalink to this heading"></a></h1>
+  <section id="raspberry-pi-boards-raspi0-raspi1ap-raspi2b-raspi3ap-raspi3b-raspi4b">
+<h1>Raspberry Pi boards (<code class="docutils literal notranslate"><span class="pre">raspi0</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi1ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi2b</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3b</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi4b</span></code>)<a class="headerlink" href="#raspberry-pi-boards-raspi0-raspi1ap-raspi2b-raspi3ap-raspi3b-raspi4b" title="Permalink to this heading"></a></h1>
 <p>QEMU provides models of the following Raspberry Pi boards:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">raspi0</span></code> and <code class="docutils literal notranslate"><span class="pre">raspi1ap</span></code></dt><dd><p>ARM1176JZF-S core, 512 MiB of RAM</p>
@@ -147,12 +147,14 @@
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">raspi3b</span></code></dt><dd><p>Cortex-A53 (4 cores), 1 GiB of RAM</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">raspi4b</span></code></dt><dd><p>Cortex-A72 (4 cores), 2 GiB of RAM</p>
+</dd>
 </dl>
 <section id="implemented-devices">
 <h2>Implemented devices<a class="headerlink" href="#implemented-devices" title="Permalink to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
-<li><p>ARM1176JZF-S, Cortex-A7 or Cortex-A53 CPU</p></li>
+<li><p>ARM1176JZF-S, Cortex-A7, Cortex-A53 or Cortex-A72 CPU</p></li>
 <li><p>Interrupt controller</p></li>
 <li><p>DMA controller</p></li>
 <li><p>Clock and reset controller (CPRMAN)</p></li>
@@ -168,6 +170,8 @@
 <li><p>USB2 host controller (DWC2 and MPHI)</p></li>
 <li><p>MailBox controller (MBOX)</p></li>
 <li><p>VideoCore firmware (property)</p></li>
+<li><p>Peripheral SPI controller (SPI)</p></li>
+<li><p>Broadcom Serial Controller (I2C)</p></li>
 </ul>
 </div></blockquote>
 </section>
@@ -175,9 +179,10 @@
 <h2>Missing devices<a class="headerlink" href="#missing-devices" title="Permalink to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
-<li><p>Peripheral SPI controller (SPI)</p></li>
 <li><p>Analog to Digital Converter (ADC)</p></li>
 <li><p>Pulse Width Modulation (PWM)</p></li>
+<li><p>PCIE Root Port (raspi4b)</p></li>
+<li><p>GENET Ethernet Controller (raspi4b)</p></li>
 </ul>
 </div></blockquote>
 </section>
@@ -194,7 +199,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2023, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -205,7 +210,7 @@
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.2.0.</p>
+<p>This documentation is for QEMU version 9.0.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the
