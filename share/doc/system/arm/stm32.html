@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STMicroelectronics STM32 boards (netduino2, netduinoplus2, stm32vldiscovery) &mdash; QEMU  documentation</title>
+  <title>STMicroelectronics STM32 boards (netduino2, netduinoplus2, olimex-stm32-h405, stm32vldiscovery) &mdash; QEMU  documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -125,7 +125,7 @@
           <li class="breadcrumb-item"><a href="../index.html">System Emulation</a></li>
           <li class="breadcrumb-item"><a href="../targets.html">QEMU System Emulator Targets</a></li>
           <li class="breadcrumb-item"><a href="../target-arm.html">Arm System emulator</a></li>
-      <li class="breadcrumb-item active">STMicroelectronics STM32 boards (<code class="docutils literal notranslate"><span class="pre">netduino2</span></code>, <code class="docutils literal notranslate"><span class="pre">netduinoplus2</span></code>, <code class="docutils literal notranslate"><span class="pre">stm32vldiscovery</span></code>)</li>
+      <li class="breadcrumb-item active">STMicroelectronics STM32 boards (<code class="docutils literal notranslate"><span class="pre">netduino2</span></code>, <code class="docutils literal notranslate"><span class="pre">netduinoplus2</span></code>, <code class="docutils literal notranslate"><span class="pre">olimex-stm32-h405</span></code>, <code class="docutils literal notranslate"><span class="pre">stm32vldiscovery</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/arm/stm32.rst" class="fa fa-gitlab"> Edit on GitLab</a>
       </li>
@@ -135,8 +135,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="stmicroelectronics-stm32-boards-netduino2-netduinoplus2-stm32vldiscovery">
-<h1>STMicroelectronics STM32 boards (<code class="docutils literal notranslate"><span class="pre">netduino2</span></code>, <code class="docutils literal notranslate"><span class="pre">netduinoplus2</span></code>, <code class="docutils literal notranslate"><span class="pre">stm32vldiscovery</span></code>)<a class="headerlink" href="#stmicroelectronics-stm32-boards-netduino2-netduinoplus2-stm32vldiscovery" title="Permalink to this heading"></a></h1>
+  <section id="stmicroelectronics-stm32-boards-netduino2-netduinoplus2-olimex-stm32-h405-stm32vldiscovery">
+<h1>STMicroelectronics STM32 boards (<code class="docutils literal notranslate"><span class="pre">netduino2</span></code>, <code class="docutils literal notranslate"><span class="pre">netduinoplus2</span></code>, <code class="docutils literal notranslate"><span class="pre">olimex-stm32-h405</span></code>, <code class="docutils literal notranslate"><span class="pre">stm32vldiscovery</span></code>)<a class="headerlink" href="#stmicroelectronics-stm32-boards-netduino2-netduinoplus2-olimex-stm32-h405-stm32vldiscovery" title="Permalink to this heading"></a></h1>
 <p>The <a class="reference external" href="https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html">STM32</a> chips are a family of 32-bit ARM-based microcontroller by
 STMicroelectronics.</p>
 <p>The STM32F1 series is based on ARM Cortex-M3 core. The following machines are
@@ -169,6 +169,7 @@ The following machines are based on this ARM Cortex-M4F chip :</p>
 <li><p>SPI controller</p></li>
 <li><p>System configuration (SYSCFG)</p></li>
 <li><p>Timer controller (TIMER)</p></li>
+<li><p>Reset and Clock Controller (RCC) (STM32F4 only, reset and enable only)</p></li>
 </ul>
 </div></blockquote>
 </section>
@@ -189,7 +190,7 @@ The following machines are based on this ARM Cortex-M4F chip :</p>
 <li><p>Power supply configuration (PWR)</p></li>
 <li><p>Random Number Generator (RNG)</p></li>
 <li><p>Real-Time Clock (RTC) controller</p></li>
-<li><p>Reset and Clock Controller (RCC)</p></li>
+<li><p>Reset and Clock Controller (RCC) (other features than reset and enable)</p></li>
 <li><p>Secure Digital Input/Output (SDIO) interface</p></li>
 <li><p>USB OTG</p></li>
 <li><p>Watchdog controller (IWDG, WWDG)</p></li>
@@ -228,7 +229,7 @@ firmware. Example:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

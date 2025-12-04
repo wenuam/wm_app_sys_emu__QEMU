@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The memory API" href="memory.html" />
+    <link rel="next" title="Locked Counters (aka QemuLockCnt)" href="lockcnt.html" />
     <link rel="prev" title="Bitwise operations" href="bitops.html" /> 
 </head>
 
@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -57,7 +57,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="bitops.html">Bitwise operations</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Load and Store APIs</a><ul>
@@ -78,6 +79,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#pci-dma-and-ld-st-pci-dma"><code class="docutils literal notranslate"><span class="pre">pci_dma_*</span></code> and <code class="docutils literal notranslate"><span class="pre">{ld,st}*_pci_dma</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="lockcnt.html">Locked Counters (aka <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="memory.html">The memory API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules.html">QEMU modules</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pci.html">PCI subsystem</a></li>
@@ -200,7 +202,7 @@ guest CPU state in case of a guest CPU exception.  This is passed
 to <code class="docutils literal notranslate"><span class="pre">cpu_restore_state()</span></code>.  Therefore the value should either be 0,
 to indicate that the guest CPU state is already synchronized, or
 the result of <code class="docutils literal notranslate"><span class="pre">GETPC()</span></code> from the top level <code class="docutils literal notranslate"><span class="pre">HELPER(foo)</span></code>
-function, which is a return address into the generated code <a class="footnote-reference brackets" href="#gpc" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+function, which is a return address into the generated code<a class="footnote-reference brackets" href="#gpc" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="gpc" role="note">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
@@ -667,7 +669,7 @@ correct address space for that device.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="bitops.html" class="btn btn-neutral float-left" title="Bitwise operations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="memory.html" class="btn btn-neutral float-right" title="The memory API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="lockcnt.html" class="btn btn-neutral float-right" title="Locked Counters (aka QemuLockCnt)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -684,7 +686,7 @@ correct address space for that device.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

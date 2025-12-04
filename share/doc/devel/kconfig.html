@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -57,7 +57,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index-build.html">QEMU Build System</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="build-system.html">The QEMU build system architecture</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">QEMU and Kconfig</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#the-kconfig-language">The Kconfig language</a></li>
@@ -67,15 +67,11 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="docs.html">QEMU Documentation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="testing.html">Testing in QEMU</a></li>
-<li class="toctree-l3"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS avocado tests using biosbits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html">CI</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qapi-code-gen.html">How to use the QAPI code generator</a></li>
-<li class="toctree-l3"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="control-flow-integrity.html">Control-Flow Integrity (CFI)</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
@@ -98,7 +94,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Developer Information</a></li>
-          <li class="breadcrumb-item"><a href="index-build.html">QEMU Build and Test System</a></li>
+          <li class="breadcrumb-item"><a href="index-build.html">QEMU Build System</a></li>
       <li class="breadcrumb-item active">QEMU and Kconfig</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/kconfig.rst" class="fa fa-gitlab"> Edit on GitLab</a>
@@ -298,28 +294,37 @@ or KVM.</p>
 <p><strong>boards</strong></p>
 <blockquote>
 <div><p>Example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">config</span> <span class="n">SUN4M</span>
-  <span class="nb">bool</span>
-  <span class="n">imply</span> <span class="n">TCX</span>
-  <span class="n">imply</span> <span class="n">CG3</span>
-  <span class="n">select</span> <span class="n">CS4231</span>
-  <span class="n">select</span> <span class="n">ECCMEMCTL</span>
-  <span class="n">select</span> <span class="n">EMPTY_SLOT</span>
-  <span class="n">select</span> <span class="n">ESCC</span>
-  <span class="n">select</span> <span class="n">ESP</span>
-  <span class="n">select</span> <span class="n">FDC</span>
-  <span class="n">select</span> <span class="n">SLAVIO</span>
-  <span class="n">select</span> <span class="n">LANCE</span>
-  <span class="n">select</span> <span class="n">M48T59</span>
-  <span class="n">select</span> <span class="n">STP2000</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>config SUN4M
+  bool
+  default y
+  depends on SPARC &amp;&amp; !SPARC64
+  imply TCX
+  imply CG3
+  select CS4231
+  select ECCMEMCTL
+  select EMPTY_SLOT
+  select ESCC
+  select ESP
+  select FDC
+  select SLAVIO
+  select LANCE
+  select M48T59
+  select STP2000
 </pre></div>
 </div>
 <p>Boards specify their constituent devices using <code class="docutils literal notranslate"><span class="pre">imply</span></code> and <code class="docutils literal notranslate"><span class="pre">select</span></code>
 directives.  A device should be listed under <code class="docutils literal notranslate"><span class="pre">select</span></code> if the board
 cannot be started at all without it.  It should be listed under
 <code class="docutils literal notranslate"><span class="pre">imply</span></code> if (depending on the QEMU command line) the board may or
-may not be started without it.  Boards also default to false; they are
-enabled by the <code class="docutils literal notranslate"><span class="pre">default-configs/*.mak</span></code> for the target they apply to.</p>
+may not be started without it.  Boards default to true, but also
+have a <code class="docutils literal notranslate"><span class="pre">depends</span> <span class="pre">on</span></code> clause to limit them to the appropriate targets.
+For some targets, not all boards may be supported by hardware
+virtualization, in which case they also depend on the <code class="docutils literal notranslate"><span class="pre">TCG</span></code> symbol,
+Other symbols that are commonly used as dependencies for boards
+include libraries (such as <code class="docutils literal notranslate"><span class="pre">FDT</span></code>) or <code class="docutils literal notranslate"><span class="pre">TARGET_BIG_ENDIAN</span></code>
+(possibly negated).</p>
+<p>Boards are listed for convenience in the <code class="docutils literal notranslate"><span class="pre">default-configs/*.mak</span></code>
+for the target they apply to.</p>
 </div></blockquote>
 <p><strong>internal elements</strong></p>
 <blockquote>
@@ -430,7 +435,7 @@ variable:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

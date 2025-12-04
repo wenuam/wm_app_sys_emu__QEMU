@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -60,6 +60,9 @@
 <li class="toctree-l2"><a class="reference internal" href="dbus-vmstate.html">D-Bus VMState</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dbus-display.html">D-Bus display</a></li>
 <li class="toctree-l2"><a class="reference internal" href="live-block-operations.html">Live Block Device Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nbd.html">QEMU NBD protocol support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html">Parallels Expandable Image File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prl-xml.html">Parallels Disk Format</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qmp-spec.html">QEMU Machine Protocol Specification</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">QEMU Guest Agent</a><ul>
@@ -135,9 +138,26 @@ in the guest, such as:</p>
 configuration options on the command line. For the same key, the last
 option wins, but the lists accumulate (see below for configuration
 file format).</p>
+<p>If an allowed RPCs list is defined in the configuration, then all
+RPCs will be blocked by default, except for the allowed list.</p>
+<p>If a blocked RPCs list is defined in the configuration, then all
+RPCs will be allowed by default, except for the blocked list.</p>
+<p>If both allowed and blocked RPCs lists are defined in the configuration,
+then all RPCs will be blocked by default, then the allowed list will
+be applied, followed by the blocked list.</p>
+<p>While filesystems are frozen, all except for a designated safe set
+of RPCs will blocked, regardless of what the general configuration
+declares.</p>
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Permalink to this heading"></a></h2>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-qemu-ga-c">
+<span id="cmdoption-qemu-ga-config"></span><span class="sig-name descname"><span class="pre">-c</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--config</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-ga-c" title="Permalink to this definition"></a></dt>
+<dd><p>Configuration file path (the default is <code class="docutils literal notranslate"><span class="pre">etc/</span></code><code class="docutils literal notranslate"><span class="pre">/qemu-ga.conf</span></code>,
+unless overridden by the QGA_CONF environment variable)</p>
+</dd></dl>
+
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-ga-m">
 <span id="cmdoption-qemu-ga-method"></span><span class="sig-name descname"><span class="pre">-m</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--method</span></span><span class="sig-prename descclassname"><span class="pre">=METHOD</span></span><a class="headerlink" href="#cmdoption-qemu-ga-m" title="Permalink to this definition"></a></dt>
@@ -280,6 +300,9 @@ groups of key-value pairs, interspersed with comments.</p>
 <tr class="row-even"><td><p>block-rpcs</p></td>
 <td><p>string list</p></td>
 </tr>
+<tr class="row-odd"><td><p>allow-rpcs</p></td>
+<td><p>string list</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -311,7 +334,7 @@ groups of key-value pairs, interspersed with comments.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

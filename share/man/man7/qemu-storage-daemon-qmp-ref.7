@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-STORAGE-DAEMON-QMP-REF" "7" "Apr 23, 2024" "9.0.0" "QEMU"
+.TH "QEMU-STORAGE-DAEMON-QMP-REF" "7" "Dec 20, 2024" "9.2.0" "QEMU"
 .SH NAME
 qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .SS Contents
@@ -99,13 +99,13 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .IP \(bu 2
 \fI\%QCryptoSecretFormat (Enum)\fP
 .IP \(bu 2
-\fI\%QCryptoHashAlgorithm (Enum)\fP
+\fI\%QCryptoHashAlgo (Enum)\fP
 .IP \(bu 2
-\fI\%QCryptoCipherAlgorithm (Enum)\fP
+\fI\%QCryptoCipherAlgo (Enum)\fP
 .IP \(bu 2
 \fI\%QCryptoCipherMode (Enum)\fP
 .IP \(bu 2
-\fI\%QCryptoIVGenAlgorithm (Enum)\fP
+\fI\%QCryptoIVGenAlgo (Enum)\fP
 .IP \(bu 2
 \fI\%QCryptoBlockFormat (Enum)\fP
 .IP \(bu 2
@@ -149,11 +149,11 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .IP \(bu 2
 \fI\%TlsCredsX509Properties (Object)\fP
 .IP \(bu 2
-\fI\%QCryptoAkCipherAlgorithm (Enum)\fP
+\fI\%QCryptoAkCipherAlgo (Enum)\fP
 .IP \(bu 2
 \fI\%QCryptoAkCipherKeyType (Enum)\fP
 .IP \(bu 2
-\fI\%QCryptoRSAPaddingAlgorithm (Enum)\fP
+\fI\%QCryptoRSAPaddingAlgo (Enum)\fP
 .IP \(bu 2
 \fI\%QCryptoAkCipherOptionsRSA (Object)\fP
 .IP \(bu 2
@@ -239,6 +239,8 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .IP \(bu 2
 \fI\%ChardevQemuVDAgent (Object)\fP
 .IP \(bu 2
+\fI\%ChardevPty (Object)\fP
+.IP \(bu 2
 \fI\%ChardevBackendKind (Enum)\fP
 .IP \(bu 2
 \fI\%ChardevFileWrapper (Object)\fP
@@ -266,6 +268,8 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 \fI\%ChardevVCWrapper (Object)\fP
 .IP \(bu 2
 \fI\%ChardevRingbufWrapper (Object)\fP
+.IP \(bu 2
+\fI\%ChardevPtyWrapper (Object)\fP
 .IP \(bu 2
 \fI\%ChardevBackend (Object)\fP
 .IP \(bu 2
@@ -449,6 +453,8 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .IP \(bu 2
 \fI\%MemoryBackendMemfdProperties (Object)\fP
 .IP \(bu 2
+\fI\%MemoryBackendShmProperties (Object)\fP
+.IP \(bu 2
 \fI\%MemoryBackendEpcProperties (Object)\fP
 .IP \(bu 2
 \fI\%PrManagerHelperProperties (Object)\fP
@@ -463,13 +469,19 @@ qemu-storage-daemon-qmp-ref \- QEMU Storage Daemon QMP Reference Manual
 .IP \(bu 2
 \fI\%AcpiGenericInitiatorProperties (Object)\fP
 .IP \(bu 2
+\fI\%AcpiGenericPortProperties (Object)\fP
+.IP \(bu 2
 \fI\%RngProperties (Object)\fP
 .IP \(bu 2
 \fI\%RngEgdProperties (Object)\fP
 .IP \(bu 2
 \fI\%RngRandomProperties (Object)\fP
 .IP \(bu 2
+\fI\%SevCommonProperties (Object)\fP
+.IP \(bu 2
 \fI\%SevGuestProperties (Object)\fP
+.IP \(bu 2
+\fI\%SevSnpGuestProperties (Object)\fP
 .IP \(bu 2
 \fI\%ThreadContextProperties (Object)\fP
 .IP \(bu 2
@@ -689,27 +701,27 @@ where it will receive packets sent by the netdev.
 2.5
 .SS \fBGrabToggleKeys\fP (Enum)
 .sp
-Keys to toggle input\-linux between host and guest.
+Key combinations to toggle input\-linux between host and guest.
 .SS Values
 .INDENT 0.0
 .TP
 .B \fBctrl\-ctrl\fP
-Not documented
+left and right control key
 .TP
 .B \fBalt\-alt\fP
-Not documented
+left and right alt key
 .TP
 .B \fBshift\-shift\fP
-Not documented
+left and right shift key
 .TP
 .B \fBmeta\-meta\fP
-Not documented
+left and right meta key
 .TP
 .B \fBscrolllock\fP
-Not documented
+scroll lock key
 .TP
 .B \fBctrl\-scrolllock\fP
-Not documented
+either control key and scroll lock key
 .UNINDENT
 .SS Since
 .sp
@@ -829,10 +841,14 @@ unique host identifier
 .B \fBport\fP: \fBstring\fP
 port
 .UNINDENT
-.SS Note
 .sp
-string types are used to allow for possible future hostname or
-service resolution support.
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+String types are used to allow for possible future
+hostname or service resolution support.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 2.8
@@ -910,11 +926,6 @@ Transport type
 .TP
 .B The members of \fBFdSocketAddressWrapper\fP when \fBtype\fP is \fB\(dqfd\(dq\fP
 .UNINDENT
-.SS Note
-.sp
-This type is deprecated in favor of SocketAddress.  The
-difference between SocketAddressLegacy and SocketAddress is that
-the latter has fewer {} on the wire.
 .SS Since
 .sp
 1.3
@@ -994,23 +1005,23 @@ arbitrary base64 encoded binary data
 .SS Since
 .sp
 2.6
-.SS \fBQCryptoHashAlgorithm\fP (Enum)
+.SS \fBQCryptoHashAlgo\fP (Enum)
 .sp
 The supported algorithms for computing content digests
 .SS Values
 .INDENT 0.0
 .TP
 .B \fBmd5\fP
-MD5. Should not be used in any new code, legacy compat only
+MD5.  Should not be used in any new code, legacy compat only
 .TP
 .B \fBsha1\fP
-SHA\-1. Should not be used in any new code, legacy compat only
+SHA\-1.  Should not be used in any new code, legacy compat only
 .TP
 .B \fBsha224\fP
 SHA\-224.  (since 2.7)
 .TP
 .B \fBsha256\fP
-SHA\-256. Current recommended strong hash.
+SHA\-256.  Current recommended strong hash.
 .TP
 .B \fBsha384\fP
 SHA\-384.  (since 2.7)
@@ -1020,11 +1031,14 @@ SHA\-512.  (since 2.7)
 .TP
 .B \fBripemd160\fP
 RIPEMD\-160.  (since 2.7)
+.TP
+.B \fBsm3\fP
+SM3. (since 9.2.0)
 .UNINDENT
 .SS Since
 .sp
 2.6
-.SS \fBQCryptoCipherAlgorithm\fP (Enum)
+.SS \fBQCryptoCipherAlgo\fP (Enum)
 .sp
 The supported algorithms for content encryption ciphers
 .SS Values
@@ -1094,7 +1108,7 @@ Counter (Since 2.8)
 .SS Since
 .sp
 2.6
-.SS \fBQCryptoIVGenAlgorithm\fP (Enum)
+.SS \fBQCryptoIVGenAlgo\fP (Enum)
 .sp
 The supported algorithms for generating initialization vectors for
 full disk encryption.  The \(aqplain\(aq generator should not be used for
@@ -1178,7 +1192,7 @@ The options that apply to LUKS encryption format initialization
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBcipher\-alg\fP: \fBQCryptoCipherAlgorithm\fP (optional)
+.B \fBcipher\-alg\fP: \fBQCryptoCipherAlgo\fP (optional)
 the cipher algorithm for data encryption Currently
 defaults to \(aqaes\-256\(aq.
 .TP
@@ -1186,24 +1200,21 @@ defaults to \(aqaes\-256\(aq.
 the cipher mode for data encryption Currently defaults
 to \(aqxts\(aq
 .TP
-.B \fBivgen\-alg\fP: \fBQCryptoIVGenAlgorithm\fP (optional)
+.B \fBivgen\-alg\fP: \fBQCryptoIVGenAlgo\fP (optional)
 the initialization vector generator Currently defaults
 to \(aqplain64\(aq
 .TP
-.B \fBivgen\-hash\-alg\fP: \fBQCryptoHashAlgorithm\fP (optional)
+.B \fBivgen\-hash\-alg\fP: \fBQCryptoHashAlgo\fP (optional)
 the initialization vector generator hash Currently
 defaults to \(aqsha256\(aq
 .TP
-.B \fBhash\-alg\fP: \fBQCryptoHashAlgorithm\fP (optional)
+.B \fBhash\-alg\fP: \fBQCryptoHashAlgo\fP (optional)
 the master key hash algorithm Currently defaults to
 \(aqsha256\(aq
 .TP
 .B \fBiter\-time\fP: \fBint\fP (optional)
 number of milliseconds to spend in PBKDF passphrase
 processing.  Currently defaults to 2000.  (since 2.8)
-.TP
-.B \fBdetached\-header\fP: \fBboolean\fP (optional)
-create a detached LUKS header.  (since 9.0)
 .TP
 .B The members of \fBQCryptoBlockOptionsLUKS\fP
 .UNINDENT
@@ -1282,19 +1293,19 @@ Information about the LUKS block encryption options
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBcipher\-alg\fP: \fBQCryptoCipherAlgorithm\fP
+.B \fBcipher\-alg\fP: \fBQCryptoCipherAlgo\fP
 the cipher algorithm for data encryption
 .TP
 .B \fBcipher\-mode\fP: \fBQCryptoCipherMode\fP
 the cipher mode for data encryption
 .TP
-.B \fBivgen\-alg\fP: \fBQCryptoIVGenAlgorithm\fP
+.B \fBivgen\-alg\fP: \fBQCryptoIVGenAlgo\fP
 the initialization vector generator
 .TP
-.B \fBivgen\-hash\-alg\fP: \fBQCryptoHashAlgorithm\fP (optional)
+.B \fBivgen\-hash\-alg\fP: \fBQCryptoHashAlgo\fP (optional)
 the initialization vector generator hash
 .TP
-.B \fBhash\-alg\fP: \fBQCryptoHashAlgorithm\fP
+.B \fBhash\-alg\fP: \fBQCryptoHashAlgo\fP
 the master key hash algorithm
 .TP
 .B \fBdetached\-header\fP: \fBboolean\fP
@@ -1406,12 +1417,6 @@ Properties for objects of classes derived from secret\-common.
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBloaded\fP: \fBboolean\fP (optional)
-if true, the secret is loaded immediately when applying
-this option and will probably fail when processing the next
-option.  Don\(aqt use; only provided for compatibility.
-(default: false)
-.TP
 .B \fBformat\fP: \fBQCryptoSecretFormat\fP (optional)
 the data format that the secret is provided in
 (default: raw)
@@ -1424,15 +1429,8 @@ unencrypted.
 .B \fBiv\fP: \fBstring\fP (optional)
 the random initialization vector used for encryption of this
 particular secret.  Should be a base64 encrypted string of the
-16\-byte IV. Mandatory if \fBkeyid\fP is given.  Ignored if \fBkeyid\fP is
+16\-byte IV.  Mandatory if \fBkeyid\fP is given.  Ignored if \fBkeyid\fP is
 absent.
-.UNINDENT
-.SS Features
-.INDENT 0.0
-.TP
-.B \fBdeprecated\fP
-Member \fBloaded\fP is deprecated.  Setting true doesn\(aqt
-make sense, and false is already the default.
 .UNINDENT
 .SS Since
 .sp
@@ -1470,6 +1468,9 @@ serial number that identifies a key to get from the kernel
 .SS Since
 .sp
 5.1
+.SS If
+.sp
+\fBCONFIG_SECRET_KEYRING\fP
 .SS \fBTlsCredsProperties\fP (Object)
 .sp
 Properties for objects of classes derived from tls\-creds.
@@ -1502,20 +1503,7 @@ Properties for tls\-creds\-anon objects.
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBloaded\fP: \fBboolean\fP (optional)
-if true, the credentials are loaded immediately when
-applying this option and will ignore options that are processed
-later.  Don\(aqt use; only provided for compatibility.
-(default: false)
-.TP
 .B The members of \fBTlsCredsProperties\fP
-.UNINDENT
-.SS Features
-.INDENT 0.0
-.TP
-.B \fBdeprecated\fP
-Member \fBloaded\fP is deprecated.  Setting true doesn\(aqt
-make sense, and false is already the default.
 .UNINDENT
 .SS Since
 .sp
@@ -1526,25 +1514,12 @@ Properties for tls\-creds\-psk objects.
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBloaded\fP: \fBboolean\fP (optional)
-if true, the credentials are loaded immediately when
-applying this option and will ignore options that are processed
-later.  Don\(aqt use; only provided for compatibility.
-(default: false)
-.TP
 .B \fBusername\fP: \fBstring\fP (optional)
 the username which will be sent to the server.  For
 clients only.  If absent, \(dqqemu\(dq is sent and the property will
 read back as an empty string.
 .TP
 .B The members of \fBTlsCredsProperties\fP
-.UNINDENT
-.SS Features
-.INDENT 0.0
-.TP
-.B \fBdeprecated\fP
-Member \fBloaded\fP is deprecated.  Setting true doesn\(aqt
-make sense, and false is already the default.
 .UNINDENT
 .SS Since
 .sp
@@ -1554,12 +1529,6 @@ make sense, and false is already the default.
 Properties for tls\-creds\-x509 objects.
 .SS Members
 .INDENT 0.0
-.TP
-.B \fBloaded\fP: \fBboolean\fP (optional)
-if true, the credentials are loaded immediately when
-applying this option and will ignore options that are processed
-later.  Don\(aqt use; only provided for compatibility.
-(default: false)
 .TP
 .B \fBsanity\-check\fP: \fBboolean\fP (optional)
 if true, perform some sanity checks before using the
@@ -1574,17 +1543,10 @@ the password for decryption.
 .TP
 .B The members of \fBTlsCredsProperties\fP
 .UNINDENT
-.SS Features
-.INDENT 0.0
-.TP
-.B \fBdeprecated\fP
-Member \fBloaded\fP is deprecated.  Setting true doesn\(aqt
-make sense, and false is already the default.
-.UNINDENT
 .SS Since
 .sp
 2.5
-.SS \fBQCryptoAkCipherAlgorithm\fP (Enum)
+.SS \fBQCryptoAkCipherAlgo\fP (Enum)
 .sp
 The supported algorithms for asymmetric encryption ciphers
 .SS Values
@@ -1603,15 +1565,15 @@ The type of asymmetric keys.
 .INDENT 0.0
 .TP
 .B \fBpublic\fP
-Not documented
+public key
 .TP
 .B \fBprivate\fP
-Not documented
+private key
 .UNINDENT
 .SS Since
 .sp
 7.1
-.SS \fBQCryptoRSAPaddingAlgorithm\fP (Enum)
+.SS \fBQCryptoRSAPaddingAlgo\fP (Enum)
 .sp
 The padding algorithm for RSA.
 .SS Values
@@ -1632,11 +1594,11 @@ Specific parameters for RSA algorithm.
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBhash\-alg\fP: \fBQCryptoHashAlgorithm\fP
-QCryptoHashAlgorithm
+.B \fBhash\-alg\fP: \fBQCryptoHashAlgo\fP
+QCryptoHashAlgo
 .TP
-.B \fBpadding\-alg\fP: \fBQCryptoRSAPaddingAlgorithm\fP
-QCryptoRSAPaddingAlgorithm
+.B \fBpadding\-alg\fP: \fBQCryptoRSAPaddingAlgo\fP
+QCryptoRSAPaddingAlgo
 .UNINDENT
 .SS Since
 .sp
@@ -1648,7 +1610,7 @@ when creating a new QCryptoAkCipher.
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBalg\fP: \fBQCryptoAkCipherAlgorithm\fP
+.B \fBalg\fP: \fBQCryptoAkCipherAlgo\fP
 encryption cipher algorithm
 .TP
 .B The members of \fBQCryptoAkCipherOptionsRSA\fP when \fBalg\fP is \fB\(dqrsa\(dq\fP
@@ -1811,7 +1773,7 @@ pausing.  Pausing an already paused job is an error.
 .sp
 The job will pause as soon as possible, which means transitioning
 into the PAUSED state if it was RUNNING, or into STANDBY if it was
-READY. The corresponding JOB_STATUS_CHANGE event will be emitted.
+READY.  The corresponding JOB_STATUS_CHANGE event will be emitted.
 .sp
 Cancelling a paused job automatically resumes it.
 .SS Arguments
@@ -1877,9 +1839,9 @@ needs to be run explicitly for jobs that don\(aqt have automatic
 dismiss enabled.
 .sp
 This command will refuse to operate on any job that has not yet
-reached its terminal state, JOB_STATUS_CONCLUDED. For jobs that make
-use of JOB_READY event, job\-cancel or job\-complete will still need
-to be used as appropriate.
+reached its terminal state, JOB_STATUS_CONCLUDED.  For jobs that
+make use of JOB_READY event, job\-cancel or job\-complete will still
+need to be used as appropriate.
 .SS Arguments
 .INDENT 0.0
 .TP
@@ -2774,7 +2736,9 @@ Filter nodes that were created implicitly are skipped over.
 .SS Since
 .sp
 0.14
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -2863,6 +2827,8 @@ Filter nodes that were created implicitly are skipped over.
    }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBlockDeviceTimedStats\fP (Object)
@@ -3195,11 +3161,11 @@ Query the \fBBlockStats\fP for all virtual block devices.
 .B \fBquery\-nodes\fP: \fBboolean\fP (optional)
 If true, the command will query all the block nodes
 that have a node name, in a list which will include \(dqparent\(dq
-information, but not \(dqbacking\(dq. If false or omitted, the
+information, but not \(dqbacking\(dq.  If false or omitted, the
 behavior is as before \- query all the device backends,
-recursively including their \(dqparent\(dq and \(dqbacking\(dq. Filter nodes
-that were created implicitly are skipped over in this mode.
-(Since 2.3)
+recursively including their \(dqparent\(dq and \(dqbacking\(dq.  Filter
+nodes that were created implicitly are skipped over in this
+mode.  (Since 2.3)
 .UNINDENT
 .SS Returns
 .sp
@@ -3207,7 +3173,9 @@ A list of \fBBlockStats\fP for each virtual block devices.
 .SS Since
 .sp
 0.14
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -3316,6 +3284,8 @@ A list of \fBBlockStats\fP for each virtual block devices.
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBBlockdevOnError\fP (Enum)
 .sp
 An enumeration of possible behaviors for errors on I/O operations.
@@ -3330,7 +3300,7 @@ jobs, cancel the job
 .TP
 .B \fBignore\fP
 ignore the error, only report a QMP event (BLOCK_IO_ERROR
-or BLOCK_JOB_ERROR). The backup, mirror and commit block jobs
+or BLOCK_JOB_ERROR).  The backup, mirror and commit block jobs
 retry the failing request later and may still complete
 successfully.  The stream block job continues to stream and will
 complete with an error.
@@ -3524,7 +3494,9 @@ If \fBdevice\fP is not a valid block device, DeviceNotFound
 .SS Since
 .sp
 0.14
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -3535,6 +3507,8 @@ If \fBdevice\fP is not a valid block device, DeviceNotFound
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBNewImageMode\fP (Enum)
@@ -3621,6 +3595,12 @@ copying process.  Doesn\(aqt influence copy\-before\-write
 operations.  0 means unlimited.  If max\-chunk is non\-zero then
 it should not be less than job cluster size which is calculated
 as maximum of target image cluster size and 64k.  Default 0.
+.TP
+.B \fBmin\-cluster\-size\fP: \fBint\fP (optional)
+Minimum size of blocks used by copy\-before\-write
+and background copy operations.  Has to be a power of 2.  No
+effect if smaller than the maximum of the target\(aqs cluster size
+and 64 KiB.  Default 0.  (Since 9.2)
 .UNINDENT
 .SS Since
 .sp
@@ -3648,7 +3628,7 @@ for unlimited.
 .TP
 .B \fBbitmap\fP: \fBstring\fP (optional)
 The name of a dirty bitmap to use.  Must be present if sync
-is \(dqbitmap\(dq or \(dqincremental\(dq. Can be present if sync is \(dqfull\(dq
+is \(dqbitmap\(dq or \(dqincremental\(dq.  Can be present if sync is \(dqfull\(dq
 or \(dqtop\(dq.  Must not be present otherwise.
 (Since 2.4 (drive\-backup), 3.1 (blockdev\-backup))
 .TP
@@ -3691,6 +3671,10 @@ filter driver that the backup job inserts into the graph above
 node specified by \fBdrive\fP\&.  If this option is not given, a node
 name is autogenerated.  (Since: 4.2)
 .TP
+.B \fBdiscard\-source\fP: \fBboolean\fP (optional)
+Discard blocks on source which have already been
+copied to the target.  (Since 9.1)
+.TP
 .B \fBx\-perf\fP: \fBBackupPerf\fP (optional)
 Performance options.  (Since 6.0)
 .UNINDENT
@@ -3700,11 +3684,15 @@ Performance options.  (Since 6.0)
 .B \fBunstable\fP
 Member \fBx\-perf\fP is experimental.
 .UNINDENT
-.SS Note
 .sp
-\fBon\-source\-error\fP and \fBon\-target\-error\fP only affect background
-I/O.  If an error occurs during a guest write request, the
-device\(aqs rerror/werror actions will be used.
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+\fBon\-source\-error\fP and \fBon\-target\-error\fP only affect
+background I/O.  If an error occurs during a guest write request,
+the device\(aqs rerror/werror actions will be used.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 4.2
@@ -3745,8 +3733,11 @@ the device name or node\-name of the backup target node.
 .SS \fBblockdev\-snapshot\-sync\fP (Command)
 .sp
 Takes a synchronous snapshot of a block device.
-.sp
-For the arguments, see the documentation of BlockdevSnapshotSync.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockdevSnapshotSync\fP
+.UNINDENT
 .SS Errors
 .INDENT 0.0
 .IP \(bu 2
@@ -3755,7 +3746,9 @@ If \fBdevice\fP is not a valid block device, DeviceNotFound
 .SS Since
 .sp
 0.14
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -3771,16 +3764,21 @@ If \fBdevice\fP is not a valid block device, DeviceNotFound
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBblockdev\-snapshot\fP (Command)
 .sp
 Takes a snapshot of a block device.
 .sp
 Take a snapshot, by installing \(aqnode\(aq as the backing image of
-\(aqoverlay\(aq. Additionally, if \(aqnode\(aq is associated with a block
+\(aqoverlay\(aq.  Additionally, if \(aqnode\(aq is associated with a block
 device, the block device changes to using \(aqoverlay\(aq as its new
 active image.
-.sp
-For the arguments, see the documentation of BlockdevSnapshot.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockdevSnapshot\fP
+.UNINDENT
 .SS Features
 .INDENT 0.0
 .TP
@@ -3792,7 +3790,9 @@ backing file of a destination of a blockdev\-mirror.  (since 5.0)
 .SS Since
 .sp
 2.5
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -3815,12 +3815,14 @@ backing file of a destination of a blockdev\-mirror.  (since 5.0)
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBchange\-backing\-file\fP (Command)
 .sp
 Change the backing file in the image file metadata.  This does not
 cause QEMU to reopen the image file to reparse the backing filename
 (it may, however, perform a reopen to change permissions from r/o \->
-r/w \-> r/o, if needed). The new backing file string is written into
+r/w \-> r/o, if needed).  The new backing file string is written into
 the image file metadata, and the QEMU internal strings are updated.
 .SS Arguments
 .INDENT 0.0
@@ -3956,13 +3958,13 @@ and \fBtop\-node\fP instead.
 .INDENT 0.0
 .IP \(bu 2
 If \fBdevice\fP does not exist, DeviceNotFound
-.IP \(bu 2
-Any other error returns a GenericError.
 .UNINDENT
 .SS Since
 .sp
 1.3
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -3976,13 +3978,15 @@ Any other error returns a GenericError.
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBdrive\-backup\fP (Command)
 .sp
 Start a point\-in\-time copy of a block device to a new destination.
 The status of ongoing drive\-backup operations can be checked with
 query\-block\-jobs where the BlockJobInfo.type field has the value
-\(aqbackup\(aq. The operation can be stopped before it has completed using
-the block\-job\-cancel command.
+\(aqbackup\(aq.  The operation can be stopped before it has completed
+using the block\-job\-cancel command.
 .SS Arguments
 .INDENT 0.0
 .TP
@@ -4003,7 +4007,9 @@ If \fBdevice\fP is not a valid block device, GenericError
 .SS Since
 .sp
 1.6
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4018,13 +4024,15 @@ If \fBdevice\fP is not a valid block device, GenericError
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBblockdev\-backup\fP (Command)
 .sp
 Start a point\-in\-time copy of a block device to a new destination.
 The status of ongoing blockdev\-backup operations can be checked with
 query\-block\-jobs where the BlockJobInfo.type field has the value
-\(aqbackup\(aq. The operation can be stopped before it has completed using
-the block\-job\-cancel command.
+\(aqbackup\(aq.  The operation can be stopped before it has completed
+using the block\-job\-cancel command.
 .SS Arguments
 .INDENT 0.0
 .TP
@@ -4038,7 +4046,9 @@ If \fBdevice\fP is not a valid block device, DeviceNotFound
 .SS Since
 .sp
 2.3
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4051,6 +4061,8 @@ If \fBdevice\fP is not a valid block device, DeviceNotFound
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBquery\-named\-block\-nodes\fP (Command)
@@ -4069,7 +4081,9 @@ the list of BlockDeviceInfo
 .SS Since
 .sp
 2.0
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4123,6 +4137,8 @@ the list of BlockDeviceInfo
                    } } ] }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBXDbgBlockGraphNodeType\fP (Enum)
@@ -4269,7 +4285,9 @@ If \fBdevice\fP is not a valid block device, GenericError
 .SS Since
 .sp
 1.3
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4283,6 +4301,8 @@ If \fBdevice\fP is not a valid block device, GenericError
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBDriveMirror\fP (Object)
@@ -4455,17 +4475,24 @@ supported since 4.1.
 .sp
 Create a dirty bitmap with a name on the node, and start tracking
 the writes.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockDirtyBitmapAdd\fP
+.UNINDENT
 .SS Errors
 .INDENT 0.0
 .IP \(bu 2
 If \fBnode\fP is not a valid block device or node, DeviceNotFound
 .IP \(bu 2
-If \fBname\fP is already taken, GenericError with an explanation
+If \fBname\fP is already taken, GenericError
 .UNINDENT
 .SS Since
 .sp
 2.4
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4478,24 +4505,33 @@ If \fBname\fP is already taken, GenericError with an explanation
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBblock\-dirty\-bitmap\-remove\fP (Command)
 .sp
 Stop write tracking and remove the dirty bitmap that was created
 with block\-dirty\-bitmap\-add.  If the bitmap is persistent, remove it
 from its storage too.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockDirtyBitmap\fP
+.UNINDENT
 .SS Errors
 .INDENT 0.0
 .IP \(bu 2
 If \fBnode\fP is not a valid block device or node, DeviceNotFound
 .IP \(bu 2
-If \fBname\fP is not found, GenericError with an explanation
+If \fBname\fP is not found, GenericError
 .IP \(bu 2
 if \fBname\fP is frozen by an operation, GenericError
 .UNINDENT
 .SS Since
 .sp
 2.4
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4508,22 +4544,31 @@ if \fBname\fP is frozen by an operation, GenericError
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBblock\-dirty\-bitmap\-clear\fP (Command)
 .sp
 Clear (reset) a dirty bitmap on the device, so that an incremental
 backup from this point in time forward will only backup clusters
 modified after this clear operation.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockDirtyBitmap\fP
+.UNINDENT
 .SS Errors
 .INDENT 0.0
 .IP \(bu 2
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
-If \fBname\fP is not found, GenericError with an explanation
+If \fBname\fP is not found, GenericError
 .UNINDENT
 .SS Since
 .sp
 2.4
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4536,20 +4581,29 @@ If \fBname\fP is not found, GenericError with an explanation
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBblock\-dirty\-bitmap\-enable\fP (Command)
 .sp
 Enables a dirty bitmap so that it will begin tracking disk changes.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockDirtyBitmap\fP
+.UNINDENT
 .SS Errors
 .INDENT 0.0
 .IP \(bu 2
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
-If \fBname\fP is not found, GenericError with an explanation
+If \fBname\fP is not found, GenericError
 .UNINDENT
 .SS Since
 .sp
 4.0
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4562,20 +4616,29 @@ If \fBname\fP is not found, GenericError with an explanation
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBblock\-dirty\-bitmap\-disable\fP (Command)
 .sp
 Disables a dirty bitmap so that it will stop tracking disk changes.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockDirtyBitmap\fP
+.UNINDENT
 .SS Errors
 .INDENT 0.0
 .IP \(bu 2
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
-If \fBname\fP is not found, GenericError with an explanation
+If \fBname\fP is not found, GenericError
 .UNINDENT
 .SS Since
 .sp
 4.0
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4586,6 +4649,8 @@ If \fBname\fP is not found, GenericError with an explanation
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBblock\-dirty\-bitmap\-merge\fP (Command)
@@ -4599,6 +4664,11 @@ the target.  On error, \fBtarget\fP is unchanged.
 The resulting bitmap will count as dirty any clusters that were
 dirty in any of the source bitmaps.  This can be used to achieve
 backup checkpoints, or in simpler usages, to copy bitmaps.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockDirtyBitmapMerge\fP
+.UNINDENT
 .SS Errors
 .INDENT 0.0
 .IP \(bu 2
@@ -4613,7 +4683,9 @@ GenericError
 .SS Since
 .sp
 4.0
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4625,6 +4697,8 @@ GenericError
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBlockDirtyBitmapSha256\fP (Object)
@@ -4642,6 +4716,11 @@ ASCII representation of SHA256 bitmap hash
 .SS \fBx\-debug\-block\-dirty\-bitmap\-sha256\fP (Command)
 .sp
 Get bitmap SHA256.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockDirtyBitmap\fP
+.UNINDENT
 .SS Features
 .INDENT 0.0
 .TP
@@ -4657,7 +4736,6 @@ BlockDirtyBitmapSha256
 If \fBnode\fP is not a valid block device, DeviceNotFound
 .IP \(bu 2
 If \fBname\fP is not found or if hashing has failed, GenericError
-with an explanation
 .UNINDENT
 .SS Since
 .sp
@@ -4740,7 +4818,9 @@ Defaults to true.  (Since 3.1)
 .SS Since
 .sp
 2.6
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -4753,6 +4833,8 @@ Defaults to true.  (Since 3.1)
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBlockIOThrottle\fP (Object)
@@ -5088,7 +5170,7 @@ image header will be updated (default false; since 9.0).
 the maximum speed, in bytes per second
 .TP
 .B \fBon\-error\fP: \fBBlockdevOnError\fP (optional)
-the action to take on an error (default report). \(aqstop\(aq
+the action to take on an error (default report).  \(aqstop\(aq
 and \(aqenospc\(aq can only be used if the block device supports
 io\-status (see BlockInfo).  (Since 1.3)
 .TP
@@ -5120,7 +5202,9 @@ If \fBdevice\fP does not exist, DeviceNotFound.
 .SS Since
 .sp
 1.1
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -5132,6 +5216,8 @@ If \fBdevice\fP does not exist, DeviceNotFound.
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBblock\-job\-set\-speed\fP (Command)
@@ -5303,8 +5389,8 @@ which were started with QEMU 2.12+ job lifetime management
 semantics.
 .sp
 This command will refuse to operate on any job that has not yet
-reached its terminal state, JOB_STATUS_CONCLUDED. For jobs that make
-use of the BLOCK_JOB_READY event, block\-job\-cancel or
+reached its terminal state, JOB_STATUS_CONCLUDED.  For jobs that
+make use of the BLOCK_JOB_READY event, block\-job\-cancel or
 block\-job\-complete will still need to be used as appropriate.
 .SS Arguments
 .INDENT 0.0
@@ -5589,6 +5675,13 @@ Not documented
 .B \fBvvfat\fP
 Not documented
 .UNINDENT
+.SS Features
+.INDENT 0.0
+.TP
+.B \fBdeprecated\fP
+Member \fBgluster\fP is deprecated because GlusterFS
+development ceased.
+.UNINDENT
 .SS Since
 .sp
 2.9
@@ -5686,6 +5779,7 @@ hhhh:bb:ss.f (host:bus:slot.function)
 .B \fBnamespace\fP: \fBint\fP
 namespace number of the device, starting from 1.
 .UNINDENT
+.sp
 Note that the PCI \fBdevice\fP must have been unbound from any host
 kernel driver before instructing QEMU to add the blockdev.
 .SS Since
@@ -5740,7 +5834,7 @@ Driver specific block device options for LUKS.
 .TP
 .B \fBkey\-secret\fP: \fBstring\fP (optional)
 the ID of a QCryptoSecret object providing the
-decryption key (since 2.6). Mandatory except when doing a
+decryption key (since 2.6).  Mandatory except when doing a
 metadata\-only probe of the image.
 .TP
 .B \fBheader\fP: \fBBlockdevRef\fP (optional)
@@ -6725,7 +6819,7 @@ unlocking the encryption
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBcipher\-alg\fP: \fBQCryptoCipherAlgorithm\fP (optional)
+.B \fBcipher\-alg\fP: \fBQCryptoCipherAlgo\fP (optional)
 The encryption algorithm
 .TP
 .B The members of \fBRbdEncryptionOptionsLUKSBase\fP
@@ -7008,7 +7102,7 @@ curl backend.  URLs must start with \(dq\fI\%http://\fP\(dq.
 .TP
 .B \fBcookie\fP: \fBstring\fP (optional)
 List of cookies to set; format is \(dqname1=content1;
-name2=content2;\(dq as explained by CURLOPT_COOKIE(3). Defaults to
+name2=content2;\(dq as explained by CURLOPT_COOKIE(3).  Defaults to
 no cookies.
 .TP
 .B \fBcookie\-secret\fP: \fBstring\fP (optional)
@@ -7029,7 +7123,7 @@ curl backend.  URLs must start with \(dq\fI\%https://\fP\(dq.
 .TP
 .B \fBcookie\fP: \fBstring\fP (optional)
 List of cookies to set; format is \(dqname1=content1;
-name2=content2;\(dq as explained by CURLOPT_COOKIE(3). Defaults to
+name2=content2;\(dq as explained by CURLOPT_COOKIE(3).  Defaults to
 no cookies.
 .TP
 .B \fBsslverify\fP: \fBboolean\fP (optional)
@@ -7230,6 +7324,12 @@ the respective copy\-before\-write operation will fail, and the
 \fBon\-cbw\-error\fP parameter will decide how this failure is handled.
 Default 0.  (Since 7.1)
 .TP
+.B \fBmin\-cluster\-size\fP: \fBint\fP (optional)
+Minimum size of blocks used by copy\-before\-write
+operations.  Has to be a power of 2.  No effect if smaller than
+the maximum of the target\(aqs cluster size and 64 KiB.  Default 0.
+(Since 9.2)
+.TP
 .B The members of \fBBlockdevOptionsGenericFormat\fP
 .UNINDENT
 .SS Since
@@ -7246,10 +7346,10 @@ all block devices, independent of the block driver:
 block driver name
 .TP
 .B \fBnode\-name\fP: \fBstring\fP (optional)
-the node name of the new node (Since 2.0). This option
+the node name of the new node (Since 2.0).  This option
 is required on the top level of blockdev\-add.  Valid node names
 start with an alphabetic character and may contain only
-alphanumeric characters, \(aq\-\(aq, \(aq.\(aq and \(aq_\(aq. Their maximum length
+alphanumeric characters, \(aq\-\(aq, \(aq.\(aq and \(aq_\(aq.  Their maximum length
 is 31 characters.
 .TP
 .B \fBdiscard\fP: \fBBlockdevDiscardOptions\fP (optional)
@@ -7260,7 +7360,7 @@ cache\-related options
 .TP
 .B \fBread\-only\fP: \fBboolean\fP (optional)
 whether the block device should be read\-only (default:
-false). Note that some block drivers support only read\-only
+false).  Note that some block drivers support only read\-only
 access, either generally or in certain configurations.  In this
 case, the default value does not work and the option must be
 specified explicitly.
@@ -7424,7 +7524,9 @@ Creates a new block device.
 .SS Since
 .sp
 2.9
-.SS Examples
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -7441,7 +7543,20 @@ Creates a new block device.
       }
     }
 <\- { \(dqreturn\(dq: {} }
-
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
 \-> { \(dqexecute\(dq: \(dqblockdev\-add\(dq,
      \(dqarguments\(dq: {
           \(dqdriver\(dq: \(dqqcow2\(dq,
@@ -7467,6 +7582,8 @@ Creates a new block device.
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBblockdev\-reopen\fP (Command)
@@ -7536,7 +7653,9 @@ Name of the graph node to delete.
 .SS Since
 .sp
 2.9
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -7560,6 +7679,8 @@ Name of the graph node to delete.
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBlockdevCreateOptionsFile\fP (Object)
@@ -7895,8 +8016,8 @@ Where to store the data extents.  Required for
 monolithcFlat, twoGbMaxExtentSparse and twoGbMaxExtentFlat
 formats.  For monolithicFlat, only one entry is required; for
 twoGbMaxExtent* formats, the number of entries required is
-calculated as extent_number = virtual_size / 2GB. Providing more
-extents than will be used is an error.
+calculated as extent_number = virtual_size / 2GB.  Providing
+more extents than will be used is an error.
 .TP
 .B \fBsubformat\fP: \fBBlockdevVmdkSubformat\fP (optional)
 The subformat of the VMDK image.  Default:
@@ -7912,7 +8033,7 @@ Default: ide.
 .TP
 .B \fBhwversion\fP: \fBstring\fP (optional)
 Hardware version.  The meaningful options are \(dq4\(dq or
-\(dq6\(dq. Default: \(dq4\(dq.
+\(dq6\(dq.  Default: \(dq4\(dq.
 .TP
 .B \fBtoolsversion\fP: \fBstring\fP (optional)
 VMware guest tools version.  Default: \(dq2147483647\(dq
@@ -8109,7 +8230,7 @@ Driver specific image amend options for LUKS.
 5.1
 .SS \fBBlockdevAmendOptionsQcow2\fP (Object)
 .sp
-Driver specific image amend options for qcow2. For now, only
+Driver specific image amend options for qcow2.  For now, only
 encryption options can be amended
 .SS Members
 .INDENT 0.0
@@ -8221,11 +8342,17 @@ if set, the image is marked corrupt and therefore unusable
 after this event and must be repaired (Since 2.2; before, every
 BLOCK_IMAGE_CORRUPTED event was fatal)
 .UNINDENT
-.SS Note
 .sp
-If action is \(dqstop\(dq, a STOP event will eventually follow the
-BLOCK_IO_ERROR event.
-.SS Example
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+If action is \(dqstop\(dq, a STOP event will eventually follow
+the BLOCK_IO_ERROR event.
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8239,6 +8366,8 @@ BLOCK_IO_ERROR event.
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 1.7
@@ -8247,6 +8376,9 @@ BLOCK_IO_ERROR event.
 Emitted when a disk I/O error occurs
 .SS Arguments
 .INDENT 0.0
+.TP
+.B \fBqom\-path\fP: \fBstring\fP
+path to the device object in the QOM tree (since 9.2)
 .TP
 .B \fBdevice\fP: \fBstring\fP
 device name.  This is always present for compatibility
@@ -8276,21 +8408,35 @@ human readable string describing the error cause.  (This
 field is a debugging aid for humans, it should not be parsed by
 applications) (since: 2.2)
 .UNINDENT
-.SS Note
 .sp
-If action is \(dqstop\(dq, a STOP event will eventually follow the
-BLOCK_IO_ERROR event
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+If action is \(dqstop\(dq, a STOP event will eventually follow
+the BLOCK_IO_ERROR event.
+.UNINDENT
+.UNINDENT
+.sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+This event is rate\-limited.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 0.13
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .nf
 .ft C
 <\- { \(dqevent\(dq: \(dqBLOCK_IO_ERROR\(dq,
-     \(dqdata\(dq: { \(dqdevice\(dq: \(dqide0\-hd1\(dq,
+     \(dqdata\(dq: { \(dqqom\-path\(dq: \(dq/machine/unattached/device[0]\(dq,
+               \(dqdevice\(dq: \(dqide0\-hd1\(dq,
                \(dqnode\-name\(dq: \(dq#block212\(dq,
                \(dqoperation\(dq: \(dqwrite\(dq,
                \(dqaction\(dq: \(dqstop\(dq,
@@ -8298,6 +8444,8 @@ BLOCK_IO_ERROR event
      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1265044230, \(dqmicroseconds\(dq: 450486 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBLOCK_JOB_COMPLETED\fP (Event)
@@ -8332,7 +8480,9 @@ to interpret the error string
 .SS Since
 .sp
 1.1
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8345,6 +8495,8 @@ to interpret the error string
      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1267061043, \(dqmicroseconds\(dq: 959568 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBLOCK_JOB_CANCELLED\fP (Event)
@@ -8373,7 +8525,9 @@ rate limit, bytes per second
 .SS Since
 .sp
 1.1
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8386,6 +8540,8 @@ rate limit, bytes per second
      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1267061043, \(dqmicroseconds\(dq: 959568 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBLOCK_JOB_ERROR\fP (Event)
@@ -8407,7 +8563,9 @@ action that has been taken
 .SS Since
 .sp
 1.3
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8420,6 +8578,8 @@ action that has been taken
      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1265044230, \(dqmicroseconds\(dq: 450486 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBLOCK_JOB_READY\fP (Event)
@@ -8445,14 +8605,20 @@ On failure this is less than len
 .B \fBspeed\fP: \fBint\fP
 rate limit, bytes per second
 .UNINDENT
-.SS Note
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 The \(dqready to complete\(dq status is always reset by a
-\fBBLOCK_JOB_ERROR\fP event
+\fBBLOCK_JOB_ERROR\fP event.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 1.3
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8464,6 +8630,8 @@ The \(dqready to complete\(dq status is always reset by a
      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1265044230, \(dqmicroseconds\(dq: 450486 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBLOCK_JOB_PENDING\fP (Event)
@@ -8484,7 +8652,9 @@ The job identifier.
 .SS Since
 .sp
 2.12
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8495,6 +8665,8 @@ The job identifier.
      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1265044230, \(dqmicroseconds\(dq: 450486 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBPreallocMode\fP (Enum)
@@ -8568,7 +8740,9 @@ Use 0 to disable the threshold.
 .SS Since
 .sp
 2.3
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8580,6 +8754,8 @@ Use 0 to disable the threshold.
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBx\-blockdev\-change\fP (Command)
@@ -8623,34 +8799,47 @@ that of the rest of the array.
 .SS Since
 .sp
 2.7
-.SS Examples
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example: Add a new node to a quorum"
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .nf
 .ft C
-1. Add a new node to a quorum
-
-\-> { \(dqexecute\(dq: \(dqblockdev\-add\(dq,
-     \(dqarguments\(dq: {
-         \(dqdriver\(dq: \(dqraw\(dq,
-         \(dqnode\-name\(dq: \(dqnew_node\(dq,
-         \(dqfile\(dq: { \(dqdriver\(dq: \(dqfile\(dq,
-                   \(dqfilename\(dq: \(dqtest.raw\(dq } } }
-<\- { \(dqreturn\(dq: {} }
-\-> { \(dqexecute\(dq: \(dqx\-blockdev\-change\(dq,
-     \(dqarguments\(dq: { \(dqparent\(dq: \(dqdisk1\(dq,
-                    \(dqnode\(dq: \(dqnew_node\(dq } }
-<\- { \(dqreturn\(dq: {} }
-
-2. Delete a quorum\(aqs node
-
-\-> { \(dqexecute\(dq: \(dqx\-blockdev\-change\(dq,
-     \(dqarguments\(dq: { \(dqparent\(dq: \(dqdisk1\(dq,
-                    \(dqchild\(dq: \(dqchildren.1\(dq } }
-<\- { \(dqreturn\(dq: {} }
+ \-> { \(dqexecute\(dq: \(dqblockdev\-add\(dq,
+      \(dqarguments\(dq: {
+          \(dqdriver\(dq: \(dqraw\(dq,
+          \(dqnode\-name\(dq: \(dqnew_node\(dq,
+          \(dqfile\(dq: { \(dqdriver\(dq: \(dqfile\(dq,
+                    \(dqfilename\(dq: \(dqtest.raw\(dq } } }
+ <\- { \(dqreturn\(dq: {} }
+ \-> { \(dqexecute\(dq: \(dqx\-blockdev\-change\(dq,
+      \(dqarguments\(dq: { \(dqparent\(dq: \(dqdisk1\(dq,
+                     \(dqnode\(dq: \(dqnew_node\(dq } }
+ <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example: Delete a quorum\(aqs node"
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+ \-> { \(dqexecute\(dq: \(dqx\-blockdev\-change\(dq,
+      \(dqarguments\(dq: { \(dqparent\(dq: \(dqdisk1\(dq,
+                     \(dqchild\(dq: \(dqchildren.1\(dq } }
+ <\- { \(dqreturn\(dq: {} }
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBx\-blockdev\-set\-iothread\fP (Command)
@@ -8682,27 +8871,40 @@ that need control over IOThreads only.
 .SS Since
 .sp
 2.12
-.SS Examples
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example: Move a node into an IOThread"
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .nf
 .ft C
-1. Move a node into an IOThread
-
-\-> { \(dqexecute\(dq: \(dqx\-blockdev\-set\-iothread\(dq,
-     \(dqarguments\(dq: { \(dqnode\-name\(dq: \(dqdisk1\(dq,
-                    \(dqiothread\(dq: \(dqiothread0\(dq } }
-<\- { \(dqreturn\(dq: {} }
-
-2. Move a node into the main loop
-
-\-> { \(dqexecute\(dq: \(dqx\-blockdev\-set\-iothread\(dq,
-     \(dqarguments\(dq: { \(dqnode\-name\(dq: \(dqdisk1\(dq,
-                    \(dqiothread\(dq: null } }
-<\- { \(dqreturn\(dq: {} }
+ \-> { \(dqexecute\(dq: \(dqx\-blockdev\-set\-iothread\(dq,
+      \(dqarguments\(dq: { \(dqnode\-name\(dq: \(dqdisk1\(dq,
+                     \(dqiothread\(dq: \(dqiothread0\(dq } }
+ <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example: Move a node into the main loop"
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+ \-> { \(dqexecute\(dq: \(dqx\-blockdev\-set\-iothread\(dq,
+      \(dqarguments\(dq: { \(dqnode\-name\(dq: \(dqdisk1\(dq,
+                     \(dqiothread\(dq: null } }
+ <\- { \(dqreturn\(dq: {} }
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBQuorumOpType\fP (Enum)
@@ -8738,13 +8940,19 @@ number of the first sector of the failed read operation
 .B \fBsectors\-count\fP: \fBint\fP
 failed read operation sector count
 .UNINDENT
-.SS Note
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 This event is rate\-limited.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 2.0
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8755,6 +8963,8 @@ This event is rate\-limited.
      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1344522075, \(dqmicroseconds\(dq: 745528 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBQUORUM_REPORT_BAD\fP (Event)
@@ -8781,33 +8991,50 @@ number of the first sector of the failed read operation
 .B \fBsectors\-count\fP: \fBint\fP
 failed read operation sector count
 .UNINDENT
-.SS Note
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 This event is rate\-limited.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 2.0
-.SS Examples
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example: Read operation"
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .nf
 .ft C
-1. Read operation
-
-<\- { \(dqevent\(dq: \(dqQUORUM_REPORT_BAD\(dq,
-     \(dqdata\(dq: { \(dqnode\-name\(dq: \(dqnode0\(dq, \(dqsector\-num\(dq: 345435, \(dqsectors\-count\(dq: 5,
-               \(dqtype\(dq: \(dqread\(dq },
-     \(dqtimestamp\(dq: { \(dqseconds\(dq: 1344522075, \(dqmicroseconds\(dq: 745528 } }
-
-2. Flush operation
-
-<\- { \(dqevent\(dq: \(dqQUORUM_REPORT_BAD\(dq,
-     \(dqdata\(dq: { \(dqnode\-name\(dq: \(dqnode0\(dq, \(dqsector\-num\(dq: 0, \(dqsectors\-count\(dq: 2097120,
-               \(dqtype\(dq: \(dqflush\(dq, \(dqerror\(dq: \(dqBroken pipe\(dq },
-     \(dqtimestamp\(dq: { \(dqseconds\(dq: 1456406829, \(dqmicroseconds\(dq: 291763 } }
+ <\- { \(dqevent\(dq: \(dqQUORUM_REPORT_BAD\(dq,
+      \(dqdata\(dq: { \(dqnode\-name\(dq: \(dqnode0\(dq, \(dqsector\-num\(dq: 345435, \(dqsectors\-count\(dq: 5,
+                \(dqtype\(dq: \(dqread\(dq },
+      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1344522075, \(dqmicroseconds\(dq: 745528 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example: Flush operation"
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+ <\- { \(dqevent\(dq: \(dqQUORUM_REPORT_BAD\(dq,
+      \(dqdata\(dq: { \(dqnode\-name\(dq: \(dqnode0\(dq, \(dqsector\-num\(dq: 0, \(dqsectors\-count\(dq: 2097120,
+                \(dqtype\(dq: \(dqflush\(dq, \(dqerror\(dq: \(dqBroken pipe\(dq },
+      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1456406829, \(dqmicroseconds\(dq: 291763 } }
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBBlockdevSnapshotInternal\fP (Object)
@@ -8821,11 +9048,6 @@ snapshot from
 .B \fBname\fP: \fBstring\fP
 the name of the internal snapshot to be created
 .UNINDENT
-.SS Notes
-.sp
-In transaction, if \fBname\fP is empty, or any snapshot matching
-\fBname\fP exists, the operation will fail.  Only some image formats
-support it, for example, qcow2, and rbd.
 .SS Since
 .sp
 1.7
@@ -8835,9 +9057,11 @@ Synchronously take an internal snapshot of a block device, when the
 format of the image used supports it.  If the name is an empty
 string, or a snapshot with name already exists, the operation will
 fail.
-.sp
-For the arguments, see the documentation of
-BlockdevSnapshotInternal.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockdevSnapshotInternal\fP
+.UNINDENT
 .SS Errors
 .INDENT 0.0
 .IP \(bu 2
@@ -8849,10 +9073,20 @@ GenericError
 If the format of the image used does not support it,
 GenericError
 .UNINDENT
+.sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+Only some image formats such as qcow2 and rbd support
+internal snapshots.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 1.7
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8865,6 +9099,8 @@ GenericError
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBblockdev\-snapshot\-delete\-internal\-sync\fP (Command)
@@ -8904,7 +9140,9 @@ If \fBid\fP and \fBname\fP are both not specified, GenericError
 .SS Since
 .sp
 1.7
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -8927,6 +9165,8 @@ If \fBid\fP and \fBname\fP are both not specified, GenericError
    }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBDummyBlockCoreForceArrays\fP (Object)
@@ -8967,7 +9207,7 @@ to denying access (since 4.0).
 The maximum number of connections to allow at the
 same time, 0 for unlimited.  Setting this to 1 also stops the
 server from advertising multiple client support (since 5.2;
-default: 0)
+default: 100)
 .UNINDENT
 .SS Since
 .sp
@@ -9002,7 +9242,7 @@ to denying access (since 4.0).
 The maximum number of connections to allow at the
 same time, 0 for unlimited.  Setting this to 1 also stops the
 server from advertising multiple client support (since 5.2;
-default: 0).
+default: 100).
 .UNINDENT
 .SS Errors
 .INDENT 0.0
@@ -9104,8 +9344,8 @@ as a raw image.
 .INDENT 0.0
 .TP
 .B \fBmountpoint\fP: \fBstring\fP
-Path on which to export the block device via FUSE. This
-must point to an existing regular file.
+Path on which to export the block device via FUSE.
+This must point to an existing regular file.
 .TP
 .B \fBgrowable\fP: \fBboolean\fP (optional)
 Whether writes beyond the EOF should grow the block node
@@ -9115,7 +9355,7 @@ accordingly.  (default: false)
 If this is off, only qemu\(aqs user is allowed access to
 this export.  That cannot be changed even with chmod or chown.
 Enabling this option will allow other users access to the export
-with the FUSE mount option \(dqallow_other\(dq. Note that using
+with the FUSE mount option \(dqallow_other\(dq.  Note that using
 allow_other as a non\-root user requires user_allow_other to be
 enabled in the global fuse.conf configuration file.  In auto
 mode (the default), the FUSE export driver will first attempt to
@@ -9145,7 +9385,7 @@ the size of virtqueue.  Defaults to 256.
 .TP
 .B \fBlogical\-block\-size\fP: \fBint\fP (optional)
 Logical block size in bytes.  Range [512,
-PAGE_SIZE] and must be power of 2. Defaults to 512 bytes.
+PAGE_SIZE] and must be power of 2.  Defaults to 512 bytes.
 .TP
 .B \fBserial\fP: \fBstring\fP (optional)
 the serial number of virtio block device.  Defaults to
@@ -9428,10 +9668,14 @@ shows whether the frontend device attached to this
 backend (e.g. with the chardev=... option) is in open or closed
 state (since 2.1)
 .UNINDENT
-.SS Notes
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 \fBfilename\fP is encoded using the QEMU command line character
 device encoding.  See the QEMU man page for details.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 0.14
@@ -9444,7 +9688,9 @@ a list of \fBChardevInfo\fP
 .SS Since
 .sp
 0.14
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -9474,6 +9720,8 @@ a list of \fBChardevInfo\fP
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBChardevBackendInfo\fP (Object)
 .sp
 Information about a character device backend
@@ -9495,7 +9743,9 @@ a list of \fBChardevBackendInfo\fP
 .SS Since
 .sp
 2.0
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -9520,6 +9770,8 @@ a list of \fBChardevBackendInfo\fP
    }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBDataFormat\fP (Enum)
@@ -9565,7 +9817,9 @@ other string.
 .SS Since
 .sp
 1.4
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -9578,6 +9832,8 @@ other string.
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBringbuf\-read\fP (Command)
@@ -9613,7 +9869,9 @@ data read from the device
 .SS Since
 .sp
 1.4
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -9626,6 +9884,8 @@ data read from the device
 <\- { \(dqreturn\(dq: \(dqabcdefgh\(dq }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBChardevCommon\fP (Object)
@@ -9705,7 +9965,7 @@ create server socket (default: true)
 .TP
 .B \fBwait\fP: \fBboolean\fP (optional)
 wait for incoming connection on server sockets (default:
-false). Silently ignored with server: false.  This use is
+false).  Silently ignored with server: false.  This use is
 deprecated.
 .TP
 .B \fBnodelay\fP: \fBboolean\fP (optional)
@@ -9725,9 +9985,24 @@ enable websocket protocol on server sockets
 .B \fBreconnect\fP: \fBint\fP (optional)
 For a client socket, if a socket is disconnected, then
 attempt a reconnect after the given number of seconds.  Setting
-this to zero disables this function.  (default: 0) (Since: 2.2)
+this to zero disables this function.  The use of this member is
+deprecated, use \fBreconnect\-ms\fP instead. (default: 0) (Since: 2.2)
+.TP
+.B \fBreconnect\-ms\fP: \fBint\fP (optional)
+For a client socket, if a socket is disconnected,
+then attempt a reconnect after the given number of milliseconds.
+Setting this to zero disables this function.  This member is
+mutually exclusive with \fBreconnect\fP\&.
+(default: 0) (Since: 9.2)
 .TP
 .B The members of \fBChardevCommon\fP
+.UNINDENT
+.SS Features
+.INDENT 0.0
+.TP
+.B \fBdeprecated\fP
+Member \fBreconnect\fP is deprecated.  Use \fBreconnect\-ms\fP
+instead.
 .UNINDENT
 .SS Since
 .sp
@@ -9849,11 +10124,15 @@ console height, in chars
 .TP
 .B The members of \fBChardevCommon\fP
 .UNINDENT
-.SS Note
 .sp
-the options are only effective when the VNC or SDL graphical
-display backend is active.  They are ignored with the GTK,
-Spice, VNC and D\-Bus display backends.
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+The options are only effective when the VNC or SDL
+graphical display backend is active.  They are ignored with the
+GTK, Spice, VNC and D\-Bus display backends.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 1.5
@@ -9891,75 +10170,90 @@ enable/disable clipboard, default is disabled.
 .SS If
 .sp
 \fBCONFIG_SPICE_PROTOCOL\fP
+.SS \fBChardevPty\fP (Object)
+.sp
+Configuration info for pty implementation.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBpath\fP: \fBstring\fP (optional)
+optional path to create a symbolic link that points to the
+allocated PTY
+.TP
+.B The members of \fBChardevCommon\fP
+.UNINDENT
+.SS Since
+.sp
+9.2
 .SS \fBChardevBackendKind\fP (Enum)
 .SS Values
 .INDENT 0.0
 .TP
-.B \fBpipe\fP
-Since 1.5
-.TP
-.B \fBudp\fP
-Since 1.5
-.TP
-.B \fBmux\fP
-Since 1.5
-.TP
-.B \fBmsmouse\fP
-Since 1.5
-.TP
-.B \fBwctablet\fP
-Since 2.9
-.TP
-\fBbraille\fP (\fBIf: \fP\fBCONFIG_BRLAPI\fP)
-Since 1.5
-.TP
-.B \fBtestdev\fP
-Since 2.2
-.TP
-.B \fBstdio\fP
-Since 1.5
-.TP
-\fBconsole\fP (\fBIf: \fP\fBCONFIG_WIN32\fP)
-Since 1.5
-.TP
-\fBspicevmc\fP (\fBIf: \fP\fBCONFIG_SPICE\fP)
-Since 1.5
-.TP
-\fBspiceport\fP (\fBIf: \fP\fBCONFIG_SPICE\fP)
-Since 1.5
-.TP
-\fBqemu\-vdagent\fP (\fBIf: \fP\fBCONFIG_SPICE_PROTOCOL\fP)
-Since 6.1
-.TP
-\fBdbus\fP (\fBIf: \fP\fBCONFIG_DBUS_DISPLAY\fP)
-Since 7.0
-.TP
-.B \fBvc\fP
-v1.5
-.TP
-.B \fBringbuf\fP
-Since 1.6
-.TP
-.B \fBmemory\fP
-Since 1.5
-.TP
 .B \fBfile\fP
-Not documented
+regular files
 .TP
 \fBserial\fP (\fBIf: \fP\fBHAVE_CHARDEV_SERIAL\fP)
-Not documented
+serial host device
 .TP
 \fBparallel\fP (\fBIf: \fP\fBHAVE_CHARDEV_PARALLEL\fP)
-Not documented
+parallel host device
+.TP
+.B \fBpipe\fP
+pipes (since 1.5)
 .TP
 .B \fBsocket\fP
-Not documented
+stream socket
+.TP
+.B \fBudp\fP
+datagram socket (since 1.5)
 .TP
 .B \fBpty\fP
-Not documented
+pseudo\-terminal
 .TP
 .B \fBnull\fP
-Not documented
+provides no input, throws away output
+.TP
+.B \fBmux\fP
+(since 1.5)
+.TP
+.B \fBmsmouse\fP
+emulated Microsoft serial mouse (since 1.5)
+.TP
+.B \fBwctablet\fP
+emulated Wacom Penpartner serial tablet (since 2.9)
+.TP
+\fBbraille\fP (\fBIf: \fP\fBCONFIG_BRLAPI\fP)
+Baum Braille device (since 1.5)
+.TP
+.B \fBtestdev\fP
+device for test\-suite control (since 2.2)
+.TP
+.B \fBstdio\fP
+standard I/O (since 1.5)
+.TP
+\fBconsole\fP (\fBIf: \fP\fBCONFIG_WIN32\fP)
+Windows console (since 1.5)
+.TP
+\fBspicevmc\fP (\fBIf: \fP\fBCONFIG_SPICE\fP)
+spice vm channel (since 1.5)
+.TP
+\fBspiceport\fP (\fBIf: \fP\fBCONFIG_SPICE\fP)
+Spice port channel (since 1.5)
+.TP
+\fBqemu\-vdagent\fP (\fBIf: \fP\fBCONFIG_SPICE_PROTOCOL\fP)
+Spice vdagent (since 6.1)
+.TP
+\fBdbus\fP (\fBIf: \fP\fBCONFIG_DBUS_DISPLAY\fP)
+D\-Bus channel (since 7.0)
+.TP
+.B \fBvc\fP
+virtual console (since 1.5)
+.TP
+.B \fBringbuf\fP
+memory ring buffer (since 1.6)
+.TP
+.B \fBmemory\fP
+synonym for \fBringbuf\fP (since 1.5)
 .UNINDENT
 .SS Features
 .INDENT 0.0
@@ -10112,6 +10406,16 @@ Configuration info for ring buffer chardevs
 .SS Since
 .sp
 1.5
+.SS \fBChardevPtyWrapper\fP (Object)
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBdata\fP: \fBChardevPty\fP
+Configuration info for pty chardevs
+.UNINDENT
+.SS Since
+.sp
+9.2
 .SS \fBChardevBackend\fP (Object)
 .sp
 Configuration info for the new chardev backend.
@@ -10133,7 +10437,7 @@ The members of \fBChardevHostdevWrapper\fP when \fBtype\fP is \fB\(dqparallel\(d
 .TP
 .B The members of \fBChardevUdpWrapper\fP when \fBtype\fP is \fB\(dqudp\(dq\fP
 .TP
-.B The members of \fBChardevCommonWrapper\fP when \fBtype\fP is \fB\(dqpty\(dq\fP
+.B The members of \fBChardevPtyWrapper\fP when \fBtype\fP is \fB\(dqpty\(dq\fP
 .TP
 .B The members of \fBChardevCommonWrapper\fP when \fBtype\fP is \fB\(dqnull\(dq\fP
 .TP
@@ -10199,7 +10503,9 @@ ChardevReturn.
 .SS Since
 .sp
 1.4
-.SS Examples
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10209,19 +10515,47 @@ ChardevReturn.
      \(dqarguments\(dq : { \(dqid\(dq : \(dqfoo\(dq,
                      \(dqbackend\(dq : { \(dqtype\(dq : \(dqnull\(dq, \(dqdata\(dq : {} } } }
 <\- { \(dqreturn\(dq: {} }
-
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
 \-> { \(dqexecute\(dq : \(dqchardev\-add\(dq,
      \(dqarguments\(dq : { \(dqid\(dq : \(dqbar\(dq,
                      \(dqbackend\(dq : { \(dqtype\(dq : \(dqfile\(dq,
                                    \(dqdata\(dq : { \(dqout\(dq : \(dq/tmp/bar.log\(dq } } } }
 <\- { \(dqreturn\(dq: {} }
-
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
 \-> { \(dqexecute\(dq : \(dqchardev\-add\(dq,
      \(dqarguments\(dq : { \(dqid\(dq : \(dqbaz\(dq,
                      \(dqbackend\(dq : { \(dqtype\(dq : \(dqpty\(dq, \(dqdata\(dq : {} } } }
 <\- { \(dqreturn\(dq: { \(dqpty\(dq : \(dq/dev/pty/42\(dq } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBchardev\-change\fP (Command)
@@ -10242,7 +10576,9 @@ ChardevReturn.
 .SS Since
 .sp
 2.10
-.SS Examples
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10252,7 +10588,20 @@ ChardevReturn.
      \(dqarguments\(dq : { \(dqid\(dq : \(dqbaz\(dq,
                      \(dqbackend\(dq : { \(dqtype\(dq : \(dqpty\(dq, \(dqdata\(dq : {} } } }
 <\- { \(dqreturn\(dq: { \(dqpty\(dq : \(dq/dev/pty/42\(dq } }
-
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
 \-> {\(dqexecute\(dq : \(dqchardev\-change\(dq,
     \(dqarguments\(dq : {
         \(dqid\(dq : \(dqcharchannel2\(dq,
@@ -10272,6 +10621,8 @@ ChardevReturn.
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SS \fBchardev\-remove\fP (Command)
 .sp
 Remove a character device backend
@@ -10284,7 +10635,9 @@ the chardev\(aqs ID, must exist and not be in use
 .SS Since
 .sp
 1.4
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10294,6 +10647,8 @@ the chardev\(aqs ID, must exist and not be in use
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBchardev\-send\-break\fP (Command)
@@ -10308,7 +10663,9 @@ the chardev\(aqs ID, must exist
 .SS Since
 .sp
 2.10
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10318,6 +10675,8 @@ the chardev\(aqs ID, must exist
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBVSERPORT_CHANGE\fP (Event)
@@ -10332,13 +10691,19 @@ device identifier of the virtio\-serial port
 .B \fBopen\fP: \fBboolean\fP
 true if the guest has opened the virtio\-serial port
 .UNINDENT
-.SS Note
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 This event is rate\-limited.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 2.1
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10349,6 +10714,8 @@ This event is rate\-limited.
      \(dqtimestamp\(dq: { \(dqseconds\(dq: 1401385907, \(dqmicroseconds\(dq: 422329 } }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SH USER AUTHORIZATION
@@ -10723,18 +11090,26 @@ execution of the transaction.  See \fBTransactionProperties\fP for
 additional detail.
 .UNINDENT
 .SS Errors
-.sp
+.INDENT 0.0
+.IP \(bu 2
 Any errors from commands in the transaction
-.SS Note
+.UNINDENT
 .sp
-The transaction aborts on the first failure.  Therefore, there
-will be information on only one failed operation returned in an
-error condition, and subsequent actions will not have been
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+The transaction aborts on the first failure.  Therefore,
+there will be information on only one failed operation returned
+in an error condition, and subsequent actions will not have been
 attempted.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 1.1
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10762,6 +11137,8 @@ attempted.
 .fi
 .UNINDENT
 .UNINDENT
+.UNINDENT
+.UNINDENT
 .SH QMP MONITOR CONTROL
 .SS \fBqmp_capabilities\fP (Command)
 .sp
@@ -10775,7 +11152,9 @@ client must not enable any capability that is not mentioned in
 the QMP greeting message.  If the field is not provided, it
 means no QMP capabilities will be enabled.  (since 2.12)
 .UNINDENT
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10788,16 +11167,27 @@ means no QMP capabilities will be enabled.  (since 2.12)
 .fi
 .UNINDENT
 .UNINDENT
-.SS Notes
+.UNINDENT
+.UNINDENT
 .sp
-This command is valid exactly when first connecting: it must
-be issued before any other command will be accepted, and will
-fail once the monitor is accepting other commands.  (see qemu
-docs/interop/qmp\-spec.rst)
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+This command is valid exactly when first connecting: it
+must be issued before any other command will be accepted, and
+will fail once the monitor is accepting other commands.  (see
+\fI\%QEMU Machine Protocol Specification\fP)
+.UNINDENT
+.UNINDENT
 .sp
-The QMP client needs to explicitly enable QMP capabilities,
-otherwise all the QMP capabilities will be turned off by
-default.
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+The QMP client needs to explicitly enable QMP
+capabilities, otherwise all the QMP capabilities will be turned
+off by default.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 0.13
@@ -10865,7 +11255,9 @@ QEMU.
 .SS Since
 .sp
 0.14
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10884,6 +11276,8 @@ QEMU.
    }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBCommandInfo\fP (Object)
@@ -10907,7 +11301,9 @@ A list of \fBCommandInfo\fP for all supported commands
 .SS Since
 .sp
 0.14
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10921,17 +11317,18 @@ A list of \fBCommandInfo\fP for all supported commands
         },
         {
            \(dqname\(dq:\(dqsystem_powerdown\(dq
-        }
+        },
+        ...
      ]
    }
 .ft P
 .fi
 .UNINDENT
 .UNINDENT
-.SS Note
+.UNINDENT
+.UNINDENT
 .sp
-This example has been shortened as the real response is too
-long.
+This example has been shortened as the real response is too long.
 .SS \fBquit\fP (Command)
 .sp
 This command will cause the QEMU process to exit gracefully.  While
@@ -10941,7 +11338,9 @@ would not be unexpected.
 .SS Since
 .sp
 0.14
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -10951,6 +11350,8 @@ would not be unexpected.
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBMonitorMode\fP (Enum)
@@ -11018,11 +11419,15 @@ entity in the ABI: command, event, type, ...
 The order of the various SchemaInfo is unspecified; however, all
 names are guaranteed to be unique (no name will be duplicated
 with different meta\-types).
-.SS Note
 .sp
-the QAPI schema is also used to help define \fIinternal\fP
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+The QAPI schema is also used to help define \fIinternal\fP
 interfaces, by defining QAPI types.  These are not part of the
 QMP wire ABI, and therefore not returned by this command.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 2.5
@@ -11115,28 +11520,28 @@ type \(aqvalue\(aq.
 .INDENT 0.0
 .TP
 .B \fBstring\fP
-Not documented
+JSON string
 .TP
 .B \fBnumber\fP
-Not documented
+JSON number
 .TP
 .B \fBint\fP
-Not documented
+JSON number that is an integer
 .TP
 .B \fBboolean\fP
-Not documented
+literal \fBfalse\fP or \fBtrue\fP
 .TP
 .B \fBnull\fP
-Not documented
+literal \fBnull\fP
 .TP
 .B \fBobject\fP
-Not documented
+JSON object
 .TP
 .B \fBarray\fP
-Not documented
+JSON array
 .TP
 .B \fBvalue\fP
-Not documented
+any JSON value
 .UNINDENT
 .SS Since
 .sp
@@ -11162,6 +11567,7 @@ compatibility.
 .B \fBdeprecated\fP
 Member \fBvalues\fP is deprecated.  Use \fBmembers\fP instead.
 .UNINDENT
+.sp
 Values of this type are JSON string on the wire.
 .SS Since
 .sp
@@ -11191,6 +11597,7 @@ Additional SchemaInfo members for meta\-type \(aqarray\(aq.
 .B \fBelement\-type\fP: \fBstring\fP
 the array type\(aqs element type.
 .UNINDENT
+.sp
 Values of this type are JSON array on the wire.
 .SS Since
 .sp
@@ -11215,6 +11622,7 @@ the type tag\(aqs value.  Present exactly when \fBtag\fP is present.
 The variants are in no particular order, and may even differ
 from the order of the values of the enum type of the \fBtag\fP\&.
 .UNINDENT
+.sp
 Values of this type are JSON object on the wire.
 .SS Since
 .sp
@@ -11272,6 +11680,7 @@ the alternate type\(aqs members, in no particular order.  The
 members\(aq wire encoding is distinct, see
 \fI\%How to use the QAPI code generator\fP section Alternate types.
 .UNINDENT
+.sp
 On the wire, this can be any of the members.
 .SS Since
 .sp
@@ -11374,7 +11783,9 @@ of the object.
 .SS Since
 .sp
 1.2
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -11388,6 +11799,8 @@ of the object.
                  { \(dqname\(dq: \(dqmon0\(dq, \(dqtype\(dq: \(dqchild<chardev\-stdio>\(dq } ] }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBqom\-get\fP (Command)
@@ -11426,27 +11839,40 @@ All integer property types (u8, u16, etc) are returned as #int.
 .SS Since
 .sp
 1.2
-.SS Examples
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example: Use absolute path"
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .nf
 .ft C
-1. Use absolute path
-
-\-> { \(dqexecute\(dq: \(dqqom\-get\(dq,
-     \(dqarguments\(dq: { \(dqpath\(dq: \(dq/machine/unattached/device[0]\(dq,
-                    \(dqproperty\(dq: \(dqhotplugged\(dq } }
-<\- { \(dqreturn\(dq: false }
-
-2. Use partial path
-
-\-> { \(dqexecute\(dq: \(dqqom\-get\(dq,
-     \(dqarguments\(dq: { \(dqpath\(dq: \(dqunattached/sysbus\(dq,
-                    \(dqproperty\(dq: \(dqtype\(dq } }
-<\- { \(dqreturn\(dq: \(dqSystem\(dq }
+ \-> { \(dqexecute\(dq: \(dqqom\-get\(dq,
+      \(dqarguments\(dq: { \(dqpath\(dq: \(dq/machine/unattached/device[0]\(dq,
+                     \(dqproperty\(dq: \(dqhotplugged\(dq } }
+ <\- { \(dqreturn\(dq: false }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example: Use partial path"
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+ \-> { \(dqexecute\(dq: \(dqqom\-get\(dq,
+      \(dqarguments\(dq: { \(dqpath\(dq: \(dqunattached/sysbus\(dq,
+                     \(dqproperty\(dq: \(dqtype\(dq } }
+ <\- { \(dqreturn\(dq: \(dqSystem\(dq }
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBqom\-set\fP (Command)
@@ -11468,7 +11894,9 @@ See \fBqom\-get\fP for a description of type mapping.
 .SS Since
 .sp
 1.2
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -11481,6 +11909,8 @@ See \fBqom\-get\fP for a description of type mapping.
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBObjectTypeInfo\fP (Object)
@@ -11531,11 +11961,15 @@ List properties associated with a QOM object.
 .B \fBtypename\fP: \fBstring\fP
 the type name of an object
 .UNINDENT
-.SS Note
 .sp
-objects can create properties at runtime, for example to
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+Objects can create properties at runtime, for example to
 describe links between different devices and/or objects.  These
 properties are not included in the output of this command.
+.UNINDENT
+.UNINDENT
 .SS Returns
 .sp
 a list of ObjectPropertyInfo describing object properties
@@ -11558,6 +11992,9 @@ interface
 .SS Since
 .sp
 2.12
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBColoCompareProperties\fP (Object)
 .sp
 Properties for colo\-compare objects.
@@ -11642,6 +12079,9 @@ connects to the vhost\-user server
 .SS Since
 .sp
 2.12
+.SS If
+.sp
+\fBCONFIG_VHOST_CRYPTO\fP
 .SS \fBDBusVMStateProperties\fP (Object)
 .sp
 Properties for dbus\-vmstate objects.
@@ -11695,7 +12135,7 @@ specifies where the filter should be inserted in the
 filter list.  \(dqhead\(dq means the filter is inserted at the head of
 the filter list, before any existing filters.  \(dqtail\(dq means the
 filter is inserted at the tail of the filter list, behind any
-existing filters (default). \(dqid=<id>\(dq means the filter is
+existing filters (default).  \(dqid=<id>\(dq means the filter is
 inserted before or behind the filter specified by <id>,
 depending on the \fBinsert\fP property.  (default: \(dqtail\(dq)
 .TP
@@ -11857,6 +12297,9 @@ the key or key combination that toggles device grab
 .SS Since
 .sp
 2.6
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBEventLoopBaseProperties\fP (Object)
 .sp
 Common properties for event loops
@@ -11902,6 +12345,7 @@ encountering events.  0 selects a default behaviour (default: 0)
 .TP
 .B The members of \fBEventLoopBaseProperties\fP
 .UNINDENT
+.sp
 The \fBaio\-max\-batch\fP option is available since 6.1.
 .SS Since
 .sp
@@ -11950,7 +12394,9 @@ preallocation threads (default: none) (since 7.2)
 .TP
 .B \fBshare\fP: \fBboolean\fP (optional)
 if false, the memory is private to QEMU; if true, it is
-shared (default: false)
+shared (default false for backends memory\-backend\-file and
+memory\-backend\-ram, true for backends memory\-backend\-epc,
+memory\-backend\-memfd, and memory\-backend\-shm)
 .TP
 .B \fBreserve\fP: \fBboolean\fP (optional)
 if true, reserve swap space (or huge pages) if applicable
@@ -11965,14 +12411,17 @@ is used for ramblock\-id.  Disable this for 4.0 machine types or
 older to allow migration with newer QEMU versions.
 (default: false generally, but true for machine types <= 4.0)
 .UNINDENT
-.SS Note
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 prealloc=true and reserve=false cannot be set at the same
 time.  With reserve=true, the behavior depends on the operating
-system: for example, Linux will not reserve swap space for
-shared file mappings \-\- \(dqnot applicable\(dq. In contrast,
-reserve=false will bail out if it cannot be configured
-accordingly.
+system: for example, Linux will not reserve swap space for shared
+file mappings \-\- \(dqnot applicable\(dq.  In contrast, reserve=false
+will bail out if it cannot be configured accordingly.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 2.1
@@ -11986,9 +12435,9 @@ Properties for memory\-backend\-file objects.
 the base address alignment when QEMU mmap(2)s \fBmem\-path\fP\&.
 Some backend stores specified by \fBmem\-path\fP require an alignment
 different than the default one used by QEMU, e.g. the device DAX
-/dev/dax0.0 requires 2M alignment rather than 4K. In such cases,
-users can specify the required alignment via this option.  0
-selects a default alignment (currently the page size).
+/dev/dax0.0 requires 2M alignment rather than 4K.  In such
+cases, users can specify the required alignment via this option.
+0 selects a default alignment (currently the page size).
 (default: 0)
 .TP
 .B \fBoffset\fP: \fBint\fP (optional)
@@ -12041,8 +12490,6 @@ since 8.2)
 .SS \fBMemoryBackendMemfdProperties\fP (Object)
 .sp
 Properties for memory\-backend\-memfd objects.
-.sp
-The \fBshare\fP boolean option is true by default with memfd.
 .SS Members
 .INDENT 0.0
 .TP
@@ -12053,7 +12500,7 @@ filesystem (default: false)
 .B \fBhugetlbsize\fP: \fBint\fP (optional)
 the hugetlb page size on systems that support multiple
 hugetlb page sizes (it must be a power of 2 value supported by
-the system). 0 selects a default page size.  This option is
+the system).  0 selects a default page size.  This option is
 ignored if \fBhugetlb\fP is false.  (default: 0)
 .TP
 .B \fBseal\fP: \fBboolean\fP (optional)
@@ -12065,11 +12512,29 @@ resizing of the memory (default: true)
 .SS Since
 .sp
 2.12
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
+.SS \fBMemoryBackendShmProperties\fP (Object)
+.sp
+Properties for memory\-backend\-shm objects.
+.sp
+This memory backend supports only shared memory, which is the
+default.
+.SS Members
+.INDENT 0.0
+.TP
+.B The members of \fBMemoryBackendProperties\fP
+.UNINDENT
+.SS Since
+.sp
+9.1
+.SS If
+.sp
+\fBCONFIG_POSIX\fP
 .SS \fBMemoryBackendEpcProperties\fP (Object)
 .sp
 Properties for memory\-backend\-epc objects.
-.sp
-The \fBshare\fP boolean option is true by default with epc
 .sp
 The \fBmerge\fP boolean option is false by default with epc
 .sp
@@ -12082,6 +12547,9 @@ The \fBdump\fP boolean option is false by default with epc
 .SS Since
 .sp
 6.2
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBPrManagerHelperProperties\fP (Object)
 .sp
 Properties for pr\-manager\-helper objects.
@@ -12095,6 +12563,9 @@ external helper
 .SS Since
 .sp
 2.11
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBQtestProperties\fP (Object)
 .sp
 Properties for qtest objects.
@@ -12172,6 +12643,45 @@ NUMA node associated with the PCI device
 .SS Since
 .sp
 9.0
+.SS \fBAcpiGenericPortProperties\fP (Object)
+.sp
+Properties for acpi\-generic\-port objects.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBpci\-bus\fP: \fBstring\fP
+QOM path of the PCI bus of the hostbridge associated with
+this SRAT Generic Port Affinity Structure.  This is the same as
+the bus parameter for the root ports attached to this host
+bridge.  The resulting SRAT Generic Port Affinity Structure will
+refer to the ACPI object in DSDT that represents the host bridge
+(e.g.  ACPI0016 for CXL host bridges).  See ACPI 6.5 Section
+5.2.16.7 for more information.
+.TP
+.B \fBnode\fP: \fBint\fP
+Similar to a NUMA node ID, but instead of providing a
+reference point used for defining NUMA distances and access
+characteristics to memory or from an initiator (e.g. CPU), this
+node defines the boundary point between non\-discoverable system
+buses which must be described by firmware, and a discoverable
+bus.  NUMA distances and access characteristics are defined to
+and from that point.  For system software to establish full
+initiator to target characteristics this information must be
+combined with information retrieved from the discoverable part
+of the path.  An example would use CDAT (see UEFI.org)
+information read from devices and switches in conjunction with
+link characteristics read from PCIe Configuration space.
+To get the full path latency from CPU to CXL attached DRAM
+CXL device:  Add the latency from CPU to Generic Port (from
+HMAT indexed via the the node ID in this SRAT structure) to
+that for CXL bus links, the latency across intermediate switches
+and from the EP port to the actual memory.  Bandwidth is more
+complex as there may be interleaving across multiple devices
+and shared links in the path.
+.UNINDENT
+.SS Since
+.sp
+9.2
 .SS \fBRngProperties\fP (Object)
 .sp
 Properties for objects of classes derived from rng.
@@ -12224,26 +12734,17 @@ from (default: \(dq/dev/urandom\(dq)
 .SS Since
 .sp
 1.3
-.SS \fBSevGuestProperties\fP (Object)
+.SS If
 .sp
-Properties for sev\-guest objects.
+\fBCONFIG_POSIX\fP
+.SS \fBSevCommonProperties\fP (Object)
+.sp
+Properties common to objects that are derivatives of sev\-common.
 .SS Members
 .INDENT 0.0
 .TP
 .B \fBsev\-device\fP: \fBstring\fP (optional)
 SEV device to use (default: \(dq/dev/sev\(dq)
-.TP
-.B \fBdh\-cert\-file\fP: \fBstring\fP (optional)
-guest owners DH certificate (encoded with base64)
-.TP
-.B \fBsession\-file\fP: \fBstring\fP (optional)
-guest owners session parameters (encoded with base64)
-.TP
-.B \fBpolicy\fP: \fBint\fP (optional)
-SEV policy value (default: 0x1)
-.TP
-.B \fBhandle\fP: \fBint\fP (optional)
-SEV firmware handle (default: 0)
 .TP
 .B \fBcbitpos\fP: \fBint\fP (optional)
 C\-bit location in page table entry (default: 0)
@@ -12259,7 +12760,99 @@ designated guest firmware page for measured boot with \-kernel
 .UNINDENT
 .SS Since
 .sp
+9.1
+.SS \fBSevGuestProperties\fP (Object)
+.sp
+Properties for sev\-guest objects.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBdh\-cert\-file\fP: \fBstring\fP (optional)
+guest owners DH certificate (encoded with base64)
+.TP
+.B \fBsession\-file\fP: \fBstring\fP (optional)
+guest owners session parameters (encoded with base64)
+.TP
+.B \fBpolicy\fP: \fBint\fP (optional)
+SEV policy value (default: 0x1)
+.TP
+.B \fBhandle\fP: \fBint\fP (optional)
+SEV firmware handle (default: 0)
+.TP
+.B \fBlegacy\-vm\-type\fP: \fBOnOffAuto\fP (optional)
+Use legacy KVM_SEV_INIT KVM interface for creating
+the VM.  The newer KVM_SEV_INIT2 interface, from Linux >= 6.10,
+syncs additional vCPU state when initializing the VMSA
+structures, which will result in a different guest measurement.
+Set this to \(aqon\(aq to force compatibility with older QEMU or kernel
+versions that rely on legacy KVM_SEV_INIT behavior.  \(aqauto\(aq will
+behave identically to \(aqon\(aq, but will automatically switch to
+using KVM_SEV_INIT2 if the user specifies any additional options
+that require it.  If set to \(aqoff\(aq, QEMU will require
+KVM_SEV_INIT2 unconditionally.
+(default: off) (since 9.1)
+.TP
+.B The members of \fBSevCommonProperties\fP
+.UNINDENT
+.SS Since
+.sp
 2.12
+.SS \fBSevSnpGuestProperties\fP (Object)
+.sp
+Properties for sev\-snp\-guest objects.  Most of these are direct
+arguments for the KVM_SNP_* interfaces documented in the Linux
+kernel source under
+Documentation/arch/x86/amd\-memory\-encryption.rst, which are in turn
+closely coupled with the SNP_INIT/SNP_LAUNCH_* firmware commands
+documented in the SEV\-SNP Firmware ABI Specification (Rev 0.9).
+.sp
+More usage information is also available in the QEMU source tree
+under docs/amd\-memory\-encryption.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBpolicy\fP: \fBint\fP (optional)
+the \(aqPOLICY\(aq parameter to the SNP_LAUNCH_START command, as
+defined in the SEV\-SNP firmware ABI (default: 0x30000)
+.TP
+.B \fBguest\-visible\-workarounds\fP: \fBstring\fP (optional)
+16\-byte, base64\-encoded blob to report
+hypervisor\-defined workarounds, corresponding to the \(aqGOSVW\(aq
+parameter of the SNP_LAUNCH_START command defined in the SEV\-SNP
+firmware ABI (default: all\-zero)
+.TP
+.B \fBid\-block\fP: \fBstring\fP (optional)
+96\-byte, base64\-encoded blob to provide the \(aqID Block\(aq
+structure for the SNP_LAUNCH_FINISH command defined in the
+SEV\-SNP firmware ABI (default: all\-zero)
+.TP
+.B \fBid\-auth\fP: \fBstring\fP (optional)
+4096\-byte, base64\-encoded blob to provide the \(aqID
+Authentication Information Structure\(aq for the SNP_LAUNCH_FINISH
+command defined in the SEV\-SNP firmware ABI (default: all\-zero)
+.TP
+.B \fBauthor\-key\-enabled\fP: \fBboolean\fP (optional)
+true if \(aqid\-auth\(aq blob contains the \(aqAUTHOR_KEY\(aq
+field defined SEV\-SNP firmware ABI (default: false)
+.TP
+.B \fBhost\-data\fP: \fBstring\fP (optional)
+32\-byte, base64\-encoded, user\-defined blob to provide to
+the guest, as documented for the \(aqHOST_DATA\(aq parameter of the
+SNP_LAUNCH_FINISH command in the SEV\-SNP firmware ABI (default:
+all\-zero)
+.TP
+.B \fBvcek\-disabled\fP: \fBboolean\fP (optional)
+Guests are by default allowed to choose between VLEK
+(Versioned Loaded Endorsement Key) or VCEK (Versioned Chip
+Endorsement Key) when requesting attestation reports from
+firmware.  Set this to true to disable the use of VCEK.
+(default: false) (since: 9.1)
+.TP
+.B The members of \fBSevCommonProperties\fP
+.UNINDENT
+.SS Since
+.sp
+9.1
 .SS \fBThreadContextProperties\fP (Object)
 .sp
 Properties for thread context objects.
@@ -12286,6 +12879,9 @@ to the host nodes manually by setting \fBcpu\-affinity\fP\&.
 .INDENT 0.0
 .TP
 .B \fBacpi\-generic\-initiator\fP
+Not documented
+.TP
+.B \fBacpi\-generic\-port\fP
 Not documented
 .TP
 .B \fBauthz\-list\fP
@@ -12369,6 +12965,9 @@ Not documented
 .B \fBmemory\-backend\-ram\fP
 Not documented
 .TP
+\fBmemory\-backend\-shm\fP (\fBIf: \fP\fBCONFIG_POSIX\fP)
+Not documented
+.TP
 .B \fBpef\-guest\fP
 Not documented
 .TP
@@ -12394,6 +12993,9 @@ Not documented
 Not documented
 .TP
 .B \fBsev\-guest\fP
+Not documented
+.TP
+.B \fBsev\-snp\-guest\fP
 Not documented
 .TP
 .B \fBthread\-context\fP
@@ -12427,7 +13029,8 @@ Not documented
 .INDENT 0.0
 .TP
 .B \fBunstable\fP
-Member \fBx\-remote\-object\fP is experimental.
+Members \fBx\-remote\-object\fP and \fBx\-vfio\-user\-server\fP are
+experimental.
 .UNINDENT
 .SS Since
 .sp
@@ -12445,6 +13048,8 @@ the class name for the object to be created
 the name of the new object
 .TP
 .B The members of \fBAcpiGenericInitiatorProperties\fP when \fBqom\-type\fP is \fB\(dqacpi\-generic\-initiator\(dq\fP
+.TP
+.B The members of \fBAcpiGenericPortProperties\fP when \fBqom\-type\fP is \fB\(dqacpi\-generic\-port\(dq\fP
 .TP
 .B The members of \fBAuthZListProperties\fP when \fBqom\-type\fP is \fB\(dqauthz\-list\(dq\fP
 .TP
@@ -12498,6 +13103,8 @@ The members of \fBMemoryBackendMemfdProperties\fP when \fBqom\-type\fP is \fB\(d
 .TP
 .B The members of \fBMemoryBackendProperties\fP when \fBqom\-type\fP is \fB\(dqmemory\-backend\-ram\(dq\fP
 .TP
+The members of \fBMemoryBackendShmProperties\fP when \fBqom\-type\fP is \fB\(dqmemory\-backend\-shm\(dq\fP (\fBIf: \fP\fBCONFIG_POSIX\fP)
+.TP
 The members of \fBPrManagerHelperProperties\fP when \fBqom\-type\fP is \fB\(dqpr\-manager\-helper\(dq\fP (\fBIf: \fP\fBCONFIG_LINUX\fP)
 .TP
 .B The members of \fBQtestProperties\fP when \fBqom\-type\fP is \fB\(dqqtest\(dq\fP
@@ -12513,6 +13120,8 @@ The members of \fBRngRandomProperties\fP when \fBqom\-type\fP is \fB\(dqrng\-ran
 The members of \fBSecretKeyringProperties\fP when \fBqom\-type\fP is \fB\(dqsecret_keyring\(dq\fP (\fBIf: \fP\fBCONFIG_SECRET_KEYRING\fP)
 .TP
 .B The members of \fBSevGuestProperties\fP when \fBqom\-type\fP is \fB\(dqsev\-guest\(dq\fP
+.TP
+.B The members of \fBSevSnpGuestProperties\fP when \fBqom\-type\fP is \fB\(dqsev\-snp\-guest\(dq\fP
 .TP
 .B The members of \fBThreadContextProperties\fP when \fBqom\-type\fP is \fB\(dqthread\-context\(dq\fP
 .TP
@@ -12549,7 +13158,9 @@ Error if \fBqom\-type\fP is not a valid class name
 .SS Since
 .sp
 2.0
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -12561,6 +13172,8 @@ Error if \fBqom\-type\fP is not a valid class name
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SS \fBobject\-del\fP (Command)
@@ -12580,7 +13193,9 @@ Error if \fBid\fP is not a valid id for a QOM object
 .SS Since
 .sp
 2.0
-.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.IP "Example:"
 .INDENT 0.0
 .INDENT 3.5
 .sp
@@ -12590,6 +13205,8 @@ Error if \fBid\fP is not a valid id for a QOM object
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
+.UNINDENT
+.UNINDENT
 .UNINDENT
 .UNINDENT
 .SH COPYRIGHT

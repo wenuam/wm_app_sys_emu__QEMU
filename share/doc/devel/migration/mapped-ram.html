@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -57,11 +57,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../index-build.html">QEMU Build and Test System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../index-build.html">QEMU Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index-internals.html">Internal Subsystem Information</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../qom.html">The QEMU Object Model (QOM)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../atomics.html">Atomic operations in QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rcu.html">Using RCU (Read-Copy-Update) for synchronization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../block-coroutine-wrapper.html">block-coroutine-wrapper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../clocks.html">Modelling a clock tree in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ebpf_rss.html">eBPF RSS virtio-net support</a></li>
@@ -80,6 +82,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../crypto.html">Cryptography in QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../multiple-iothreads.html">Using Multiple <code class="docutils literal notranslate"><span class="pre">IOThread</span></code>s</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../index-tcg.html">TCG Emulation</a></li>
@@ -131,7 +135,7 @@ location in the file, rather than constantly being added to a
 sequential stream. Having the pages at fixed offsets also allows the
 usage of O_DIRECT for save/restore of the migration stream as the
 pages are ensured to be written respecting O_DIRECT alignment
-restrictions (direct-io support not yet implemented).</p>
+restrictions.</p>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Permalink to this heading"></a></h2>
 <p>On both source and destination, enable the <code class="docutils literal notranslate"><span class="pre">multifd</span></code> and
@@ -146,12 +150,16 @@ restrictions (direct-io support not yet implemented).</p>
 </div></blockquote>
 <p>Mapped-ram migration is best done non-live, i.e. by stopping the VM on
 the source side before migrating.</p>
+<p>For best performance enable the <code class="docutils literal notranslate"><span class="pre">direct-io</span></code> parameter as well:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">migrate_set_parameter</span> <span class="pre">direct-io</span> <span class="pre">on</span></code></p>
+</div></blockquote>
 </section>
 <section id="use-cases">
 <h2>Use-cases<a class="headerlink" href="#use-cases" title="Permalink to this heading"></a></h2>
 <p>The mapped-ram feature was designed for use cases where the migration
 stream will be directed to a file in the filesystem and not
-immediately restored on the destination VM <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. These could be
+immediately restored on the destination VM<a class="footnote-reference brackets" href="#alternatives" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. These could be
 thought of as snapshots. We can further categorize them into live and
 non-live.</p>
 <ul class="simple">
@@ -176,7 +184,7 @@ mapped-ram in this scenario is portability since background-snapshot
 depends on async dirty tracking (KVM_GET_DIRTY_LOG) which is not
 supported outside of Linux.</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id2" role="note">
+<aside class="footnote brackets" id="alternatives" role="note">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>While this same effect could be obtained with the usage of
 snapshots or the <code class="docutils literal notranslate"><span class="pre">file:</span></code> migration alone, mapped-ram provides
@@ -272,7 +280,7 @@ states.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

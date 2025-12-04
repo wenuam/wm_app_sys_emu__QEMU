@@ -35,7 +35,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -110,7 +110,8 @@ extensions (hardware level, including all non standard modes).</p></li>
 <li><p>PCI UHCI, OHCI, EHCI or XHCI USB controller and a virtual USB-1.1
 hub.</p></li>
 </ul>
-<p>SMP is supported with up to 255 CPUs.</p>
+<p>SMP is supported with a large number of virtual CPUs (upper limit is
+configuration dependent).</p>
 <p>QEMU uses the PC BIOS from the Seabios project and the Plex86/Bochs LGPL
 VGA BIOS.</p>
 <p>QEMU uses YM3812 emulation by Tatsuyuki Satoh.</p>
@@ -170,8 +171,8 @@ specified, the next one is used if the previous one fails to
 initialize.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">vmport=on|off|auto</span></code></dt><dd><p>Enables emulation of VMWare IO port, for vmmouse etc. auto says
-to select the value based on accel. For accel=xen the default is
-off otherwise the default is on.</p>
+to select the value based on accel and i8042. For accel=xen or
+i8042=off the default is off otherwise the default is on.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">dump-guest-core=on|off</span></code></dt><dd><p>Include guest memory in a core dump. The default is on.</p>
 </dd>
@@ -325,7 +326,7 @@ by setting the value to <code class="docutils literal notranslate"><span class="
 </dd>
 </dl>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-smp</span> <span class="pre">[[cpus=]n][,maxcpus=maxcpus][,sockets=sockets][,dies=dies][,clusters=clusters][,cores=cores][,threads=threads]</span></code></dt><dd><p>Simulate a SMP system with ‘<code class="docutils literal notranslate"><span class="pre">n</span></code>‘ CPUs initially present on
+<dt><code class="docutils literal notranslate"><span class="pre">-smp</span> <span class="pre">[[cpus=]n][,maxcpus=maxcpus][,drawers=drawers][,books=books][,sockets=sockets][,dies=dies][,clusters=clusters][,modules=modules][,cores=cores][,threads=threads]</span></code></dt><dd><p>Simulate a SMP system with ‘<code class="docutils literal notranslate"><span class="pre">n</span></code>‘ CPUs initially present on
 the machine type board. On boards supporting CPU hotplug, the optional
 ‘<code class="docutils literal notranslate"><span class="pre">maxcpus</span></code>‘ parameter can be set to enable further CPUs to be
 added at runtime. When both parameters are omitted, the maximum number
@@ -358,11 +359,11 @@ automatically computed:</p>
 </pre></div>
 </div>
 <p>The following sub-option defines a CPU topology hierarchy (2 sockets
-totally on the machine, 2 dies per socket, 2 cores per die, 2 threads
-per core) for PC machines which support sockets/dies/cores/threads.
-Some members of the option can be omitted but their values will be
-automatically computed:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">smp</span> <span class="mi">16</span><span class="p">,</span><span class="n">sockets</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">dies</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">cores</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">threads</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">maxcpus</span><span class="o">=</span><span class="mi">16</span>
+totally on the machine, 2 dies per socket, 2 modules per die, 2 cores per
+module, 2 threads per core) for PC machines which support sockets/dies
+/modules/cores/threads. Some members of the option can be omitted but
+their values will be automatically computed:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">smp</span> <span class="mi">32</span><span class="p">,</span><span class="n">sockets</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">dies</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">modules</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">cores</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">threads</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">maxcpus</span><span class="o">=</span><span class="mi">32</span>
 </pre></div>
 </div>
 <p>The following sub-option defines a CPU topology hierarchy (2 sockets
@@ -844,7 +845,7 @@ Otherwise “Get GUID” will return an error.</p>
 locally emulating the BMC like the above item, instead connect to an
 external entity that provides the IPMI services.</p>
 <p>A connection is made to an external BMC simulator. If you do this,
-it is strongly recommended that you use the “reconnect=” chardev
+it is strongly recommended that you use the “reconnect-ms=” chardev
 option to reconnect to the simulator if the connection is lost. Note
 that if this is not used carefully, it can be a security issue, as
 the interface has the ability to send resets, NMIs, and power off
@@ -1340,17 +1341,9 @@ instead of this global option.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-fsdev</span> <span class="pre">local,id=id,path=path,security_model=security_model</span> <span class="pre">[,writeout=writeout][,readonly=on][,fmode=fmode][,dmode=dmode]</span> <span class="pre">[,throttling.option=value[,throttling.option=value[,...]]]</span></code></dt><dd><p></p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-fsdev</span> <span class="pre">proxy,id=id,socket=socket[,writeout=writeout][,readonly=on]</span></code></dt><dd><p></p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-fsdev</span> <span class="pre">proxy,id=id,sock_fd=sock_fd[,writeout=writeout][,readonly=on]</span></code></dt><dd><p></p>
-</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-fsdev</span> <span class="pre">synth,id=id[,readonly=on]</span></code></dt><dd><p>Define a new file system device. Valid options are:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">local</span></code></dt><dd><p>Accesses to the filesystem are done by QEMU.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">proxy</span></code></dt><dd><p>Accesses to the filesystem are done by virtfs-proxy-helper(1). This
-option is deprecated (since QEMU 8.1) and will be removed in a future
-version of QEMU. Use <code class="docutils literal notranslate"><span class="pre">local</span></code> instead.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">synth</span></code></dt><dd><p>Synthetic filesystem, only used by QTests.</p>
 </dd>
@@ -1371,9 +1364,7 @@ bits and link target are stored as file attributes. For
 security model cannot interact with other unix tools. “none”
 security model is same as passthrough except the sever won’t
 report failures if it fails to set file attributes like
-ownership. Security model is mandatory only for local fsdriver.
-Other fsdrivers (like proxy) don’t take security model as a
-parameter.</p>
+ownership. Security model is mandatory only for local fsdriver.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">writeout=writeout</span></code></dt><dd><p>This is an optional argument. The only supported value is
 “immediate”. This means that host page cache will be used to
@@ -1383,14 +1374,6 @@ storage subsystem.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">readonly=on</span></code></dt><dd><p>Enables exporting 9p share as a readonly mount for guests. By
 default read-write access is given.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">socket=socket</span></code></dt><dd><p>Enables proxy filesystem driver to use passed socket file for
-communicating with virtfs-proxy-helper(1).</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">sock_fd=sock_fd</span></code></dt><dd><p>Enables proxy filesystem driver to use passed socket descriptor
-for communicating with virtfs-proxy-helper(1). Usually a helper
-like libvirt will create socketpair and pass one of the fds as
-sock_fd.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">fmode=fmode</span></code></dt><dd><p>Specifies the default mode for newly created files on the host.
 Works only with security models “mapped-xattr” and
@@ -1434,10 +1417,6 @@ export point.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-virtfs</span> <span class="pre">local,path=path,mount_tag=mount_tag</span> <span class="pre">,security_model=security_model[,writeout=writeout][,readonly=on]</span> <span class="pre">[,fmode=fmode][,dmode=dmode][,multidevs=multidevs]</span></code></dt><dd><p></p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-virtfs</span> <span class="pre">proxy,socket=socket,mount_tag=mount_tag</span> <span class="pre">[,writeout=writeout][,readonly=on]</span></code></dt><dd><p></p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-virtfs</span> <span class="pre">proxy,sock_fd=sock_fd,mount_tag=mount_tag</span> <span class="pre">[,writeout=writeout][,readonly=on]</span></code></dt><dd><p></p>
-</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-virtfs</span> <span class="pre">synth,mount_tag=mount_tag</span></code></dt><dd><p>Define a new virtual filesystem device and expose it to the guest using
 a virtio-9p-device (a.k.a. 9pfs), which essentially means that a certain
 directory on host is made directly accessible by guest as a pass-through
@@ -1449,10 +1428,6 @@ generalized form <code class="docutils literal notranslate"><span class="pre">-f
 <p>The general form of pass-through file system options are:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">local</span></code></dt><dd><p>Accesses to the filesystem are done by QEMU.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">proxy</span></code></dt><dd><p>Accesses to the filesystem are done by virtfs-proxy-helper(1).
-This option is deprecated (since QEMU 8.1) and will be removed in a
-future version of QEMU. Use <code class="docutils literal notranslate"><span class="pre">local</span></code> instead.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">synth</span></code></dt><dd><p>Synthetic filesystem, only used by QTests.</p>
 </dd>
@@ -1473,9 +1448,7 @@ bits and link target are stored as file attributes. For
 security model cannot interact with other unix tools. “none”
 security model is same as passthrough except the sever won’t
 report failures if it fails to set file attributes like
-ownership. Security model is mandatory only for local fsdriver.
-Other fsdrivers (like proxy) don’t take security model as a
-parameter.</p>
+ownership. Security model is mandatory only for local fsdriver.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">writeout=writeout</span></code></dt><dd><p>This is an optional argument. The only supported value is
 “immediate”. This means that host page cache will be used to
@@ -1485,14 +1458,6 @@ storage subsystem.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">readonly=on</span></code></dt><dd><p>Enables exporting 9p share as a readonly mount for guests. By
 default read-write access is given.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">socket=socket</span></code></dt><dd><p>Enables proxy filesystem driver to use passed socket file for
-communicating with virtfs-proxy-helper(1). Usually a helper like
-libvirt will create socketpair and pass one of the fds as
-sock_fd.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">sock_fd</span></code></dt><dd><p>Enables proxy filesystem driver to use passed ‘sock_fd’ as the
-socket descriptor for interfacing with virtfs-proxy-helper(1).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">fmode=fmode</span></code></dt><dd><p>Specifies the default mode for newly created files on the host.
 Works only with security models “mapped-xattr” and
@@ -1752,10 +1717,6 @@ pick the first available. (Since 2.9)</p>
 </dd>
 </dl>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-portrait</span></code></dt><dd><p>Rotate graphical output 90 deg left (only PXA LCD).</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-rotate</span> <span class="pre">deg</span></code></dt><dd><p>Rotate graphical output some deg left (only PXA LCD).</p>
-</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-vga</span> <span class="pre">type</span></code></dt><dd><p>Select type of VGA card to emulate. Valid values for type are</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">cirrus</span></code></dt><dd><p>Cirrus Logic GD5446 Video card. All Windows versions starting
@@ -1843,6 +1804,9 @@ specified with the syntax <code class="docutils literal notranslate"><span class
 <p>If host is specified connections will only be allowed from this
 host. It is possible to control the websocket listen address
 independently, using the syntax <code class="docutils literal notranslate"><span class="pre">websocket</span></code>=host:port.</p>
+<p>Websocket could be allowed over UNIX domain socket, using the syntax
+<code class="docutils literal notranslate"><span class="pre">websocket</span></code>=unix:path, where path is the location of a unix socket
+to listen for connections on.</p>
 <p>If no TLS credentials are provided, the websocket connection
 runs in unencrypted mode. If TLS credentials are provided, the
 websocket connection requires encrypted client connections.</p>
@@ -2278,7 +2242,154 @@ qemu-system-x86_64 linux.img \
                  -device e1000,netdev=n1,mac=52:54:00:12:34:56 \
                  -netdev socket,id=n1,mcast=239.192.168.1:1102,localaddr=1.2.3.4</pre>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">l2tpv3,id=id,src=srcaddr,dst=dstaddr[,srcport=srcport][,dstport=dstport],txsession=txsession[,rxsession=rxsession][,ipv6=on|off][,udp=on|off][,cookie64][,counter][,pincounter][,txcookie=txcookie][,rxcookie=rxcookie][,offset=offset]</span></code></dt><dd><p>Configure a L2TPv3 pseudowire host network backend. L2TPv3 (RFC3931)
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">stream,id=str[,server=on|off],addr.type=inet,addr.host=host,addr.port=port[,to=maxport][,numeric=on|off][,keep-alive=on|off][,mptcp=on|off][,addr.ipv4=on|off][,addr.ipv6=on|off][,reconnect-ms=milliseconds]</span></code></dt><dd><p>Configure a network backend to connect to another QEMU virtual machine or a proxy using a TCP/IP socket.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">server=on|off</span></code></dt><dd><p>if <code class="docutils literal notranslate"><span class="pre">on</span></code> create a server socket</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">addr.host=host,addr.port=port</span></code></dt><dd><p>socket address to listen on (server=on) or connect to (server=off)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">to=maxport</span></code></dt><dd><p>if present, this is range of possible addresses, with port between <code class="docutils literal notranslate"><span class="pre">port</span></code> and <code class="docutils literal notranslate"><span class="pre">maxport</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">numeric=on|off</span></code></dt><dd><p>if <code class="docutils literal notranslate"><span class="pre">on</span></code> <code class="docutils literal notranslate"><span class="pre">host</span></code> and <code class="docutils literal notranslate"><span class="pre">port</span></code> are guaranteed to be numeric, otherwise a name resolution should be attempted (default: <code class="docutils literal notranslate"><span class="pre">off</span></code>)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">keep-alive=on|off</span></code></dt><dd><p>enable keep-alive when connecting to this socket.  Not supported for passive sockets.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mptcp=on|off</span></code></dt><dd><p>enable multipath TCP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ipv4=on|off</span></code></dt><dd><p>whether to accept IPv4 addresses, default to try both IPv4 and IPv6</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ipv6=on|off</span></code></dt><dd><p>whether to accept IPv6 addresses, default to try both IPv4 and IPv6</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">reconnect-ms=milliseconds</span></code></dt><dd><p>for a client socket, if a socket is disconnected, then attempt a reconnect after the given number of milliseconds.
+Setting this to zero disables this function.  (default: 0)</p>
+</dd>
+</dl>
+<p>Example (two guests connected using a TCP/IP socket):</p>
+<pre class="literal-block"># first VM
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:56 \
+              -netdev stream,id=net0,server=on,addr.type=inet,addr.host=localhost,addr.port=1234
+# second VM
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:57 \
+              -netdev stream,id=net0,server=off,addr.type=inet,addr.host=localhost,addr.port=1234,reconnect-ms=5000</pre>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">stream,id=str[,server=on|off],addr.type=unix,addr.path=path[,abstract=on|off][,tight=on|off][,reconnect-ms=milliseconds]</span></code></dt><dd><p>Configure a network backend to connect to another QEMU virtual machine or a proxy using a stream oriented unix domain socket.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">server=on|off</span></code></dt><dd><p>if <code class="docutils literal notranslate"><span class="pre">on</span></code> create a server socket</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">addr.path=path</span></code></dt><dd><p>filesystem path to use</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">abstract=on|off</span></code></dt><dd><p>if <code class="docutils literal notranslate"><span class="pre">on</span></code>, this is a Linux abstract socket address.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">tight=on|off</span></code></dt><dd><p>if false, pad an abstract socket address with enough null bytes to make it fill struct sockaddr_un member sun_path.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">reconnect-ms=milliseconds</span></code></dt><dd><p>for a client socket, if a socket is disconnected, then attempt a reconnect after the given number of milliseconds.
+Setting this to zero disables this function.  (default: 0)</p>
+</dd>
+</dl>
+<p>Example (using passt as a replacement of -netdev user):</p>
+<pre class="literal-block"># start passt server as a non privileged user
+passt
+UNIX domain socket bound at /tmp/passt_1.socket
+# start QEMU to connect to passt
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0 \
+              -netdev stream,id=net0,server=off,addr.type=unix,addr.path=/tmp/passt_1.socket</pre>
+<p>Example (two guests connected using a stream oriented unix domain socket):</p>
+<pre class="literal-block"># first VM
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:56 \
+              netdev stream,id=net0,server=on,addr.type=unix,addr.path=/tmp/qemu0
+# second VM
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:57 \
+              -netdev stream,id=net0,server=off,addr.type=unix,addr.path=/tmp/qemu0,reconnect-ms=5000</pre>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">stream,id=str[,server=on|off],addr.type=fd,addr.str=file-descriptor[,reconnect-ms=milliseconds]</span></code></dt><dd><p>Configure a network backend to connect to another QEMU virtual machine or a proxy using a stream oriented socket file descriptor.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">server=on|off</span></code></dt><dd><p>if <code class="docutils literal notranslate"><span class="pre">on</span></code> create a server socket</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">addr.str=file-descriptor</span></code></dt><dd><p>file descriptor number to use as a socket</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">reconnect-ms=milliseconds</span></code></dt><dd><p>for a client socket, if a socket is disconnected, then attempt a reconnect after the given number of milliseconds.
+Setting this to zero disables this function.  (default: 0)</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">dgram,id=str,remote.type=inet,remote.host=maddr,remote.port=port[,local.type=inet,local.host=addr]</span></code></dt><dd><p>Configure a network backend to connect to a multicast address.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">remote.host=maddr,remote.port=port</span></code></dt><dd><p>multicast address</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">local.host=addr</span></code></dt><dd><p>specify the host address to send packets from</p>
+</dd>
+</dl>
+<p>Example:</p>
+<pre class="literal-block"># launch one QEMU instance
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:56 \
+              -netdev dgram,id=net0,remote.type=inet,remote.host=224.0.0.1,remote.port=1234
+# launch another QEMU instance on same &quot;bus&quot;
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:57 \
+              -netdev dgram,id=net0,remote.type=inet,remote.host=224.0.0.1,remote.port=1234
+# launch yet another QEMU instance on same &quot;bus&quot;
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:58 \
+              -netdev dgram,id=net0,remote.type=inet,remote.host=224.0.0.1,remote.port=1234</pre>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">dgram,id=str,remote.type=inet,remote.host=maddr,remote.port=port[,local.type=fd,local.str=file-descriptor]</span></code></dt><dd><p>Configure a network backend to connect to a multicast address using a UDP socket file descriptor.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">remote.host=maddr,remote.port=port</span></code></dt><dd><p>multicast address</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">local.str=file-descriptor</span></code></dt><dd><p>File descriptor to use to send packets</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">dgram,id=str,local.type=inet,local.host=addr,local.port=port[,remote.type=inet,remote.host=addr,remote.port=port]</span></code></dt><dd><p>Configure a network backend to connect to another QEMU virtual
+machine or a proxy using a datagram oriented unix domain socket.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">local.host=addr,local.port=port</span></code></dt><dd><p>IP address to use to send the packets from</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">remote.host=addr,remote.port=port</span></code></dt><dd><p>Destination IP address</p>
+</dd>
+</dl>
+<p>Example (two guests connected using an UDP/IP socket):</p>
+<pre class="literal-block"># first VM
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:56 \
+              -netdev dgram,id=net0,local.type=inet,local.host=localhost,local.port=1234,remote.type=inet,remote.host=localhost,remote.port=1235
+# second VM
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:56 \
+              -netdev dgram,id=net0,local.type=inet,local.host=localhost,local.port=1235,remote.type=inet,remote.host=localhost,remote.port=1234</pre>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">dgram,id=str,local.type=unix,local.path=path[,remote.type=unix,remote.path=path]</span></code></dt><dd><p>Configure a network backend to connect to another QEMU virtual
+machine or a proxy using a datagram oriented unix socket.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">local.path=path</span></code></dt><dd><p>filesystem path to use to bind the socket</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">remote.path=path</span></code></dt><dd><p>filesystem path to use as a destination (see sendto(2))</p>
+</dd>
+</dl>
+<p>Example (two guests connected using an UDP/UNIX socket):</p>
+<pre class="literal-block"># first VM
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:56 \
+              -netdev dgram,id=net0,local.type=unix,local.path=/tmp/qemu0,remote.type=unix,remote.path=/tmp/qemu1
+# second VM
+qemu-system-x86_64 linux.img \
+              -device virtio-net,netdev=net0,mac=52:54:00:12:34:57 \
+              -netdev dgram,id=net0,local.type=unix,local.path=/tmp/qemu1,remote.type=unix,remote.path=/tmp/qemu0</pre>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">dgram,id=str,local.type=fd,local.str=file-descriptor</span></code></dt><dd><p>Configure a network backend to connect to another QEMU virtual
+machine or a proxy using a datagram oriented socket file descriptor.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">local.str=file-descriptor</span></code></dt><dd><p>File descriptor to use to send packets</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">l2tpv3,id=id,src=srcaddr,dst=dstaddr[,srcport=srcport][,dstport=dstport],txsession=txsession[,rxsession=rxsession][,ipv6=on|off][,udp=on|off][,cookie64=on|off][,counter=on|off][,pincounter=on|off][,txcookie=txcookie][,rxcookie=rxcookie][,offset=offset]</span></code></dt><dd><p>Configure a L2TPv3 pseudowire host network backend. L2TPv3 (RFC3931)
 is a popular protocol to transport Ethernet (and other Layer 2) data
 frames between two systems. It is present in routers, firewalls and
 the Linux kernel (from version 3.3 onwards).</p>
@@ -2289,19 +2400,19 @@ firewall directly.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">dst=dstaddr</span></code></dt><dd><p>destination address (mandatory)</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">udp</span></code></dt><dd><p>select udp encapsulation (default is ip).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">udp=on</span></code></dt><dd><p>select udp encapsulation (default is ip).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">srcport=srcport</span></code></dt><dd><p>source udp port.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">dstport=dstport</span></code></dt><dd><p>destination udp port.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">ipv6</span></code></dt><dd><p>force v6, otherwise defaults to v4.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">ipv6=on</span></code></dt><dd><p>force v6, otherwise defaults to v4.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">rxcookie=rxcookie</span></code>; <code class="docutils literal notranslate"><span class="pre">txcookie=txcookie</span></code></dt><dd><p>Cookies are a weak form of security in the l2tpv3 specification.
 Their function is mostly to prevent misconfiguration. By default
 they are 32 bit.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">cookie64</span></code></dt><dd><p>Set cookie size to 64 bit instead of the default 32</p>
+<dt><code class="docutils literal notranslate"><span class="pre">cookie64=on</span></code></dt><dd><p>Set cookie size to 64 bit instead of the default 32</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">counter=off</span></code></dt><dd><p>Force a ‘cut-down’ L2TPv3 with no counter as in
 draft-mkonstan-l2tpext-keyed-ipv6-tunnel-00</p>
@@ -2329,7 +2440,7 @@ brctl addif br-lan vmtunnel0
 # launch QEMU instance - if your network has reorder or is very lossy add ,pincounter
 
 qemu-system-x86_64 linux.img -device e1000,netdev=n1 \
-    -netdev l2tpv3,id=n1,src=4.2.3.1,dst=1.2.3.4,udp,srcport=16384,dstport=16384,rxsession=0xffffffff,txsession=0xffffffff,counter</pre>
+    -netdev l2tpv3,id=n1,src=4.2.3.1,dst=1.2.3.4,udp=on,srcport=16384,dstport=16384,rxsession=0xffffffff,txsession=0xffffffff,counter=on</pre>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">vde,id=id[,sock=socketpath][,port=n][,group=groupname][,mode=octalmode]</span></code></dt><dd><p>Configure VDE backend to connect to PORT n of a vde switch running
 on host and listening for incoming connections on socketpath. Use
@@ -2495,7 +2606,7 @@ or appended to when opened.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">null,id=id</span></code></dt><dd><p>A void device. This device will not emit any data, and will drop any
 data it receives. The null backend does not take any options.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">socket,id=id[,TCP</span> <span class="pre">options</span> <span class="pre">or</span> <span class="pre">unix</span> <span class="pre">options][,server=on|off][,wait=on|off][,telnet=on|off][,websocket=on|off][,reconnect=seconds][,tls-creds=id][,tls-authz=id]</span></code></dt><dd><p>Create a two-way stream socket, which can be either a TCP or a unix
+<dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">socket,id=id[,TCP</span> <span class="pre">options</span> <span class="pre">or</span> <span class="pre">unix</span> <span class="pre">options][,server=on|off][,wait=on|off][,telnet=on|off][,websocket=on|off][,reconnect-ms=milliseconds][,tls-creds=id][,tls-authz=id]</span></code></dt><dd><p>Create a two-way stream socket, which can be either a TCP or a unix
 socket. A unix socket will be created if <code class="docutils literal notranslate"><span class="pre">path</span></code> is specified.
 Behaviour is undefined if TCP options are specified for a unix
 socket.</p>
@@ -2506,9 +2617,9 @@ to connect to a listening socket.</p>
 telnet escape sequences.</p>
 <p><code class="docutils literal notranslate"><span class="pre">websocket=on|off</span></code> specifies that the socket uses WebSocket protocol for
 communication.</p>
-<p><code class="docutils literal notranslate"><span class="pre">reconnect</span></code> sets the timeout for reconnecting on non-server
+<p><code class="docutils literal notranslate"><span class="pre">reconnect-ms</span></code> sets the timeout for reconnecting on non-server
 sockets when the remote end goes away. qemu will delay this many
-seconds and then attempt to reconnect. Zero disables reconnecting,
+milliseconds and then attempt to reconnect. Zero disables reconnecting,
 and is the default.</p>
 <p><code class="docutils literal notranslate"><span class="pre">tls-creds</span></code> requests enablement of the TLS protocol for
 encryption, and specifies the id of the TLS credentials to use for
@@ -2601,9 +2712,16 @@ does not take any options.</p>
 serial lines.</p>
 <p><code class="docutils literal notranslate"><span class="pre">path</span></code> specifies the name of the serial device to open.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">pty,id=id</span></code></dt><dd><p>Create a new pseudo-terminal on the host and connect to it. <code class="docutils literal notranslate"><span class="pre">pty</span></code>
-does not take any options.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">pty,id=id[,path=path]</span></code></dt><dd><p>Create a new pseudo-terminal on the host and connect to it.</p>
 <p><code class="docutils literal notranslate"><span class="pre">pty</span></code> is not available on Windows hosts.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">path</span></code> is specified, QEMU will create a symbolic link at
+that location which points to the new PTY device.</p>
+<p>This avoids having to make QMP or HMP monitor queries to find out
+what the new PTY device path is.</p>
+<p>Note that while QEMU will remove the symlink when it exits
+gracefully, it will not do so in case of crashes or on certain
+startup errors. It is recommended that the user checks and removes
+the symlink after QEMU terminates to account for this.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">stdio,id=id[,signal=on|off]</span></code></dt><dd><p>Connect to standard input and standard output of the QEMU process.</p>
 <p><code class="docutils literal notranslate"><span class="pre">signal</span></code> controls if signals are enabled on the terminal, that
@@ -2833,7 +2951,15 @@ pixel with</p>
 </pre></div>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">pty</span></code></dt><dd><p>[Linux only] Pseudo TTY (a new PTY is automatically allocated)</p>
+<dt><code class="docutils literal notranslate"><span class="pre">pty[:path]</span></code></dt><dd><p>[Linux only] Pseudo TTY (a new PTY is automatically allocated).</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">path</span></code> is specified, QEMU will create a symbolic link at
+that location which points to the new PTY device.</p>
+<p>This avoids having to make QMP or HMP monitor queries to find
+out what the new PTY device path is.</p>
+<p>Note that while QEMU will remove the symlink when it exits
+gracefully, it will not do so in case of crashes or on certain
+startup errors. It is recommended that the user checks and
+removes the symlink after QEMU terminates to account for this.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">none</span></code></dt><dd><p>No device is allocated. Note that for machine types which
 emulate systems where a serial device is always present in
@@ -2890,13 +3016,13 @@ QEMU port.</p>
 </dd>
 </dl>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">tcp:[host]:port[,server=on|off][,wait=on|off][,nodelay=on|off][,reconnect=seconds]</span></code></dt><dd><p>The TCP Net Console has two modes of operation. It can send the
+<dt><code class="docutils literal notranslate"><span class="pre">tcp:[host]:port[,server=on|off][,wait=on|off][,nodelay=on|off][,reconnect-ms=milliseconds]</span></code></dt><dd><p>The TCP Net Console has two modes of operation. It can send the
 serial I/O to a location or wait for a connection from a
 location. By default the TCP Net Console is sent to host at the
 port. If you use the <code class="docutils literal notranslate"><span class="pre">server=on</span></code> option QEMU will wait for a client
 socket application to connect to the port before continuing,
 unless the <code class="docutils literal notranslate"><span class="pre">wait=on|off</span></code> option was specified. The <code class="docutils literal notranslate"><span class="pre">nodelay=on|off</span></code>
-option disables the Nagle buffering algorithm. The <code class="docutils literal notranslate"><span class="pre">reconnect=on</span></code>
+option disables the Nagle buffering algorithm. The <code class="docutils literal notranslate"><span class="pre">reconnect-ms</span></code>
 option only applies if <code class="docutils literal notranslate"><span class="pre">server=no</span></code> is set, if the connection goes
 down it will attempt to reconnect at the given interval. If host
 is omitted, 0.0.0.0 is assumed. Only one TCP connection at a
@@ -2923,7 +3049,7 @@ pressing the enter key.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">websocket:host:port,server=on[,wait=on|off][,nodelay=on|off]</span></code></dt><dd><p>The WebSocket protocol is used instead of raw tcp socket. The
 port acts as a WebSocket server. Client mode is not supported.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">unix:path[,server=on|off][,wait=on|off][,reconnect=seconds]</span></code></dt><dd><p>A unix domain socket is used instead of a tcp socket. The option
+<dt><code class="docutils literal notranslate"><span class="pre">unix:path[,server=on|off][,wait=on|off][,reconnect-ms=milliseconds]</span></code></dt><dd><p>A unix domain socket is used instead of a tcp socket. The option
 works the same as if you had specified <code class="docutils literal notranslate"><span class="pre">-serial</span> <span class="pre">tcp</span></code> except
 the unix domain socket path is used for connections.</p>
 </dd>
@@ -3202,7 +3328,8 @@ device, VGA adapter, floppy and CD-ROM drive and others. The
 <code class="docutils literal notranslate"><span class="pre">-nodefaults</span></code> option will disable all those default devices.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-runas</span> <span class="pre">user</span></code></dt><dd><p>Immediately before starting guest execution, drop root privileges,
-switching to the specified user.</p>
+switching to the specified user. This option is deprecated, use
+<code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">user=...</span></code> instead.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-prom-env</span> <span class="pre">variable=value</span></code></dt><dd><p>Set OpenBIOS nvram variable to given value (PPC, SPARC only).</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qemu</span><span class="o">-</span><span class="n">system</span><span class="o">-</span><span class="n">sparc</span> <span class="o">-</span><span class="n">prom</span><span class="o">-</span><span class="n">env</span> <span class="s1">&#39;auto-boot?=false&#39;</span> \
@@ -3215,7 +3342,7 @@ switching to the specified user.</p>
 </pre></div>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-semihosting</span></code></dt><dd><p>Enable <a class="reference internal" href="../about/emulation.html#semihosting"><span class="std std-ref">Semihosting</span></a> mode (ARM, M68K, Xtensa, MIPS, Nios II, RISC-V only).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-semihosting</span></code></dt><dd><p>Enable <a class="reference internal" href="../about/emulation.html#semihosting"><span class="std std-ref">Semihosting</span></a> mode (ARM, M68K, Xtensa, MIPS, RISC-V only).</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Note that this allows guest direct access to the host filesystem, so
@@ -3224,7 +3351,7 @@ should only be used with a trusted guest OS.</p>
 <p>See the -semihosting-config option documentation for further
 information about the facilities this enables.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-semihosting-config</span> <span class="pre">[enable=on|off][,target=native|gdb|auto][,chardev=id][,userspace=on|off][,arg=str[,...]]</span></code></dt><dd><p>Enable and configure <a class="reference internal" href="../about/emulation.html#semihosting"><span class="std std-ref">Semihosting</span></a> (ARM, M68K, Xtensa, MIPS, Nios II, RISC-V
+<dt><code class="docutils literal notranslate"><span class="pre">-semihosting-config</span> <span class="pre">[enable=on|off][,target=native|gdb|auto][,chardev=id][,userspace=on|off][,arg=str[,...]]</span></code></dt><dd><p>Enable and configure <a class="reference internal" href="../about/emulation.html#semihosting"><span class="std std-ref">Semihosting</span></a> (ARM, M68K, Xtensa, MIPS, RISC-V
 only).</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -3312,7 +3439,7 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
 </dd>
 </dl>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">[async-teardown=on|off][,chroot=dir]</span></code></dt><dd><p>Set QEMU process lifecycle options.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">[async-teardown=on|off][,chroot=dir][user=username|uid:gid]</span></code></dt><dd><p>Set QEMU process lifecycle options.</p>
 <p><code class="docutils literal notranslate"><span class="pre">async-teardown=on</span></code> enables asynchronous teardown. A new process called
 “cleanup/&lt;QEMU_PID&gt;” will be created at startup sharing the address
 space with the main QEMU process, using clone. It will wait for the
@@ -3326,6 +3453,12 @@ terminated completely.</p>
 <p><code class="docutils literal notranslate"><span class="pre">chroot=dir</span></code> can be used for doing a chroot to the specified directory
 immediately before starting the guest execution. This is especially useful
 in combination with -runas.</p>
+<p><code class="docutils literal notranslate"><span class="pre">user=username</span></code> or <code class="docutils literal notranslate"><span class="pre">user=uid:gid</span></code> can be used to drop root privileges
+before starting guest execution. QEMU will use the <code class="docutils literal notranslate"><span class="pre">setuid</span></code> and <code class="docutils literal notranslate"><span class="pre">setgid</span></code>
+system calls to switch to the specified identity.  Note that the
+<code class="docutils literal notranslate"><span class="pre">user=username</span></code> syntax will also apply the full set of supplementary
+groups for the user, whereas the <code class="docutils literal notranslate"><span class="pre">user=uid:gid</span></code> will use only the
+<code class="docutils literal notranslate"><span class="pre">gid</span></code> group.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-msg</span> <span class="pre">[timestamp[=on|off]][,guest-name[=on|off]]</span></code></dt><dd><p>Control error message format.</p>
 <dl class="simple">
@@ -3369,8 +3502,6 @@ huge page filesystem mount.</p>
 region is marked as private to QEMU, or shared. The latter
 allows a co-operating external process to access the QEMU memory
 region.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">share</span></code> is also required for pvrdma devices due to
-limitations in the RDMA API provided by Linux.</p>
 <p>Setting share=on might affect the ability to configure NUMA
 bindings for the memory backend under some circumstances, see
 Documentation/vm/numa_memory_policy.txt on the Linux kernel
@@ -3464,6 +3595,18 @@ incompatible with the <code class="docutils literal notranslate"><span class="pr
 <p>Please refer to <code class="docutils literal notranslate"><span class="pre">memory-backend-file</span></code> for a description of the
 other options.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">share</span></code> boolean option is on by default with memfd.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">memory-backend-shm,id=id,merge=on|off,dump=on|off,share=on|off,prealloc=on|off,size=size,host-nodes=host-nodes,policy=default|preferred|bind|interleave</span></code></dt><dd><p>Creates a POSIX shared memory backend object, which allows
+QEMU to share the memory with an external process (e.g. when
+using vhost-user).</p>
+<p><code class="docutils literal notranslate"><span class="pre">memory-backend-shm</span></code> is a more portable and less featureful version
+of <code class="docutils literal notranslate"><span class="pre">memory-backend-memfd</span></code>. It can then be used in any POSIX system,
+especially when memfd is not supported.</p>
+<p>Please refer to <code class="docutils literal notranslate"><span class="pre">memory-backend-file</span></code> for a description of the
+options.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">share</span></code> boolean option is on by default with shm. Setting it to
+off will cause a failure during allocation because it is not supported
+by this backend.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">iommufd,id=id[,fd=fd]</span></code></dt><dd><p>Creates an iommufd backend which allows control of DMA mapping
 through the <code class="docutils literal notranslate"><span class="pre">/dev/iommu</span></code> device.</p>
@@ -4084,8 +4227,8 @@ qemu-system-x86_64 -drive file.driver=ssh,file.user=user,file.host=host,file.por
 authentication methods may be supported in future.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">GlusterFS</span></code></dt><dd><p>GlusterFS is a user space distributed file system. QEMU supports the
-use of GlusterFS volumes for hosting VM disk images using TCP, Unix
-Domain Sockets and RDMA transport protocols.</p>
+use of GlusterFS volumes for hosting VM disk images using TCP and Unix
+Domain Sockets transport protocols.</p>
 <p>Syntax for specifying a VM disk image on GlusterFS volume is</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>URI:
 gluster[+type]://[host[:port]]/volume/path[?socket=...][,debug=N][,logfile=...]
@@ -4203,7 +4346,7 @@ user mode emulator invocation.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

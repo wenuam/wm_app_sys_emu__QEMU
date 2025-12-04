@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Translator Internals" href="tcg.html" />
-    <link rel="prev" title="Writing VirtIO backends for QEMU" href="virtio-backends.html" /> 
+    <link rel="prev" title="Using Multiple IOThreads" href="multiple-iothreads.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -57,7 +57,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">TCG Emulation</a><ul>
@@ -67,7 +68,6 @@
 <li class="toctree-l3"><a class="reference internal" href="multi-thread-tcg.html">Multi-threaded TCG</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tcg-icount.html">TCG Instruction Counting</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html">QEMU TCG Plugins</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html#example-plugins">Example Plugins</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tcg-plugins.html#plugin-api">Plugin API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="replay.html">Execution Record/Replay</a></li>
 </ul>
@@ -150,12 +150,10 @@ are only implementing things for HW accelerated hypervisors.</p>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="tcg-plugins.html">QEMU TCG Plugins</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tcg-plugins.html#usage">Usage</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tcg-plugins.html#writing-plugins">Writing plugins</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tcg-plugins.html#internals">Internals</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="tcg-plugins.html#example-plugins">Example Plugins</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tcg-plugins.html#plugin-api">Plugin API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="replay.html">Execution Record/Replay</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="replay.html#core-concepts">Core concepts</a></li>
@@ -171,7 +169,7 @@ are only implementing things for HW accelerated hypervisors.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="virtio-backends.html" class="btn btn-neutral float-left" title="Writing VirtIO backends for QEMU" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="multiple-iothreads.html" class="btn btn-neutral float-left" title="Using Multiple IOThreads" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="tcg.html" class="btn btn-neutral float-right" title="Translator Internals" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -189,7 +187,7 @@ are only implementing things for HW accelerated hypervisors.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

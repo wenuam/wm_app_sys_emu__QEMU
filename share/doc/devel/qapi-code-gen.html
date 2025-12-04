@@ -20,8 +20,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Fuzzing" href="fuzzing.html" />
-    <link rel="prev" title="CI" href="ci.html" /> 
+    <link rel="next" title="Control-Flow Integrity (CFI)" href="control-flow-integrity.html" />
+    <link rel="prev" title="QEMU Documentation" href="docs.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -57,14 +57,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index-build.html">QEMU Build System</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="build-system.html">The QEMU build system architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="kconfig.html">QEMU and Kconfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="docs.html">QEMU Documentation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="testing.html">Testing in QEMU</a></li>
-<li class="toctree-l3"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS avocado tests using biosbits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html">CI</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">How to use the QAPI code generator</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#introduction">Introduction</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#the-qapi-schema-language">The QAPI schema language</a></li>
@@ -73,10 +69,10 @@
 <li class="toctree-l4"><a class="reference internal" href="#code-generation">Code generation</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="control-flow-integrity.html">Control-Flow Integrity (CFI)</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
@@ -99,7 +95,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Developer Information</a></li>
-          <li class="breadcrumb-item"><a href="index-build.html">QEMU Build and Test System</a></li>
+          <li class="breadcrumb-item"><a href="index-build.html">QEMU Build System</a></li>
       <li class="breadcrumb-item active">How to use the QAPI code generator</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/qapi-code-gen.rst" class="fa fa-gitlab"> Edit on GitLab</a>
@@ -907,7 +903,7 @@ define a third-level heading inside a second-level heading, and so on.</p>
 <section id="documentation-markup">
 <h4>Documentation markup<a class="headerlink" href="#documentation-markup" title="Permalink to this heading"></a></h4>
 <p>Documentation comments can use most rST markup.  In particular,
-a <code class="docutils literal notranslate"><span class="pre">::</span></code> literal block can be used for examples:</p>
+a <code class="docutils literal notranslate"><span class="pre">::</span></code> literal block can be used for pre-formatted text:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ::</span>
 <span class="c1">#</span>
 <span class="c1">#   Text of the example, may span</span>
@@ -987,12 +983,11 @@ line “Features:”, like this:</p>
 </pre></div>
 </div>
 <p>A tagged section begins with a paragraph that starts with one of the
-following words: “Note:”/”Notes:”, “Since:”, “Example:”/”Examples:”,
-“Returns:”, “Errors:”, “TODO:”.  It ends with the start of a new
-section.</p>
+following words: “Since:”, “Returns:”, “Errors:”, “TODO:”.  It ends with
+the start of a new section.</p>
 <p>The second and subsequent lines of tagged sections must be indented
 like this:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Note: Ut enim ad minim veniam, quis nostrud exercitation ullamco</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># TODO: Ut enim ad minim veniam, quis nostrud exercitation ullamco</span>
 <span class="c1">#     laboris nisi ut aliquip ex ea commodo consequat.</span>
 <span class="c1">#</span>
 <span class="c1">#     Duis aute irure dolor in reprehenderit in voluptate velit esse</span>
@@ -1001,13 +996,55 @@ like this:</p>
 </div>
 <p>“Returns” and “Errors” sections are only valid for commands.  They
 document the success and the error response, respectively.</p>
+<p>“Errors” sections should be formatted as an rST list, each entry
+detailing a relevant error condition. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Errors:</span>
+<span class="c1">#     - If @device does not exist, DeviceNotFound</span>
+<span class="c1">#     - Any other error returns a GenericError.</span>
+</pre></div>
+</div>
 <p>A “Since: x.y.z” tagged section lists the release that introduced the
 definition.</p>
-<p>An “Example” or “Examples” section is rendered entirely
-as literal fixed-width text.  “TODO” sections are not rendered at all
-(they are for developers, not users of QMP).  In other sections, the
-text is formatted, and rST markup can be used.</p>
+<p>“TODO” sections are not rendered (they are for developers, not users of
+QMP).  In other sections, the text is formatted, and rST markup can be
+used.</p>
+<p>QMP Examples can be added by using the <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">qmp-example::</span></code>
+directive. In its simplest form, this can be used to contain a single
+QMP code block which accepts standard JSON syntax with additional server
+directionality indicators (<code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;-</span></code>), and elisions (<code class="docutils literal notranslate"><span class="pre">...</span></code>).</p>
+<p>Optionally, a plaintext title may be provided by using the <code class="docutils literal notranslate"><span class="pre">:title:</span></code>
+directive option. If the title is omitted, the example title will
+default to “Example:”.</p>
+<p>A simple QMP example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># .. qmp-example::</span>
+<span class="c1">#    :title: Using query-block</span>
+<span class="c1">#</span>
+<span class="c1">#    -&gt; { &quot;execute&quot;: &quot;query-block&quot; }</span>
+<span class="c1">#    &lt;- { ... }</span>
+</pre></div>
+</div>
+<p>More complex or multi-step examples where exposition is needed before or
+between QMP code blocks can be created by using the <code class="docutils literal notranslate"><span class="pre">:annotated:</span></code>
+directive option. When using this option, nested QMP code blocks must be
+entered explicitly with rST’s <code class="docutils literal notranslate"><span class="pre">::</span></code> syntax.</p>
+<p>Highlighting in non-QMP languages can be accomplished by using the
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">code-block::</span> <span class="pre">lang</span></code> directive, and non-highlighted text can be
+achieved by omitting the language argument.</p>
 <p>For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># .. qmp-example::</span>
+<span class="c1">#    :annotated:</span>
+<span class="c1">#    :title: A more complex demonstration</span>
+<span class="c1">#</span>
+<span class="c1">#    This is a more complex example that can use</span>
+<span class="c1">#    ``arbitrary rST syntax`` in its exposition::</span>
+<span class="c1">#</span>
+<span class="c1">#      -&gt; { &quot;execute&quot;: &quot;query-block&quot; }</span>
+<span class="c1">#      &lt;- { ... }</span>
+<span class="c1">#</span>
+<span class="c1">#    Above, lengthy output has been omitted for brevity.</span>
+</pre></div>
+</div>
+<p>Examples of complete definition documentation:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
 <span class="c1"># @BlockStats:</span>
 <span class="c1">#</span>
@@ -1039,11 +1076,11 @@ text is formatted, and rST markup can be used.</p>
 <span class="c1">#</span>
 <span class="c1"># Since: 0.14</span>
 <span class="c1">#</span>
-<span class="c1"># Example:</span>
+<span class="c1"># .. qmp-example::</span>
 <span class="c1">#</span>
 <span class="c1">#     -&gt; { &quot;execute&quot;: &quot;query-blockstats&quot; }</span>
 <span class="c1">#     &lt;- {</span>
-<span class="c1">#          ... lots of output ...</span>
+<span class="c1">#          ...</span>
 <span class="c1">#        }</span>
 <span class="c1">##</span>
 <span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="s1">&#39;query-blockstats&#39;</span><span class="p">,</span>
@@ -1976,8 +2013,8 @@ const QLitObject example_qmp_schema_qlit = QLIT_QLIST(((QLitObject[]) {
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ci.html" class="btn btn-neutral float-left" title="CI" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fuzzing.html" class="btn btn-neutral float-right" title="Fuzzing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="docs.html" class="btn btn-neutral float-left" title="QEMU Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="control-flow-integrity.html" class="btn btn-neutral float-right" title="Control-Flow Integrity (CFI)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -1994,7 +2031,7 @@ const QLitObject example_qmp_schema_qlit = QLIT_QLIST(((QLitObject[]) {
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

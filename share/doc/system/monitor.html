@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -392,11 +392,12 @@ parameters. An optional comma separated <em>interfaces</em> list restricts the
 announce to the named set of interfaces. An optional <em>id</em> can be used to
 start a separate announce timer and to change the parameters of it later.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">[-d]</span> <span class="pre">[-b]</span> <span class="pre">[-i]</span></code> <em>uri</em></dt><dd><p>Migrate to <em>uri</em> (using -d to not wait for completion).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">migrate</span> <span class="pre">[-d]</span> <span class="pre">[-r]</span></code> <em>uri</em></dt><dd><p>Migrate the VM to <em>uri</em>.</p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">-b</span></code></dt><dd><p>for migration with full copy of disk</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-d</span></code></dt><dd><p>Start the migration process, but do not wait for its completion.  To
+query an ongoing migration process, use “info migrate”.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-i</span></code></dt><dd><p>for migration with incremental copy of disk (base image is shared)</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-r</span></code></dt><dd><p>Resume a paused postcopy migration.</p>
 </dd>
 </dl>
 </dd>
@@ -624,8 +625,6 @@ command.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">pic</span></code></dt><dd><p>Show PIC state.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">rdma</span></code></dt><dd><p>Show RDMA state.</p>
-</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">pci</span></code></dt><dd><p>Show PCI information.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">tlb</span></code></dt><dd><p>Show virtual to physical memory mappings.</p>
@@ -738,7 +737,7 @@ enabled) memory in bytes.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">via</span></code></dt><dd><p>Show guest mos6522 VIA devices.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">stats</span></code></dt><dd><p>Show runtime-collected statistics</p>
+<dt><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">stats</span></code></dt><dd><p>Show runtime-collected statistics</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">virtio</span></code></dt><dd><p>List all available virtio devices</p>
 </dd>
@@ -786,7 +785,7 @@ by prefixing them with <em>$</em>.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

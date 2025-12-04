@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -163,10 +163,17 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="arm/vexpress.html#booting-a-linux-kernel">Booting a Linux kernel</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="arm/aspeed.html">Aspeed family boards (<code class="docutils literal notranslate"><span class="pre">*-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2600-evb</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="arm/aspeed.html">Aspeed family boards (<code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2600-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2700-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">bletchley-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fuji-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fby35-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fp5280g2-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">g220a-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">palmetto-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">quanta-q71l-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">rainier-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">romulus-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">sonorapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11spi-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">tiogapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">tacoma-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">witherspoon-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">yosemitev2-bmc</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="arm/aspeed.html#supported-devices">Supported devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/aspeed.html#missing-devices">Missing devices</a></li>
-<li class="toctree-l4"><a class="reference internal" href="arm/aspeed.html#boot-options">Boot options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="arm/aspeed.html#boot-options">Boot options</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="arm/aspeed.html#booting-from-a-kernel-image">Booting from a kernel image</a></li>
+<li class="toctree-l5"><a class="reference internal" href="arm/aspeed.html#booting-from-a-flash-image">Booting from a flash image</a></li>
+<li class="toctree-l5"><a class="reference internal" href="arm/aspeed.html#booting-from-an-emmc-image">Booting from an eMMC image</a></li>
+<li class="toctree-l5"><a class="reference internal" href="arm/aspeed.html#other-booting-options">Other booting options</a></li>
+<li class="toctree-l5"><a class="reference internal" href="arm/aspeed.html#booting-the-ast2700-evb-machine">Booting the ast2700-evb machine</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="arm/aspeed.html#aspeed-minibmc-family-boards-ast1030-evb">Aspeed minibmc family boards (<code class="docutils literal notranslate"><span class="pre">ast1030-evb</span></code>)</a><ul>
@@ -175,7 +182,6 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="arm/aspeed.html#id3">Boot options</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="arm/aspeed.html#facebook-yosemite-v3-5-platform-and-craterlake-server-fby35">Facebook Yosemite v3.5 Platform and CraterLake Server (<code class="docutils literal notranslate"><span class="pre">fby35</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/bananapi_m2u.html">Banana Pi BPI-M2U (<code class="docutils literal notranslate"><span class="pre">bpim2u</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="arm/bananapi_m2u.html#supported-devices">Supported devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/bananapi_m2u.html#limitations">Limitations</a></li>
@@ -199,13 +205,13 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="arm/sabrelite.html#running-u-boot">Running U-Boot</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="arm/highbank.html">Calxeda Highbank and Midway (<code class="docutils literal notranslate"><span class="pre">highbank</span></code>, <code class="docutils literal notranslate"><span class="pre">midway</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/digic.html">Canon A1100 (<code class="docutils literal notranslate"><span class="pre">canon-a1100</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/cubieboard.html">Cubietech Cubieboard (<code class="docutils literal notranslate"><span class="pre">cubieboard</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/emcraft-sf2.html">Emcraft SmartFusion2 SOM kit (<code class="docutils literal notranslate"><span class="pre">emcraft-sf2</span></code>)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="arm/highbank.html">Calxeda Highbank and Midway (<code class="docutils literal notranslate"><span class="pre">highbank</span></code>, <code class="docutils literal notranslate"><span class="pre">midway</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm/exynos.html">Exynos4 boards (<code class="docutils literal notranslate"><span class="pre">nuri</span></code>, <code class="docutils literal notranslate"><span class="pre">smdkc210</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm/fby35.html">Facebook Yosemite v3.5 Platform and CraterLake Server (<code class="docutils literal notranslate"><span class="pre">fby35</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/musicpal.html">Freecom MusicPal (<code class="docutils literal notranslate"><span class="pre">musicpal</span></code>)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="arm/gumstix.html">Gumstix Connex and Verdex (<code class="docutils literal notranslate"><span class="pre">connex</span></code>, <code class="docutils literal notranslate"><span class="pre">verdex</span></code>)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="arm/mainstone.html">Intel Mainstone II board (<code class="docutils literal notranslate"><span class="pre">mainstone</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/kzm.html">Kyoto Microcomputer KZM-ARM11-01 (<code class="docutils literal notranslate"><span class="pre">kzm</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/nrf.html">Nordic nRF boards (<code class="docutils literal notranslate"><span class="pre">microbit</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="arm/nrf.html#supported-devices">Supported devices</a></li>
@@ -213,14 +219,15 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="arm/nrf.html#boot-options">Boot options</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="arm/nseries.html">Nokia N800 and N810 tablets (<code class="docutils literal notranslate"><span class="pre">n800</span></code>, <code class="docutils literal notranslate"><span class="pre">n810</span></code>)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="arm/nuvoton.html">Nuvoton iBMC boards (<code class="docutils literal notranslate"><span class="pre">*-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">npcm750-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">quanta-gsj</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="arm/nuvoton.html">Nuvoton iBMC boards (<code class="docutils literal notranslate"><span class="pre">kudo-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">mori-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">npcm750-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">quanta-gbs-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">quanta-gsj</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="arm/nuvoton.html#supported-devices">Supported devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/nuvoton.html#missing-devices">Missing devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/nuvoton.html#boot-options">Boot options</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="arm/imx25-pdk.html">NXP i.MX25 PDK board (<code class="docutils literal notranslate"><span class="pre">imx25-pdk</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm/mcimx6ul-evk.html">NXP MCIMX6UL-EVK (<code class="docutils literal notranslate"><span class="pre">mcimx6ul-evk</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm/mcimx7d-sabre.html">NXP MCIMX7D Sabre (<code class="docutils literal notranslate"><span class="pre">mcimx7d-sabre</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/orangepi.html">Orange Pi PC (<code class="docutils literal notranslate"><span class="pre">orangepi-pc</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="arm/orangepi.html#supported-devices">Supported devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/orangepi.html#limitations">Limitations</a></li>
@@ -233,17 +240,15 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="arm/orangepi.html#orange-pi-pc-integration-tests">Orange Pi PC integration tests</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="arm/palm.html">Palm Tungsten|E PDA (<code class="docutils literal notranslate"><span class="pre">cheetah</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/raspi.html">Raspberry Pi boards (<code class="docutils literal notranslate"><span class="pre">raspi0</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi1ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi2b</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3ap</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi3b</span></code>, <code class="docutils literal notranslate"><span class="pre">raspi4b</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="arm/raspi.html#implemented-devices">Implemented devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/raspi.html#missing-devices">Missing devices</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="arm/xscale.html">Sharp XScale-based PDA models (<code class="docutils literal notranslate"><span class="pre">akita</span></code>, <code class="docutils literal notranslate"><span class="pre">borzoi</span></code>, <code class="docutils literal notranslate"><span class="pre">spitz</span></code>, <code class="docutils literal notranslate"><span class="pre">terrier</span></code>, <code class="docutils literal notranslate"><span class="pre">tosa</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/collie.html">Sharp Zaurus SL-5500 (<code class="docutils literal notranslate"><span class="pre">collie</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/sx1.html">Siemens SX1 (<code class="docutils literal notranslate"><span class="pre">sx1</span></code>, <code class="docutils literal notranslate"><span class="pre">sx1-v1</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/stellaris.html">Stellaris boards (<code class="docutils literal notranslate"><span class="pre">lm3s6965evb</span></code>, <code class="docutils literal notranslate"><span class="pre">lm3s811evb</span></code>)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="arm/stm32.html">STMicroelectronics STM32 boards (<code class="docutils literal notranslate"><span class="pre">netduino2</span></code>, <code class="docutils literal notranslate"><span class="pre">netduinoplus2</span></code>, <code class="docutils literal notranslate"><span class="pre">stm32vldiscovery</span></code>)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="arm/stm32.html">STMicroelectronics STM32 boards (<code class="docutils literal notranslate"><span class="pre">netduino2</span></code>, <code class="docutils literal notranslate"><span class="pre">netduinoplus2</span></code>, <code class="docutils literal notranslate"><span class="pre">olimex-stm32-h405</span></code>, <code class="docutils literal notranslate"><span class="pre">stm32vldiscovery</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="arm/stm32.html#supported-devices">Supported devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/stm32.html#missing-devices">Missing devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/stm32.html#boot-options">Boot options</a></li>
@@ -256,6 +261,7 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="arm/virt.html#hardware-configuration-information-for-bare-metal-programming">Hardware configuration information for bare-metal programming</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="arm/xenpvh.html">Xen Device Emulation Backend (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="arm/xlnx-versal-virt.html">Xilinx Versal Virt (<code class="docutils literal notranslate"><span class="pre">xlnx-versal-virt</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="arm/xlnx-versal-virt.html#running">Running</a></li>
 <li class="toctree-l4"><a class="reference internal" href="arm/xlnx-versal-virt.html#bbram-file-backend">BBRAM File Backend</a></li>
@@ -263,7 +269,14 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="arm/xlnx-versal-virt.html#using-canfds-for-versal-virt">Using CANFDs for Versal Virt</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="arm/xenpvh.html">Xen Device Emulation Backend (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm/xlnx-zynq.html">Xilinx Zynq board (<code class="docutils literal notranslate"><span class="pre">xilinx-zynq-a9</span></code>)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="arm/xlnx-zynq.html#running">Running</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="arm/xlnx-zcu102.html">Xilinx ZynqMP ZCU102 (<code class="docutils literal notranslate"><span class="pre">xlnx-zcu102</span></code>)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="arm/xlnx-zcu102.html#machine-specific-options">Machine-specific options</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="target-arm.html#emulated-cpu-architecture-support">Emulated CPU architecture support</a><ul>
@@ -541,6 +554,7 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="riscv/virt.html#hardware-configuration-information">Hardware configuration information</a></li>
 <li class="toctree-l4"><a class="reference internal" href="riscv/virt.html#boot-options">Boot options</a></li>
 <li class="toctree-l4"><a class="reference internal" href="riscv/virt.html#using-flash-devices">Using flash devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="riscv/virt.html#riscv-iommu-support">riscv-iommu support</a></li>
 <li class="toctree-l4"><a class="reference internal" href="riscv/virt.html#machine-specific-options">Machine-specific options</a></li>
 <li class="toctree-l4"><a class="reference internal" href="riscv/virt.html#running-linux-kernel">Running Linux kernel</a></li>
 <li class="toctree-l4"><a class="reference internal" href="riscv/virt.html#running-u-boot">Running U-Boot</a></li>
@@ -634,6 +648,11 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l1"><a class="reference internal" href="target-sparc64.html">Sparc64 System emulator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="target-i386.html">x86 System emulator</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="target-i386.html#board-specific-documentation">Board-specific documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="i386/pc.html">i440fx PC (<code class="docutils literal notranslate"><span class="pre">pc-i440fx</span></code>, <code class="docutils literal notranslate"><span class="pre">pc</span></code>)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="i386/pc.html#peripherals">Peripherals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/pc.html#machine-specific-options">Machine-specific options</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="i386/microvm.html">‘microvm’ virtual platform (<code class="docutils literal notranslate"><span class="pre">microvm</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="i386/microvm.html#supported-devices">Supported devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/microvm.html#limitations">Limitations</a></li>
@@ -646,9 +665,12 @@ various targets are mentioned in the following sections.</p>
 </li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="i386/pc.html">i440fx PC (<code class="docutils literal notranslate"><span class="pre">pc-i440fx</span></code>, <code class="docutils literal notranslate"><span class="pre">pc</span></code>)</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="i386/pc.html#peripherals">Peripherals</a></li>
-<li class="toctree-l4"><a class="reference internal" href="i386/pc.html#machine-specific-options">Machine-specific options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="i386/nitro-enclave.html">‘nitro-enclave’ virtual machine (<code class="docutils literal notranslate"><span class="pre">nitro-enclave</span></code>)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="i386/nitro-enclave.html#using-the-nitro-enclave-machine-type">Using the nitro-enclave machine type</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="i386/nitro-enclave.html#machine-specific-options">Machine-specific options</a></li>
+<li class="toctree-l5"><a class="reference internal" href="i386/nitro-enclave.html#running-a-nitro-enclave-vm">Running a nitro-enclave VM</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -675,6 +697,7 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="i386/hyperv.html#setup">Setup</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/hyperv.html#existing-enlightenments">Existing enlightenments</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/hyperv.html#supplementary-features">Supplementary features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/hyperv.html#recommendations">Recommendations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/hyperv.html#useful-links">Useful links</a></li>
 </ul>
 </li>
@@ -685,6 +708,11 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="i386/xen.html#xen-paravirtual-devices">Xen paravirtual devices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/xen.html#booting-xen-pv-guests">Booting Xen PV guests</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/xen.html#host-os-requirements">Host OS requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="i386/xenpvh.html">Xen PVH machine (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="i386/xenpvh.html#supported-devices">Supported devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/xenpvh.html#running">Running</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="i386/kvm-pv.html">Paravirtualized KVM features</a><ul>
@@ -710,8 +738,9 @@ various targets are mentioned in the following sections.</p>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="i386/amd-memory-encryption.html">AMD Secure Encrypted Virtualization (SEV)</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="i386/amd-memory-encryption.html#launching">Launching</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/amd-memory-encryption.html#launching-sev-and-sev-es">Launching (SEV and SEV-ES)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/amd-memory-encryption.html#calculating-expected-guest-launch-measurement">Calculating expected guest launch measurement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/amd-memory-encryption.html#launching-sev-snp">Launching (SEV-SNP)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/amd-memory-encryption.html#debugging">Debugging</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/amd-memory-encryption.html#snapshot-restore">Snapshot/Restore</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/amd-memory-encryption.html#live-migration">Live Migration</a></li>
@@ -750,7 +779,7 @@ various targets are mentioned in the following sections.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

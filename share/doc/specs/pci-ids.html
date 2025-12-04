@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -83,10 +83,14 @@
 <li class="toctree-l2"><a class="reference internal" href="edu.html">EDU device</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ivshmem-spec.html">Device Specification for Inter-VM shared memory device</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pvpanic.html">PVPANIC DEVICE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spdm.html">QEMU Security Protocols and Data Models (SPDM) Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="standard-vga.html">QEMU Standard VGA</a></li>
 <li class="toctree-l2"><a class="reference internal" href="virt-ctlr.html">Virtual System Controller</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vmcoreinfo.html">VMCoreInfo device</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vmgenid.html">Virtual Machine Generation ID Device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rapl-msr.html">RAPL MSR support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rocker.html">Rocker Network Switch Register Programming Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv-iommu.html">RISC-V IOMMU support for RISC-V machines</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
@@ -185,13 +189,17 @@ PCI devices (other than virtio):</p>
 </dd>
 <dt>1b36:0008</dt><dd><p>PCIe host bridge</p>
 </dd>
-<dt>1b36:0009</dt><dd><p>PCI Expander Bridge (-device pxb)</p>
+<dt>1b36:0009</dt><dd><p>PCI Expander Bridge (<code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">pxb</span></code>)</p>
 </dd>
 <dt>1b36:000a</dt><dd><p>PCI-PCI bridge (multiseat)</p>
 </dd>
-<dt>1b36:000b</dt><dd><p>PCIe Expander Bridge (-device pxb-pcie)</p>
+<dt>1b36:000b</dt><dd><p>PCIe Expander Bridge (<code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">pxb-pcie</span></code>)</p>
+</dd>
+<dt>1b36:000c</dt><dd><p>PCIe Root Port (<code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">pcie-root-port</span></code>)</p>
 </dd>
 <dt>1b36:000d</dt><dd><p>PCI xhci usb host adapter</p>
+</dd>
+<dt>1b36:000e</dt><dd><p>PCIe-to-PCI bridge (<code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">pcie-pci-bridge</span></code>)</p>
 </dd>
 <dt>1b36:000f</dt><dd><p>mdpy (mdev sample device), <code class="docutils literal notranslate"><span class="pre">linux/samples/vfio-mdev/mdpy.c</span></code></p>
 </dd>
@@ -202,6 +210,8 @@ PCI devices (other than virtio):</p>
 <dt>1b36:0012</dt><dd><p>PCI ACPI ERST device (<code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">acpi-erst</span></code>)</p>
 </dd>
 <dt>1b36:0013</dt><dd><p>PCI UFS device (<code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">ufs</span></code>)</p>
+</dd>
+<dt>1b36:0014</dt><dd><p>PCI RISC-V IOMMU device</p>
 </dd>
 </dl>
 <p>All these devices are documented in <a class="reference internal" href="index.html"><span class="doc">System Emulation Guest Hardware Specifications</span></a>.</p>
@@ -231,7 +241,7 @@ PCI devices (other than virtio):</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

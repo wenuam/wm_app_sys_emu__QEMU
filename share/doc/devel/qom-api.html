@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -57,10 +57,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="bitops.html">Bitwise operations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="loads-stores.html">Load and Store APIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lockcnt.html">Locked Counters (aka <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="memory.html">The memory API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules.html">QEMU modules</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pci.html">PCI subsystem</a></li>
@@ -2027,8 +2029,8 @@ g_free() to free it.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*path</span></code></dt><dd><p>the path to resolve</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">*ambiguous</span></code></dt><dd><p>returns true if the path resolution failed because of an
-ambiguous match</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">*ambiguous</span></code></dt><dd><p>(out) (optional): location to store whether the lookup failed
+because it was ambiguous, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code>. Set to <code class="docutils literal notranslate"><span class="pre">false</span></code> on success.</p>
 </dd>
 </dl>
 <p><strong>Description</strong></p>
@@ -2045,7 +2047,7 @@ least two matches are searched for.  A successful result is only returned if
 only one match is found.  If more than one match is found, a flag is
 returned to indicate that the match was ambiguous.</p>
 <p><strong>Return</strong></p>
-<p>The matched object or NULL on path lookup failure.</p>
+<p>The matched object or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> on path lookup failure.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.object_resolve_path_type">
 <a class="reference internal" href="#c.Object" title="Object"><span class="n"><span class="pre">Object</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">object_resolve_path_type</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">path</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">typename</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ambiguous</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.object_resolve_path_type" title="Permalink to this definition"></a><br /></dt>
@@ -2057,12 +2059,12 @@ returned to indicate that the match was ambiguous.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*typename</span></code></dt><dd><p>the type to look for.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">*ambiguous</span></code></dt><dd><p>returns true if the path resolution failed because of an
-ambiguous match</p>
+<dt><code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">*ambiguous</span></code></dt><dd><p>(out) (optional): location to store whether the lookup failed
+because it was ambiguous, or <code class="docutils literal notranslate"><span class="pre">NULL</span></code>. Set to <code class="docutils literal notranslate"><span class="pre">false</span></code> on success.</p>
 </dd>
 </dl>
 <p><strong>Description</strong></p>
-<p>This is similar to object_resolve_path.  However, when looking for a
+<p>This is similar to object_resolve_path().  However, when looking for a
 partial path only matches that implement the given type are considered.
 This restricts the search and avoids spuriously flagging matches as
 ambiguous.</p>
@@ -2522,18 +2524,6 @@ along the path if necessary.</p>
 <p><strong>Return</strong></p>
 <p>the container object.</p>
 <dl class="c function">
-<dt class="sig sig-object c" id="c.object_type_get_instance_size">
-<span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">object_type_get_instance_size</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">typename</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.object_type_get_instance_size" title="Permalink to this definition"></a><br /></dt>
-<dd></dd></dl>
-
-<p><strong>Parameters</strong></p>
-<dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*typename</span></code></dt><dd><p>Name of the Type whose instance_size is required</p>
-</dd>
-</dl>
-<p><strong>Description</strong></p>
-<p>Returns the instance_size of the given <strong>typename</strong>.</p>
-<dl class="c function">
 <dt class="sig sig-object c" id="c.object_property_help">
 <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">object_property_help</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">type</span></span>, <span class="n"><span class="pre">QObject</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">defval</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">description</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.object_property_help" title="Permalink to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -2576,7 +2566,7 @@ for help purposes.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

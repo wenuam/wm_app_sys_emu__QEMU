@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-GA-REF" "7" "Apr 23, 2024" "9.0.0" "QEMU"
+.TH "QEMU-GA-REF" "7" "Dec 20, 2024" "9.2.0" "QEMU"
 .SH NAME
 qemu-ga-ref \- QEMU Guest Agent Protocol Reference
 .SS Contents
@@ -35,15 +35,6 @@ qemu-ga-ref \- QEMU Guest Agent Protocol Reference
 .IP \(bu 2
 \fI\%QEMU Guest Agent Protocol Reference\fP
 .INDENT 2.0
-.IP \(bu 2
-\fI\%General note concerning the use of guest agent interfaces\fP
-.INDENT 2.0
-.IP \(bu 2
-\fI\%\(dqunsupported\(dq is a higher\-level error than the errors that
-individual commands might document.  The caller should always be
-prepared to receive QERR_UNSUPPORTED, even if the given command
-doesn\(aqt specify it, or doesn\(aqt document any failure mode at all.\fP
-.UNINDENT
 .IP \(bu 2
 \fI\%QEMU guest agent protocol commands and structs\fP
 .INDENT 2.0
@@ -221,14 +212,13 @@ doesn\(aqt specify it, or doesn\(aqt document any failure mode at all.\fP
 \fI\%GuestCpuStats (Object)\fP
 .IP \(bu 2
 \fI\%guest\-get\-cpustats (Command)\fP
+.IP \(bu 2
+\fI\%GuestNetworkRoute (Object)\fP
+.IP \(bu 2
+\fI\%guest\-network\-get\-route (Command)\fP
 .UNINDENT
 .UNINDENT
 .UNINDENT
-.SH GENERAL NOTE CONCERNING THE USE OF GUEST AGENT INTERFACES
-\(dqunsupported\(dq is a higher\-level error than the errors that
-individual commands might document.  The caller should always be
-prepared to receive QERR_UNSUPPORTED, even if the given command
-doesn\(aqt specify it, or doesn\(aqt document any failure mode at all.
 .SH QEMU GUEST AGENT PROTOCOL COMMANDS AND STRUCTS
 .SS \fBguest\-sync\-delimited\fP (Command)
 .sp
@@ -397,6 +387,7 @@ shutdown request, with no guarantee of successful shutdown.
 .B \fBmode\fP: \fBstring\fP (optional)
 \(dqhalt\(dq, \(dqpowerdown\(dq (default), or \(dqreboot\(dq
 .UNINDENT
+.sp
 This command does NOT return a response on success.  Success
 condition is indicated by the VM exiting with a zero exit status or,
 when running with \-\-no\-shutdown, by issuing the query\-status QMP
@@ -612,6 +603,9 @@ all non\-network guest filesystems frozen
 .SS Since
 .sp
 0.15.0
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_FSFREEZE\fP
 .SS \fBguest\-fsfreeze\-status\fP (Command)
 .sp
 Get guest fsfreeze state.
@@ -619,13 +613,21 @@ Get guest fsfreeze state.
 .sp
 GuestFsfreezeStatus (\(dqthawed\(dq, \(dqfrozen\(dq, etc., as defined
 below)
-.SS Note
 .sp
-This may fail to properly report the current state as a result
-of some other guest processes having issued an fs freeze/thaw.
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+This may fail to properly report the current state as a
+result of some other guest processes having issued an fs
+freeze/thaw.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 0.15.0
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_FSFREEZE\fP
 .SS \fBguest\-fsfreeze\-freeze\fP (Command)
 .sp
 Sync and freeze all freezable, local guest filesystems.  If this
@@ -638,14 +640,21 @@ remain \(dqthawed\(dq and calling \fBguest\-fsfreeze\-thaw\fP is not necessary.
 .SS Returns
 .sp
 Number of file systems currently frozen.
-.SS Note
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 On Windows, the command is implemented with the help of a
-Volume Shadow\-copy Service DLL helper.  The frozen state is
-limited for up to 10 seconds by VSS.
+Volume Shadow\-copy Service DLL helper.  The frozen state is limited
+for up to 10 seconds by VSS.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 0.15.0
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_FSFREEZE\fP
 .SS \fBguest\-fsfreeze\-freeze\-list\fP (Command)
 .sp
 Sync and freeze specified guest filesystems.  See also
@@ -666,21 +675,31 @@ Number of file systems currently frozen.
 .SS Since
 .sp
 2.2
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_FSFREEZE\fP
 .SS \fBguest\-fsfreeze\-thaw\fP (Command)
 .sp
 Unfreeze all frozen guest filesystems
 .SS Returns
 .sp
 Number of file systems thawed by this call
-.SS Note
 .sp
-if return value does not match the previous call to
-guest\-fsfreeze\-freeze, this likely means some freezable
-filesystems were unfrozen before this call, and that the
-filesystem state may have changed before issuing this command.
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
+If the return value does not match the previous call to
+guest\-fsfreeze\-freeze, this likely means some freezable filesystems
+were unfrozen before this call, and that the filesystem state may
+have changed before issuing this command.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 0.15.0
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_FSFREEZE\fP
 .SS \fBGuestFilesystemTrimResult\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -700,6 +719,9 @@ reported effective minimum for this path
 .SS Since
 .sp
 2.4
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_FSTRIM\fP
 .SS \fBGuestFilesystemTrimResponse\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -710,6 +732,9 @@ list of \fBGuestFilesystemTrimResult\fP per path that was trimmed
 .SS Since
 .sp
 2.4
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_FSTRIM\fP
 .SS \fBguest\-fstrim\fP (Command)
 .sp
 Discard (or \(dqtrim\(dq) blocks which are not in use by the filesystem.
@@ -732,6 +757,9 @@ all trimmed paths.  (since 2.4)
 .SS Since
 .sp
 1.2
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_FSTRIM\fP
 .SS \fBguest\-suspend\-disk\fP (Command)
 .sp
 Suspend guest to disk.
@@ -758,13 +786,20 @@ reasons.
 .IP \(bu 2
 If suspend to disk is not supported, Unsupported
 .UNINDENT
-.SS Notes
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 It\(aqs strongly recommended to issue the guest\-sync command
-before sending commands when the guest resumes
+before sending commands when the guest resumes.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 1.1
+.SS If
+.sp
+\fBCONFIG_LINUX or CONFIG_WIN32\fP
 .SS \fBguest\-suspend\-ram\fP (Command)
 .sp
 Suspend guest to ram.
@@ -801,13 +836,20 @@ Issue the query\-status QMP command to confirm the VM status is
 .IP \(bu 2
 If suspend to ram is not supported, Unsupported
 .UNINDENT
-.SS Notes
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 It\(aqs strongly recommended to issue the guest\-sync command
-before sending commands when the guest resumes
+before sending commands when the guest resumes.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 1.1
+.SS If
+.sp
+\fBCONFIG_LINUX or CONFIG_WIN32\fP
 .SS \fBguest\-suspend\-hybrid\fP (Command)
 .sp
 Save guest state to disk and suspend to ram.
@@ -842,13 +884,20 @@ Issue the query\-status QMP command to confirm the VM status is
 .IP \(bu 2
 If hybrid suspend is not supported, Unsupported
 .UNINDENT
-.SS Notes
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 It\(aqs strongly recommended to issue the guest\-sync command
-before sending commands when the guest resumes
+before sending commands when the guest resumes.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 1.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestIpAddressType\fP (Enum)
 .sp
 An enumeration of supported IP address types
@@ -864,6 +913,9 @@ IP version 6
 .SS Since
 .sp
 1.1
+.SS If
+.sp
+\fBCONFIG_WIN32 or HAVE_GETIFADDRS\fP
 .SS \fBGuestIpAddress\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -880,6 +932,9 @@ Network prefix length of \fBip\-address\fP
 .SS Since
 .sp
 1.1
+.SS If
+.sp
+\fBCONFIG_WIN32 or HAVE_GETIFADDRS\fP
 .SS \fBGuestNetworkInterfaceStat\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -911,6 +966,9 @@ dropped packets transmitted
 .SS Since
 .sp
 2.11
+.SS If
+.sp
+\fBCONFIG_WIN32 or HAVE_GETIFADDRS\fP
 .SS \fBGuestNetworkInterface\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -931,6 +989,9 @@ various statistic counters related to \fBname\fP (since
 .SS Since
 .sp
 1.1
+.SS If
+.sp
+\fBCONFIG_WIN32 or HAVE_GETIFADDRS\fP
 .SS \fBguest\-network\-get\-interfaces\fP (Command)
 .sp
 Get list of guest IP addresses, MAC addresses and netmasks.
@@ -940,6 +1001,9 @@ List of GuestNetworkInterface
 .SS Since
 .sp
 1.1
+.SS If
+.sp
+\fBCONFIG_WIN32 or HAVE_GETIFADDRS\fP
 .SS \fBGuestLogicalProcessor\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -959,6 +1023,9 @@ then).
 .SS Since
 .sp
 1.5
+.SS If
+.sp
+\fBCONFIG_LINUX or CONFIG_WIN32\fP
 .SS \fBguest\-get\-vcpus\fP (Command)
 .sp
 Retrieve the list of the guest\(aqs logical processors.
@@ -971,6 +1038,9 @@ put on the list exactly once, but their order is unspecified.
 .SS Since
 .sp
 1.5
+.SS If
+.sp
+\fBCONFIG_LINUX or CONFIG_WIN32\fP
 .SS \fBguest\-set\-vcpus\fP (Command)
 .sp
 Attempt to reconfigure (currently: enable/disable) logical
@@ -1019,6 +1089,9 @@ Guest state has not been changed.
 .SS Since
 .sp
 1.5
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestDiskBusType\fP (Enum)
 .sp
 An enumeration of bus type of disks
@@ -1088,6 +1161,9 @@ NVMe disks (since 7.1)
 .SS Since
 .sp
 2.2; \(aqUnknown\(aq and all entries below since 2.4
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LINUX\fP
 .SS \fBGuestPCIAddress\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1107,6 +1183,9 @@ function id
 .SS Since
 .sp
 2.2
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LINUX\fP
 .SS \fBGuestCCWAddress\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1126,6 +1205,9 @@ device number
 .SS Since
 .sp
 6.0
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LINUX\fP
 .SS \fBGuestDiskAddress\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1158,6 +1240,9 @@ CCW address on s390x (since: 6.0)
 .SS Since
 .sp
 2.2
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LINUX\fP
 .SS \fBGuestNVMeSmart\fP (Object)
 .sp
 NVMe smart information, based on NVMe specification, section
@@ -1243,6 +1328,9 @@ Not documented
 .SS Since
 .sp
 7.1
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LIBUDEV\fP
 .SS \fBGuestDiskSmart\fP (Object)
 .sp
 Disk type related smart information.
@@ -1257,6 +1345,9 @@ disk bus type
 .SS Since
 .sp
 7.1
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LIBUDEV\fP
 .SS \fBGuestDiskInfo\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1285,6 +1376,9 @@ disk smart information (Since 7.1)
 .SS Since
 .sp
 5.2
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LIBUDEV\fP
 .SS \fBguest\-get\-disks\fP (Command)
 .SS Returns
 .sp
@@ -1295,6 +1389,9 @@ NBD, etc.
 .SS Since
 .sp
 5.2
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LIBUDEV\fP
 .SS \fBGuestFilesystemInfo\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1312,7 +1409,11 @@ file system type string
 file system used bytes (since 3.0)
 .TP
 .B \fBtotal\-bytes\fP: \fBint\fP (optional)
-non\-root file system total bytes (since 3.0)
+filesystem capacity in bytes for unprivileged users (since 3.0)
+.TP
+.B \fBtotal\-bytes\-privileged\fP: \fBint\fP (optional)
+filesystem capacity in bytes for privileged users
+(since 9.1)
 .TP
 .B \fBdisk\fP: \fBarray of GuestDiskAddress\fP
 an array of disk hardware information that the volume lies
@@ -1321,6 +1422,9 @@ on, which may be empty if the disk type is not supported
 .SS Since
 .sp
 2.2
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LINUX\fP
 .SS \fBguest\-get\-fsinfo\fP (Command)
 .SS Returns
 .sp
@@ -1331,6 +1435,9 @@ and NFS) are not listed.
 .SS Since
 .sp
 2.2
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LINUX\fP
 .SS \fBguest\-set\-user\-password\fP (Command)
 .SS Arguments
 .INDENT 0.0
@@ -1344,6 +1451,7 @@ the new password entry string, base64 encoded
 .B \fBcrypted\fP: \fBboolean\fP
 true if password is already crypt()d, false if raw
 .UNINDENT
+.sp
 If the \fBcrypted\fP flag is true, it is the caller\(aqs responsibility to
 ensure the correct crypt() encryption scheme is used.  This command
 does not attempt to interpret or report on the encryption scheme.
@@ -1359,6 +1467,9 @@ when passed as JSON.
 .SS Since
 .sp
 2.3
+.SS If
+.sp
+\fBCONFIG_WIN32 or CONFIG_LINUX or CONFIG_FREEBSD\fP
 .SS \fBGuestMemoryBlock\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1379,6 +1490,9 @@ omitted then).
 .SS Since
 .sp
 2.3
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBguest\-get\-memory\-blocks\fP (Command)
 .sp
 Retrieve the list of the guest\(aqs memory blocks.
@@ -1392,6 +1506,9 @@ unspecified.
 .SS Since
 .sp
 2.3
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestMemoryBlockResponseType\fP (Enum)
 .sp
 An enumeration of memory block operation result.
@@ -1417,6 +1534,9 @@ fails, because of some errors happen.
 .SS Since
 .sp
 2.3
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestMemoryBlockResponse\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1435,6 +1555,9 @@ goes wrong.  When the operation succeeds, it will be omitted.
 .SS Since
 .sp
 2.3
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBguest\-set\-memory\-blocks\fP (Command)
 .sp
 Attempt to reconfigure (currently: enable/disable) state of memory
@@ -1466,6 +1589,9 @@ state will not be changed.
 .SS Since
 .sp
 2.3
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestMemoryBlockInfo\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1478,6 +1604,9 @@ called Logical Memory Hotplug).
 .SS Since
 .sp
 2.3
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBguest\-get\-memory\-block\-info\fP (Command)
 .sp
 Get information relating to guest memory blocks.
@@ -1487,6 +1616,9 @@ Get information relating to guest memory blocks.
 .SS Since
 .sp
 2.3
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestExecStatus\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1661,6 +1793,9 @@ epoch time.
 .SS Since
 .sp
 2.10
+.SS If
+.sp
+\fBCONFIG_WIN32 or HAVE_UTMPX\fP
 .SS \fBguest\-get\-users\fP (Command)
 .sp
 Retrieves a list of currently active users on the VM.
@@ -1670,6 +1805,9 @@ A unique list of users.
 .SS Since
 .sp
 2.10
+.SS If
+.sp
+\fBCONFIG_WIN32 or HAVE_UTMPX\fP
 .SS \fBGuestTimezone\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1779,18 +1917,21 @@ POSIX: as defined by os\-release(5)
 Windows: contains string \(dqserver\(dq or \(dqclient\(dq
 .UNINDENT
 .UNINDENT
-.SS Notes
 .sp
+\fBNOTE:\fP
+.INDENT 0.0
+.INDENT 3.5
 On POSIX systems the fields \fBid\fP, \fBname\fP, \fBpretty\-name\fP,
 \fBversion\fP, \fBversion\-id\fP, \fBvariant\fP and \fBvariant\-id\fP follow the
-definition specified in os\-release(5). Refer to the manual page
-for exact description of the fields.  Their values are taken
-from the os\-release file.  If the file is not present in the
-system, or the values are not present in the file, the fields
-are not included.
+definition specified in os\-release(5). Refer to the manual page for
+exact description of the fields.  Their values are taken from the
+os\-release file.  If the file is not present in the system, or the
+values are not present in the file, the fields are not included.
 .sp
 On Windows the values are filled from information gathered from
 the system.
+.UNINDENT
+.UNINDENT
 .SS Since
 .sp
 2.10
@@ -1810,6 +1951,9 @@ Retrieve guest operating system information
 .B \fBpci\fP
 PCI device
 .UNINDENT
+.SS If
+.sp
+\fBCONFIG_WIN32\fP
 .SS \fBGuestDeviceIdPCI\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1823,6 +1967,9 @@ device ID
 .SS Since
 .sp
 5.2
+.SS If
+.sp
+\fBCONFIG_WIN32\fP
 .SS \fBGuestDeviceId\fP (Object)
 .sp
 Id of the device
@@ -1837,6 +1984,9 @@ device type
 .SS Since
 .sp
 5.2
+.SS If
+.sp
+\fBCONFIG_WIN32\fP
 .SS \fBGuestDeviceInfo\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1856,6 +2006,9 @@ device ID
 .SS Since
 .sp
 5.2
+.SS If
+.sp
+\fBCONFIG_WIN32\fP
 .SS \fBguest\-get\-devices\fP (Command)
 .sp
 Retrieve information about device drivers in Windows guest
@@ -1865,6 +2018,9 @@ Retrieve information about device drivers in Windows guest
 .SS Since
 .sp
 5.2
+.SS If
+.sp
+\fBCONFIG_WIN32\fP
 .SS \fBGuestAuthorizedKeys\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -1875,9 +2031,6 @@ public keys (in OpenSSH/sshd(8) authorized_keys format)
 .SS Since
 .sp
 5.2
-.SS If
-.sp
-\fBCONFIG_POSIX\fP
 .SS \fBguest\-ssh\-get\-authorized\-keys\fP (Command)
 .sp
 Return the public keys from user .ssh/authorized_keys on Unix
@@ -1894,9 +2047,6 @@ the user account to add the authorized keys
 .SS Since
 .sp
 5.2
-.SS If
-.sp
-\fBCONFIG_POSIX\fP
 .SS \fBguest\-ssh\-add\-authorized\-keys\fP (Command)
 .sp
 Append public keys to user .ssh/authorized_keys on Unix systems (not
@@ -1917,9 +2067,6 @@ ignore the existing content, set it with the given keys only
 .SS Since
 .sp
 5.2
-.SS If
-.sp
-\fBCONFIG_POSIX\fP
 .SS \fBguest\-ssh\-remove\-authorized\-keys\fP (Command)
 .sp
 Remove public keys from the user .ssh/authorized_keys on Unix
@@ -1938,9 +2085,6 @@ format)
 .SS Since
 .sp
 5.2
-.SS If
-.sp
-\fBCONFIG_POSIX\fP
 .SS \fBGuestDiskStats\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -2000,6 +2144,9 @@ of this field(ms)
 .SS Since
 .sp
 7.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestDiskStatsInfo\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -2016,6 +2163,9 @@ minor device number of disk
 .B \fBstats\fP: \fBGuestDiskStats\fP
 I/O statistics
 .UNINDENT
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBguest\-get\-diskstats\fP (Command)
 .sp
 Retrieve information about disk stats.
@@ -2025,6 +2175,9 @@ List of disk stats of guest.
 .SS Since
 .sp
 7.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestCpuStatsType\fP (Enum)
 .sp
 Guest operating systems supporting CPU statistics
@@ -2037,6 +2190,9 @@ Linux
 .SS Since
 .sp
 7.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestLinuxCpuStats\fP (Object)
 .sp
 CPU statistics of Linux
@@ -2080,6 +2236,9 @@ Time spent running a niced guest (since Linux 2.6.33)
 .SS Since
 .sp
 7.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBGuestCpuStats\fP (Object)
 .sp
 Get statistics of each CPU in millisecond.
@@ -2094,6 +2253,9 @@ guest operating system
 .SS Since
 .sp
 7.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SS \fBguest\-get\-cpustats\fP (Command)
 .sp
 Retrieve information about CPU stats.
@@ -2103,6 +2265,79 @@ List of CPU stats of guest.
 .SS Since
 .sp
 7.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
+.SS \fBGuestNetworkRoute\fP (Object)
+.sp
+Route information, currently, only linux supported.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBiface\fP: \fBstring\fP
+The destination network or host\(aqs egress network interface in the routing table
+.TP
+.B \fBdestination\fP: \fBstring\fP
+The IP address of the target network or host, The final destination of the packet
+.TP
+.B \fBmetric\fP: \fBint\fP
+Route metric
+.TP
+.B \fBgateway\fP: \fBstring\fP (optional)
+The IP address of the next hop router
+.TP
+.B \fBmask\fP: \fBstring\fP (optional)
+Subnet Mask (IPv4 only)
+.TP
+.B \fBirtt\fP: \fBint\fP (optional)
+Initial round\-trip delay (not for windows, IPv4 only)
+.TP
+.B \fBflags\fP: \fBint\fP (optional)
+Route flags (not for windows)
+.TP
+.B \fBrefcnt\fP: \fBint\fP (optional)
+The route\(aqs reference count (not for windows)
+.TP
+.B \fBuse\fP: \fBint\fP (optional)
+Route usage count (not for windows)
+.TP
+.B \fBwindow\fP: \fBint\fP (optional)
+TCP window size, used for flow control (not for windows, IPv4 only)
+.TP
+.B \fBmtu\fP: \fBint\fP (optional)
+Data link layer maximum packet size (not for windows)
+.TP
+.B \fBdesprefixlen\fP: \fBstring\fP (optional)
+Destination prefix length (for IPv6)
+.TP
+.B \fBsource\fP: \fBstring\fP (optional)
+Source IP address (for IPv6)
+.TP
+.B \fBsrcprefixlen\fP: \fBstring\fP (optional)
+Source prefix length (for IPv6)
+.TP
+.B \fBnexthop\fP: \fBstring\fP (optional)
+Next hop IP address (for IPv6)
+.TP
+.B \fBversion\fP: \fBint\fP
+IP version (4 or 6)
+.UNINDENT
+.SS Since
+.sp
+9.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
+.SS \fBguest\-network\-get\-route\fP (Command)
+.sp
+Retrieve information about route of network.
+Returns: List of route info of guest.
+.SS Since
+.sp
+9.1
+.SS If
+.sp
+\fBCONFIG_LINUX\fP
 .SH COPYRIGHT
 2024, The QEMU Project Developers
 .\" Generated by docutils manpage writer.

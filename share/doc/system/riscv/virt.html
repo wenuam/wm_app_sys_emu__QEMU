@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -209,6 +209,16 @@ the first flash device (pflash0) by additionally passing <code class="docutils l
 </div>
 <p>Firmware images used for pflash must be exactly 32 MiB in size.</p>
 </section>
+<section id="riscv-iommu-support">
+<h2>riscv-iommu support<a class="headerlink" href="#riscv-iommu-support" title="Permalink to this heading"></a></h2>
+<p>The board has support for the riscv-iommu-pci device by using the following
+command line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-riscv64<span class="w"> </span>-M<span class="w"> </span>virt<span class="w"> </span>-device<span class="w"> </span>riscv-iommu-pci<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
+</pre></div>
+</div>
+<p>Refer to <a class="reference internal" href="../../specs/riscv-iommu.html#riscv-iommu"><span class="std std-ref">RISC-V IOMMU support for RISC-V machines</span></a> for more information on how the RISC-V IOMMU support
+works.</p>
+</section>
 <section id="machine-specific-options">
 <h2>Machine-specific options<a class="headerlink" href="#machine-specific-options" title="Permalink to this heading"></a></h2>
 <p>The following machine-specific options are supported:</p>
@@ -349,7 +359,7 @@ tree and should be accessible from the guest software.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -146,20 +146,21 @@ namely features 64 Mibit QSPI Flash, BT, WiFi and RF connectivity,
 USART, I2C, SPI, CAN and USB OTG, as well as a variety of sensors.</p>
 <section id="supported-devices">
 <h2>Supported devices<a class="headerlink" href="#supported-devices" title="Permalink to this heading"></a></h2>
-<p>Currently B-L475E-IOT01A machine’s only supports the following devices:</p>
+<p>Currently B-L475E-IOT01A machines support the following devices:</p>
 <ul class="simple">
 <li><p>Cortex-M4F based STM32L4x5 SoC</p></li>
 <li><p>STM32L4x5 EXTI (Extended interrupts and events controller)</p></li>
 <li><p>STM32L4x5 SYSCFG (System configuration controller)</p></li>
 <li><p>STM32L4x5 RCC (Reset and clock control)</p></li>
 <li><p>STM32L4x5 GPIOs (General-purpose I/Os)</p></li>
+<li><p>STM32L4x5 USARTs, UARTs and LPUART (Serial ports)</p></li>
+<li><p>optional 8x8 led display (based on DM163 driver)</p></li>
 </ul>
 </section>
 <section id="missing-devices">
 <h2>Missing devices<a class="headerlink" href="#missing-devices" title="Permalink to this heading"></a></h2>
 <p>The B-L475E-IOT01A does <em>not</em> support the following devices:</p>
 <ul class="simple">
-<li><p>Serial ports (UART)</p></li>
 <li><p>Analog to Digital Converter (ADC)</p></li>
 <li><p>SPI controller</p></li>
 <li><p>Timer controller (TIMER)</p></li>
@@ -199,7 +200,7 @@ option to load a firmware. Example:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

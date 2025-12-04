@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -57,11 +57,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="qom.html">The QEMU Object Model (QOM)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="atomics.html">Atomic operations in QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rcu.html">Using RCU (Read-Copy-Update) for synchronization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="block-coroutine-wrapper.html">block-coroutine-wrapper</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Modelling a clock tree in QEMU</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#what-are-clocks">What are clocks?</a></li>
@@ -90,6 +92,8 @@
 <li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto.html">Cryptography in QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="multiple-iothreads.html">Using Multiple <code class="docutils literal notranslate"><span class="pre">IOThread</span></code>s</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
@@ -437,6 +441,11 @@ specified as the callback for the <code class="docutils literal notranslate"><sp
 humans (for instance in debugging), use <code class="docutils literal notranslate"><span class="pre">clock_display_freq()</span></code>,
 which returns a prettified string-representation, e.g. “33.3 MHz”.
 The caller must free the string with g_free() after use.</p>
+<p>It’s also possible to retrieve the clock period from a QTest by
+accessing QOM property <code class="docutils literal notranslate"><span class="pre">qtest-clock-period</span></code> using a QMP command.
+This property is only present when the device is being run under
+the <code class="docutils literal notranslate"><span class="pre">qtest</span></code> accelerator; it is not available when QEMU is
+being run normally.</p>
 </section>
 <section id="calculating-expiry-deadlines">
 <h2>Calculating expiry deadlines<a class="headerlink" href="#calculating-expiry-deadlines" title="Permalink to this heading"></a></h2>
@@ -614,7 +623,7 @@ will trigger side effects to other devices in an unknown state.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

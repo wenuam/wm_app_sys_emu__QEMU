@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -57,10 +57,12 @@
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="bitops.html">Bitwise operations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="loads-stores.html">Load and Store APIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lockcnt.html">Locked Counters (aka <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code>)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="memory.html">The memory API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="modules.html">QEMU modules</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">PCI subsystem</a><ul>
@@ -118,6 +120,8 @@
 <p><strong>Definition</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">struct</span> <span class="n">PCIIOMMUOps</span> <span class="p">{</span>
   <span class="n">AddressSpace</span> <span class="o">*</span> <span class="p">(</span><span class="o">*</span><span class="n">get_address_space</span><span class="p">)(</span><span class="n">PCIBus</span> <span class="o">*</span><span class="n">bus</span><span class="p">,</span> <span class="n">void</span> <span class="o">*</span><span class="n">opaque</span><span class="p">,</span> <span class="nb">int</span> <span class="n">devfn</span><span class="p">);</span>
+  <span class="nb">bool</span> <span class="p">(</span><span class="o">*</span><span class="n">set_iommu_device</span><span class="p">)(</span><span class="n">PCIBus</span> <span class="o">*</span><span class="n">bus</span><span class="p">,</span> <span class="n">void</span> <span class="o">*</span><span class="n">opaque</span><span class="p">,</span> <span class="nb">int</span> <span class="n">devfn</span><span class="p">,</span> <span class="n">HostIOMMUDevice</span> <span class="o">*</span><span class="n">dev</span><span class="p">,</span> <span class="n">Error</span> <span class="o">**</span><span class="n">errp</span><span class="p">);</span>
+  <span class="n">void</span> <span class="p">(</span><span class="o">*</span><span class="n">unset_iommu_device</span><span class="p">)(</span><span class="n">PCIBus</span> <span class="o">*</span><span class="n">bus</span><span class="p">,</span> <span class="n">void</span> <span class="o">*</span><span class="n">opaque</span><span class="p">,</span> <span class="nb">int</span> <span class="n">devfn</span><span class="p">);</span>
 <span class="p">};</span>
 </pre></div>
 </div>
@@ -129,6 +133,22 @@ on a PCI bus.</p>
 <p><strong>bus</strong>: the <code class="xref c c-type docutils literal notranslate"><span class="pre">PCIBus</span></code> being accessed.</p>
 <p><strong>opaque</strong>: the data passed to pci_setup_iommu().</p>
 <p><strong>devfn</strong>: device and function number</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">set_iommu_device</span></code></dt><dd><p>attach a HostIOMMUDevice to a vIOMMU</p>
+<p>Optional callback, if not implemented in vIOMMU, then vIOMMU can’t
+retrieve host information from the associated HostIOMMUDevice.</p>
+<p><strong>bus</strong>: the <code class="xref c c-type docutils literal notranslate"><span class="pre">PCIBus</span></code> of the PCI device.</p>
+<p><strong>opaque</strong>: the data passed to pci_setup_iommu().</p>
+<p><strong>devfn</strong>: device and function number of the PCI device.</p>
+<p><strong>dev</strong>: the <code class="xref c c-type docutils literal notranslate"><span class="pre">HostIOMMUDevice</span></code> to attach.</p>
+<p><strong>errp</strong>: pass an Error out only when return false</p>
+<p>Returns: true if HostIOMMUDevice is attached or else false with errp set.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unset_iommu_device</span></code></dt><dd><p>detach a HostIOMMUDevice from a vIOMMU</p>
+<p>Optional callback.</p>
+<p><strong>bus</strong>: the <code class="xref c c-type docutils literal notranslate"><span class="pre">PCIBus</span></code> of the PCI device.</p>
+<p><strong>opaque</strong>: the data passed to pci_setup_iommu().</p>
+<p><strong>devfn</strong>: device and function number of the PCI device.</p>
 </dd>
 </dl>
 <p><strong>Description</strong></p>
@@ -176,7 +196,7 @@ framework for a set of devices on a PCI bus.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

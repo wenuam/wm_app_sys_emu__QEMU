@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -65,6 +65,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#org.qemu.Display1.Mouse-section">org.qemu.Display1.Mouse interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#org.qemu.Display1.MultiTouch-section">org.qemu.Display1.MultiTouch interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#org.qemu.Display1.Listener-section">org.qemu.Display1.Listener interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#org.qemu.Display1.Listener.Unix.Map-section">org.qemu.Display1.Listener.Unix.Map interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#org.qemu.Display1.Listener.Win32.Map-section">org.qemu.Display1.Listener.Win32.Map interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#org.qemu.Display1.Listener.Win32.D3d11-section">org.qemu.Display1.Listener.Win32.D3d11 interface</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#org.qemu.Display1.Clipboard-section">org.qemu.Display1.Clipboard interface</a></li>
@@ -75,6 +76,9 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="live-block-operations.html">Live Block Device Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nbd.html">QEMU NBD protocol support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html">Parallels Expandable Image File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prl-xml.html">Parallels Disk Format</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qmp-spec.html">QEMU Machine Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga.html">QEMU Guest Agent</a></li>
@@ -684,6 +688,51 @@ the capabilities with which they are communicating.</p>
 <p>Unlike the standard D-Bus Introspectable interface, querying this
 property does not require parsing XML.</p>
 <p>(earlier version of the display interface do not provide this property)</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="org.qemu.Display1.Listener.Unix.Map-section">
+<h2>org.qemu.Display1.Listener.Unix.Map interface<a class="headerlink" href="#org.qemu.Display1.Listener.Unix.Map-section" title="Permalink to this heading"></a></h2>
+<dl class="dbus interface">
+<dt class="sig sig-object dbus" id="org.qemu.Display1.Listener.Unix.Map">
+<em class="property"><span class="pre">interface</span> </em><span class="sig-name descname"><span class="pre">org.qemu.Display1.Listener.Unix.Map</span></span><a class="headerlink" href="#org.qemu.Display1.Listener.Unix.Map" title="Permalink to this definition"></a></dt>
+<dd><p>This optional client-side interface can complement
+org.qemu.Display1.Listener on <code class="docutils literal notranslate"><span class="pre">/org/qemu/Display1/Listener</span></code> for
+Unix-specific shared memory scanouts.</p>
+<dl class="dbus method">
+<dt class="sig sig-object dbus" id="org.qemu.Display1.Listener.Unix.Map.ScanoutMap">
+<em class="property"><span class="pre">method</span> </em><span class="sig-name descname"><span class="pre">ScanoutMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="kt"><span class="pre">h</span></span><span class="w"> </span><span class="n"><span class="pre">handle</span></span></em>, <em class="sig-param"><span class="kt"><span class="pre">u</span></span><span class="w"> </span><span class="n"><span class="pre">offset</span></span></em>, <em class="sig-param"><span class="kt"><span class="pre">u</span></span><span class="w"> </span><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="kt"><span class="pre">u</span></span><span class="w"> </span><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="kt"><span class="pre">u</span></span><span class="w"> </span><span class="n"><span class="pre">stride</span></span></em>, <em class="sig-param"><span class="kt"><span class="pre">u</span></span><span class="w"> </span><span class="n"><span class="pre">pixman_format</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="sig-paren">(</span><span class="sig-paren">)</span></span></span><a class="headerlink" href="#org.qemu.Display1.Listener.Unix.Map.ScanoutMap" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>handle</strong> (<em>h</em>) – the shared map FD.</p></li>
+<li><p><strong>offset</strong> (<em>u</em>) – mapping offset, in bytes.</p></li>
+<li><p><strong>width</strong> (<em>u</em>) – display width, in pixels.</p></li>
+<li><p><strong>height</strong> (<em>u</em>) – display height, in pixels.</p></li>
+<li><p><strong>stride</strong> (<em>u</em>) – stride, in bytes.</p></li>
+<li><p><strong>pixman_format</strong> (<em>u</em>) – image format (ex: <code class="docutils literal notranslate"><span class="pre">PIXMAN_X8R8G8B8</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+<p>Resize and update the display content with a shared map.</p>
+</dd></dl>
+
+<dl class="dbus method">
+<dt class="sig sig-object dbus" id="org.qemu.Display1.Listener.Unix.Map.UpdateMap">
+<em class="property"><span class="pre">method</span> </em><span class="sig-name descname"><span class="pre">UpdateMap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="kt"><span class="pre">i</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="kt"><span class="pre">i</span></span><span class="w"> </span><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="kt"><span class="pre">i</span></span><span class="w"> </span><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="kt"><span class="pre">i</span></span><span class="w"> </span><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="sig-paren">(</span><span class="sig-paren">)</span></span></span><a class="headerlink" href="#org.qemu.Display1.Listener.Unix.Map.UpdateMap" title="Permalink to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>i</em>) – the X update position, in pixels.</p></li>
+<li><p><strong>y</strong> (<em>i</em>) – the Y update position, in pixels.</p></li>
+<li><p><strong>width</strong> (<em>i</em>) – the update width, in pixels.</p></li>
+<li><p><strong>height</strong> (<em>i</em>) – the update height, in pixels.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Update the display content with the current shared map and the given region.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1319,7 +1368,7 @@ property does not require parsing XML.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

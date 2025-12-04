@@ -34,7 +34,7 @@
               <img src="_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -189,6 +189,13 @@
 </li>
       </ul></li>
       <li>
+    --config
+
+      <ul>
+        <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-c">qemu-ga command line option</a>
+</li>
+      </ul></li>
+      <li>
     --connect
 
       <ul>
@@ -202,6 +209,8 @@
         <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-d">qemu-ga command line option</a>
 </li>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-d">qemu-pr-helper command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-d">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -261,13 +270,6 @@
 </li>
       </ul></li>
       <li>
-    --fd
-
-      <ul>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-f">virtfs-proxy-helper command line option</a>
-</li>
-      </ul></li>
-      <li>
     --force-share
 
       <ul>
@@ -296,17 +298,12 @@
 </li>
       </ul></li>
       <li>
-    --gid
-
-      <ul>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-g">virtfs-proxy-helper command line option</a>
-</li>
-      </ul></li>
-      <li>
     --group
 
       <ul>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-g">qemu-pr-helper command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-g">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -322,6 +319,8 @@
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-h">qemu-pr-helper command line option</a>
 </li>
         <li><a href="tools/qemu-storage-daemon.html#cmdoption-qemu-storage-daemon-h">qemu-storage-daemon command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-h">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -383,13 +382,6 @@
 </li>
       </ul></li>
       <li>
-    --nodaemon
-
-      <ul>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-n">virtfs-proxy-helper command line option</a>
-</li>
-      </ul></li>
-      <li>
     --object
 
       <ul>
@@ -412,8 +404,6 @@
 
       <ul>
         <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-p">qemu-ga command line option</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-p">virtfs-proxy-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -447,6 +437,8 @@
 </li>
         <li><a href="tools/qemu-storage-daemon.html#cmdoption-qemu-storage-daemon-pidfile">qemu-storage-daemon command line option</a>
 </li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-f">qemu-vmsr-helper command line option</a>
+</li>
       </ul></li>
       <li>
     --port
@@ -460,6 +452,8 @@
 
       <ul>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-q">qemu-pr-helper command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-q">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -498,7 +492,7 @@
 </li>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-k">qemu-pr-helper command line option</a>
 </li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-s">virtfs-proxy-helper command line option</a>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-k">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -543,8 +537,6 @@
         <li><a href="tools/qemu-nbd.html#cmdoption-qemu-nbd-tls-hostname">qemu-nbd command line option</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     --trace
 
@@ -557,19 +549,18 @@
 </li>
         <li><a href="tools/qemu-storage-daemon.html#cmdoption-qemu-storage-daemon-T">qemu-storage-daemon command line option</a>
 </li>
-      </ul></li>
-      <li>
-    --uid
-
-      <ul>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-u">virtfs-proxy-helper command line option</a>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-T">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     --user
 
       <ul>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-u">qemu-pr-helper command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-u">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -583,6 +574,8 @@
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-v">qemu-pr-helper command line option</a>
 </li>
         <li><a href="tools/qemu-trace-stap.html#cmdoption-qemu-trace-stap-verbose">qemu-trace-stap command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-v">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -598,6 +591,8 @@
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-V">qemu-pr-helper command line option</a>
 </li>
         <li><a href="tools/qemu-storage-daemon.html#cmdoption-qemu-storage-daemon-V">qemu-storage-daemon command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-V">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -643,6 +638,8 @@
     -c
 
       <ul>
+        <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-c">qemu-ga command line option</a>
+</li>
         <li><a href="tools/qemu-img.html#cmdoption-qemu-img-common-opts-c">qemu-img-common-opts command line option</a>
 </li>
         <li><a href="tools/qemu-img.html#cmdoption-qemu-img-snapshot-c">qemu-img-snapshot command line option</a>
@@ -670,6 +667,8 @@
         <li><a href="tools/qemu-nbd.html#cmdoption-qemu-nbd-d">qemu-nbd command line option</a>
 </li>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-d">qemu-pr-helper command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-d">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -700,7 +699,7 @@
 </li>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-f">qemu-pr-helper command line option</a>
 </li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-f">virtfs-proxy-helper command line option</a>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-f">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -709,7 +708,7 @@
       <ul>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-g">qemu-pr-helper command line option</a>
 </li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-g">virtfs-proxy-helper command line option</a>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-g">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -728,7 +727,7 @@
 </li>
         <li><a href="tools/qemu-storage-daemon.html#cmdoption-qemu-storage-daemon-h">qemu-storage-daemon command line option</a>
 </li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-h">virtfs-proxy-helper command line option</a>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-h">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -738,6 +737,8 @@
         <li><a href="tools/qemu-nbd.html#cmdoption-qemu-nbd-k">qemu-nbd command line option</a>
 </li>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-k">qemu-pr-helper command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-k">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -775,8 +776,6 @@
 </li>
         <li><a href="tools/qemu-nbd.html#cmdoption-qemu-nbd-n">qemu-nbd command line option</a>
 </li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-n">virtfs-proxy-helper command line option</a>
-</li>
       </ul></li>
       <li>
     -o
@@ -797,8 +796,6 @@
 </li>
         <li><a href="tools/qemu-trace-stap.html#cmdoption-qemu-trace-stap-run-pid">qemu-trace-stap-run command line option</a>
 </li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-p">virtfs-proxy-helper command line option</a>
-</li>
       </ul></li>
       <li>
     -q
@@ -807,6 +804,8 @@
         <li><a href="tools/qemu-img.html#cmdoption-qemu-img-common-opts-q">qemu-img-common-opts command line option</a>
 </li>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-q">qemu-pr-helper command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-q">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -833,8 +832,6 @@
 </li>
         <li><a href="tools/qemu-nbd.html#cmdoption-qemu-nbd-s">qemu-nbd command line option</a>
 </li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-s">virtfs-proxy-helper command line option</a>
-</li>
       </ul></li>
       <li>
     -T
@@ -849,6 +846,8 @@
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-T">qemu-pr-helper command line option</a>
 </li>
         <li><a href="tools/qemu-storage-daemon.html#cmdoption-qemu-storage-daemon-T">qemu-storage-daemon command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-T">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -868,7 +867,7 @@
       <ul>
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-u">qemu-pr-helper command line option</a>
 </li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-u">virtfs-proxy-helper command line option</a>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-u">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -885,6 +884,8 @@
 </li>
         <li><a href="tools/qemu-storage-daemon.html#cmdoption-qemu-storage-daemon-V">qemu-storage-daemon command line option</a>
 </li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-V">qemu-vmsr-helper command line option</a>
+</li>
       </ul></li>
       <li>
     -v
@@ -897,6 +898,8 @@
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-v">qemu-pr-helper command line option</a>
 </li>
         <li><a href="tools/qemu-trace-stap.html#cmdoption-qemu-trace-stap-verbose">qemu-trace-stap command line option</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-v">qemu-vmsr-helper command line option</a>
 </li>
       </ul></li>
       <li>
@@ -1048,6 +1051,8 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="devel/bitops.html#c.change_bit">change_bit (C function)</a>
 </li>
+      <li><a href="devel/bitops.html#c.change_bit32">change_bit32 (C function)</a>
+</li>
       <li>
     check
 
@@ -1072,6 +1077,10 @@
 </li>
       </ul></li>
       <li><a href="devel/bitops.html#c.clear_bit">clear_bit (C function)</a>
+</li>
+      <li><a href="devel/bitops.html#c.clear_bit32">clear_bit32 (C function)</a>
+</li>
+      <li><a href="devel/bitops.html#c.clear_bit32_atomic">clear_bit32_atomic (C function)</a>
 </li>
       <li><a href="devel/bitops.html#c.clear_bit_atomic">clear_bit_atomic (C function)</a>
 </li>
@@ -1183,9 +1192,9 @@
 </li>
       <li><a href="devel/bitops.html#c.deposit64">deposit64 (C function)</a>
 </li>
-      <li><a href="devel/qdev-api.html#c.device_class_set_parent_realize">device_class_set_parent_realize (C function)</a>
+      <li><a href="devel/qdev-api.html#c.device_class_set_legacy_reset">device_class_set_legacy_reset (C function)</a>
 </li>
-      <li><a href="devel/qdev-api.html#c.device_class_set_parent_reset">device_class_set_parent_reset (C function)</a>
+      <li><a href="devel/qdev-api.html#c.device_class_set_parent_realize">device_class_set_parent_realize (C function)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -1375,7 +1384,7 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="devel/qtest.html#c.have_qemu_img">have_qemu_img (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.have_qemu_img">have_qemu_img (C function)</a>
 </li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.Console.Head">Head (org.qemu.Display1.Console property)</a>
 </li>
@@ -1610,6 +1619,8 @@
         <li><a href="tools/qemu-img.html#cmdoption-qemu-img-commands-arg-measure">qemu-img-commands command line option</a>
 </li>
       </ul></li>
+      <li><a href="devel/memory.html#c.memory_get_xlat_addr">memory_get_xlat_addr (C function)</a>
+</li>
       <li><a href="devel/memory.html#c.memory_global_after_dirty_log_sync">memory_global_after_dirty_log_sync (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_global_dirty_log_start">memory_global_dirty_log_start (C function)</a>
@@ -1664,6 +1675,8 @@
 </li>
       <li><a href="devel/memory.html#c.memory_region_get_ram_ptr">memory_region_get_ram_ptr (C function)</a>
 </li>
+      <li><a href="devel/memory.html#c.memory_region_has_guest_memfd">memory_region_has_guest_memfd (C function)</a>
+</li>
       <li><a href="devel/memory.html#c.memory_region_has_ram_discard_manager">memory_region_has_ram_discard_manager (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_region_init">memory_region_init (C function)</a>
@@ -1696,12 +1709,12 @@
 </li>
       <li><a href="devel/memory.html#c.memory_region_init_rom_device_nomigrate">memory_region_init_rom_device_nomigrate (C function)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="devel/memory.html#c.memory_region_init_rom_nomigrate">memory_region_init_rom_nomigrate (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_region_iommu_attrs_to_index">memory_region_iommu_attrs_to_index (C function)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="devel/memory.html#c.memory_region_iommu_get_attr">memory_region_iommu_get_attr (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_region_iommu_get_min_page_size">memory_region_iommu_get_min_page_size (C function)</a>
@@ -1709,10 +1722,6 @@
       <li><a href="devel/memory.html#c.memory_region_iommu_num_indexes">memory_region_iommu_num_indexes (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_region_iommu_replay">memory_region_iommu_replay (C function)</a>
-</li>
-      <li><a href="devel/memory.html#c.memory_region_iommu_set_iova_ranges">memory_region_iommu_set_iova_ranges (C function)</a>
-</li>
-      <li><a href="devel/memory.html#c.memory_region_iommu_set_page_size_mask">memory_region_iommu_set_page_size_mask (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_region_is_logging">memory_region_is_logging (C function)</a>
 </li>
@@ -1790,7 +1799,7 @@
 </li>
       <li><a href="devel/memory.html#c.MemoryRegionSection">MemoryRegionSection (C struct)</a>
 </li>
-      <li><a href="devel/qtest.html#c.mkimg">mkimg (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.mkimg">mkimg (C function)</a>
 </li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.Keyboard.Modifiers">Modifiers (org.qemu.Display1.Keyboard property)</a>
 </li>
@@ -1941,10 +1950,10 @@
 </li>
       <li><a href="devel/qom-api.html#c.object_property_add_tm">object_property_add_tm (C function)</a>
 </li>
-      <li><a href="devel/qom-api.html#c.object_property_add_uint16_ptr">object_property_add_uint16_ptr (C function)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="devel/qom-api.html#c.object_property_add_uint16_ptr">object_property_add_uint16_ptr (C function)</a>
+</li>
       <li><a href="devel/qom-api.html#c.object_property_add_uint32_ptr">object_property_add_uint32_ptr (C function)</a>
 </li>
       <li><a href="devel/qom-api.html#c.object_property_add_uint64_ptr">object_property_add_uint64_ptr (C function)</a>
@@ -2028,8 +2037,6 @@
       <li><a href="devel/qom-api.html#c.object_set_props">object_set_props (C function)</a>
 </li>
       <li><a href="devel/qom-api.html#c.object_set_propv">object_set_propv (C function)</a>
-</li>
-      <li><a href="devel/qom-api.html#c.object_type_get_instance_size">object_type_get_instance_size (C function)</a>
 </li>
       <li><a href="devel/qom-api.html#c.object_unref">object_unref (C function)</a>
 </li>
@@ -2268,6 +2275,8 @@
 </li>
         <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-b">--block-rpcs</a>
 </li>
+        <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-c">--config</a>
+</li>
         <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-d">--daemon</a>
 </li>
         <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-D">--dump-conf</a>
@@ -2293,6 +2302,8 @@
         <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-a">-a</a>
 </li>
         <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-b">-b</a>
+</li>
+        <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-c">-c</a>
 </li>
         <li><a href="interop/qemu-ga.html#cmdoption-qemu-ga-d">-d</a>
 </li>
@@ -2650,8 +2661,6 @@
         <li><a href="tools/qemu-pr-helper.html#cmdoption-qemu-pr-helper-V">-V</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     qemu-storage-daemon command line option
 
@@ -2685,6 +2694,8 @@
         <li><a href="tools/qemu-storage-daemon.html#cmdoption-qemu-storage-daemon-V">-V</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     qemu-trace-stap command line option
 
@@ -2705,6 +2716,51 @@
         <li><a href="tools/qemu-trace-stap.html#cmdoption-qemu-trace-stap-run-pid">--pid</a>
 </li>
         <li><a href="tools/qemu-trace-stap.html#cmdoption-qemu-trace-stap-run-pid">-p</a>
+</li>
+      </ul></li>
+      <li>
+    qemu-vmsr-helper command line option
+
+      <ul>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-d">--daemon</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-g">--group</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-h">--help</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-f">--pidfile</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-q">--quiet</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-k">--socket</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-T">--trace</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-u">--user</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-v">--verbose</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-V">--version</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-d">-d</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-f">-f</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-g">-g</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-h">-h</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-k">-k</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-q">-q</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-T">-T</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-u">-u</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-v">-v</a>
+</li>
+        <li><a href="tools/qemu-vmsr-helper.html#cmdoption-qemu-vmsr-helper-V">-V</a>
 </li>
       </ul></li>
       <li><a href="devel/ui.html#c.qemu_clipboard_check_serial">qemu_clipboard_check_serial (C function)</a>
@@ -2735,9 +2791,31 @@
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_info_t">qemu_info_t (C struct)</a>
 </li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_count">qemu_lockcnt_count (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_dec">qemu_lockcnt_dec (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_dec_and_lock">qemu_lockcnt_dec_and_lock (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_dec_if_lock">qemu_lockcnt_dec_if_lock (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_destroy">qemu_lockcnt_destroy (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_inc">qemu_lockcnt_inc (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_inc_and_unlock">qemu_lockcnt_inc_and_unlock (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_init">qemu_lockcnt_init (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_lock">qemu_lockcnt_lock (C function)</a>
+</li>
+      <li><a href="devel/lockcnt.html#c.qemu_lockcnt_unlock">qemu_lockcnt_unlock (C function)</a>
+</li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_bool_parse">qemu_plugin_bool_parse (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_cb_flags">qemu_plugin_cb_flags (C enum)</a>
+</li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_cond">qemu_plugin_cond (C enum)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_end_code">qemu_plugin_end_code (C function)</a>
 </li>
@@ -2767,6 +2845,8 @@
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_install">qemu_plugin_install (C function)</a>
 </li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_mem_get_value">qemu_plugin_mem_get_value (C function)</a>
+</li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_mem_is_big_endian">qemu_plugin_mem_is_big_endian (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_mem_is_sign_extended">qemu_plugin_mem_is_sign_extended (C function)</a>
@@ -2783,6 +2863,8 @@
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_path_to_binary">qemu_plugin_path_to_binary (C function)</a>
 </li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_read_memory_vaddr">qemu_plugin_read_memory_vaddr (C function)</a>
+</li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_read_register">qemu_plugin_read_register (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_reg_descriptor">qemu_plugin_reg_descriptor (C type)</a>
@@ -2797,6 +2879,8 @@
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_insn_exec_cb">qemu_plugin_register_vcpu_insn_exec_cb (C function)</a>
 </li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_insn_exec_cond_cb">qemu_plugin_register_vcpu_insn_exec_cond_cb (C function)</a>
+</li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_insn_exec_inline_per_vcpu">qemu_plugin_register_vcpu_insn_exec_inline_per_vcpu (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_mem_cb">qemu_plugin_register_vcpu_mem_cb (C function)</a>
@@ -2807,9 +2891,13 @@
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_tb_exec_cb">qemu_plugin_register_vcpu_tb_exec_cb (C function)</a>
 </li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_tb_exec_cond_cb">qemu_plugin_register_vcpu_tb_exec_cond_cb (C function)</a>
+</li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_tb_exec_inline_per_vcpu">qemu_plugin_register_vcpu_tb_exec_inline_per_vcpu (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_tb_trans_cb">qemu_plugin_register_vcpu_tb_trans_cb (C function)</a>
+</li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_request_time_control">qemu_plugin_request_time_control (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_reset">qemu_plugin_reset (C function)</a>
 </li>
@@ -2843,6 +2931,8 @@
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_uninstall">qemu_plugin_uninstall (C function)</a>
 </li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_update_ns">qemu_plugin_update_ns (C function)</a>
+</li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_vcpu_for_each">qemu_plugin_vcpu_for_each (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_vcpu_mem_cb_t">qemu_plugin_vcpu_mem_cb_t (C macro)</a>
@@ -2865,229 +2955,231 @@
 </li>
       <li><a href="devel/ui.html#c.QemuClipboardType">QemuClipboardType (C enum)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_add_test">qos_add_test (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_add_test">qos_add_test (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_allocate_objects">qos_allocate_objects (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_allocate_objects">qos_allocate_objects (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_driver_new">qos_driver_new (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_driver_new">qos_driver_new (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_dump_graph">qos_dump_graph (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_dump_graph">qos_dump_graph (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_edge_destroy">qos_edge_destroy (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_edge_destroy">qos_edge_destroy (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_get_current_command_line">qos_get_current_command_line (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_get_current_command_line">qos_get_current_command_line (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_graph_destroy">qos_graph_destroy (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_graph_destroy">qos_graph_destroy (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_graph_init">qos_graph_init (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_graph_init">qos_graph_init (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_invalidate_command_line">qos_invalidate_command_line (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_invalidate_command_line">qos_invalidate_command_line (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_machine_new">qos_machine_new (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_machine_new">qos_machine_new (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_node_consumes">qos_node_consumes (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_node_consumes">qos_node_consumes (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_node_contains">qos_node_contains (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_node_contains">qos_node_contains (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_node_create_driver">qos_node_create_driver (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_node_create_driver">qos_node_create_driver (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_node_create_driver_named">qos_node_create_driver_named (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_node_create_driver_named">qos_node_create_driver_named (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_node_create_machine">qos_node_create_machine (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_node_create_machine">qos_node_create_machine (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_node_create_machine_args">qos_node_create_machine_args (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_node_create_machine_args">qos_node_create_machine_args (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_node_destroy">qos_node_destroy (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_node_destroy">qos_node_destroy (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_node_produces">qos_node_produces (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_node_produces">qos_node_produces (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_object_destroy">qos_object_destroy (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_object_destroy">qos_object_destroy (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_object_queue_destroy">qos_object_queue_destroy (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_object_queue_destroy">qos_object_queue_destroy (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.qos_object_start_hw">qos_object_start_hw (C function)</a>
+      <li><a href="devel/testing/qgraph.html#c.qos_object_start_hw">qos_object_start_hw (C function)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.QOSGraphEdgeOptions">QOSGraphEdgeOptions (C struct)</a>
+      <li><a href="devel/testing/qgraph.html#c.QOSGraphEdgeOptions">QOSGraphEdgeOptions (C struct)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.QOSGraphObject">QOSGraphObject (C struct)</a>
+      <li><a href="devel/testing/qgraph.html#c.QOSGraphObject">QOSGraphObject (C struct)</a>
 </li>
-      <li><a href="devel/qgraph.html#c.QOSGraphTestOptions">QOSGraphTestOptions (C struct)</a>
+      <li><a href="devel/testing/qgraph.html#c.QOSGraphTestOptions">QOSGraphTestOptions (C struct)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_add">qtest_add (C macro)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_add">qtest_add (C macro)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_add_abrt_handler">qtest_add_abrt_handler (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_add_abrt_handler">qtest_add_abrt_handler (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_add_data_func">qtest_add_data_func (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_add_data_func">qtest_add_data_func (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_add_data_func_full">qtest_add_data_func_full (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_add_data_func_full">qtest_add_data_func_full (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_add_func">qtest_add_func (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_add_func">qtest_add_func (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_big_endian">qtest_big_endian (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_big_endian">qtest_big_endian (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_bufread">qtest_bufread (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_bufread">qtest_bufread (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_bufwrite">qtest_bufwrite (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_bufwrite">qtest_bufwrite (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_cb_for_every_machine">qtest_cb_for_every_machine (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_cb_for_every_machine">qtest_cb_for_every_machine (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_clock_set">qtest_clock_set (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_clock_set">qtest_clock_set (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_clock_step">qtest_clock_step (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_clock_step">qtest_clock_step (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_clock_step_next">qtest_clock_step_next (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_clock_step_next">qtest_clock_step_next (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_get_arch">qtest_get_arch (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_get_arch">qtest_get_arch (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_get_irq">qtest_get_irq (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_get_irq">qtest_get_irq (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_has_accel">qtest_has_accel (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_has_accel">qtest_has_accel (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_has_device">qtest_has_device (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_has_cpu_model">qtest_has_cpu_model (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_has_machine">qtest_has_machine (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_has_device">qtest_has_device (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_has_machine_with_env">qtest_has_machine_with_env (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_has_machine">qtest_has_machine (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_hmp">qtest_hmp (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_has_machine_with_env">qtest_has_machine_with_env (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_inb">qtest_inb (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_hmp">qtest_hmp (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_init">qtest_init (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_inb">qtest_inb (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_init_with_env">qtest_init_with_env (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_init">qtest_init (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_init_with_serial">qtest_init_with_serial (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_init_with_env">qtest_init_with_env (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_init_without_qmp_handshake">qtest_init_without_qmp_handshake (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_init_with_serial">qtest_init_with_serial (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_initf">qtest_initf (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_init_without_qmp_handshake">qtest_init_without_qmp_handshake (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_inl">qtest_inl (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_initf">qtest_initf (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_inw">qtest_inw (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_inl">qtest_inl (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_irq_intercept_in">qtest_irq_intercept_in (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_inw">qtest_inw (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_irq_intercept_out">qtest_irq_intercept_out (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_irq_intercept_in">qtest_irq_intercept_in (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_irq_intercept_out_named">qtest_irq_intercept_out_named (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_irq_intercept_out">qtest_irq_intercept_out (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_kill_qemu">qtest_kill_qemu (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_irq_intercept_out_named">qtest_irq_intercept_out_named (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_memread">qtest_memread (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_kill_qemu">qtest_kill_qemu (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_memset">qtest_memset (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_memread">qtest_memread (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_memwrite">qtest_memwrite (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_memset">qtest_memset (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_outb">qtest_outb (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_memwrite">qtest_memwrite (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_outl">qtest_outl (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_outb">qtest_outb (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_outw">qtest_outw (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_outl">qtest_outl (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_pid">qtest_pid (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_outw">qtest_outw (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_probe_child">qtest_probe_child (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_pid">qtest_pid (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp">qtest_qmp (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_probe_child">qtest_probe_child (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_add_client">qtest_qmp_add_client (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp">qtest_qmp (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_assert_failure_ref">qtest_qmp_assert_failure_ref (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_add_client">qtest_qmp_add_client (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_assert_success">qtest_qmp_assert_success (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_assert_failure_ref">qtest_qmp_assert_failure_ref (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_assert_success_ref">qtest_qmp_assert_success_ref (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_assert_success">qtest_qmp_assert_success (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_device_add">qtest_qmp_device_add (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_assert_success_ref">qtest_qmp_assert_success_ref (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_device_add_qdict">qtest_qmp_device_add_qdict (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_device_add">qtest_qmp_device_add (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_device_del">qtest_qmp_device_del (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_device_add_qdict">qtest_qmp_device_add_qdict (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_device_del_send">qtest_qmp_device_del_send (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_device_del">qtest_qmp_device_del (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_event_ref">qtest_qmp_event_ref (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_device_del_send">qtest_qmp_device_del_send (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_eventwait">qtest_qmp_eventwait (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_event_ref">qtest_qmp_event_ref (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_eventwait_ref">qtest_qmp_eventwait_ref (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_eventwait">qtest_qmp_eventwait (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_fds">qtest_qmp_fds (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_eventwait_ref">qtest_qmp_eventwait_ref (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_fds_assert_success">qtest_qmp_fds_assert_success (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_fds">qtest_qmp_fds (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_fds_assert_success_ref">qtest_qmp_fds_assert_success_ref (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_fds_assert_success">qtest_qmp_fds_assert_success (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_receive">qtest_qmp_receive (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_fds_assert_success_ref">qtest_qmp_fds_assert_success_ref (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_receive_dict">qtest_qmp_receive_dict (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_receive">qtest_qmp_receive (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_send">qtest_qmp_send (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_receive_dict">qtest_qmp_receive_dict (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_send_raw">qtest_qmp_send_raw (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_send">qtest_qmp_send (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_set_event_callback">qtest_qmp_set_event_callback (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_send_raw">qtest_qmp_send_raw (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_vsend">qtest_qmp_vsend (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_set_event_callback">qtest_qmp_set_event_callback (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qmp_vsend_fds">qtest_qmp_vsend_fds (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_vsend">qtest_qmp_vsend (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qom_get_bool">qtest_qom_get_bool (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qmp_vsend_fds">qtest_qmp_vsend_fds (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_qom_set_bool">qtest_qom_set_bool (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qom_get_bool">qtest_qom_get_bool (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_quit">qtest_quit (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_qom_set_bool">qtest_qom_set_bool (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_readb">qtest_readb (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_quit">qtest_quit (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_readl">qtest_readl (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_readb">qtest_readb (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_readq">qtest_readq (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_readl">qtest_readl (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_readw">qtest_readw (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_readq">qtest_readq (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_remove_abrt_handler">qtest_remove_abrt_handler (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_readw">qtest_readw (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_resolve_machine_alias">qtest_resolve_machine_alias (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_remove_abrt_handler">qtest_remove_abrt_handler (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_rtas_call">qtest_rtas_call (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_resolve_machine_alias">qtest_resolve_machine_alias (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_set_expected_status">qtest_set_expected_status (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_rtas_call">qtest_rtas_call (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_set_irq_in">qtest_set_irq_in (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_set_expected_status">qtest_set_expected_status (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_socket_server">qtest_socket_server (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_set_irq_in">qtest_set_irq_in (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vhmp">qtest_vhmp (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_socket_server">qtest_socket_server (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vinitf">qtest_vinitf (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vhmp">qtest_vhmp (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vqmp">qtest_vqmp (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vinitf">qtest_vinitf (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vqmp_assert_failure_ref">qtest_vqmp_assert_failure_ref (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vqmp">qtest_vqmp (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vqmp_assert_success">qtest_vqmp_assert_success (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vqmp_assert_failure_ref">qtest_vqmp_assert_failure_ref (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vqmp_assert_success_ref">qtest_vqmp_assert_success_ref (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vqmp_assert_success">qtest_vqmp_assert_success (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vqmp_fds">qtest_vqmp_fds (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vqmp_assert_success_ref">qtest_vqmp_assert_success_ref (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vqmp_fds_assert_success">qtest_vqmp_fds_assert_success (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vqmp_fds">qtest_vqmp_fds (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_vqmp_fds_assert_success_ref">qtest_vqmp_fds_assert_success_ref (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vqmp_fds_assert_success">qtest_vqmp_fds_assert_success (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_wait_qemu">qtest_wait_qemu (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_vqmp_fds_assert_success_ref">qtest_vqmp_fds_assert_success_ref (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_writeb">qtest_writeb (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_wait_qemu">qtest_wait_qemu (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_writel">qtest_writel (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_writeb">qtest_writeb (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_writeq">qtest_writeq (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_writel">qtest_writel (C function)</a>
 </li>
-      <li><a href="devel/qtest.html#c.qtest_writew">qtest_writew (C function)</a>
+      <li><a href="devel/testing/qtest.html#c.qtest_writeq">qtest_writeq (C function)</a>
+</li>
+      <li><a href="devel/testing/qtest.html#c.qtest_writew">qtest_writew (C function)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -3190,8 +3282,12 @@
 </li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.ScanoutDMABUF">ScanoutDMABUF() (org.qemu.Display1.Listener method)</a>
 </li>
-      <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.Win32.Map.ScanoutMap">ScanoutMap() (org.qemu.Display1.Listener.Win32.Map method)</a>
+      <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.Unix.Map.ScanoutMap">ScanoutMap() (org.qemu.Display1.Listener.Unix.Map method)</a>
+
+      <ul>
+        <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.Win32.Map.ScanoutMap">(org.qemu.Display1.Listener.Win32.Map method)</a>
 </li>
+      </ul></li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.Win32.D3d11.ScanoutTexture2d">ScanoutTexture2d() (org.qemu.Display1.Listener.Win32.D3d11 method)</a>
 </li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.Chardev.SendBreak">SendBreak() (org.qemu.Display1.Chardev method)</a>
@@ -3199,6 +3295,10 @@
       <li><a href="interop/dbus-display.html#org.qemu.Display1.MultiTouch.SendEvent">SendEvent() (org.qemu.Display1.MultiTouch method)</a>
 </li>
       <li><a href="devel/bitops.html#c.set_bit">set_bit (C function)</a>
+</li>
+      <li><a href="devel/bitops.html#c.set_bit32">set_bit32 (C function)</a>
+</li>
+      <li><a href="devel/bitops.html#c.set_bit32_atomic">set_bit32_atomic (C function)</a>
 </li>
       <li><a href="devel/bitops.html#c.set_bit_atomic">set_bit_atomic (C function)</a>
 </li>
@@ -3212,14 +3312,14 @@
       </ul></li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.Console.SetUIInfo">SetUIInfo() (org.qemu.Display1.Console method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.AudioInListener.SetVolume">SetVolume() (org.qemu.Display1.AudioInListener method)</a>
 
       <ul>
         <li><a href="interop/dbus-display.html#org.qemu.Display1.AudioOutListener.SetVolume">(org.qemu.Display1.AudioOutListener method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="devel/bitops.html#c.sextract32">sextract32 (C function)</a>
 </li>
       <li><a href="devel/bitops.html#c.sextract64">sextract64 (C function)</a>
@@ -3275,14 +3375,22 @@
       </ul></li>
       <li><a href="devel/bitops.html#c.test_and_change_bit">test_and_change_bit (C function)</a>
 </li>
+      <li><a href="devel/bitops.html#c.test_and_change_bit32">test_and_change_bit32 (C function)</a>
+</li>
       <li><a href="devel/bitops.html#c.test_and_clear_bit">test_and_clear_bit (C function)</a>
+</li>
+      <li><a href="devel/bitops.html#c.test_and_clear_bit32">test_and_clear_bit32 (C function)</a>
 </li>
       <li><a href="devel/bitops.html#c.test_and_set_bit">test_and_set_bit (C function)</a>
 </li>
-      <li><a href="devel/bitops.html#c.test_bit">test_bit (C function)</a>
+      <li><a href="devel/bitops.html#c.test_and_set_bit32">test_and_set_bit32 (C function)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="devel/bitops.html#c.test_bit">test_bit (C function)</a>
+</li>
+      <li><a href="devel/bitops.html#c.test_bit32">test_bit32 (C function)</a>
+</li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.Console.Type">Type (org.qemu.Display1.Console property)</a>
 </li>
       <li><a href="devel/qom-api.html#c.type_print_class_properties">type_print_class_properties (C function)</a>
@@ -3309,8 +3417,12 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.Win32.Map.UpdateMap">UpdateMap() (org.qemu.Display1.Listener.Win32.Map method)</a>
+      <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.Unix.Map.UpdateMap">UpdateMap() (org.qemu.Display1.Listener.Unix.Map method)</a>
+
+      <ul>
+        <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.Win32.Map.UpdateMap">(org.qemu.Display1.Listener.Win32.Map method)</a>
 </li>
+      </ul></li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.Listener.Win32.D3d11.UpdateTexture2d">UpdateTexture2d() (org.qemu.Display1.Listener.Win32.D3d11 method)</a>
 </li>
       <li><a href="interop/dbus-display.html#org.qemu.Display1.VM.UUID">UUID (org.qemu.Display1.VM property)</a>
@@ -3353,37 +3465,6 @@
         <li><a href="system/images.html#cmdoption-VHDX-arg-log_size">log_size</a>, <a href="system/qemu-block-drivers.html#cmdoption-VHDX-arg-log_size">[1]</a>
 </li>
         <li><a href="system/images.html#cmdoption-VHDX-arg-subformat">subformat</a>, <a href="system/qemu-block-drivers.html#cmdoption-VHDX-arg-subformat">[1]</a>
-</li>
-      </ul></li>
-      <li>
-    virtfs-proxy-helper command line option
-
-      <ul>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-f">--fd</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-g">--gid</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-n">--nodaemon</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-p">--path</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-s">--socket</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-u">--uid</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-f">-f</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-g">-g</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-h">-h</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-n">-n</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-p">-p</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-s">-s</a>
-</li>
-        <li><a href="tools/virtfs-proxy-helper.html#cmdoption-virtfs-proxy-helper-u">-u</a>
 </li>
       </ul></li>
   </ul></td>
@@ -3446,7 +3527,7 @@
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="about/license.html">QEMU and this manual are released under the

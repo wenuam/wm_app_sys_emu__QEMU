@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-BLOCK-DRIVERS" "7" "Apr 23, 2024" "9.0.0" "QEMU"
+.TH "QEMU-BLOCK-DRIVERS" "7" "Dec 20, 2024" "9.2.0" "QEMU"
 .SH NAME
 qemu-block-drivers \- QEMU block drivers reference
 .SH SYNOPSIS
@@ -935,7 +935,6 @@ qemu\-system\-x86_64 \-drive file=gluster+tcp://[1:2:3:4:5:6:7:8]/testvol/dir/a.
 qemu\-system\-x86_64 \-drive file=gluster+tcp://[1:2:3:4:5:6:7:8]:24007/testvol/dir/a.img
 qemu\-system\-x86_64 \-drive file=gluster+tcp://server.domain.com:24007/testvol/dir/a.img
 qemu\-system\-x86_64 \-drive file=gluster+unix:///testvol/dir/a.img?socket=/tmp/glusterd.socket
-qemu\-system\-x86_64 \-drive file=gluster+rdma://1.2.3.4:24007/testvol/a.img
 qemu\-system\-x86_64 \-drive file=gluster://1.2.3.4/testvol/a.img,file.debug=9,file.logfile=/var/log/qemu\-gluster.log
 qemu\-system\-x86_64 \(aqjson:{\(dqdriver\(dq:\(dqqcow2\(dq,
                          \(dqfile\(dq:{\(dqdriver\(dq:\(dqgluster\(dq,

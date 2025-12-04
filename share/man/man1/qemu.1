@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU" "1" "Apr 23, 2024" "9.0.0" "QEMU"
+.TH "QEMU" "1" "Dec 20, 2024" "9.2.0" "QEMU"
 .SH NAME
 qemu \- QEMU User Documentation
 .SH SYNOPSIS
@@ -83,7 +83,8 @@ PCI UHCI, OHCI, EHCI or XHCI USB controller and a virtual USB\-1.1
 hub.
 .UNINDENT
 .sp
-SMP is supported with up to 255 CPUs.
+SMP is supported with a large number of virtual CPUs (upper limit is
+configuration dependent).
 .sp
 QEMU uses the PC BIOS from the Seabios project and the Plex86/Bochs LGPL
 VGA BIOS.
@@ -187,8 +188,8 @@ initialize.
 .TP
 .B \fBvmport=on|off|auto\fP
 Enables emulation of VMWare IO port, for vmmouse etc. auto says
-to select the value based on accel. For accel=xen the default is
-off otherwise the default is on.
+to select the value based on accel and i8042. For accel=xen or
+i8042=off the default is off otherwise the default is on.
 .TP
 .B \fBdump\-guest\-core=on|off\fP
 Include guest memory in a core dump. The default is on.
@@ -396,7 +397,7 @@ option can be used to pass the KVM device to use via a file descriptor
 by setting the value to \fB/dev/fdset/NN\fP\&.
 .UNINDENT
 .TP
-.B \fB\-smp [[cpus=]n][,maxcpus=maxcpus][,sockets=sockets][,dies=dies][,clusters=clusters][,cores=cores][,threads=threads]\fP
+.B \fB\-smp [[cpus=]n][,maxcpus=maxcpus][,drawers=drawers][,books=books][,sockets=sockets][,dies=dies][,clusters=clusters][,modules=modules][,cores=cores][,threads=threads]\fP
 Simulate a SMP system with \(aq\fBn\fP\(aq CPUs initially present on
 the machine type board. On boards supporting CPU hotplug, the optional
 \(aq\fBmaxcpus\fP\(aq parameter can be set to enable further CPUs to be
@@ -441,16 +442,16 @@ automatically computed:
 .UNINDENT
 .sp
 The following sub\-option defines a CPU topology hierarchy (2 sockets
-totally on the machine, 2 dies per socket, 2 cores per die, 2 threads
-per core) for PC machines which support sockets/dies/cores/threads.
-Some members of the option can be omitted but their values will be
-automatically computed:
+totally on the machine, 2 dies per socket, 2 modules per die, 2 cores per
+module, 2 threads per core) for PC machines which support sockets/dies
+/modules/cores/threads. Some members of the option can be omitted but
+their values will be automatically computed:
 .INDENT 7.0
 .INDENT 3.5
 .sp
 .nf
 .ft C
-\-smp 16,sockets=2,dies=2,cores=2,threads=2,maxcpus=16
+\-smp 32,sockets=2,dies=2,modules=2,cores=2,threads=2,maxcpus=32
 .ft P
 .fi
 .UNINDENT
@@ -1155,7 +1156,7 @@ locally emulating the BMC like the above item, instead connect to an
 external entity that provides the IPMI services.
 .sp
 A connection is made to an external BMC simulator. If you do this,
-it is strongly recommended that you use the \(dqreconnect=\(dq chardev
+it is strongly recommended that you use the \(dqreconnect\-ms=\(dq chardev
 option to reconnect to the simulator if the connection is lost. Note
 that if this is not used carefully, it can be a security issue, as
 the interface has the ability to send resets, NMIs, and power off
@@ -1897,23 +1898,12 @@ instead of this global option.
 .B \fB\-fsdev local,id=id,path=path,security_model=security_model [,writeout=writeout][,readonly=on][,fmode=fmode][,dmode=dmode] [,throttling.option=value[,throttling.option=value[,...]]]\fP
 
 .TP
-.B \fB\-fsdev proxy,id=id,socket=socket[,writeout=writeout][,readonly=on]\fP
-
-.TP
-.B \fB\-fsdev proxy,id=id,sock_fd=sock_fd[,writeout=writeout][,readonly=on]\fP
-
-.TP
 .B \fB\-fsdev synth,id=id[,readonly=on]\fP
 Define a new file system device. Valid options are:
 .INDENT 7.0
 .TP
 .B \fBlocal\fP
 Accesses to the filesystem are done by QEMU.
-.TP
-.B \fBproxy\fP
-Accesses to the filesystem are done by virtfs\-proxy\-helper(1). This
-option is deprecated (since QEMU 8.1) and will be removed in a future
-version of QEMU. Use \fBlocal\fP instead.
 .TP
 .B \fBsynth\fP
 Synthetic filesystem, only used by QTests.
@@ -1939,8 +1929,6 @@ security model cannot interact with other unix tools. \(dqnone\(dq
 security model is same as passthrough except the sever won\(aqt
 report failures if it fails to set file attributes like
 ownership. Security model is mandatory only for local fsdriver.
-Other fsdrivers (like proxy) don\(aqt take security model as a
-parameter.
 .TP
 .B \fBwriteout=writeout\fP
 This is an optional argument. The only supported value is
@@ -1952,16 +1940,6 @@ storage subsystem.
 .B \fBreadonly=on\fP
 Enables exporting 9p share as a readonly mount for guests. By
 default read\-write access is given.
-.TP
-.B \fBsocket=socket\fP
-Enables proxy filesystem driver to use passed socket file for
-communicating with virtfs\-proxy\-helper(1).
-.TP
-.B \fBsock_fd=sock_fd\fP
-Enables proxy filesystem driver to use passed socket descriptor
-for communicating with virtfs\-proxy\-helper(1). Usually a helper
-like libvirt will create socketpair and pass one of the fds as
-sock_fd.
 .TP
 .B \fBfmode=fmode\fP
 Specifies the default mode for newly created files on the host.
@@ -2017,12 +1995,6 @@ export point.
 .B \fB\-virtfs local,path=path,mount_tag=mount_tag ,security_model=security_model[,writeout=writeout][,readonly=on] [,fmode=fmode][,dmode=dmode][,multidevs=multidevs]\fP
 
 .TP
-.B \fB\-virtfs proxy,socket=socket,mount_tag=mount_tag [,writeout=writeout][,readonly=on]\fP
-
-.TP
-.B \fB\-virtfs proxy,sock_fd=sock_fd,mount_tag=mount_tag [,writeout=writeout][,readonly=on]\fP
-
-.TP
 .B \fB\-virtfs synth,mount_tag=mount_tag\fP
 Define a new virtual filesystem device and expose it to the guest using
 a virtio\-9p\-device (a.k.a. 9pfs), which essentially means that a certain
@@ -2039,11 +2011,6 @@ The general form of pass\-through file system options are:
 .TP
 .B \fBlocal\fP
 Accesses to the filesystem are done by QEMU.
-.TP
-.B \fBproxy\fP
-Accesses to the filesystem are done by virtfs\-proxy\-helper(1).
-This option is deprecated (since QEMU 8.1) and will be removed in a
-future version of QEMU. Use \fBlocal\fP instead.
 .TP
 .B \fBsynth\fP
 Synthetic filesystem, only used by QTests.
@@ -2069,8 +2036,6 @@ security model cannot interact with other unix tools. \(dqnone\(dq
 security model is same as passthrough except the sever won\(aqt
 report failures if it fails to set file attributes like
 ownership. Security model is mandatory only for local fsdriver.
-Other fsdrivers (like proxy) don\(aqt take security model as a
-parameter.
 .TP
 .B \fBwriteout=writeout\fP
 This is an optional argument. The only supported value is
@@ -2082,16 +2047,6 @@ storage subsystem.
 .B \fBreadonly=on\fP
 Enables exporting 9p share as a readonly mount for guests. By
 default read\-write access is given.
-.TP
-.B \fBsocket=socket\fP
-Enables proxy filesystem driver to use passed socket file for
-communicating with virtfs\-proxy\-helper(1). Usually a helper like
-libvirt will create socketpair and pass one of the fds as
-sock_fd.
-.TP
-.B \fBsock_fd\fP
-Enables proxy filesystem driver to use passed \(aqsock_fd\(aq as the
-socket descriptor for interfacing with virtfs\-proxy\-helper(1).
 .TP
 .B \fBfmode=fmode\fP
 Specifies the default mode for newly created files on the host.
@@ -2418,12 +2373,6 @@ DRM render node for OpenGL rendering. If not specified, it will
 pick the first available. (Since 2.9)
 .UNINDENT
 .TP
-.B \fB\-portrait\fP
-Rotate graphical output 90 deg left (only PXA LCD).
-.TP
-.B \fB\-rotate deg\fP
-Rotate graphical output some deg left (only PXA LCD).
-.TP
 .B \fB\-vga type\fP
 Select type of VGA card to emulate. Valid values for type are
 .INDENT 7.0
@@ -2534,6 +2483,10 @@ specified with the syntax \fBwebsocket\fP=port.
 If host is specified connections will only be allowed from this
 host. It is possible to control the websocket listen address
 independently, using the syntax \fBwebsocket\fP=host:port.
+.sp
+Websocket could be allowed over UNIX domain socket, using the syntax
+\fBwebsocket\fP=unix:path, where path is the location of a unix socket
+to listen for connections on.
 .sp
 If no TLS credentials are provided, the websocket connection
 runs in unencrypted mode. If TLS credentials are provided, the
@@ -3242,7 +3195,248 @@ qemu\-system\-x86_64 linux.img \e
 .UNINDENT
 .UNINDENT
 .TP
-.B \fB\-netdev l2tpv3,id=id,src=srcaddr,dst=dstaddr[,srcport=srcport][,dstport=dstport],txsession=txsession[,rxsession=rxsession][,ipv6=on|off][,udp=on|off][,cookie64][,counter][,pincounter][,txcookie=txcookie][,rxcookie=rxcookie][,offset=offset]\fP
+.B \fB\-netdev stream,id=str[,server=on|off],addr.type=inet,addr.host=host,addr.port=port[,to=maxport][,numeric=on|off][,keep\-alive=on|off][,mptcp=on|off][,addr.ipv4=on|off][,addr.ipv6=on|off][,reconnect\-ms=milliseconds]\fP
+Configure a network backend to connect to another QEMU virtual machine or a proxy using a TCP/IP socket.
+.INDENT 7.0
+.TP
+.B \fBserver=on|off\fP
+if \fBon\fP create a server socket
+.TP
+.B \fBaddr.host=host,addr.port=port\fP
+socket address to listen on (server=on) or connect to (server=off)
+.TP
+.B \fBto=maxport\fP
+if present, this is range of possible addresses, with port between \fBport\fP and \fBmaxport\fP\&.
+.TP
+.B \fBnumeric=on|off\fP
+if \fBon\fP \fBhost\fP and \fBport\fP are guaranteed to be numeric, otherwise a name resolution should be attempted (default: \fBoff\fP)
+.TP
+.B \fBkeep\-alive=on|off\fP
+enable keep\-alive when connecting to this socket.  Not supported for passive sockets.
+.TP
+.B \fBmptcp=on|off\fP
+enable multipath TCP
+.TP
+.B \fBipv4=on|off\fP
+whether to accept IPv4 addresses, default to try both IPv4 and IPv6
+.TP
+.B \fBipv6=on|off\fP
+whether to accept IPv6 addresses, default to try both IPv4 and IPv6
+.TP
+.B \fBreconnect\-ms=milliseconds\fP
+for a client socket, if a socket is disconnected, then attempt a reconnect after the given number of milliseconds.
+Setting this to zero disables this function.  (default: 0)
+.UNINDENT
+.sp
+Example (two guests connected using a TCP/IP socket):
+.INDENT 7.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+# first VM
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:56 \e
+              \-netdev stream,id=net0,server=on,addr.type=inet,addr.host=localhost,addr.port=1234
+# second VM
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:57 \e
+              \-netdev stream,id=net0,server=off,addr.type=inet,addr.host=localhost,addr.port=1234,reconnect\-ms=5000
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.TP
+.B \fB\-netdev stream,id=str[,server=on|off],addr.type=unix,addr.path=path[,abstract=on|off][,tight=on|off][,reconnect\-ms=milliseconds]\fP
+Configure a network backend to connect to another QEMU virtual machine or a proxy using a stream oriented unix domain socket.
+.INDENT 7.0
+.TP
+.B \fBserver=on|off\fP
+if \fBon\fP create a server socket
+.TP
+.B \fBaddr.path=path\fP
+filesystem path to use
+.TP
+.B \fBabstract=on|off\fP
+if \fBon\fP, this is a Linux abstract socket address.
+.TP
+.B \fBtight=on|off\fP
+if false, pad an abstract socket address with enough null bytes to make it fill struct sockaddr_un member sun_path.
+.TP
+.B \fBreconnect\-ms=milliseconds\fP
+for a client socket, if a socket is disconnected, then attempt a reconnect after the given number of milliseconds.
+Setting this to zero disables this function.  (default: 0)
+.UNINDENT
+.sp
+Example (using passt as a replacement of \-netdev user):
+.INDENT 7.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+# start passt server as a non privileged user
+passt
+UNIX domain socket bound at /tmp/passt_1.socket
+# start QEMU to connect to passt
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0 \e
+              \-netdev stream,id=net0,server=off,addr.type=unix,addr.path=/tmp/passt_1.socket
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.sp
+Example (two guests connected using a stream oriented unix domain socket):
+.INDENT 7.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+# first VM
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:56 \e
+              netdev stream,id=net0,server=on,addr.type=unix,addr.path=/tmp/qemu0
+# second VM
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:57 \e
+              \-netdev stream,id=net0,server=off,addr.type=unix,addr.path=/tmp/qemu0,reconnect\-ms=5000
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.TP
+.B \fB\-netdev stream,id=str[,server=on|off],addr.type=fd,addr.str=file\-descriptor[,reconnect\-ms=milliseconds]\fP
+Configure a network backend to connect to another QEMU virtual machine or a proxy using a stream oriented socket file descriptor.
+.INDENT 7.0
+.TP
+.B \fBserver=on|off\fP
+if \fBon\fP create a server socket
+.TP
+.B \fBaddr.str=file\-descriptor\fP
+file descriptor number to use as a socket
+.TP
+.B \fBreconnect\-ms=milliseconds\fP
+for a client socket, if a socket is disconnected, then attempt a reconnect after the given number of milliseconds.
+Setting this to zero disables this function.  (default: 0)
+.UNINDENT
+.TP
+.B \fB\-netdev dgram,id=str,remote.type=inet,remote.host=maddr,remote.port=port[,local.type=inet,local.host=addr]\fP
+Configure a network backend to connect to a multicast address.
+.INDENT 7.0
+.TP
+.B \fBremote.host=maddr,remote.port=port\fP
+multicast address
+.TP
+.B \fBlocal.host=addr\fP
+specify the host address to send packets from
+.UNINDENT
+.sp
+Example:
+.INDENT 7.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+# launch one QEMU instance
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:56 \e
+              \-netdev dgram,id=net0,remote.type=inet,remote.host=224.0.0.1,remote.port=1234
+# launch another QEMU instance on same \(dqbus\(dq
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:57 \e
+              \-netdev dgram,id=net0,remote.type=inet,remote.host=224.0.0.1,remote.port=1234
+# launch yet another QEMU instance on same \(dqbus\(dq
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:58 \e
+              \-netdev dgram,id=net0,remote.type=inet,remote.host=224.0.0.1,remote.port=1234
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.TP
+.B \fB\-netdev dgram,id=str,remote.type=inet,remote.host=maddr,remote.port=port[,local.type=fd,local.str=file\-descriptor]\fP
+Configure a network backend to connect to a multicast address using a UDP socket file descriptor.
+.INDENT 7.0
+.TP
+.B \fBremote.host=maddr,remote.port=port\fP
+multicast address
+.TP
+.B \fBlocal.str=file\-descriptor\fP
+File descriptor to use to send packets
+.UNINDENT
+.TP
+.B \fB\-netdev dgram,id=str,local.type=inet,local.host=addr,local.port=port[,remote.type=inet,remote.host=addr,remote.port=port]\fP
+Configure a network backend to connect to another QEMU virtual
+machine or a proxy using a datagram oriented unix domain socket.
+.INDENT 7.0
+.TP
+.B \fBlocal.host=addr,local.port=port\fP
+IP address to use to send the packets from
+.TP
+.B \fBremote.host=addr,remote.port=port\fP
+Destination IP address
+.UNINDENT
+.sp
+Example (two guests connected using an UDP/IP socket):
+.INDENT 7.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+# first VM
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:56 \e
+              \-netdev dgram,id=net0,local.type=inet,local.host=localhost,local.port=1234,remote.type=inet,remote.host=localhost,remote.port=1235
+# second VM
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:56 \e
+              \-netdev dgram,id=net0,local.type=inet,local.host=localhost,local.port=1235,remote.type=inet,remote.host=localhost,remote.port=1234
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.TP
+.B \fB\-netdev dgram,id=str,local.type=unix,local.path=path[,remote.type=unix,remote.path=path]\fP
+Configure a network backend to connect to another QEMU virtual
+machine or a proxy using a datagram oriented unix socket.
+.INDENT 7.0
+.TP
+.B \fBlocal.path=path\fP
+filesystem path to use to bind the socket
+.TP
+.B \fBremote.path=path\fP
+filesystem path to use as a destination (see sendto(2))
+.UNINDENT
+.sp
+Example (two guests connected using an UDP/UNIX socket):
+.INDENT 7.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+# first VM
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:56 \e
+              \-netdev dgram,id=net0,local.type=unix,local.path=/tmp/qemu0,remote.type=unix,remote.path=/tmp/qemu1
+# second VM
+qemu\-system\-x86_64 linux.img \e
+              \-device virtio\-net,netdev=net0,mac=52:54:00:12:34:57 \e
+              \-netdev dgram,id=net0,local.type=unix,local.path=/tmp/qemu1,remote.type=unix,remote.path=/tmp/qemu0
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.TP
+.B \fB\-netdev dgram,id=str,local.type=fd,local.str=file\-descriptor\fP
+Configure a network backend to connect to another QEMU virtual
+machine or a proxy using a datagram oriented socket file descriptor.
+.INDENT 7.0
+.TP
+.B \fBlocal.str=file\-descriptor\fP
+File descriptor to use to send packets
+.UNINDENT
+.TP
+.B \fB\-netdev l2tpv3,id=id,src=srcaddr,dst=dstaddr[,srcport=srcport][,dstport=dstport],txsession=txsession[,rxsession=rxsession][,ipv6=on|off][,udp=on|off][,cookie64=on|off][,counter=on|off][,pincounter=on|off][,txcookie=txcookie][,rxcookie=rxcookie][,offset=offset]\fP
 Configure a L2TPv3 pseudowire host network backend. L2TPv3 (RFC3931)
 is a popular protocol to transport Ethernet (and other Layer 2) data
 frames between two systems. It is present in routers, firewalls and
@@ -3258,7 +3452,7 @@ source address (mandatory)
 .B \fBdst=dstaddr\fP
 destination address (mandatory)
 .TP
-.B \fBudp\fP
+.B \fBudp=on\fP
 select udp encapsulation (default is ip).
 .TP
 .B \fBsrcport=srcport\fP
@@ -3267,7 +3461,7 @@ source udp port.
 .B \fBdstport=dstport\fP
 destination udp port.
 .TP
-.B \fBipv6\fP
+.B \fBipv6=on\fP
 force v6, otherwise defaults to v4.
 .TP
 .B \fBrxcookie=rxcookie\fP; \fBtxcookie=txcookie\fP
@@ -3275,7 +3469,7 @@ Cookies are a weak form of security in the l2tpv3 specification.
 Their function is mostly to prevent misconfiguration. By default
 they are 32 bit.
 .TP
-.B \fBcookie64\fP
+.B \fBcookie64=on\fP
 Set cookie size to 64 bit instead of the default 32
 .TP
 .B \fBcounter=off\fP
@@ -3312,7 +3506,7 @@ brctl addif br\-lan vmtunnel0
 # launch QEMU instance \- if your network has reorder or is very lossy add ,pincounter
 
 qemu\-system\-x86_64 linux.img \-device e1000,netdev=n1 \e
-    \-netdev l2tpv3,id=n1,src=4.2.3.1,dst=1.2.3.4,udp,srcport=16384,dstport=16384,rxsession=0xffffffff,txsession=0xffffffff,counter
+    \-netdev l2tpv3,id=n1,src=4.2.3.1,dst=1.2.3.4,udp=on,srcport=16384,dstport=16384,rxsession=0xffffffff,txsession=0xffffffff,counter=on
 .ft P
 .fi
 .UNINDENT
@@ -3562,7 +3756,7 @@ The available backends are:
 A void device. This device will not emit any data, and will drop any
 data it receives. The null backend does not take any options.
 .TP
-.B \fB\-chardev socket,id=id[,TCP options or unix options][,server=on|off][,wait=on|off][,telnet=on|off][,websocket=on|off][,reconnect=seconds][,tls\-creds=id][,tls\-authz=id]\fP
+.B \fB\-chardev socket,id=id[,TCP options or unix options][,server=on|off][,wait=on|off][,telnet=on|off][,websocket=on|off][,reconnect\-ms=milliseconds][,tls\-creds=id][,tls\-authz=id]\fP
 Create a two\-way stream socket, which can be either a TCP or a unix
 socket. A unix socket will be created if \fBpath\fP is specified.
 Behaviour is undefined if TCP options are specified for a unix
@@ -3579,9 +3773,9 @@ telnet escape sequences.
 \fBwebsocket=on|off\fP specifies that the socket uses WebSocket protocol for
 communication.
 .sp
-\fBreconnect\fP sets the timeout for reconnecting on non\-server
+\fBreconnect\-ms\fP sets the timeout for reconnecting on non\-server
 sockets when the remote end goes away. qemu will delay this many
-seconds and then attempt to reconnect. Zero disables reconnecting,
+milliseconds and then attempt to reconnect. Zero disables reconnecting,
 and is the default.
 .sp
 \fBtls\-creds\fP requests enablement of the TLS protocol for
@@ -3707,11 +3901,21 @@ serial lines.
 .sp
 \fBpath\fP specifies the name of the serial device to open.
 .TP
-.B \fB\-chardev pty,id=id\fP
-Create a new pseudo\-terminal on the host and connect to it. \fBpty\fP
-does not take any options.
+.B \fB\-chardev pty,id=id[,path=path]\fP
+Create a new pseudo\-terminal on the host and connect to it.
 .sp
 \fBpty\fP is not available on Windows hosts.
+.sp
+If \fBpath\fP is specified, QEMU will create a symbolic link at
+that location which points to the new PTY device.
+.sp
+This avoids having to make QMP or HMP monitor queries to find out
+what the new PTY device path is.
+.sp
+Note that while QEMU will remove the symlink when it exits
+gracefully, it will not do so in case of crashes or on certain
+startup errors. It is recommended that the user checks and removes
+the symlink after QEMU terminates to account for this.
 .TP
 .B \fB\-chardev stdio,id=id[,signal=on|off]\fP
 Connect to standard input and standard output of the QEMU process.
@@ -4054,8 +4258,19 @@ vc:80Cx24C
 .UNINDENT
 .UNINDENT
 .TP
-.B \fBpty\fP
-[Linux only] Pseudo TTY (a new PTY is automatically allocated)
+.B \fBpty[:path]\fP
+[Linux only] Pseudo TTY (a new PTY is automatically allocated).
+.sp
+If \fBpath\fP is specified, QEMU will create a symbolic link at
+that location which points to the new PTY device.
+.sp
+This avoids having to make QMP or HMP monitor queries to find
+out what the new PTY device path is.
+.sp
+Note that while QEMU will remove the symlink when it exits
+gracefully, it will not do so in case of crashes or on certain
+startup errors. It is recommended that the user checks and
+removes the symlink after QEMU terminates to account for this.
 .TP
 .B \fBnone\fP
 No device is allocated. Note that for machine types which
@@ -4127,14 +4342,14 @@ QEMU port.
 localhost 5555
 .UNINDENT
 .TP
-.B \fBtcp:[host]:port[,server=on|off][,wait=on|off][,nodelay=on|off][,reconnect=seconds]\fP
+.B \fBtcp:[host]:port[,server=on|off][,wait=on|off][,nodelay=on|off][,reconnect\-ms=milliseconds]\fP
 The TCP Net Console has two modes of operation. It can send the
 serial I/O to a location or wait for a connection from a
 location. By default the TCP Net Console is sent to host at the
 port. If you use the \fBserver=on\fP option QEMU will wait for a client
 socket application to connect to the port before continuing,
 unless the \fBwait=on|off\fP option was specified. The \fBnodelay=on|off\fP
-option disables the Nagle buffering algorithm. The \fBreconnect=on\fP
+option disables the Nagle buffering algorithm. The \fBreconnect\-ms\fP
 option only applies if \fBserver=no\fP is set, if the connection goes
 down it will attempt to reconnect at the given interval. If host
 is omitted, 0.0.0.0 is assumed. Only one TCP connection at a
@@ -4166,7 +4381,7 @@ pressing the enter key.
 The WebSocket protocol is used instead of raw tcp socket. The
 port acts as a WebSocket server. Client mode is not supported.
 .TP
-.B \fBunix:path[,server=on|off][,wait=on|off][,reconnect=seconds]\fP
+.B \fBunix:path[,server=on|off][,wait=on|off][,reconnect\-ms=milliseconds]\fP
 A unix domain socket is used instead of a tcp socket. The option
 works the same as if you had specified \fB\-serial tcp\fP except
 the unix domain socket path is used for connections.
@@ -4551,7 +4766,8 @@ device, VGA adapter, floppy and CD\-ROM drive and others. The
 .TP
 .B \fB\-runas user\fP
 Immediately before starting guest execution, drop root privileges,
-switching to the specified user.
+switching to the specified user. This option is deprecated, use
+\fB\-run\-with user=...\fP instead.
 .TP
 .B \fB\-prom\-env variable=value\fP
 Set OpenBIOS nvram variable to given value (PPC, SPARC only).
@@ -4580,7 +4796,7 @@ qemu\-system\-ppc \-prom\-env \(aqauto\-boot?=false\(aq \e
 .UNINDENT
 .TP
 .B \fB\-semihosting\fP
-Enable \fI\%Semihosting\fP mode (ARM, M68K, Xtensa, MIPS, Nios II, RISC\-V only).
+Enable \fI\%Semihosting\fP mode (ARM, M68K, Xtensa, MIPS, RISC\-V only).
 .sp
 \fBWARNING:\fP
 .INDENT 7.0
@@ -4594,7 +4810,7 @@ See the \-semihosting\-config option documentation for further
 information about the facilities this enables.
 .TP
 .B \fB\-semihosting\-config [enable=on|off][,target=native|gdb|auto][,chardev=id][,userspace=on|off][,arg=str[,...]]\fP
-Enable and configure \fI\%Semihosting\fP (ARM, M68K, Xtensa, MIPS, Nios II, RISC\-V
+Enable and configure \fI\%Semihosting\fP (ARM, M68K, Xtensa, MIPS, RISC\-V
 only).
 .sp
 \fBWARNING:\fP
@@ -4712,7 +4928,7 @@ Load the given plugin from a shared library file.
 Argument passed to the plugin. (Can be given multiple times.)
 .UNINDENT
 .TP
-.B \fB\-run\-with [async\-teardown=on|off][,chroot=dir]\fP
+.B \fB\-run\-with [async\-teardown=on|off][,chroot=dir][user=username|uid:gid]\fP
 Set QEMU process lifecycle options.
 .sp
 \fBasync\-teardown=on\fP enables asynchronous teardown. A new process called
@@ -4729,6 +4945,13 @@ terminated completely.
 \fBchroot=dir\fP can be used for doing a chroot to the specified directory
 immediately before starting the guest execution. This is especially useful
 in combination with \-runas.
+.sp
+\fBuser=username\fP or \fBuser=uid:gid\fP can be used to drop root privileges
+before starting guest execution. QEMU will use the \fBsetuid\fP and \fBsetgid\fP
+system calls to switch to the specified identity.  Note that the
+\fBuser=username\fP syntax will also apply the full set of supplementary
+groups for the user, whereas the \fBuser=uid:gid\fP will use only the
+\fBgid\fP group.
 .TP
 .B \fB\-msg [timestamp[=on|off]][,guest\-name[=on|off]]\fP
 Control error message format.
@@ -4784,9 +5007,6 @@ The \fBshare\fP boolean option determines whether the memory
 region is marked as private to QEMU, or shared. The latter
 allows a co\-operating external process to access the QEMU memory
 region.
-.sp
-The \fBshare\fP is also required for pvrdma devices due to
-limitations in the RDMA API provided by Linux.
 .sp
 Setting share=on might affect the ability to configure NUMA
 bindings for the memory backend under some circumstances, see
@@ -4903,6 +5123,22 @@ Please refer to \fBmemory\-backend\-file\fP for a description of the
 other options.
 .sp
 The \fBshare\fP boolean option is on by default with memfd.
+.TP
+.B \fB\-object memory\-backend\-shm,id=id,merge=on|off,dump=on|off,share=on|off,prealloc=on|off,size=size,host\-nodes=host\-nodes,policy=default|preferred|bind|interleave\fP
+Creates a POSIX shared memory backend object, which allows
+QEMU to share the memory with an external process (e.g. when
+using vhost\-user).
+.sp
+\fBmemory\-backend\-shm\fP is a more portable and less featureful version
+of \fBmemory\-backend\-memfd\fP\&. It can then be used in any POSIX system,
+especially when memfd is not supported.
+.sp
+Please refer to \fBmemory\-backend\-file\fP for a description of the
+options.
+.sp
+The \fBshare\fP boolean option is on by default with shm. Setting it to
+off will cause a failure during allocation because it is not supported
+by this backend.
 .TP
 .B \fB\-object iommufd,id=id[,fd=fd]\fP
 Creates an iommufd backend which allows control of DMA mapping
@@ -5838,8 +6074,8 @@ authentication methods may be supported in future.
 .TP
 .B \fBGlusterFS\fP
 GlusterFS is a user space distributed file system. QEMU supports the
-use of GlusterFS volumes for hosting VM disk images using TCP, Unix
-Domain Sockets and RDMA transport protocols.
+use of GlusterFS volumes for hosting VM disk images using TCP and Unix
+Domain Sockets transport protocols.
 .sp
 Syntax for specifying a VM disk image on GlusterFS volume is
 .INDENT 7.0

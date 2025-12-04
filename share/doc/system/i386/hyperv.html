@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -347,13 +347,16 @@ Enlightened VMCS (<code class="docutils literal notranslate"><span class="pre">h
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">hv-passthrough</span></code></dt><dd><p>In some cases (e.g. during development) it may make sense to use QEMU in
 ‘pass-through’ mode and give Windows guests all enlightenments currently
-supported by KVM. This pass-through mode is enabled by “hv-passthrough” CPU
-flag.</p>
+supported by KVM.</p>
 <p>Note: <code class="docutils literal notranslate"><span class="pre">hv-passthrough</span></code> flag only enables enlightenments which are known to QEMU
 (have corresponding ‘hv-’ flag) and copies <code class="docutils literal notranslate"><span class="pre">hv-spinlocks</span></code> and <code class="docutils literal notranslate"><span class="pre">hv-vendor-id</span></code>
 values from KVM to QEMU. <code class="docutils literal notranslate"><span class="pre">hv-passthrough</span></code> overrides all other ‘hv-’ settings on
-the command line. Also, enabling this flag effectively prevents migration as the
-list of enabled enlightenments may differ between target and destination hosts.</p>
+the command line.</p>
+<p>Note: <code class="docutils literal notranslate"><span class="pre">hv-passthrough</span></code> does not enable <code class="docutils literal notranslate"><span class="pre">hv-syndbg</span></code> which can prevent certain
+Windows guests from booting when used without proper configuration. If needed,
+<code class="docutils literal notranslate"><span class="pre">hv-syndbg</span></code> can be enabled additionally.</p>
+<p>Note: <code class="docutils literal notranslate"><span class="pre">hv-passthrough</span></code> effectively prevents migration as the list of enabled
+enlightenments may differ between target and destination hosts.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">hv-enforce-cpuid</span></code></dt><dd><p>By default, KVM allows the guest to use all currently supported Hyper-V
 enlightenments when Hyper-V CPUID interface was exposed, regardless of if
@@ -362,6 +365,37 @@ feature alters this behavior and only allows the guest to use exposed Hyper-V
 enlightenments.</p>
 </dd>
 </dl>
+</section>
+<section id="recommendations">
+<h2>Recommendations<a class="headerlink" href="#recommendations" title="Permalink to this heading"></a></h2>
+<p>To achieve the best performance of Windows and Hyper-V guests and unless there
+are any specific requirements (e.g. migration to older QEMU/KVM versions,
+emulating specific Hyper-V version, …), it is recommended to enable all
+currently implemented Hyper-V enlightenments with the following exceptions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-syndbg</span></code>, <code class="docutils literal notranslate"><span class="pre">hv-passthrough</span></code>, <code class="docutils literal notranslate"><span class="pre">hv-enforce-cpuid</span></code> should not be enabled
+in production configurations as these are debugging/development features.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-reset</span></code> can be avoided as modern Hyper-V versions don’t expose it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-evmcs</span></code> can (and should) be enabled on Intel CPUs only. While the feature
+is only used in nested configurations (Hyper-V, WSL2), enabling it for regular
+Windows guests should not have any negative effects.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-no-nonarch-coresharing</span></code> must only be enabled if vCPUs are properly pinned
+so no non-architectural core sharing is possible.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-vendor-id</span></code>, <code class="docutils literal notranslate"><span class="pre">hv-version-id-build</span></code>, <code class="docutils literal notranslate"><span class="pre">hv-version-id-major</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hv-version-id-minor</span></code>, <code class="docutils literal notranslate"><span class="pre">hv-version-id-spack</span></code>, <code class="docutils literal notranslate"><span class="pre">hv-version-id-sbranch</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hv-version-id-snumber</span></code> can be left unchanged, guests are not supposed to
+behave differently when different Hyper-V version is presented to them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-crash</span></code> must only be enabled if the crash information is consumed via
+QAPI by higher levels of the virtualization stack. Enabling this feature
+effectively prevents Windows from creating dumps upon crashes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-reenlightenment</span></code> can only be used on hardware which supports TSC
+scaling or when guest migration is not needed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-spinlocks</span></code> should be set to e.g. 0xfff when host CPUs are overcommited
+(meaning there are other scheduled tasks or guests) and can be left unchanged
+from the default value (0xffffffff) otherwise.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hv-avic</span></code>/<code class="docutils literal notranslate"><span class="pre">hv-apicv</span></code> should not be enabled if the hardware does not
+support APIC virtualization (Intel APICv, AMD AVIC).</p></li>
+</ul>
 </section>
 <section id="useful-links">
 <h2>Useful links<a class="headerlink" href="#useful-links" title="Permalink to this heading"></a></h2>
@@ -395,7 +429,7 @@ enlightenments.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

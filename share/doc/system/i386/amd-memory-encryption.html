@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -156,8 +156,8 @@ hypervisor to perform functions on behalf of a guest, there is architectural
 support for notifying a guest’s operating system when certain types of VMEXITs
 are about to occur. This allows the guest to selectively share information with
 the hypervisor to satisfy the requested function.</p>
-<section id="launching">
-<h2>Launching<a class="headerlink" href="#launching" title="Permalink to this heading"></a></h2>
+<section id="launching-sev-and-sev-es">
+<h2>Launching (SEV and SEV-ES)<a class="headerlink" href="#launching-sev-and-sev-es" title="Permalink to this heading"></a></h2>
 <p>Boot images (such as bios) must be encrypted before a guest can be booted. The
 <code class="docutils literal notranslate"><span class="pre">MEMORY_ENCRYPT_OP</span></code> ioctl provides commands to encrypt the images: <code class="docutils literal notranslate"><span class="pre">LAUNCH_START</span></code>,
 <code class="docutils literal notranslate"><span class="pre">LAUNCH_UPDATE_DATA</span></code>, <code class="docutils literal notranslate"><span class="pre">LAUNCH_MEASURE</span></code> and <code class="docutils literal notranslate"><span class="pre">LAUNCH_FINISH</span></code>. These four commands
@@ -278,6 +278,93 @@ or in AMD APM Volume 2 (<a class="reference internal" href="#apmvol2" id="id5"><
 <p>If kernel hashes are not used, or SEV-ES is disabled, use empty blobs for
 <code class="docutils literal notranslate"><span class="pre">kernel_hashes_blob</span></code> and <code class="docutils literal notranslate"><span class="pre">vmsas_blob</span></code> as needed.</p>
 </section>
+<section id="launching-sev-snp">
+<h2>Launching (SEV-SNP)<a class="headerlink" href="#launching-sev-snp" title="Permalink to this heading"></a></h2>
+<p>Boot images (such as bios) must be encrypted before a guest can be booted. The
+<code class="docutils literal notranslate"><span class="pre">MEMORY_ENCRYPT_OP</span></code> ioctl provides commands to encrypt the images:
+<code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_START</span></code>, <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_UPDATE</span></code>, and <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_FINISH</span></code>. These
+three commands communicate with SEV-SNP firmware to generate a fresh memory
+encryption key for the VM, encrypt the boot images for a successful launch. For
+more details on the SEV-SNP firmware interfaces used by these commands please
+see the SEV-SNP Firmware ABI.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_START</span></code> is called first to create a cryptographic launch context
+within the firmware. To create this context, the guest owner must provide a
+guest policy and other parameters as described in the SEV-SNP firmware
+specification. The launch parameters should be specified as described in the
+QAPI schema for the sev-snp-guest object.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_START</span></code> uses the following parameters, which can be configured
+by the corresponding parameters documented in the QAPI schema for the
+‘sev-snp-guest’ object.</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td colspan="3"><p>key</p></td>
+<td><p>type  | default  | meaning</p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>policy</p></td>
+<td><p>hex   | 0x30000  | a 64-bit guest policy</p></td>
+</tr>
+<tr class="row-odd"><td colspan="3"><p>guest-visible-workarounds</p></td>
+<td><dl>
+<dt>string| 0        | 16-byte base64 encoded string</dt><dd><div class="line-block">
+<div class="line">| for guest OS visible</div>
+<div class="line">| workarounds.</div>
+</div>
+</dd>
+</dl>
+</td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_UPDATE</span></code> encrypts the memory region using the cryptographic context
+created via the <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_START</span></code> command. If required, this command can be
+called multiple times to encrypt different memory regions. The command also
+calculates the measurement of the memory contents as it encrypts.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_FINISH</span></code> finalizes the guest launch flow. Optionally, while
+finalizing the launch the firmware can perform checks on the launch digest
+computing through the <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_UPDATE</span></code>. To perform the check the user must
+supply the id block, authentication blob and host data that should be included
+in the attestation report. See the SEV-SNP spec for further details.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_FINISH</span></code> uses the following parameters, which can be configured
+by the corresponding parameters documented in the QAPI schema for the
+‘sev-snp-guest’ object.</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>key</p></td>
+<td><p>type</p></td>
+<td><p>default</p></td>
+<td><p>meaning</p></td>
+</tr>
+<tr class="row-even"><td><p>id-block</p></td>
+<td><p>string</p></td>
+<td><p>none</p></td>
+<td><p>base64 encoded ID block</p></td>
+</tr>
+<tr class="row-odd"><td><p>id-auth</p></td>
+<td><p>string</p></td>
+<td><p>none</p></td>
+<td><p>base64 encoded authentication
+information</p></td>
+</tr>
+<tr class="row-even"><td><p>author-key-enabled</p></td>
+<td><p>bool</p></td>
+<td><p>0</p></td>
+<td><p>auth block contains author key</p></td>
+</tr>
+<tr class="row-odd"><td><p>host_data</p></td>
+<td><p>string</p></td>
+<td><p>none</p></td>
+<td><p>host provided data</p></td>
+</tr>
+</tbody>
+</table>
+<p>To launch a SEV-SNP guest (additional parameters are documented in the QAPI
+schema for the ‘sev-snp-guest’ object):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ${QEMU} \</span>
+  <span class="o">-</span><span class="n">machine</span> <span class="o">...</span><span class="p">,</span><span class="n">confidential</span><span class="o">-</span><span class="n">guest</span><span class="o">-</span><span class="n">support</span><span class="o">=</span><span class="n">sev0</span> \
+  <span class="o">-</span><span class="nb">object</span> <span class="n">sev</span><span class="o">-</span><span class="n">snp</span><span class="o">-</span><span class="n">guest</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">sev0</span><span class="p">,</span><span class="n">cbitpos</span><span class="o">=</span><span class="mi">51</span><span class="p">,</span><span class="n">reduced</span><span class="o">-</span><span class="n">phys</span><span class="o">-</span><span class="n">bits</span><span class="o">=</span><span class="mi">1</span>
+</pre></div>
+</div>
+</section>
 <section id="debugging">
 <h2>Debugging<a class="headerlink" href="#debugging" title="Permalink to this heading"></a></h2>
 <p>Since the memory contents of a SEV guest are encrypted, hypervisor access to
@@ -343,7 +430,7 @@ the guest memory region for debug purposes.  This is not supported in QEMU yet.<
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

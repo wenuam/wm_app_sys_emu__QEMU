@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -291,7 +291,7 @@ simulator.</p>
 <p>The PowerNV machine can also be run with an external IPMI BMC device
 connected to a remote QEMU machine acting as BMC, using these options
 :</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-chardev<span class="w"> </span>socket,id<span class="o">=</span>ipmi0,host<span class="o">=</span>localhost,port<span class="o">=</span><span class="m">9002</span>,reconnect<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-chardev<span class="w"> </span>socket,id<span class="o">=</span>ipmi0,host<span class="o">=</span>localhost,port<span class="o">=</span><span class="m">9002</span>,reconnect-ms<span class="o">=</span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
 -device<span class="w"> </span>ipmi-bmc-extern,id<span class="o">=</span>bmc0,chardev<span class="o">=</span>ipmi0<span class="w"> </span><span class="se">\</span>
 -device<span class="w"> </span>isa-ipmi-bt,bmc<span class="o">=</span>bmc0,irq<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
 -nodefaults
@@ -334,7 +334,7 @@ connected to a remote QEMU machine acting as BMC, using these options
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

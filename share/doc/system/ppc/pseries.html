@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -145,10 +145,29 @@ virtualization capabilities.</p>
 <h2>Supported devices<a class="headerlink" href="#supported-devices" title="Permalink to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
-<li><p>Multi processor support for many Power processors generations: POWER7,
-POWER7+, POWER8, POWER8NVL, POWER9, and Power10. Support for POWER5+ exists,
-but its state is unknown.</p></li>
-<li><p>Interrupt Controller, XICS (POWER8) and XIVE (POWER9 and Power10)</p></li>
+<li><p>Multi processor support for many Power processors generations:
+- POWER7, POWER7+
+- POWER8, POWER8NVL
+- POWER9
+- Power10
+- Power11
+- Support for POWER5+ also exists, works with correct kernel/userspace</p></li>
+<li><dl class="simple">
+<dt>Interrupt Controller</dt><dd><ul>
+<li><p>XICS (POWER8)</p></li>
+<li><dl class="simple">
+<dt>XIVE (Supported by below:)</dt><dd><ul>
+<li><p>POWER9</p></li>
+<li><p>Power10</p></li>
+<li><p>Power11</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</li>
 <li><p>vPHB PCIe Host bridge.</p></li>
 <li><p>vscsi and vnet devices, compatible with the same devices available on a
 PowerVM hypervisor with VIOS managing LPARs.</p></li>
@@ -492,7 +511,7 @@ enabled, whether or not the guest has actually entered secure mode.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

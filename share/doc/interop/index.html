@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Barrier client protocol" href="barrier.html" />
-    <link rel="prev" title="QEMU 9p virtfs proxy filesystem helper" href="../tools/virtfs-proxy-helper.html" /> 
+    <link rel="prev" title="QEMU virtual RAPL MSR helper" href="../tools/qemu-vmsr-helper.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -60,6 +60,9 @@
 <li class="toctree-l2"><a class="reference internal" href="dbus-vmstate.html">D-Bus VMState</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dbus-display.html">D-Bus display</a></li>
 <li class="toctree-l2"><a class="reference internal" href="live-block-operations.html">Live Block Device Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nbd.html">QEMU NBD protocol support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html">Parallels Expandable Image File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prl-xml.html">Parallels Disk Format</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qmp-spec.html">QEMU Machine Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga.html">QEMU Guest Agent</a></li>
@@ -142,6 +145,7 @@ are useful for making QEMU interoperate with other software.</p>
 <li class="toctree-l2"><a class="reference internal" href="dbus-display.html#org.qemu.Display1.Mouse-section">org.qemu.Display1.Mouse interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dbus-display.html#org.qemu.Display1.MultiTouch-section">org.qemu.Display1.MultiTouch interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dbus-display.html#org.qemu.Display1.Listener-section">org.qemu.Display1.Listener interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dbus-display.html#org.qemu.Display1.Listener.Unix.Map-section">org.qemu.Display1.Listener.Unix.Map interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dbus-display.html#org.qemu.Display1.Listener.Win32.Map-section">org.qemu.Display1.Listener.Win32.Map interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dbus-display.html#org.qemu.Display1.Listener.Win32.D3d11-section">org.qemu.Display1.Listener.Win32.D3d11 interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dbus-display.html#org.qemu.Display1.Clipboard-section">org.qemu.Display1.Clipboard interface</a></li>
@@ -160,7 +164,27 @@ are useful for making QEMU interoperate with other software.</p>
 <li class="toctree-l2"><a class="reference internal" href="live-block-operations.html#live-block-streaming-block-stream">Live block streaming — <code class="docutils literal notranslate"><span class="pre">block-stream</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="live-block-operations.html#live-block-commit-block-commit">Live block commit — <code class="docutils literal notranslate"><span class="pre">block-commit</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="live-block-operations.html#live-disk-synchronization-drive-mirror-and-blockdev-mirror">Live disk synchronization — <code class="docutils literal notranslate"><span class="pre">drive-mirror</span></code> and <code class="docutils literal notranslate"><span class="pre">blockdev-mirror</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="live-block-operations.html#live-disk-backup-blockdev-backup-and-the-deprecated-drive-backup">Live disk backup — <code class="docutils literal notranslate"><span class="pre">blockdev-backup</span></code> and the deprecated``drive-backup``</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-block-operations.html#live-disk-backup-blockdev-backup-and-the-deprecated-drive-backup">Live disk backup — <code class="docutils literal notranslate"><span class="pre">blockdev-backup</span></code> and the deprecated <code class="docutils literal notranslate"><span class="pre">drive-backup</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="nbd.html">QEMU NBD protocol support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="nbd.html#metadata-namespaces">Metadata namespaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nbd.html#qemu-namespace"><code class="docutils literal notranslate"><span class="pre">qemu</span></code> namespace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nbd.html#features-by-version">Features by version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="parallels.html">Parallels Expandable Image File Format</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html#definitions">Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html#header">Header</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html#bat">BAT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html#data-area">Data Area</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html#format-extension">Format Extension</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallels.html#dirty-bitmaps-feature">Dirty bitmaps feature</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="prl-xml.html">Parallels Disk Format</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="prl-xml.html#definitions">Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prl-xml.html#description-file">Description file</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a><ul>
@@ -185,63 +209,62 @@ are useful for making QEMU interoperate with other software.</p>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="qemu-ga-ref.html">QEMU Guest Agent Protocol Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="qemu-ga-ref.html#qapidoc-0">General note concerning the use of guest agent interfaces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-ga-ref.html#qapidoc-2">QEMU guest agent protocol commands and structs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-ga-ref.html#qapidoc-0">QEMU guest agent protocol commands and structs</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="qemu-qmp-ref.html">QEMU QMP Reference Manual</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-0">Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2">QMP errors</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-6">Common data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-40">Socket data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-81">VM run state</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-189">Cryptography</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-290">Background jobs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-327">Block devices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1203">Character devices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1351">Dump guest memory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1381">Net devices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1504">eBPF Objects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1519">RDMA device</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1524">Rocker switch device</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1576">TPM (trusted platform module) devices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1623">Remote desktop</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1770">Input</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1906">User authorization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1928">Migration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2182">Transactions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2231">Tracing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2250">Compatibility policy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2260">QMP monitor control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2296">QMP introspection</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2348">QEMU Object Model (QOM)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2494">Device infrastructure (qdev)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2520">Machines S390 data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2524">Machines</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2896">Record/replay</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2918">Yank feature</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2941">Miscellanea</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3145">Audio</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3215">ACPI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3231">PCI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3262">Statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3307">Virtio devices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3383">Cryptography devices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3402">CXL devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1">QMP errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-5">Common data types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-39">Socket data types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-78">VM run state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-169">Cryptography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-267">Background jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-304">Block devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1135">Character devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1278">Dump guest memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1303">Net devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1415">eBPF Objects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1429">Rocker switch device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1473">TPM (trusted platform module) devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1517">Remote desktop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1648">Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1776">User authorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-1798">Migration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2012">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2059">Tracing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2073">Compatibility policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2083">QMP monitor control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2113">QMP introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2160">QEMU Object Model (QOM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2318">Device infrastructure (qdev)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2341">Common machine types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2356">Machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2692">Record/replay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2710">Yank feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2730">Miscellanea</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2909">Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2979">ACPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-2993">PCI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3021">Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3065">Virtio devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3135">VFIO devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3142">Cryptography devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html#qapidoc-3161">CXL devices</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html">QEMU Storage Daemon QMP Reference Manual</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-0">Common data types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-34">Socket data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-75">Cryptography</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-176">Background jobs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-213">Block devices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1022">Character devices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1170">User authorization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1192">Transactions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1241">QMP monitor control</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1277">QMP introspection</a></li>
-<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1329">QEMU Object Model (QOM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-73">Cryptography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-171">Background jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-208">Block devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-986">Character devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1129">User authorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1151">Transactions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1198">QMP monitor control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1228">QMP introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html#qapidoc-1275">QEMU Object Model (QOM)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="vhost-user.html">Vhost-user Protocol</a><ul>
@@ -276,7 +299,7 @@ are useful for making QEMU interoperate with other software.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../tools/virtfs-proxy-helper.html" class="btn btn-neutral float-left" title="QEMU 9p virtfs proxy filesystem helper" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../tools/qemu-vmsr-helper.html" class="btn btn-neutral float-left" title="QEMU virtual RAPL MSR helper" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="barrier.html" class="btn btn-neutral float-right" title="Barrier client protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -294,7 +317,7 @@ are useful for making QEMU interoperate with other software.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

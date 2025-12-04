@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -57,11 +57,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Information</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build and Test System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing/index.html">Testing QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="qom.html">The QEMU Object Model (QOM)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="atomics.html">Atomic operations in QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rcu.html">Using RCU (Read-Copy-Update) for synchronization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="block-coroutine-wrapper.html">block-coroutine-wrapper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="clocks.html">Modelling a clock tree in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ebpf_rss.html">eBPF RSS virtio-net support</a></li>
@@ -81,6 +83,8 @@
 <li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="crypto.html">Cryptography in QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="multiple-iothreads.html">Using Multiple <code class="docutils literal notranslate"><span class="pre">IOThread</span></code>s</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
@@ -134,16 +138,42 @@ to call <code class="docutils literal notranslate"><span class="pre">resettable_
 instantly reset an object, without keeping it in reset state, just call
 <code class="docutils literal notranslate"><span class="pre">resettable_reset()</span></code>. These functions take two parameters: a pointer to the
 object to reset and a reset type.</p>
-<p>Several types of reset will be supported. For now only cold reset is defined;
-others may be added later. The Resettable interface handles reset types with an
-enum:</p>
+<p>The Resettable interface handles reset types with an enum <code class="docutils literal notranslate"><span class="pre">ResetType</span></code>:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">RESET_TYPE_COLD</span></code></dt><dd><p>Cold reset is supported by every resettable object. In QEMU, it means we reset
 to the initial state corresponding to the start of QEMU; this might differ
 from what is a real hardware cold reset. It differs from other resets (like
 warm or bus resets) which may keep certain parts untouched.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">RESET_TYPE_SNAPSHOT_LOAD</span></code></dt><dd><p>This is called for a reset which is being done to put the system into a
+clean state prior to loading a snapshot. (This corresponds to a reset
+with <code class="docutils literal notranslate"><span class="pre">SHUTDOWN_CAUSE_SNAPSHOT_LOAD</span></code>.) Almost all devices should treat
+this the same as <code class="docutils literal notranslate"><span class="pre">RESET_TYPE_COLD</span></code>. The main exception is devices which
+have some non-deterministic state they want to reinitialize to a different
+value on each cold reset, such as RNG seed information, and which they
+must not reinitialize on a snapshot-load reset.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">RESET_TYPE_WAKEUP</span></code></dt><dd><p>If the machine supports waking up from a suspended state and needs to reset
+its devices during wake-up (from the <code class="docutils literal notranslate"><span class="pre">MachineClass::wakeup()</span></code> method), this
+reset type should be used for such a request. Devices can utilize this reset
+type to differentiate the reset requested during machine wake-up from other
+reset requests. For example, RAM content must not be lost during wake-up, and
+memory devices like virtio-mem that provide additional RAM must not reset
+such state during wake-ups, but might do so during cold resets. However, this
+reset type should not be used for wake-up detection, as not every machine
+type issues a device reset request during wake-up.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">RESET_TYPE_S390_CPU_NORMAL</span></code></dt><dd><p>This is only used for S390 CPU objects; it clears interrupts, stops
+processing, and clears the TLB, but does not touch register contents.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">RESET_TYPE_S390_CPU_INITIAL</span></code></dt><dd><p>This is only used for S390 CPU objects; it does everything
+<code class="docutils literal notranslate"><span class="pre">RESET_TYPE_S390_CPU_NORMAL</span></code> does and also clears the PSW, prefix,
+FPC, timer and control registers. It does not touch gprs, fprs or acrs.</p>
+</dd>
 </dl>
+<p>Devices which implement reset methods must treat any unknown <code class="docutils literal notranslate"><span class="pre">ResetType</span></code>
+as equivalent to <code class="docutils literal notranslate"><span class="pre">RESET_TYPE_COLD</span></code>; this will reduce the amount of
+existing code we need to change if we add more types in future.</p>
 <p>Calling <code class="docutils literal notranslate"><span class="pre">resettable_reset()</span></code> is equivalent to calling
 <code class="docutils literal notranslate"><span class="pre">resettable_assert_reset()</span></code> then <code class="docutils literal notranslate"><span class="pre">resettable_release_reset()</span></code>. It is
 possible to interleave multiple calls to these three functions. There may
@@ -237,25 +267,25 @@ in reset.</p>
     <span class="n">mydev</span><span class="o">-&gt;</span><span class="n">var</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="n">static</span> <span class="n">void</span> <span class="n">mydev_reset_hold</span><span class="p">(</span><span class="n">Object</span> <span class="o">*</span><span class="n">obj</span><span class="p">)</span>
+<span class="n">static</span> <span class="n">void</span> <span class="n">mydev_reset_hold</span><span class="p">(</span><span class="n">Object</span> <span class="o">*</span><span class="n">obj</span><span class="p">,</span> <span class="n">ResetType</span> <span class="nb">type</span><span class="p">)</span>
 <span class="p">{</span>
     <span class="n">MyDevClass</span> <span class="o">*</span><span class="n">myclass</span> <span class="o">=</span> <span class="n">MYDEV_GET_CLASS</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
     <span class="n">MyDevState</span> <span class="o">*</span><span class="n">mydev</span> <span class="o">=</span> <span class="n">MYDEV</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
     <span class="o">/*</span> <span class="n">call</span> <span class="n">parent</span> <span class="k">class</span> <span class="nc">hold</span> <span class="n">phase</span> <span class="o">*/</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">myclass</span><span class="o">-&gt;</span><span class="n">parent_phases</span><span class="o">.</span><span class="n">hold</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">myclass</span><span class="o">-&gt;</span><span class="n">parent_phases</span><span class="o">.</span><span class="n">hold</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
+        <span class="n">myclass</span><span class="o">-&gt;</span><span class="n">parent_phases</span><span class="o">.</span><span class="n">hold</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">type</span><span class="p">);</span>
     <span class="p">}</span>
     <span class="o">/*</span> <span class="nb">set</span> <span class="n">an</span> <span class="n">IO</span> <span class="o">*/</span>
     <span class="n">qemu_set_irq</span><span class="p">(</span><span class="n">mydev</span><span class="o">-&gt;</span><span class="n">irq</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="n">static</span> <span class="n">void</span> <span class="n">mydev_reset_exit</span><span class="p">(</span><span class="n">Object</span> <span class="o">*</span><span class="n">obj</span><span class="p">)</span>
+<span class="n">static</span> <span class="n">void</span> <span class="n">mydev_reset_exit</span><span class="p">(</span><span class="n">Object</span> <span class="o">*</span><span class="n">obj</span><span class="p">,</span> <span class="n">ResetType</span> <span class="nb">type</span><span class="p">)</span>
 <span class="p">{</span>
     <span class="n">MyDevClass</span> <span class="o">*</span><span class="n">myclass</span> <span class="o">=</span> <span class="n">MYDEV_GET_CLASS</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
     <span class="n">MyDevState</span> <span class="o">*</span><span class="n">mydev</span> <span class="o">=</span> <span class="n">MYDEV</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
     <span class="o">/*</span> <span class="n">call</span> <span class="n">parent</span> <span class="k">class</span> <span class="nc">exit</span> <span class="n">phase</span> <span class="o">*/</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">myclass</span><span class="o">-&gt;</span><span class="n">parent_phases</span><span class="o">.</span><span class="n">exit</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">myclass</span><span class="o">-&gt;</span><span class="n">parent_phases</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
+        <span class="n">myclass</span><span class="o">-&gt;</span><span class="n">parent_phases</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">type</span><span class="p">);</span>
     <span class="p">}</span>
     <span class="o">/*</span> <span class="n">clear</span> <span class="n">an</span> <span class="n">IO</span> <span class="o">*/</span>
     <span class="n">qemu_set_irq</span><span class="p">(</span><span class="n">mydev</span><span class="o">-&gt;</span><span class="n">irq</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
@@ -332,8 +362,8 @@ located inside the object instance structure.</p>
 every reset child of the given resettable object. All children must be
 resettable too. Additional parameters (a reset type and an opaque pointer) must
 be passed to the callback too.</p>
-<p>In <code class="docutils literal notranslate"><span class="pre">DeviceClass</span></code> and <code class="docutils literal notranslate"><span class="pre">BusClass</span></code> the <code class="docutils literal notranslate"><span class="pre">ResettableState</span></code> is located
-<code class="docutils literal notranslate"><span class="pre">DeviceState</span></code> and <code class="docutils literal notranslate"><span class="pre">BusState</span></code> structure. <code class="docutils literal notranslate"><span class="pre">child_foreach()</span></code> is implemented
+<p>In <code class="docutils literal notranslate"><span class="pre">DeviceClass</span></code> and <code class="docutils literal notranslate"><span class="pre">BusClass</span></code> the <code class="docutils literal notranslate"><span class="pre">ResettableState</span></code> is located in the
+<code class="docutils literal notranslate"><span class="pre">DeviceState</span></code> and <code class="docutils literal notranslate"><span class="pre">BusState</span></code> structures. <code class="docutils literal notranslate"><span class="pre">child_foreach()</span></code> is implemented
 to follow the bus hierarchy; for a bus, it calls the function on every child
 device; for a device, it calls the function on every bus child. When we reset
 the main system bus, we reset the whole machine bus tree.</p>
@@ -422,7 +452,7 @@ or <code class="docutils literal notranslate"><span class="pre">qemu_register_re
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

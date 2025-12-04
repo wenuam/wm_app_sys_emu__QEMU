@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -145,6 +145,10 @@ architecture machines:</p>
 </ul>
 <p>The emulation is somewhat complete. SMP up to 16 CPUs is supported, but
 Linux limits the number of usable CPUs to 4.</p>
+<p>The list of available CPUs can be viewed by starting QEMU with <code class="docutils literal notranslate"><span class="pre">-cpu</span> <span class="pre">help</span></code>.
+Optional boolean features can be added with a “+” in front of the feature name,
+or disabled with a “-” in front of the name, for example
+<code class="docutils literal notranslate"><span class="pre">-cpu</span> <span class="pre">TI-SuperSparc-II,+float128</span></code>.</p>
 <p>QEMU emulates the following sun4m peripherals:</p>
 <ul class="simple">
 <li><p>IOMMU</p></li>
@@ -164,11 +168,8 @@ size depends on the machine type, for SS-5 it is 256MB and for others
 OpenBIOS is a free (GPL v2) portable firmware implementation. The goal
 is to implement a 100% IEEE 1275-1994 (referred to as Open Firmware)
 compliant firmware.</p>
-<p>A sample Linux 2.6 series kernel and ram disk image are available on the
-QEMU web site. There are still issues with NetBSD and OpenBSD, but most
-kernel versions work. Please note that currently older Solaris kernels
-don’t work probably due to interface issues between OpenBIOS and
-Solaris.</p>
+<p>Please note that currently older Solaris kernels don’t work; this is probably
+due to interface issues between OpenBIOS and Solaris.</p>
 </section>
 
 
@@ -193,7 +194,7 @@ Solaris.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

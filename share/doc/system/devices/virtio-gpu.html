@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -192,6 +192,14 @@ representation back to OpenGL API calls.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">device</span> <span class="n">virtio</span><span class="o">-</span><span class="n">gpu</span><span class="o">-</span><span class="n">gl</span>
 </pre></div>
 </div>
+<p>Translation of Vulkan API calls is supported since release of <a class="reference external" href="https://gitlab.freedesktop.org/virgl/virglrenderer/">virglrenderer</a>
+v1.0.0 using <a class="reference external" href="https://gitlab.freedesktop.org/virgl/venus-protocol/">venus</a> protocol. <code class="docutils literal notranslate"><span class="pre">Venus</span></code> virtio-gpu capability set (“capset”)
+requires host blob support (<code class="docutils literal notranslate"><span class="pre">hostmem</span></code> and <code class="docutils literal notranslate"><span class="pre">blob</span></code> fields) and should
+be enabled using <code class="docutils literal notranslate"><span class="pre">venus</span></code> field. The <code class="docutils literal notranslate"><span class="pre">hostmem</span></code> field specifies the size
+of virtio-gpu host memory window. This is typically between 256M and 8G.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">device</span> <span class="n">virtio</span><span class="o">-</span><span class="n">gpu</span><span class="o">-</span><span class="n">gl</span><span class="p">,</span><span class="n">hostmem</span><span class="o">=</span><span class="mi">8</span><span class="n">G</span><span class="p">,</span><span class="n">blob</span><span class="o">=</span><span class="n">true</span><span class="p">,</span><span class="n">venus</span><span class="o">=</span><span class="n">true</span>
+</pre></div>
+</div>
 </section>
 <section id="virtio-gpu-rutabaga">
 <h2>virtio-gpu rutabaga<a class="headerlink" href="#virtio-gpu-rutabaga" title="Permalink to this heading"></a></h2>
@@ -246,7 +254,7 @@ Surfaceless is the default if <code class="docutils literal notranslate"><span c
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

@@ -20,7 +20,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="QEMU 9p virtfs proxy filesystem helper" href="virtfs-proxy-helper.html" />
+    <link rel="next" title="QEMU virtual RAPL MSR helper" href="qemu-vmsr-helper.html" />
     <link rel="prev" title="QEMU persistent reservation helper" href="qemu-pr-helper.html" /> 
 </head>
 
@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                9.0.0
+                9.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -64,7 +64,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#see-also">See also</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="virtfs-proxy-helper.html">QEMU 9p virtfs proxy filesystem helper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu-vmsr-helper.html">QEMU virtual RAPL MSR helper</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
@@ -140,7 +140,7 @@ binary:</p>
 <pre class="literal-block">$ qemu-trace-stap list qemu-system-x86_64</pre>
 <p>To filter the list to only cover probes related to QEMU’s cryptographic
 subsystem, in a binary outside <code class="docutils literal notranslate"><span class="pre">$PATH</span></code></p>
-<pre class="literal-block">$ qemu-trace-stap list /opt/qemu/9.0.0/bin/qemu-system-x86_64 'qcrypto*'</pre>
+<pre class="literal-block">$ qemu-trace-stap list /opt/qemu/9.2.0/bin/qemu-system-x86_64 'qcrypto*'</pre>
 </dd></dl>
 
 <dl class="std option">
@@ -177,7 +177,7 @@ as found on <code class="docutils literal notranslate"><span class="pre">$PATH</
 <p>To monitor QEMU processes running an alternative binary outside of
 <code class="docutils literal notranslate"><span class="pre">$PATH</span></code>, displaying verbose information about setup of the
 tracing environment:</p>
-<pre class="literal-block">$ qemu-trace-stap -v run /opt/qemu/9.0.0/bin/qemu-system-x86_64 'qio*'</pre>
+<pre class="literal-block">$ qemu-trace-stap -v run /opt/qemu/9.2.0/bin/qemu-system-x86_64 'qio*'</pre>
 </dd></dl>
 
 </section>
@@ -192,7 +192,7 @@ tracing environment:</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="qemu-pr-helper.html" class="btn btn-neutral float-left" title="QEMU persistent reservation helper" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="virtfs-proxy-helper.html" class="btn btn-neutral float-right" title="QEMU 9p virtfs proxy filesystem helper" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="qemu-vmsr-helper.html" class="btn btn-neutral float-right" title="QEMU virtual RAPL MSR helper" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -209,7 +209,7 @@ tracing environment:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.0.0.</p>
+<p>This documentation is for QEMU version 9.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the
