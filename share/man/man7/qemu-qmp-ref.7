@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-QMP-REF" "7" "Aug 22, 2023" "8.1.0" "QEMU"
+.TH "QEMU-QMP-REF" "7" "Dec 24, 2023" "8.2.0" "QEMU"
 .SH NAME
 qemu-qmp-ref \- QEMU QMP Reference Manual
 .SS Contents
@@ -411,6 +411,10 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 .IP \(bu 2
 \fI\%NetdevNetmapOptions (Object)\fP
 .IP \(bu 2
+\fI\%AFXDPMode (Enum)\fP
+.IP \(bu 2
+\fI\%NetdevAFXDPOptions (Object)\fP
+.IP \(bu 2
 \fI\%NetdevVhostUserOptions (Object)\fP
 .IP \(bu 2
 \fI\%NetdevVhostVDPAOptions (Object)\fP
@@ -671,6 +675,8 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 .IP \(bu 2
 \fI\%MultiFDCompression (Enum)\fP
 .IP \(bu 2
+\fI\%MigMode (Enum)\fP
+.IP \(bu 2
 \fI\%BitmapMigrationBitmapAliasTransform (Object)\fP
 .IP \(bu 2
 \fI\%BitmapMigrationBitmapAlias (Object)\fP
@@ -709,6 +715,18 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 .IP \(bu 2
 \fI\%migrate\-continue (Command)\fP
 .IP \(bu 2
+\fI\%MigrationAddressType (Enum)\fP
+.IP \(bu 2
+\fI\%FileMigrationArgs (Object)\fP
+.IP \(bu 2
+\fI\%MigrationExecCommand (Object)\fP
+.IP \(bu 2
+\fI\%MigrationAddress (Object)\fP
+.IP \(bu 2
+\fI\%MigrationChannelType (Enum)\fP
+.IP \(bu 2
+\fI\%MigrationChannel (Object)\fP
+.IP \(bu 2
 \fI\%migrate (Command)\fP
 .IP \(bu 2
 \fI\%migrate\-incoming (Command)\fP
@@ -742,6 +760,8 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 \fI\%DirtyRateStatus (Enum)\fP
 .IP \(bu 2
 \fI\%DirtyRateMeasureMode (Enum)\fP
+.IP \(bu 2
+\fI\%TimeUnit (Enum)\fP
 .IP \(bu 2
 \fI\%DirtyRateInfo (Object)\fP
 .IP \(bu 2
@@ -982,6 +1002,12 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 \fI\%DEVICE_UNPLUG_GUEST_ERROR (Event)\fP
 .UNINDENT
 .IP \(bu 2
+\fI\%Machines S390 data types\fP
+.INDENT 2.0
+.IP \(bu 2
+\fI\%CpuS390Entitlement (Enum)\fP
+.UNINDENT
+.IP \(bu 2
 \fI\%Machines\fP
 .INDENT 2.0
 .IP \(bu 2
@@ -1085,6 +1111,12 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 .IP \(bu 2
 \fI\%BALLOON_CHANGE (Event)\fP
 .IP \(bu 2
+\fI\%HvBalloonInfo (Object)\fP
+.IP \(bu 2
+\fI\%query\-hv\-balloon\-status\-report (Command)\fP
+.IP \(bu 2
+\fI\%HV_BALLOON_STATUS_REPORT (Event)\fP
+.IP \(bu 2
 \fI\%MemoryInfo (Object)\fP
 .IP \(bu 2
 \fI\%query\-memory\-size\-summary (Command)\fP
@@ -1097,6 +1129,8 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 .IP \(bu 2
 \fI\%SgxEPCDeviceInfo (Object)\fP
 .IP \(bu 2
+\fI\%HvBalloonDeviceInfo (Object)\fP
+.IP \(bu 2
 \fI\%MemoryDeviceInfoKind (Enum)\fP
 .IP \(bu 2
 \fI\%PCDIMMDeviceInfoWrapper (Object)\fP
@@ -1106,6 +1140,8 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 \fI\%VirtioMEMDeviceInfoWrapper (Object)\fP
 .IP \(bu 2
 \fI\%SgxEPCDeviceInfoWrapper (Object)\fP
+.IP \(bu 2
+\fI\%HvBalloonDeviceInfoWrapper (Object)\fP
 .IP \(bu 2
 \fI\%MemoryDeviceInfo (Object)\fP
 .IP \(bu 2
@@ -1166,6 +1202,16 @@ qemu-qmp-ref \- QEMU QMP Reference Manual
 \fI\%CpuDefinitionInfo (Object)\fP
 .IP \(bu 2
 \fI\%query\-cpu\-definitions (Command)\fP
+.IP \(bu 2
+\fI\%CpuS390Polarization (Enum)\fP
+.IP \(bu 2
+\fI\%set\-cpu\-topology (Command)\fP
+.IP \(bu 2
+\fI\%CPU_POLARIZATION_CHANGE (Event)\fP
+.IP \(bu 2
+\fI\%CpuPolarizationInfo (Object)\fP
+.IP \(bu 2
+\fI\%query\-s390x\-cpu\-polarization (Command)\fP
 .UNINDENT
 .IP \(bu 2
 \fI\%Record/replay\fP
@@ -3654,6 +3700,9 @@ see \fBjob\-dismiss\fP
 .TP
 .B \fBfinalize\fP
 see \fBjob\-finalize\fP
+.TP
+.B \fBchange\fP
+see \fBblock\-job\-change\fP (since 8.2)
 .UNINDENT
 .SS Since
 .sp
@@ -4258,6 +4307,9 @@ format)
 .TP
 .B \fBzero\fP: \fBboolean\fP
 whether the virtual blocks read as zeroes
+.TP
+.B \fBcompressed\fP: \fBboolean\fP
+true if the data is stored compressed (since 8.2)
 .TP
 .B \fBdepth\fP: \fBint\fP
 number of layers (0 = top image, 1 = top image\(aqs backing
@@ -5284,13 +5336,25 @@ copied in background just like in \fBbackground\fP mode.
 .SS Since
 .sp
 3.0
+.SS \fBBlockJobInfoMirror\fP (Object)
+.sp
+Information specific to mirror block jobs.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBactively\-synced\fP: \fBboolean\fP
+Whether the source is actively synced to the
+target, i.e. same data and new writes are done synchronously to
+both.
+.UNINDENT
+Since 8.2
 .SS \fBBlockJobInfo\fP (Object)
 .sp
 Information about a long\-running block device operation.
 .SS Members
 .INDENT 0.0
 .TP
-.B \fBtype\fP: \fBstring\fP
+.B \fBtype\fP: \fBJobType\fP
 the job type (\(aqstream\(aq for image streaming)
 .TP
 .B \fBdevice\fP: \fBstring\fP
@@ -5338,6 +5402,8 @@ NULL state and disappearing from the query list.  (since 2.12)
 .B \fBerror\fP: \fBstring\fP (optional)
 Error information if the job did not complete successfully.
 Not set if the job completed successfully.  (since 2.12.1)
+.TP
+.B The members of \fBBlockJobInfoMirror\fP when \fBtype\fP is \fB\(dqmirror\(dq\fP
 .UNINDENT
 .SS Since
 .sp
@@ -7218,6 +7284,43 @@ Nothing on success
 .SS Since
 .sp
 2.12
+.SS \fBBlockJobChangeOptionsMirror\fP (Object)
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBcopy\-mode\fP: \fBMirrorCopyMode\fP
+Switch to this copy mode.  Currently, only the switch
+from \(aqbackground\(aq to \(aqwrite\-blocking\(aq is implemented.
+.UNINDENT
+.SS Since
+.sp
+8.2
+.SS \fBBlockJobChangeOptions\fP (Object)
+.sp
+Block job options that can be changed after job creation.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBid\fP: \fBstring\fP
+The job identifier
+.TP
+.B \fBtype\fP: \fBJobType\fP
+The job type
+.TP
+.B The members of \fBBlockJobChangeOptionsMirror\fP when \fBtype\fP is \fB\(dqmirror\(dq\fP
+.UNINDENT
+Since 8.2
+.SS \fBblock\-job\-change\fP (Command)
+.sp
+Change the block job\(aqs options.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B The members of \fBBlockJobChangeOptions\fP
+.UNINDENT
+.SS Since
+.sp
+8.2
 .SS \fBBlockdevDiscardOptions\fP (Enum)
 .sp
 Determines how to handle discard requests.
@@ -7802,16 +7905,20 @@ whether discard requests for the data source
 should be issued on other occasions where a cluster gets freed
 .TP
 .B \fBdiscard\-no\-unref\fP: \fBboolean\fP (optional)
-when enabled, discards from the guest will not
-cause cluster allocations to be relinquished.  This prevents
-qcow2 fragmentation that would be caused by such discards.
-Besides potential performance degradation, such fragmentation
-can lead to increased allocation of clusters past the end of the
-image file, resulting in image files whose file length can grow
-much larger than their guest disk size would suggest.  If image
-file length is of concern (e.g. when storing qcow2 images
-directly on block devices), you should consider enabling this
-option.  (since 8.1)
+when enabled, data clusters will remain
+preallocated when they are no longer used, e.g. because they are
+discarded or converted to zero clusters.  As usual, whether the
+old data is discarded or kept on the protocol level (i.e. in the
+image file) depends on the setting of the pass\-discard\-request
+option.  Keeping the clusters preallocated prevents qcow2
+fragmentation that would otherwise be caused by freeing and
+re\-allocating them later.  Besides potential performance
+degradation, such fragmentation can lead to increased allocation
+of clusters past the end of the image file, resulting in image
+files whose file length can grow much larger than their guest disk
+size would suggest.  If image file length is of concern (e.g. when
+storing qcow2 images directly on block devices), you should
+consider enabling this option.  (since 8.1)
 .TP
 .B \fBoverlap\-check\fP: \fBQcow2OverlapChecks\fP (optional)
 which overlap checks to perform for writes to the
@@ -12393,6 +12500,11 @@ console height, in chars
 .TP
 .B The members of \fBChardevCommon\fP
 .UNINDENT
+.SS Note
+.sp
+the options are only effective when the VNC or SDL graphical
+display backend is active. They are ignored with the GTK, Spice, VNC
+and D\-Bus display backends.
 .SS Since
 .sp
 1.5
@@ -12901,13 +13013,28 @@ An enumeration of guest\-memory\-dump\(aqs format.
 elf format
 .TP
 .B \fBkdump\-zlib\fP
-kdump\-compressed format with zlib\-compressed
+makedumpfile flattened, kdump\-compressed format with zlib
+compression
 .TP
 .B \fBkdump\-lzo\fP
-kdump\-compressed format with lzo\-compressed
+makedumpfile flattened, kdump\-compressed format with lzo
+compression
 .TP
 .B \fBkdump\-snappy\fP
-kdump\-compressed format with snappy\-compressed
+makedumpfile flattened, kdump\-compressed format with snappy
+compression
+.TP
+.B \fBkdump\-raw\-zlib\fP
+raw assembled kdump\-compressed format with zlib compression
+(since 8.2)
+.TP
+.B \fBkdump\-raw\-lzo\fP
+raw assembled kdump\-compressed format with lzo compression
+(since 8.2)
+.TP
+.B \fBkdump\-raw\-snappy\fP
+raw assembled kdump\-compressed format with snappy
+compression (since 8.2)
 .TP
 .B \fBwin\-dmp\fP
 Windows full crashdump format, can be used instead of ELF
@@ -13543,6 +13670,64 @@ path of the netmap device (default: \(aq/dev/netmap\(aq).
 .SS Since
 .sp
 2.0
+.SS \fBAFXDPMode\fP (Enum)
+.sp
+Attach mode for a default XDP program
+.SS Values
+.INDENT 0.0
+.TP
+.B \fBskb\fP
+generic mode, no driver support necessary
+.TP
+.B \fBnative\fP
+DRV mode, program is attached to a driver, packets are passed to
+the socket without allocation of skb.
+.UNINDENT
+.SS Since
+.sp
+8.2
+.SS If
+.sp
+\fBCONFIG_AF_XDP\fP
+.SS \fBNetdevAFXDPOptions\fP (Object)
+.sp
+AF_XDP network backend
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBifname\fP: \fBstring\fP
+The name of an existing network interface.
+.TP
+.B \fBmode\fP: \fBAFXDPMode\fP (optional)
+Attach mode for a default XDP program.  If not specified, then
+\(aqnative\(aq will be tried first, then \(aqskb\(aq.
+.TP
+.B \fBforce\-copy\fP: \fBboolean\fP (optional)
+Force XDP copy mode even if device supports zero\-copy.
+(default: false)
+.TP
+.B \fBqueues\fP: \fBint\fP (optional)
+number of queues to be used for multiqueue interfaces (default: 1).
+.TP
+.B \fBstart\-queue\fP: \fBint\fP (optional)
+Use \fBqueues\fP starting from this queue number (default: 0).
+.TP
+.B \fBinhibit\fP: \fBboolean\fP (optional)
+Don\(aqt load a default XDP program, use one already loaded to
+the interface (default: false).  Requires \fBsock\-fds\fP\&.
+.TP
+.B \fBsock\-fds\fP: \fBstring\fP (optional)
+A colon (:) separated list of file descriptors for already open
+but not bound AF_XDP sockets in the queue order.  One fd per queue.
+These descriptors should already be added into XDP socket map for
+corresponding queues.  Requires \fBinhibit\fP\&.
+.UNINDENT
+.SS Since
+.sp
+8.2
+.SS If
+.sp
+\fBCONFIG_AF_XDP\fP
 .SS \fBNetdevVhostUserOptions\fP (Object)
 .sp
 Vhost\-user network backend
@@ -13846,6 +14031,9 @@ since 7.2
 .B \fBdgram\fP
 since 7.2
 .TP
+\fBaf\-xdp\fP (\fBIf: \fP\fBCONFIG_AF_XDP\fP)
+since 8.2
+.TP
 .B \fBnone\fP
 Not documented
 .TP
@@ -13912,6 +14100,8 @@ Specify the driver used for interpreting remaining arguments.
 .B The members of \fBNetdevHubPortOptions\fP when \fBtype\fP is \fB\(dqhubport\(dq\fP
 .TP
 .B The members of \fBNetdevNetmapOptions\fP when \fBtype\fP is \fB\(dqnetmap\(dq\fP
+.TP
+The members of \fBNetdevAFXDPOptions\fP when \fBtype\fP is \fB\(dqaf\-xdp\(dq\fP (\fBIf: \fP\fBCONFIG_AF_XDP\fP)
 .TP
 .B The members of \fBNetdevVhostUserOptions\fP when \fBtype\fP is \fB\(dqvhost\-user\(dq\fP
 .TP
@@ -15143,6 +15333,9 @@ Nothing on success
 .fi
 .UNINDENT
 .UNINDENT
+.SS If
+.sp
+\fBCONFIG_PIXMAN\fP
 .SS Spice
 .SS \fBSpiceBasicInfo\fP (Object)
 .sp
@@ -17011,6 +17204,11 @@ grab on key events.  (default: off) See
 Swap the Option and Command keys so that their key
 codes match their position on non\-Mac keyboards and you can use
 Meta/Super and Alt where you expect them.  (default: off)
+.TP
+.B \fBzoom\-to\-fit\fP: \fBboolean\fP (optional)
+Zoom guest display to fit into the host window. When
+turned off the host window will be resized instead. Defaults to
+\(dqoff\(dq. (Since 8.2)
 .UNINDENT
 .SS Since
 .sp
@@ -17688,9 +17886,8 @@ throttled during auto\-converge.  This is only present when
 auto\-converge has started throttling guest cpus.  (Since 2.7)
 .TP
 .B \fBerror\-desc\fP: \fBstring\fP (optional)
-the human readable error description string, when
-\fBstatus\fP is \(aqfailed\(aq. Clients should not attempt to parse the
-error strings.  (Since 2.7)
+the human readable error description string. Clients
+should not attempt to parse the error strings.  (Since 2.7)
 .TP
 .B \fBpostcopy\-blocktime\fP: \fBint\fP (optional)
 total time when all vCPU were blocked during
@@ -17735,6 +17932,16 @@ equals the dirty ring memory size divided by the average dirty
 page rate of the virtual CPU, which can be used to observe the
 average memory load of the virtual CPU indirectly.  Note that
 zero means guest doesn\(aqt dirty memory.  (Since 8.1)
+.UNINDENT
+.SS Features
+.INDENT 0.0
+.TP
+.B \fBdeprecated\fP
+Member \fBdisk\fP is deprecated because block migration is.
+Member \fBcompression\fP is deprecated because it is unreliable and
+untested.  It is recommended to use multifd migration, which
+offers an alternative compression implementation that is
+reliable and tested.
 .UNINDENT
 .SS Since
 .sp
@@ -17899,11 +18106,10 @@ traffic, by sending compressed pages.  Please note that if
 compress and xbzrle are both on, compress only takes effect in
 the ram bulk stage, after that, it will be disabled and only
 xbzrle takes effect, this can help to minimize migration
-traffic.  The feature is disabled by default.  (since 2.4 )
+traffic.  The feature is disabled by default.  (since 2.4)
 .TP
 .B \fBevents\fP
-generate events for each migration state change (since 2.4
-)
+generate events for each migration state change (since 2.4)
 .TP
 .B \fBauto\-converge\fP
 If enabled, QEMU will automatically throttle down
@@ -18005,6 +18211,13 @@ with accelerator property \(dqdirty\-ring\-size\(dq set.  (Since 8.1)
 .SS Features
 .INDENT 0.0
 .TP
+.B \fBdeprecated\fP
+Member \fBblock\fP is deprecated.  Use blockdev\-mirror with
+NBD instead.  Member \fBcompression\fP is deprecated because it is
+unreliable and untested.  It is recommended to use multifd
+migration, which offers an alternative compression
+implementation that is reliable and tested.
+.TP
 .B \fBunstable\fP
 Members \fBx\-colo\fP and \fBx\-ignore\-shared\fP are experimental.
 .UNINDENT
@@ -18099,6 +18312,28 @@ use zstd compression method.
 .SS Since
 .sp
 5.0
+.SS \fBMigMode\fP (Enum)
+.SS Values
+.INDENT 0.0
+.TP
+.B \fBnormal\fP
+the original form of migration. (since 8.2)
+.TP
+.B \fBcpr\-reboot\fP
+The migrate command saves state to a file, allowing one to
+quit qemu, reboot to an updated kernel, and restart an updated
+version of qemu.  The caller must specify a migration URI
+that writes to and reads from a file.  Unlike normal mode,
+the use of certain local storage options does not block the
+migration, but the caller must not modify guest block devices
+between the quit and restart.  To avoid saving guest RAM to the
+file, the memory backend must be shared, and the \fBx\-ignore\-shared\fP
+migration capability must be set.  Guest RAM must be non\-volatile
+across reboot, such as by backing it with a dax device, but this
+is not enforced.  The restarted qemu arguments must match those
+used to initially start qemu, plus the \-incoming option.
+(since 8.2)
+.UNINDENT
 .SS \fBBitmapMigrationBitmapAliasTransform\fP (Object)
 .SS Members
 .INDENT 0.0
@@ -18252,6 +18487,17 @@ If missing, it will default to denying access (Since 4.0)
 to set maximum speed for migration.  maximum speed
 in bytes per second.  (Since 2.8)
 .TP
+.B \fBavail\-switchover\-bandwidth\fP
+to set the available bandwidth that
+migration can use during switchover phase.  NOTE!  This does not
+limit the bandwidth during switchover, but only for calculations when
+making decisions to switchover.  By default, this value is zero,
+which means QEMU will estimate the bandwidth automatically.  This can
+be set when the estimated value is not accurate, while the user is
+able to guarantee such bandwidth is available when switching over.
+When specified correctly, this can make the switchover decision much
+more accurate.  (Since 8.2)
+.TP
 .B \fBdowntime\-limit\fP
 set maximum tolerated downtime for migration.
 maximum downtime in milliseconds (Since 2.8)
@@ -18330,9 +18576,19 @@ Defaults to 1000ms.  (Since 8.1)
 .B \fBvcpu\-dirty\-limit\fP
 Dirtyrate limit (MB/s) during live migration.
 Defaults to 1.  (Since 8.1)
+.TP
+.B \fBmode\fP
+Migration mode. See description in \fBMigMode\fP\&. Default is \(aqnormal\(aq.
+(Since 8.2)
 .UNINDENT
 .SS Features
 .INDENT 0.0
+.TP
+.B \fBdeprecated\fP
+Member \fBblock\-incremental\fP is deprecated.  Use
+blockdev\-mirror with NBD instead.  Members \fBcompress\-level\fP,
+\fBcompress\-threads\fP, \fBdecompress\-threads\fP and \fBcompress\-wait\-thread\fP
+are deprecated because \fBcompression\fP is deprecated.
 .TP
 .B \fBunstable\fP
 Members \fBx\-checkpoint\-delay\fP and \fBx\-vcpu\-dirty\-limit\-period\fP
@@ -18431,6 +18687,17 @@ tls\-hostname instead.
 to set maximum speed for migration.  maximum speed
 in bytes per second.  (Since 2.8)
 .TP
+.B \fBavail\-switchover\-bandwidth\fP: \fBint\fP (optional)
+to set the available bandwidth that
+migration can use during switchover phase.  NOTE!  This does not
+limit the bandwidth during switchover, but only for calculations when
+making decisions to switchover.  By default, this value is zero,
+which means QEMU will estimate the bandwidth automatically.  This can
+be set when the estimated value is not accurate, while the user is
+able to guarantee such bandwidth is available when switching over.
+When specified correctly, this can make the switchover decision much
+more accurate.  (Since 8.2)
+.TP
 .B \fBdowntime\-limit\fP: \fBint\fP (optional)
 set maximum tolerated downtime for migration.
 maximum downtime in milliseconds (Since 2.8)
@@ -18510,11 +18777,21 @@ Defaults to 1000ms.  (Since 8.1)
 Dirtyrate limit (MB/s) during live migration.
 Defaults to 1.  (Since 8.1)
 .TP
+.B \fBmode\fP: \fBMigMode\fP (optional)
+Migration mode. See description in \fBMigMode\fP\&. Default is \(aqnormal\(aq.
+(Since 8.2)
+.TP
 .B \fBtls\-authz\fP: \fBStrOrNull\fP (optional)
 Not documented
 .UNINDENT
 .SS Features
 .INDENT 0.0
+.TP
+.B \fBdeprecated\fP
+Member \fBblock\-incremental\fP is deprecated.  Use
+blockdev\-mirror with NBD instead.  Members \fBcompress\-level\fP,
+\fBcompress\-threads\fP, \fBdecompress\-threads\fP and \fBcompress\-wait\-thread\fP
+are deprecated because \fBcompression\fP is deprecated.
 .TP
 .B \fBunstable\fP
 Members \fBx\-checkpoint\-delay\fP and \fBx\-vcpu\-dirty\-limit\-period\fP
@@ -18541,7 +18818,7 @@ Set various migration parameters.
 .nf
 .ft C
 \-> { \(dqexecute\(dq: \(dqmigrate\-set\-parameters\(dq ,
-     \(dqarguments\(dq: { \(dqcompress\-level\(dq: 1 } }
+     \(dqarguments\(dq: { \(dqmultifd\-channels\(dq: 5 } }
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
@@ -18642,6 +18919,17 @@ control checking of the TLS x509 certificate distinguished name.
 to set maximum speed for migration.  maximum speed
 in bytes per second.  (Since 2.8)
 .TP
+.B \fBavail\-switchover\-bandwidth\fP: \fBint\fP (optional)
+to set the available bandwidth that
+migration can use during switchover phase.  NOTE!  This does not
+limit the bandwidth during switchover, but only for calculations when
+making decisions to switchover.  By default, this value is zero,
+which means QEMU will estimate the bandwidth automatically.  This can
+be set when the estimated value is not accurate, while the user is
+able to guarantee such bandwidth is available when switching over.
+When specified correctly, this can make the switchover decision much
+more accurate.  (Since 8.2)
+.TP
 .B \fBdowntime\-limit\fP: \fBint\fP (optional)
 set maximum tolerated downtime for migration.
 maximum downtime in milliseconds (Since 2.8)
@@ -18720,9 +19008,19 @@ Defaults to 1000ms.  (Since 8.1)
 .B \fBvcpu\-dirty\-limit\fP: \fBint\fP (optional)
 Dirtyrate limit (MB/s) during live migration.
 Defaults to 1.  (Since 8.1)
+.TP
+.B \fBmode\fP: \fBMigMode\fP (optional)
+Migration mode. See description in \fBMigMode\fP\&. Default is \(aqnormal\(aq.
+(Since 8.2)
 .UNINDENT
 .SS Features
 .INDENT 0.0
+.TP
+.B \fBdeprecated\fP
+Member \fBblock\-incremental\fP is deprecated.  Use
+blockdev\-mirror with NBD instead.  Members \fBcompress\-level\fP,
+\fBcompress\-threads\fP, \fBdecompress\-threads\fP and \fBcompress\-wait\-thread\fP
+are deprecated because \fBcompression\fP is deprecated.
 .TP
 .B \fBunstable\fP
 Members \fBx\-checkpoint\-delay\fP and \fBx\-vcpu\-dirty\-limit\-period\fP
@@ -18748,10 +19046,8 @@ Returns information about the current migration parameters
 .ft C
 \-> { \(dqexecute\(dq: \(dqquery\-migrate\-parameters\(dq }
 <\- { \(dqreturn\(dq: {
-         \(dqdecompress\-threads\(dq: 2,
+         \(dqmultifd\-channels\(dq: 2,
          \(dqcpu\-throttle\-increment\(dq: 10,
-         \(dqcompress\-threads\(dq: 8,
-         \(dqcompress\-level\(dq: 1,
          \(dqcpu\-throttle\-initial\(dq: 20,
          \(dqmax\-bandwidth\(dq: 33554432,
          \(dqdowntime\-limit\(dq: 300
@@ -19040,6 +19336,86 @@ nothing on success
 .fi
 .UNINDENT
 .UNINDENT
+.SS \fBMigrationAddressType\fP (Enum)
+.sp
+The migration stream transport mechanisms.
+.SS Values
+.INDENT 0.0
+.TP
+.B \fBsocket\fP
+Migrate via socket.
+.TP
+.B \fBexec\fP
+Direct the migration stream to another process.
+.TP
+.B \fBrdma\fP
+Migrate via RDMA.
+.TP
+.B \fBfile\fP
+Direct the migration stream to a file.
+.UNINDENT
+Since 8.2
+.SS \fBFileMigrationArgs\fP (Object)
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBfilename\fP: \fBstring\fP
+The file to receive the migration stream
+.TP
+.B \fBoffset\fP: \fBint\fP
+The file offset where the migration stream will start
+.UNINDENT
+Since 8.2
+.SS \fBMigrationExecCommand\fP (Object)
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBargs\fP: \fBarray of string\fP
+command (list head) and arguments to execute.
+.UNINDENT
+Since 8.2
+.SS \fBMigrationAddress\fP (Object)
+.sp
+Migration endpoint configuration.
+.sp
+Since 8.2
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBtransport\fP: \fBMigrationAddressType\fP
+Not documented
+.TP
+.B The members of \fBSocketAddress\fP when \fBtransport\fP is \fB\(dqsocket\(dq\fP
+.TP
+.B The members of \fBMigrationExecCommand\fP when \fBtransport\fP is \fB\(dqexec\(dq\fP
+.TP
+.B The members of \fBInetSocketAddress\fP when \fBtransport\fP is \fB\(dqrdma\(dq\fP
+.TP
+.B The members of \fBFileMigrationArgs\fP when \fBtransport\fP is \fB\(dqfile\(dq\fP
+.UNINDENT
+.SS \fBMigrationChannelType\fP (Enum)
+.sp
+The migration channel\-type request options.
+.SS Values
+.INDENT 0.0
+.TP
+.B \fBmain\fP
+Main outbound migration channel.
+.UNINDENT
+Since 8.1
+.SS \fBMigrationChannel\fP (Object)
+.sp
+Migration stream channel parameters.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBchannel\-type\fP: \fBMigrationChannelType\fP
+Channel type for transferring packet information.
+.TP
+.B \fBaddr\fP: \fBMigrationAddress\fP
+Migration endpoint configuration on destination interface.
+.UNINDENT
+Since 8.1
 .SS \fBmigrate\fP (Command)
 .sp
 Migrates the current running guest to another Virtual Machine.
@@ -19048,6 +19424,10 @@ Migrates the current running guest to another Virtual Machine.
 .TP
 .B \fBuri\fP: \fBstring\fP
 the Uniform Resource Identifier of the destination VM
+.TP
+.B \fBchannels\fP: \fBarray of MigrationChannel\fP (optional)
+list of migration stream channels with each stream in the
+list connected to a destination interface endpoint.
 .TP
 .B \fBblk\fP: \fBboolean\fP (optional)
 do block migration (full disk copy)
@@ -19061,6 +19441,13 @@ ignored by QEMU
 .TP
 .B \fBresume\fP: \fBboolean\fP (optional)
 resume one paused migration, default \(dqoff\(dq. (since 3.0)
+.UNINDENT
+.SS Features
+.INDENT 0.0
+.TP
+.B \fBdeprecated\fP
+Members \fBinc\fP and \fBblk\fP are deprecated.  Use
+blockdev\-mirror with NBD instead.
 .UNINDENT
 .SS Returns
 .sp
@@ -19079,6 +19466,16 @@ All boolean arguments default to false
 .IP 3. 3
 The user Monitor\(aqs \(dqdetach\(dq argument is invalid in QMP and should
 not be used
+.IP 4. 3
+The uri argument should have the Uniform Resource Identifier of
+default destination VM. This connection will be bound to default
+network.
+.IP 5. 3
+For now, number of migration streams is restricted to one, i.e
+number of items in \(aqchannels\(aq list is just 1.
+.IP 6. 3
+The \(aquri\(aq and \(aqchannels\(aq arguments are mutually exclusive;
+exactly one of the two should be present.
 .UNINDENT
 .SS Example
 .INDENT 0.0
@@ -19087,6 +19484,38 @@ not be used
 .nf
 .ft C
 \-> { \(dqexecute\(dq: \(dqmigrate\(dq, \(dqarguments\(dq: { \(dquri\(dq: \(dqtcp:0:4446\(dq } }
+<\- { \(dqreturn\(dq: {} }
+\-> { \(dqexecute\(dq: \(dqmigrate\(dq,
+     \(dqarguments\(dq: {
+         \(dqchannels\(dq: [ { \(dqchannel\-type\(dq: \(dqmain\(dq,
+                         \(dqaddr\(dq: { \(dqtransport\(dq: \(dqsocket\(dq,
+                                   \(dqtype\(dq: \(dqinet\(dq,
+                                   \(dqhost\(dq: \(dq10.12.34.9\(dq,
+                                   \(dqport\(dq: \(dq1050\(dq } } ] } }
+<\- { \(dqreturn\(dq: {} }
+
+\-> { \(dqexecute\(dq: \(dqmigrate\(dq,
+     \(dqarguments\(dq: {
+         \(dqchannels\(dq: [ { \(dqchannel\-type\(dq: \(dqmain\(dq,
+                         \(dqaddr\(dq: { \(dqtransport\(dq: \(dqexec\(dq,
+                                   \(dqargs\(dq: [ \(dq/bin/nc\(dq, \(dq\-p\(dq, \(dq6000\(dq,
+                                             \(dq/some/sock\(dq ] } } ] } }
+<\- { \(dqreturn\(dq: {} }
+
+\-> { \(dqexecute\(dq: \(dqmigrate\(dq,
+     \(dqarguments\(dq: {
+         \(dqchannels\(dq: [ { \(dqchannel\-type\(dq: \(dqmain\(dq,
+                         \(dqaddr\(dq: { \(dqtransport\(dq: \(dqrdma\(dq,
+                                   \(dqhost\(dq: \(dq10.12.34.9\(dq,
+                                   \(dqport\(dq: \(dq1050\(dq } } ] } }
+<\- { \(dqreturn\(dq: {} }
+
+\-> { \(dqexecute\(dq: \(dqmigrate\(dq,
+     \(dqarguments\(dq: {
+         \(dqchannels\(dq: [ { \(dqchannel\-type\(dq: \(dqmain\(dq,
+                         \(dqaddr\(dq: { \(dqtransport\(dq: \(dqfile\(dq,
+                                   \(dqfilename\(dq: \(dq/tmp/migfile\(dq,
+                                   \(dqoffset\(dq: \(dq0x1000\(dq } } ] } }
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
@@ -19099,9 +19528,13 @@ Start an incoming migration, the qemu must have been started with
 .SS Arguments
 .INDENT 0.0
 .TP
-.B \fBuri\fP: \fBstring\fP
+.B \fBuri\fP: \fBstring\fP (optional)
 The Uniform Resource Identifier identifying the source or
 address to listen on
+.TP
+.B \fBchannels\fP: \fBarray of MigrationChannel\fP (optional)
+list of migration stream channels with each stream in the
+list connected to a destination interface endpoint.
 .UNINDENT
 .SS Returns
 .sp
@@ -19121,6 +19554,16 @@ migrate\-incoming to be used.
 .IP 3. 3
 The uri format is the same as for \-incoming
 .UNINDENT
+.INDENT 0.0
+.IP 5. 3
+For now, number of migration streams is restricted to one, i.e
+number of items in \(aqchannels\(aq list is just 1.
+.UNINDENT
+.INDENT 0.0
+.IP 4. 3
+The \(aquri\(aq and \(aqchannels\(aq arguments are mutually exclusive;
+exactly one of the two should be present.
+.UNINDENT
 .SS Example
 .INDENT 0.0
 .INDENT 3.5
@@ -19129,6 +19572,31 @@ The uri format is the same as for \-incoming
 .ft C
 \-> { \(dqexecute\(dq: \(dqmigrate\-incoming\(dq,
      \(dqarguments\(dq: { \(dquri\(dq: \(dqtcp::4446\(dq } }
+<\- { \(dqreturn\(dq: {} }
+
+\-> { \(dqexecute\(dq: \(dqmigrate\(dq,
+     \(dqarguments\(dq: {
+         \(dqchannels\(dq: [ { \(dqchannel\-type\(dq: \(dqmain\(dq,
+                         \(dqaddr\(dq: { \(dqtransport\(dq: \(dqsocket\(dq,
+                                   \(dqtype\(dq: \(dqinet\(dq,
+                                   \(dqhost\(dq: \(dq10.12.34.9\(dq,
+                                   \(dqport\(dq: \(dq1050\(dq } } ] } }
+<\- { \(dqreturn\(dq: {} }
+
+\-> { \(dqexecute\(dq: \(dqmigrate\(dq,
+     \(dqarguments\(dq: {
+         \(dqchannels\(dq: [ { \(dqchannel\-type\(dq: \(dqmain\(dq,
+                         \(dqaddr\(dq: { \(dqtransport\(dq: \(dqexec\(dq,
+                                   \(dqargs\(dq: [ \(dq/bin/nc\(dq, \(dq\-p\(dq, \(dq6000\(dq,
+                                             \(dq/some/sock\(dq ] } } ] } }
+<\- { \(dqreturn\(dq: {} }
+
+\-> { \(dqexecute\(dq: \(dqmigrate\(dq,
+     \(dqarguments\(dq: {
+         \(dqchannels\(dq: [ { \(dqchannel\-type\(dq: \(dqmain\(dq,
+                         \(dqaddr\(dq: { \(dqtransport\(dq: \(dqrdma\(dq,
+                                   \(dqhost\(dq: \(dq10.12.34.9\(dq,
+                                   \(dqport\(dq: \(dq1050\(dq } } ] } }
 <\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
@@ -19507,6 +19975,19 @@ use dirty bitmap
 .SS Since
 .sp
 6.2
+.SS \fBTimeUnit\fP (Enum)
+.sp
+Specifies unit in which time\-related value is specified.
+.SS Values
+.INDENT 0.0
+.TP
+.B \fBsecond\fP
+value is in seconds
+.TP
+.B \fBmillisecond\fP
+value is in milliseconds
+.UNINDENT
+Since 8.2
 .SS \fBDirtyRateInfo\fP (Object)
 .sp
 Information about measured dirty page rate.
@@ -19524,8 +20005,11 @@ current status of dirty page rate measurements
 start time in units of second for calculation
 .TP
 .B \fBcalc\-time\fP: \fBint\fP
-time period for which dirty page rate was measured
-(in seconds)
+time period for which dirty page rate was measured,
+expressed and rounded down to \fBcalc\-time\-unit\fP\&.
+.TP
+.B \fBcalc\-time\-unit\fP: \fBTimeUnit\fP
+time unit of \fBcalc\-time\fP  (Since 8.2)
 .TP
 .B \fBsample\-pages\fP: \fBint\fP
 number of sampled pages per GiB of guest memory.
@@ -19576,12 +20060,17 @@ requires that KVM accelerator property \(dqdirty\-ring\-size\(dq is set.
 .INDENT 0.0
 .TP
 .B \fBcalc\-time\fP: \fBint\fP
-time period in units of second for which dirty page rate
-is calculated.  Note that larger \fBcalc\-time\fP values will
-typically result in smaller dirty page rates because page
-dirtying is a one\-time event.  Once some page is counted as
-dirty during \fBcalc\-time\fP period, further writes to this page will
-not increase dirty page rate anymore.
+time period for which dirty page rate is calculated.
+By default it is specified in seconds, but the unit can be set
+explicitly with \fBcalc\-time\-unit\fP\&.  Note that larger \fBcalc\-time\fP
+values will typically result in smaller dirty page rates because
+page dirtying is a one\-time event.  Once some page is counted
+as dirty during \fBcalc\-time\fP period, further writes to this page
+will not increase dirty page rate anymore.
+.TP
+.B \fBcalc\-time\-unit\fP: \fBTimeUnit\fP (optional)
+time unit in which \fBcalc\-time\fP is specified.
+By default it is seconds. (Since 8.2)
 .TP
 .B \fBsample\-pages\fP: \fBint\fP (optional)
 number of sampled pages per each GiB of guest memory.
@@ -19606,6 +20095,13 @@ mechanism for tracking dirty pages.  Default value is
 \-> {\(dqexecute\(dq: \(dqcalc\-dirty\-rate\(dq, \(dqarguments\(dq: {\(dqcalc\-time\(dq: 1,
                                                 \(aqsample\-pages\(aq: 512} }
 <\- { \(dqreturn\(dq: {} }
+
+Measure dirty rate using dirty bitmap for 500 milliseconds:
+
+\-> {\(dqexecute\(dq: \(dqcalc\-dirty\-rate\(dq, \(dqarguments\(dq: {\(dqcalc\-time\(dq: 500,
+    \(dqcalc\-time\-unit\(dq: \(dqmillisecond\(dq, \(dqmode\(dq: \(dqdirty\-bitmap\(dq} }
+
+<\- { \(dqreturn\(dq: {} }
 .ft P
 .fi
 .UNINDENT
@@ -19613,6 +20109,13 @@ mechanism for tracking dirty pages.  Default value is
 .SS \fBquery\-dirty\-rate\fP (Command)
 .sp
 Query results of the most recent invocation of \fBcalc\-dirty\-rate\fP\&.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B \fBcalc\-time\-unit\fP: \fBTimeUnit\fP (optional)
+time unit in which to report calculation time.
+By default it is reported in seconds. (Since 8.2)
+.UNINDENT
 .SS Since
 .sp
 5.2
@@ -19625,12 +20128,14 @@ Query results of the most recent invocation of \fBcalc\-dirty\-rate\fP\&.
 1. Measurement is in progress:
 
 <\- {\(dqstatus\(dq: \(dqmeasuring\(dq, \(dqsample\-pages\(dq: 512,
-    \(dqmode\(dq: \(dqpage\-sampling\(dq, \(dqstart\-time\(dq: 3665220, \(dqcalc\-time\(dq: 10}
+    \(dqmode\(dq: \(dqpage\-sampling\(dq, \(dqstart\-time\(dq: 1693900454, \(dqcalc\-time\(dq: 10,
+    \(dqcalc\-time\-unit\(dq: \(dqsecond\(dq}
 
 2. Measurement has been completed:
 
 <\- {\(dqstatus\(dq: \(dqmeasured\(dq, \(dqsample\-pages\(dq: 512, \(dqdirty\-rate\(dq: 108,
-    \(dqmode\(dq: \(dqpage\-sampling\(dq, \(dqstart\-time\(dq: 3665220, \(dqcalc\-time\(dq: 10}
+    \(dqmode\(dq: \(dqpage\-sampling\(dq, \(dqstart\-time\(dq: 1693900454, \(dqcalc\-time\(dq: 10,
+    \(dqcalc\-time\-unit\(dq: \(dqsecond\(dq}
 .ft P
 .fi
 .UNINDENT
@@ -20449,8 +20954,8 @@ Policy for handling deprecated management interfaces.
 This is intended for testing users of the management interfaces.
 .sp
 Limitation: covers only syntactic aspects of QMP, i.e. stuff tagged
-with feature \(aqdeprecated\(aq.  We may want to extend it to cover
-semantic aspects and CLI.
+with feature \(aqdeprecated\(aq or \(aqunstable\(aq.  We may want to extend it
+to cover semantic aspects and CLI.
 .sp
 Limitation: deprecated\-output policy \fBhide\fP is not implemented for
 enumeration values.  They behave the same as with policy \fBaccept\fP\&.
@@ -21733,6 +22238,21 @@ NVM programming model (e.g. Intel NVDIMM).
 if true, the backing file is opened read\-only; if false,
 it is opened read\-write.  (default: false)
 .TP
+.B \fBrom\fP: \fBOnOffAuto\fP (optional)
+whether to create Read Only Memory (ROM) that cannot be modified
+by the VM.  Any write attempts to such ROM will be denied.  Most
+use cases want writable RAM instead of ROM.  However, selected use
+cases, like R/O NVDIMMs, can benefit from ROM.  If set to \(aqon\(aq,
+create ROM; if set to \(aqoff\(aq, create writable RAM;  if set to
+\(aqauto\(aq, the value of the \fBreadonly\fP property is used.  This
+property is primarily helpful when we want to have proper RAM in
+configurations that would traditionally create ROM before this
+property was introduced: VM templating, where we want to open a
+file readonly (\fBreadonly\fP set to true) and mark the memory to be
+private for QEMU (\fBshare\fP set to false).  For this use case, we need
+writable RAM instead of ROM, and want to set this property to \(aqoff\(aq.
+(default: auto, since 8.2)
+.TP
 .B The members of \fBMemoryBackendProperties\fP
 .UNINDENT
 .SS Since
@@ -22435,6 +22955,29 @@ the device\(aqs QOM path
 .fi
 .UNINDENT
 .UNINDENT
+.SH MACHINES S390 DATA TYPES
+.SS \fBCpuS390Entitlement\fP (Enum)
+.sp
+An enumeration of CPU entitlements that can be assumed by a virtual
+S390 CPU
+.SS Values
+.INDENT 0.0
+.TP
+.B \fBauto\fP
+Not documented
+.TP
+.B \fBlow\fP
+Not documented
+.TP
+.B \fBmedium\fP
+Not documented
+.TP
+.B \fBhigh\fP
+Not documented
+.UNINDENT
+.SS Since
+.sp
+8.2
 .SH MACHINES
 .SS \fBSysEmuTarget\fP (Enum)
 .sp
@@ -22580,6 +23123,12 @@ Additional information about a virtual S390 CPU
 .TP
 .B \fBcpu\-state\fP: \fBCpuS390State\fP
 the virtual CPU\(aqs state
+.TP
+.B \fBdedicated\fP: \fBboolean\fP (optional)
+the virtual CPU\(aqs dedication (since 8.2)
+.TP
+.B \fBentitlement\fP: \fBCpuS390Entitlement\fP (optional)
+the virtual CPU\(aqs entitlement (since 8.2)
 .UNINDENT
 .SS Since
 .sp
@@ -22600,8 +23149,7 @@ path to the CPU object in the QOM tree
 ID of the underlying host thread
 .TP
 .B \fBprops\fP: \fBCpuInstanceProperties\fP (optional)
-properties describing to which node/socket/core/thread
-virtual CPU belongs to, provided if supported by board
+properties associated with a virtual CPU, e.g. the socket id
 .TP
 .B \fBtarget\fP: \fBSysEmuTarget\fP
 the QEMU system emulation target, which determines which
@@ -23526,35 +24074,51 @@ a list of \fBMemdev\fP\&.
 List of properties to be used for hotplugging a CPU instance, it
 should be passed by management with device_add command when a CPU is
 being hotplugged.
+.sp
+Which members are optional and which mandatory depends on the
+architecture and board.
+.sp
+For s390x see \fI\%CPU topology on s390x\fP\&.
+.sp
+The ids other than the node\-id specify the position of the CPU
+within the CPU topology (as defined by the machine property \(dqsmp\(dq,
+thus see also type \fBSMPConfiguration\fP)
 .SS Members
 .INDENT 0.0
 .TP
 .B \fBnode\-id\fP: \fBint\fP (optional)
 NUMA node ID the CPU belongs to
 .TP
+.B \fBdrawer\-id\fP: \fBint\fP (optional)
+drawer number within CPU topology the CPU belongs to
+(since 8.2)
+.TP
+.B \fBbook\-id\fP: \fBint\fP (optional)
+book number within parent container the CPU belongs to
+(since 8.2)
+.TP
 .B \fBsocket\-id\fP: \fBint\fP (optional)
-socket number within node/board the CPU belongs to
+socket number within parent container the CPU belongs to
 .TP
 .B \fBdie\-id\fP: \fBint\fP (optional)
-die number within socket the CPU belongs to (since 4.1)
+die number within the parent container the CPU belongs to
+(since 4.1)
 .TP
 .B \fBcluster\-id\fP: \fBint\fP (optional)
-cluster number within die the CPU belongs to (since
-7.1)
+cluster number within the parent container the CPU
+belongs to (since 7.1)
 .TP
 .B \fBcore\-id\fP: \fBint\fP (optional)
-core number within cluster the CPU belongs to
+core number within the parent container the CPU
+belongs to
 .TP
 .B \fBthread\-id\fP: \fBint\fP (optional)
-thread number within core the CPU belongs to
+thread number within the core the CPU  belongs to
 .UNINDENT
 .SS Note
 .sp
-currently there are 6 properties that could be present but
-management should be prepared to pass through other properties
-with device_add command to allow for future interface extension.
-This also requires the filed names to be kept in sync with the
-properties passed to \-device/device_add.
+management should be prepared to pass through additional
+properties with device_add.
 .SS Since
 .sp
 2.7
@@ -23773,6 +24337,79 @@ this event is rate\-limited.
 .fi
 .UNINDENT
 .UNINDENT
+.SS \fBHvBalloonInfo\fP (Object)
+.sp
+hv\-balloon guest\-provided memory status information.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBcommitted\fP: \fBint\fP
+the amount of memory in use inside the guest plus the
+amount of the memory unusable inside the guest (ballooned out,
+offline, etc.)
+.TP
+.B \fBavailable\fP: \fBint\fP
+the amount of the memory inside the guest available for
+new allocations (\(dqfree\(dq)
+.UNINDENT
+.SS Since
+.sp
+8.2
+.SS \fBquery\-hv\-balloon\-status\-report\fP (Command)
+.sp
+Returns the hv\-balloon driver data contained in the last received \(dqSTATUS\(dq
+message from the guest.
+.SS Returns
+.INDENT 0.0
+.IP \(bu 2
+\fBHvBalloonInfo\fP on success
+.IP \(bu 2
+If no hv\-balloon device is present, guest memory status reporting
+is not enabled or no guest memory status report received yet,
+GenericError
+.UNINDENT
+.SS Since
+.sp
+8.2
+.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+\-> { \(dqexecute\(dq: \(dqquery\-hv\-balloon\-status\-report\(dq }
+<\- { \(dqreturn\(dq: {
+         \(dqcommitted\(dq: 816640000,
+         \(dqavailable\(dq: 3333054464
+      }
+   }
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.SS \fBHV_BALLOON_STATUS_REPORT\fP (Event)
+.sp
+Emitted when the hv\-balloon driver receives a \(dqSTATUS\(dq message from
+the guest.
+.SS Note
+.sp
+this event is rate\-limited.
+.SS Since
+.sp
+8.2
+.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+<\- { \(dqevent\(dq: \(dqHV_BALLOON_STATUS_REPORT\(dq,
+     \(dqdata\(dq: { \(dqcommitted\(dq: 816640000, \(dqavailable\(dq: 3333054464 },
+     \(dqtimestamp\(dq: { \(dqseconds\(dq: 1600295492, \(dqmicroseconds\(dq: 661044 } }
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
 .SS \fBMemoryInfo\fP (Object)
 .sp
 Actual memory information in bytes.
@@ -23922,6 +24559,27 @@ the numa node (Since: 7.0)
 .SS Since
 .sp
 6.2
+.SS \fBHvBalloonDeviceInfo\fP (Object)
+.sp
+hv\-balloon provided memory state information
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBid\fP: \fBstring\fP (optional)
+device\(aqs ID
+.TP
+.B \fBmemaddr\fP: \fBint\fP (optional)
+physical address in memory, where device is mapped
+.TP
+.B \fBmax\-size\fP: \fBint\fP
+the maximum size of memory that the device can provide
+.TP
+.B \fBmemdev\fP: \fBstring\fP (optional)
+memory backend linked with device
+.UNINDENT
+.SS Since
+.sp
+8.2
 .SS \fBMemoryDeviceInfoKind\fP (Enum)
 .SS Values
 .INDENT 0.0
@@ -23937,6 +24595,9 @@ since 5.1
 .TP
 .B \fBsgx\-epc\fP
 since 6.2.
+.TP
+.B \fBhv\-balloon\fP
+since 8.2.
 .TP
 .B \fBdimm\fP
 Not documented
@@ -23984,6 +24645,16 @@ Not documented
 .SS Since
 .sp
 6.2
+.SS \fBHvBalloonDeviceInfoWrapper\fP (Object)
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBdata\fP: \fBHvBalloonDeviceInfo\fP
+Not documented
+.UNINDENT
+.SS Since
+.sp
+8.2
 .SS \fBMemoryDeviceInfo\fP (Object)
 .sp
 Union containing information about a memory device
@@ -24002,6 +24673,8 @@ Not documented
 .B The members of \fBVirtioMEMDeviceInfoWrapper\fP when \fBtype\fP is \fB\(dqvirtio\-mem\(dq\fP
 .TP
 .B The members of \fBSgxEPCDeviceInfoWrapper\fP when \fBtype\fP is \fB\(dqsgx\-epc\(dq\fP
+.TP
+.B The members of \fBHvBalloonDeviceInfoWrapper\fP when \fBtype\fP is \fB\(dqhv\-balloon\(dq\fP
 .UNINDENT
 .SS Since
 .sp
@@ -24171,31 +24844,48 @@ boot order
 .sp
 Schema for CPU topology configuration.  A missing value lets QEMU
 figure out a suitable value based on the ones that are provided.
+.sp
+The members other than \fBcpus\fP and \fBmaxcpus\fP define a topology of
+containers.
+.sp
+The ordering from highest/coarsest to lowest/finest is:
+\fBdrawers\fP, \fBbooks\fP, \fBsockets\fP, \fBdies\fP, \fBclusters\fP, \fBcores\fP, \fBthreads\fP\&.
+.sp
+Different architectures support different subsets of topology
+containers.
+.sp
+For example, s390x does not have clusters and dies, and the socket
+is the parent container of cores.
 .SS Members
 .INDENT 0.0
 .TP
 .B \fBcpus\fP: \fBint\fP (optional)
 number of virtual CPUs in the virtual machine
 .TP
-.B \fBsockets\fP: \fBint\fP (optional)
-number of sockets in the CPU topology
-.TP
-.B \fBdies\fP: \fBint\fP (optional)
-number of dies per socket in the CPU topology
-.TP
-.B \fBclusters\fP: \fBint\fP (optional)
-number of clusters per die in the CPU topology (since
-7.0)
-.TP
-.B \fBcores\fP: \fBint\fP (optional)
-number of cores per cluster in the CPU topology
-.TP
-.B \fBthreads\fP: \fBint\fP (optional)
-number of threads per core in the CPU topology
-.TP
 .B \fBmaxcpus\fP: \fBint\fP (optional)
 maximum number of hotpluggable virtual CPUs in the virtual
 machine
+.TP
+.B \fBdrawers\fP: \fBint\fP (optional)
+number of drawers in the CPU topology (since 8.2)
+.TP
+.B \fBbooks\fP: \fBint\fP (optional)
+number of books in the CPU topology (since 8.2)
+.TP
+.B \fBsockets\fP: \fBint\fP (optional)
+number of sockets per parent container
+.TP
+.B \fBdies\fP: \fBint\fP (optional)
+number of dies per parent container
+.TP
+.B \fBclusters\fP: \fBint\fP (optional)
+number of clusters per parent container (since 7.0)
+.TP
+.B \fBcores\fP: \fBint\fP (optional)
+number of cores per parent container
+.TP
+.B \fBthreads\fP: \fBint\fP (optional)
+number of threads per core
 .UNINDENT
 .SS Since
 .sp
@@ -24643,7 +25333,7 @@ the expanded CpuModelInfo.
 2.8
 .SS If
 .sp
-\fBTARGET_S390X or TARGET_I386 or TARGET_ARM\fP
+\fBTARGET_S390X or TARGET_I386 or TARGET_ARM or TARGET_LOONGARCH64 or TARGET_RISCV\fP
 .SS \fBquery\-cpu\-model\-expansion\fP (Command)
 .sp
 Expands a given CPU model (or a combination of CPU model +
@@ -24697,7 +25387,7 @@ error if an expansion type is not supported.
 2.8
 .SS If
 .sp
-\fBTARGET_S390X or TARGET_I386 or TARGET_ARM\fP
+\fBTARGET_S390X or TARGET_I386 or TARGET_ARM or TARGET_LOONGARCH64 or TARGET_RISCV\fP
 .SS \fBCpuDefinitionInfo\fP (Object)
 .sp
 Virtual CPU definition.
@@ -24774,6 +25464,141 @@ a list of CpuDefinitionInfo
 .SS If
 .sp
 \fBTARGET_PPC or TARGET_ARM or TARGET_I386 or TARGET_S390X or TARGET_MIPS or TARGET_LOONGARCH64 or TARGET_RISCV\fP
+.SS \fBCpuS390Polarization\fP (Enum)
+.sp
+An enumeration of CPU polarization that can be assumed by a virtual
+S390 CPU
+.SS Values
+.INDENT 0.0
+.TP
+.B \fBhorizontal\fP
+Not documented
+.TP
+.B \fBvertical\fP
+Not documented
+.UNINDENT
+.SS Since
+.sp
+8.2
+.SS If
+.sp
+\fBTARGET_S390X\fP
+.SS \fBset\-cpu\-topology\fP (Command)
+.sp
+Modify the topology by moving the CPU inside the topology tree,
+or by changing a modifier attribute of a CPU.
+Absent values will not be modified.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B \fBcore\-id\fP: \fBint\fP
+the vCPU ID to be moved
+.TP
+.B \fBsocket\-id\fP: \fBint\fP (optional)
+destination socket to move the vCPU to
+.TP
+.B \fBbook\-id\fP: \fBint\fP (optional)
+destination book to move the vCPU to
+.TP
+.B \fBdrawer\-id\fP: \fBint\fP (optional)
+destination drawer to move the vCPU to
+.TP
+.B \fBentitlement\fP: \fBCpuS390Entitlement\fP (optional)
+entitlement to set
+.TP
+.B \fBdedicated\fP: \fBboolean\fP (optional)
+whether the provisioning of real to virtual CPU is dedicated
+.UNINDENT
+.SS Features
+.INDENT 0.0
+.TP
+.B \fBunstable\fP
+This command is experimental.
+.UNINDENT
+.SS Returns
+.sp
+Nothing on success.
+.SS Since
+.sp
+8.2
+.SS If
+.sp
+\fBTARGET_S390X and CONFIG_KVM\fP
+.SS \fBCPU_POLARIZATION_CHANGE\fP (Event)
+.sp
+Emitted when the guest asks to change the polarization.
+.sp
+The guest can tell the host (via the PTF instruction) whether the
+CPUs should be provisioned using horizontal or vertical polarization.
+.sp
+On horizontal polarization the host is expected to provision all vCPUs
+equally.
+.sp
+On vertical polarization the host can provision each vCPU differently.
+The guest will get information on the details of the provisioning
+the next time it uses the STSI(15) instruction.
+.SS Arguments
+.INDENT 0.0
+.TP
+.B \fBpolarization\fP: \fBCpuS390Polarization\fP
+polarization specified by the guest
+.UNINDENT
+.SS Features
+.INDENT 0.0
+.TP
+.B \fBunstable\fP
+This event is experimental.
+.UNINDENT
+.SS Since
+.sp
+8.2
+.SS Example
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.nf
+.ft C
+<\- { \(dqevent\(dq: \(dqCPU_POLARIZATION_CHANGE\(dq,
+     \(dqdata\(dq: { \(dqpolarization\(dq: \(dqhorizontal\(dq },
+     \(dqtimestamp\(dq: { \(dqseconds\(dq: 1401385907, \(dqmicroseconds\(dq: 422329 } }
+.ft P
+.fi
+.UNINDENT
+.UNINDENT
+.SS If
+.sp
+\fBTARGET_S390X and CONFIG_KVM\fP
+.SS \fBCpuPolarizationInfo\fP (Object)
+.sp
+The result of a CPU polarization query.
+.SS Members
+.INDENT 0.0
+.TP
+.B \fBpolarization\fP: \fBCpuS390Polarization\fP
+the CPU polarization
+.UNINDENT
+.SS Since
+.sp
+8.2
+.SS If
+.sp
+\fBTARGET_S390X and CONFIG_KVM\fP
+.SS \fBquery\-s390x\-cpu\-polarization\fP (Command)
+.SS Features
+.INDENT 0.0
+.TP
+.B \fBunstable\fP
+This command is experimental.
+.UNINDENT
+.SS Returns
+.sp
+the machine\(aqs CPU polarization
+.SS Since
+.sp
+8.2
+.SS If
+.sp
+\fBTARGET_S390X and CONFIG_KVM\fP
 .SH RECORD/REPLAY
 .SS \fBReplayMode\fP (Enum)
 .sp

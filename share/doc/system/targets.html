@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -93,6 +92,7 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -256,7 +256,7 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="arm/xlnx-versal-virt.html#using-canfds-for-versal-virt">Using CANFDs for Versal Virt</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="arm/xenpvh.html">XENPVH (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm/xenpvh.html">Xen Device Emulation Backend (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="target-arm.html#emulated-cpu-architecture-support">Emulated CPU architecture support</a><ul>
@@ -582,6 +582,22 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="s390x/protvirt.html#boot-process">Boot Process</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="s390x/cpu-topology.html">CPU topology on s390x</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="s390x/cpu-topology.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="s390x/cpu-topology.html#enabling-cpu-topology">Enabling CPU topology</a></li>
+<li class="toctree-l4"><a class="reference internal" href="s390x/cpu-topology.html#default-topology-usage">Default topology usage</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="s390x/cpu-topology.html#hot-plug">Hot plug</a></li>
+<li class="toctree-l5"><a class="reference internal" href="s390x/cpu-topology.html#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="s390x/cpu-topology.html#polarization-entitlement-and-dedication">Polarization, entitlement and dedication</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="s390x/cpu-topology.html#polarization">Polarization</a></li>
+<li class="toctree-l5"><a class="reference internal" href="s390x/cpu-topology.html#entitlement">Entitlement</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="s390x/cpu-topology.html#defining-the-topology-on-the-command-line">Defining the topology on the command line</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -604,6 +620,7 @@ various targets are mentioned in the following sections.</p>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="i386/pc.html">i440fx PC (<code class="docutils literal notranslate"><span class="pre">pc-i440fx</span></code>, <code class="docutils literal notranslate"><span class="pre">pc</span></code>)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="i386/pc.html#peripherals">Peripherals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/pc.html#machine-specific-options">Machine-specific options</a></li>
 </ul>
 </li>
 </ul>
@@ -637,7 +654,9 @@ various targets are mentioned in the following sections.</p>
 <li class="toctree-l4"><a class="reference internal" href="i386/xen.html#description">Description</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/xen.html#setup">Setup</a></li>
 <li class="toctree-l4"><a class="reference internal" href="i386/xen.html#properties">Properties</a></li>
-<li class="toctree-l4"><a class="reference internal" href="i386/xen.html#os-requirements">OS requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/xen.html#xen-paravirtual-devices">Xen paravirtual devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/xen.html#booting-xen-pv-guests">Booting Xen PV guests</a></li>
+<li class="toctree-l4"><a class="reference internal" href="i386/xen.html#host-os-requirements">Host OS requirements</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="i386/kvm-pv.html">Paravirtualized KVM features</a><ul>
@@ -703,7 +722,7 @@ various targets are mentioned in the following sections.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

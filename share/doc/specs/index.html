@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -74,6 +74,14 @@
 <li class="toctree-l2"><a class="reference internal" href="acpi_erst.html">ACPI ERST DEVICE</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sev-guest-firmware.html">QEMU/Guest Firmware Interface for AMD SEV and SEV-ES</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fw_cfg.html">QEMU Firmware Configuration (fw_cfg) Device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmw_pvscsi-spec.html">VMWare PVSCSI Device Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="edu.html">EDU device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ivshmem-spec.html">Device Specification for Inter-VM shared memory device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pvpanic.html">PVPANIC DEVICE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="standard-vga.html">QEMU Standard VGA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virt-ctlr.html">Virtual System Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmcoreinfo.html">VMCoreInfo device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmgenid.html">Virtual Machine Generation ID Device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
@@ -208,6 +216,55 @@ guest hardware that is specific to QEMU.</p>
 <li class="toctree-l2"><a class="reference internal" href="fw_cfg.html#externally-provided-items">Externally Provided Items</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="vmw_pvscsi-spec.html">VMWare PVSCSI Device Interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="vmw_pvscsi-spec.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmw_pvscsi-spec.html#pvscsi-device-registers">PVSCSI Device Registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmw_pvscsi-spec.html#pvscsi-device-rings">PVSCSI Device Rings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmw_pvscsi-spec.html#pvscsi-device-to-host-interrupts">PVSCSI Device to Host Interrupts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmw_pvscsi-spec.html#pvscsi-device-operation-sequences">PVSCSI Device Operation Sequences</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="edu.html">EDU device</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="edu.html#command-line-switches">Command line switches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="edu.html#pci-specs">PCI specs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="edu.html#mmio-area-spec">MMIO area spec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="edu.html#irq-controller">IRQ controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="edu.html#dma-controller">DMA controller</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ivshmem-spec.html">Device Specification for Inter-VM shared memory device</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ivshmem-spec.html#the-ivshmem-pci-device-s-guest-interface">The ivshmem PCI device’s guest interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ivshmem-spec.html#interrupt-infrastructure">Interrupt infrastructure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pvpanic.html">PVPANIC DEVICE</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pvpanic.html#isa-interface">ISA Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pvpanic.html#pci-interface">PCI Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pvpanic.html#acpi-interface">ACPI Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="standard-vga.html">QEMU Standard VGA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="standard-vga.html#pci-spec">PCI spec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="standard-vga.html#io-ports-used">IO ports used</a></li>
+<li class="toctree-l2"><a class="reference internal" href="standard-vga.html#memory-regions-used">Memory regions used</a></li>
+<li class="toctree-l2"><a class="reference internal" href="standard-vga.html#mmio-area-spec">MMIO area spec</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="virt-ctlr.html">Virtual System Controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vmcoreinfo.html">VMCoreInfo device</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="vmcoreinfo.html#etc-vmcoreinfo"><code class="docutils literal notranslate"><span class="pre">etc/vmcoreinfo</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmcoreinfo.html#format-content">Format &amp; content</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="vmgenid.html">Virtual Machine Generation ID Device</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="vmgenid.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmgenid.html#qemu-implementation">QEMU Implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmgenid.html#design-details">Design Details:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmgenid.html#endian-ness-considerations">Endian-ness Considerations:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmgenid.html#guid-storage-format">GUID Storage Format:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vmgenid.html#device-usage">Device Usage:</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
@@ -234,7 +291,7 @@ guest hardware that is specific to QEMU.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

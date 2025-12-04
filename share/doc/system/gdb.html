@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -69,9 +69,8 @@
 <li class="toctree-l2"><a class="reference internal" href="authz.html">Client authorization</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">GDB usage</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#breakpoint-and-watchpoint-support">Breakpoint and Watchpoint support</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#relocating-code">Relocating code</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#relocating-code">Relocating code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#debugging-user-space-in-system-emulation">Debugging user-space in system emulation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#debugging-multicore-machines">Debugging multicore machines</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#using-unix-sockets">Using unix sockets</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#advanced-debugging-options">Advanced debugging options</a><ul>
@@ -91,6 +90,7 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -173,14 +173,24 @@ supports_guest_debug and related hooks in AccelOpsClass).</p>
 <p>As TCG cannot track all memory accesses in user-mode there is no
 support for watchpoints.</p>
 </section>
-</section>
 <section id="relocating-code">
-<h1>Relocating code<a class="headerlink" href="#relocating-code" title="Permalink to this heading"></a></h1>
+<h2>Relocating code<a class="headerlink" href="#relocating-code" title="Permalink to this heading"></a></h2>
 <p>On modern kernels confusion can be caused by code being relocated by
 features such as address space layout randomisation. To avoid
 confusion when debugging such things you either need to update gdb’s
 view of where things are in memory or perhaps more trivially disable
 ASLR when booting the system.</p>
+</section>
+<section id="debugging-user-space-in-system-emulation">
+<h2>Debugging user-space in system emulation<a class="headerlink" href="#debugging-user-space-in-system-emulation" title="Permalink to this heading"></a></h2>
+<p>While it is technically possible to debug a user-space program running
+inside a system image, it does present challenges. Kernel preemption
+and execution mode changes between kernel and user mode can make it
+hard to follow what’s going on. Unless you are specifically trying to
+debug some interaction between kernel and user-space you are better
+off running your guest program with gdb either in the guest or using
+a gdbserver exposed via a port to the outside world.</p>
+</section>
 <section id="debugging-multicore-machines">
 <h2>Debugging multicore machines<a class="headerlink" href="#debugging-multicore-machines" title="Permalink to this heading"></a></h2>
 <p>GDB’s abstraction for debugging targets with multiple possible
@@ -348,7 +358,7 @@ reachable by potential attackers.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

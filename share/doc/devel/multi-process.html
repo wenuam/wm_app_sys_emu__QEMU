@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -75,6 +75,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="reset.html">Reset in QEMU: the Resettable interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vfio-migration.html">VFIO device Migration</a></li>
@@ -465,8 +466,9 @@ the initial messages sent to the emulation process is a guest memory
 table. Each entry in this table consists of a file descriptor and size
 that the emulation process can <code class="docutils literal notranslate"><span class="pre">mmap()</span></code> to directly access guest
 memory, similar to <code class="docutils literal notranslate"><span class="pre">vhost_user_set_mem_table()</span></code>. Note guest memory
-must be backed by file descriptors, such as when QEMU is given the
-<em>-mem-path</em> command line option.</p>
+must be backed by shared file-backed memory, for example, using
+<em>-object memory-backend-file,share=on</em> and setting that memory backend
+as RAM for the machine.</p>
 </section>
 <section id="iommu-operations">
 <h4>IOMMU operations<a class="headerlink" href="#iommu-operations" title="Permalink to this heading"></a></h4>
@@ -1016,7 +1018,7 @@ accessing resources assigned to other classes.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

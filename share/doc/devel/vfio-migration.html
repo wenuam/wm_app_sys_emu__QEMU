@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -68,6 +68,7 @@
 <li class="toctree-l3"><a class="reference internal" href="migration.html">Migration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="reset.html">Reset in QEMU: the Resettable interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">VFIO device Migration</a><ul>
@@ -132,9 +133,19 @@ VFIO migration uAPI defines “initial bytes” as part of its pre-copy data str
 and recommends that the initial bytes are sent and loaded in the destination
 before stopping the source VM. Enabling this migration capability will
 guarantee that and thus, can potentially reduce downtime even further.</p>
-<p>Note that currently VFIO migration is supported only for a single device. This
-is due to VFIO migration’s lack of P2P support. However, P2P support is planned
-to be added later on.</p>
+<p>To support migration of multiple devices that might do P2P transactions between
+themselves, VFIO migration uAPI defines an intermediate P2P quiescent state.
+While in the P2P quiescent state, P2P DMA transactions cannot be initiated by
+the device, but the device can respond to incoming ones. Additionally, all
+outstanding P2P transactions are guaranteed to have been completed by the time
+the device enters this state.</p>
+<p>All the devices that support P2P migration are first transitioned to the P2P
+quiescent state and only then are they stopped or started. This makes migration
+safe P2P-wise, since starting and stopping the devices is not done atomically
+for all the devices together.</p>
+<p>Thus, multiple VFIO devices migration is allowed only if all the devices
+support P2P migration. Single VFIO device migration is allowed regardless of
+P2P migration support.</p>
 <p>A detailed description of the UAPI for VFIO device migration can be found in
 the comment for the <code class="docutils literal notranslate"><span class="pre">vfio_device_mig_state</span></code> structure in the header file
 linux-headers/linux/vfio.h.</p>
@@ -217,51 +228,60 @@ mapped ranges. If device dirty tracking is enabled with vIOMMU, live migration
 will be blocked.</p>
 <section id="flow-of-state-changes-during-live-migration">
 <h3>Flow of state changes during Live migration<a class="headerlink" href="#flow-of-state-changes-during-live-migration" title="Permalink to this heading"></a></h3>
-<p>Below is the flow of state change during live migration.
+<p>Below is the state change flow during live migration for a VFIO device that
+supports both precopy and P2P migration. The flow for devices that don’t
+support it is similar, except that the relevant states for precopy and P2P are
+skipped.
 The values in the parentheses represent the VM state, the migration state, and
-the VFIO device state, respectively.
-The text in the square brackets represents the flow if the VFIO device supports
-pre-copy.</p>
+the VFIO device state, respectively.</p>
 </section>
 </section>
 <section id="live-migration-save-path">
 <h2>Live migration save path<a class="headerlink" href="#live-migration-save-path" title="Permalink to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                      <span class="n">QEMU</span> <span class="n">normal</span> <span class="n">running</span> <span class="n">state</span>
-                      <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_NONE</span><span class="p">,</span> <span class="n">_RUNNING</span><span class="p">)</span>
-                                <span class="o">|</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                         <span class="n">QEMU</span> <span class="n">normal</span> <span class="n">running</span> <span class="n">state</span>
+                         <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_NONE</span><span class="p">,</span> <span class="n">_RUNNING</span><span class="p">)</span>
+                                    <span class="o">|</span>
                    <span class="n">migrate_init</span> <span class="n">spawns</span> <span class="n">migration_thread</span>
-              <span class="n">Migration</span> <span class="n">thread</span> <span class="n">then</span> <span class="n">calls</span> <span class="n">each</span> <span class="n">device</span><span class="s1">&#39;s .save_setup()</span>
-                <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_SETUP</span><span class="p">,</span> <span class="n">_RUNNING</span> <span class="p">[</span><span class="n">_PRE_COPY</span><span class="p">])</span>
-                                <span class="o">|</span>
-                <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_RUNNING</span> <span class="p">[</span><span class="n">_PRE_COPY</span><span class="p">])</span>
-    <span class="n">If</span> <span class="n">device</span> <span class="ow">is</span> <span class="n">active</span><span class="p">,</span> <span class="n">get</span> <span class="n">pending_bytes</span> <span class="n">by</span> <span class="o">.</span><span class="n">state_pending_</span><span class="p">{</span><span class="n">estimate</span><span class="p">,</span><span class="n">exact</span><span class="p">}()</span>
-        <span class="n">If</span> <span class="n">total</span> <span class="n">pending_bytes</span> <span class="o">&gt;=</span> <span class="n">threshold_size</span><span class="p">,</span> <span class="n">call</span> <span class="o">.</span><span class="n">save_live_iterate</span><span class="p">()</span>
-                <span class="p">[</span><span class="n">Data</span> <span class="n">of</span> <span class="n">VFIO</span> <span class="n">device</span> <span class="k">for</span> <span class="n">pre</span><span class="o">-</span><span class="n">copy</span> <span class="n">phase</span> <span class="ow">is</span> <span class="n">copied</span><span class="p">]</span>
-      <span class="n">Iterate</span> <span class="n">till</span> <span class="n">total</span> <span class="n">pending</span> <span class="nb">bytes</span> <span class="n">converge</span> <span class="ow">and</span> <span class="n">are</span> <span class="n">less</span> <span class="n">than</span> <span class="n">threshold</span>
-                                <span class="o">|</span>
-<span class="n">On</span> <span class="n">migration</span> <span class="n">completion</span><span class="p">,</span> <span class="n">vCPU</span> <span class="n">stops</span> <span class="ow">and</span> <span class="n">calls</span> <span class="o">.</span><span class="n">save_live_complete_precopy</span> <span class="k">for</span>
-<span class="n">each</span> <span class="n">active</span> <span class="n">device</span><span class="o">.</span> <span class="n">The</span> <span class="n">VFIO</span> <span class="n">device</span> <span class="ow">is</span> <span class="n">then</span> <span class="n">transitioned</span> <span class="n">into</span> <span class="n">_STOP_COPY</span> <span class="n">state</span>
-                <span class="p">(</span><span class="n">FINISH_MIGRATE</span><span class="p">,</span> <span class="n">_DEVICE</span><span class="p">,</span> <span class="n">_STOP_COPY</span><span class="p">)</span>
-                                <span class="o">|</span>
-   <span class="n">For</span> <span class="n">the</span> <span class="n">VFIO</span> <span class="n">device</span><span class="p">,</span> <span class="n">iterate</span> <span class="ow">in</span> <span class="o">.</span><span class="n">save_live_complete_precopy</span> <span class="n">until</span>
-                       <span class="n">pending</span> <span class="n">data</span> <span class="ow">is</span> <span class="mi">0</span>
-                 <span class="p">(</span><span class="n">FINISH_MIGRATE</span><span class="p">,</span> <span class="n">_DEVICE</span><span class="p">,</span> <span class="n">_STOP</span><span class="p">)</span>
-                                <span class="o">|</span>
-               <span class="p">(</span><span class="n">FINISH_MIGRATE</span><span class="p">,</span> <span class="n">_COMPLETED</span><span class="p">,</span> <span class="n">_STOP</span><span class="p">)</span>
-           <span class="n">Migraton</span> <span class="n">thread</span> <span class="n">schedules</span> <span class="n">cleanup</span> <span class="n">bottom</span> <span class="n">half</span> <span class="ow">and</span> <span class="n">exits</span>
+          <span class="n">Migration</span> <span class="n">thread</span> <span class="n">then</span> <span class="n">calls</span> <span class="n">each</span> <span class="n">device</span><span class="s1">&#39;s .save_setup()</span>
+                        <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_SETUP</span><span class="p">,</span> <span class="n">_PRE_COPY</span><span class="p">)</span>
+                                    <span class="o">|</span>
+                       <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_PRE_COPY</span><span class="p">)</span>
+<span class="n">If</span> <span class="n">device</span> <span class="ow">is</span> <span class="n">active</span><span class="p">,</span> <span class="n">get</span> <span class="n">pending_bytes</span> <span class="n">by</span> <span class="o">.</span><span class="n">state_pending_</span><span class="p">{</span><span class="n">estimate</span><span class="p">,</span><span class="n">exact</span><span class="p">}()</span>
+     <span class="n">If</span> <span class="n">total</span> <span class="n">pending_bytes</span> <span class="o">&gt;=</span> <span class="n">threshold_size</span><span class="p">,</span> <span class="n">call</span> <span class="o">.</span><span class="n">save_live_iterate</span><span class="p">()</span>
+              <span class="n">Data</span> <span class="n">of</span> <span class="n">VFIO</span> <span class="n">device</span> <span class="k">for</span> <span class="n">pre</span><span class="o">-</span><span class="n">copy</span> <span class="n">phase</span> <span class="ow">is</span> <span class="n">copied</span>
+    <span class="n">Iterate</span> <span class="n">till</span> <span class="n">total</span> <span class="n">pending</span> <span class="nb">bytes</span> <span class="n">converge</span> <span class="ow">and</span> <span class="n">are</span> <span class="n">less</span> <span class="n">than</span> <span class="n">threshold</span>
+                                    <span class="o">|</span>
+     <span class="n">On</span> <span class="n">migration</span> <span class="n">completion</span><span class="p">,</span> <span class="n">the</span> <span class="n">vCPUs</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">VFIO</span> <span class="n">device</span> <span class="n">are</span> <span class="n">stopped</span>
+            <span class="n">The</span> <span class="n">VFIO</span> <span class="n">device</span> <span class="ow">is</span> <span class="n">first</span> <span class="n">put</span> <span class="ow">in</span> <span class="n">P2P</span> <span class="n">quiescent</span> <span class="n">state</span>
+                  <span class="p">(</span><span class="n">FINISH_MIGRATE</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_PRE_COPY_P2P</span><span class="p">)</span>
+                                    <span class="o">|</span>
+              <span class="n">Then</span> <span class="n">the</span> <span class="n">VFIO</span> <span class="n">device</span> <span class="ow">is</span> <span class="n">put</span> <span class="ow">in</span> <span class="n">_STOP_COPY</span> <span class="n">state</span>
+                   <span class="p">(</span><span class="n">FINISH_MIGRATE</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_STOP_COPY</span><span class="p">)</span>
+       <span class="o">.</span><span class="n">save_live_complete_precopy</span><span class="p">()</span> <span class="ow">is</span> <span class="n">called</span> <span class="k">for</span> <span class="n">each</span> <span class="n">active</span> <span class="n">device</span>
+    <span class="n">For</span> <span class="n">the</span> <span class="n">VFIO</span> <span class="n">device</span><span class="p">,</span> <span class="n">iterate</span> <span class="ow">in</span> <span class="o">.</span><span class="n">save_live_complete_precopy</span><span class="p">()</span> <span class="n">until</span>
+                             <span class="n">pending</span> <span class="n">data</span> <span class="ow">is</span> <span class="mi">0</span>
+                                    <span class="o">|</span>
+                   <span class="p">(</span><span class="n">POSTMIGRATE</span><span class="p">,</span> <span class="n">_COMPLETED</span><span class="p">,</span> <span class="n">_STOP_COPY</span><span class="p">)</span>
+          <span class="n">Migraton</span> <span class="n">thread</span> <span class="n">schedules</span> <span class="n">cleanup</span> <span class="n">bottom</span> <span class="n">half</span> <span class="ow">and</span> <span class="n">exits</span>
+                                    <span class="o">|</span>
+                         <span class="o">.</span><span class="n">save_cleanup</span><span class="p">()</span> <span class="ow">is</span> <span class="n">called</span>
+                      <span class="p">(</span><span class="n">POSTMIGRATE</span><span class="p">,</span> <span class="n">_COMPLETED</span><span class="p">,</span> <span class="n">_STOP</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="live-migration-resume-path">
 <h2>Live migration resume path<a class="headerlink" href="#live-migration-resume-path" title="Permalink to this heading"></a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>          <span class="n">Incoming</span> <span class="n">migration</span> <span class="n">calls</span> <span class="o">.</span><span class="n">load_setup</span> <span class="k">for</span> <span class="n">each</span> <span class="n">device</span>
-                   <span class="p">(</span><span class="n">RESTORE_VM</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_STOP</span><span class="p">)</span>
-                             <span class="o">|</span>
-   <span class="n">For</span> <span class="n">each</span> <span class="n">device</span><span class="p">,</span> <span class="o">.</span><span class="n">load_state</span> <span class="ow">is</span> <span class="n">called</span> <span class="k">for</span> <span class="n">that</span> <span class="n">device</span> <span class="n">section</span> <span class="n">data</span>
-                   <span class="p">(</span><span class="n">RESTORE_VM</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_RESUMING</span><span class="p">)</span>
-                             <span class="o">|</span>
-<span class="n">At</span> <span class="n">the</span> <span class="n">end</span><span class="p">,</span> <span class="o">.</span><span class="n">load_cleanup</span> <span class="ow">is</span> <span class="n">called</span> <span class="k">for</span> <span class="n">each</span> <span class="n">device</span> <span class="ow">and</span> <span class="n">vCPUs</span> <span class="n">are</span> <span class="n">started</span>
-                   <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_NONE</span><span class="p">,</span> <span class="n">_RUNNING</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>           <span class="n">Incoming</span> <span class="n">migration</span> <span class="n">calls</span> <span class="o">.</span><span class="n">load_setup</span><span class="p">()</span> <span class="k">for</span> <span class="n">each</span> <span class="n">device</span>
+                        <span class="p">(</span><span class="n">RESTORE_VM</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_STOP</span><span class="p">)</span>
+                                    <span class="o">|</span>
+   <span class="n">For</span> <span class="n">each</span> <span class="n">device</span><span class="p">,</span> <span class="o">.</span><span class="n">load_state</span><span class="p">()</span> <span class="ow">is</span> <span class="n">called</span> <span class="k">for</span> <span class="n">that</span> <span class="n">device</span> <span class="n">section</span> <span class="n">data</span>
+                      <span class="p">(</span><span class="n">RESTORE_VM</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_RESUMING</span><span class="p">)</span>
+                                    <span class="o">|</span>
+<span class="n">At</span> <span class="n">the</span> <span class="n">end</span><span class="p">,</span> <span class="o">.</span><span class="n">load_cleanup</span><span class="p">()</span> <span class="ow">is</span> <span class="n">called</span> <span class="k">for</span> <span class="n">each</span> <span class="n">device</span> <span class="ow">and</span> <span class="n">vCPUs</span> <span class="n">are</span> <span class="n">started</span>
+            <span class="n">The</span> <span class="n">VFIO</span> <span class="n">device</span> <span class="ow">is</span> <span class="n">first</span> <span class="n">put</span> <span class="ow">in</span> <span class="n">P2P</span> <span class="n">quiescent</span> <span class="n">state</span>
+                      <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_ACTIVE</span><span class="p">,</span> <span class="n">_RUNNING_P2P</span><span class="p">)</span>
+                                    <span class="o">|</span>
+                         <span class="p">(</span><span class="n">RUNNING</span><span class="p">,</span> <span class="n">_NONE</span><span class="p">,</span> <span class="n">_RUNNING</span><span class="p">)</span>
 </pre></div>
 </div>
 <section id="postcopy">
@@ -293,7 +313,7 @@ pre-copy.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

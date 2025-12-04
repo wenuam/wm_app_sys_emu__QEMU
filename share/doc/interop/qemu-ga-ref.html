@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -1656,11 +1656,13 @@ called Logical Memory Hotplug).</p>
 <dt><code class="docutils literal notranslate"><span class="pre">signal</span></code>: <code class="docutils literal notranslate"><span class="pre">int</span></code> (optional)</dt><dd><p>signal number (linux) or unhandled exception code (windows)
 if the process was abnormally terminated.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">out-data</span></code>: <code class="docutils literal notranslate"><span class="pre">string</span></code> (optional)</dt><dd><p>base64-encoded stdout of the process</p>
+<dt><code class="docutils literal notranslate"><span class="pre">out-data</span></code>: <code class="docutils literal notranslate"><span class="pre">string</span></code> (optional)</dt><dd><p>base64-encoded stdout of the process. This field will only
+be populated after the process exits.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">err-data</span></code>: <code class="docutils literal notranslate"><span class="pre">string</span></code> (optional)</dt><dd><p>base64-encoded stderr of the process Note: <code class="docutils literal notranslate"><span class="pre">out-data</span></code> and
+<dt><code class="docutils literal notranslate"><span class="pre">err-data</span></code>: <code class="docutils literal notranslate"><span class="pre">string</span></code> (optional)</dt><dd><p>base64-encoded stderr of the process. Note: <code class="docutils literal notranslate"><span class="pre">out-data</span></code> and
 <code class="docutils literal notranslate"><span class="pre">err-data</span></code> are present only if ‘capture-output’ was specified for
-‘guest-exec’</p>
+‘guest-exec’. This field will only be populated after the process
+exits.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">out-truncated</span></code>: <code class="docutils literal notranslate"><span class="pre">boolean</span></code> (optional)</dt><dd><p>true if stdout was not fully captured due to size
 limitation.</p>
@@ -2319,7 +2321,7 @@ under the  control of the Linux kernel (since Linux 2.6.24)</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -82,7 +82,6 @@
 <li class="toctree-l2"><a class="reference internal" href="secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -92,6 +91,7 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -152,7 +152,7 @@ QEMU will support machine types from many previous versions.</p>
 <p>Supported machine properties are:</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">accel=accels1[:accels2[:...]]</span></code></dt><dd><p>This is used to enable an accelerator. Depending on the target
-architecture, kvm, xen, hax, hvf, nvmm, whpx or tcg can be available.
+architecture, kvm, xen, hvf, nvmm, whpx or tcg can be available.
 By default, tcg is used. If there is more than one accelerator
 specified, the next one is used if the previous one fails to
 initialize.</p>
@@ -240,7 +240,7 @@ interleave. Default 256KiB. Only 256KiB, 512KiB, 1024KiB, 2048KiB
 selection)</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-accel</span> <span class="pre">name[,prop=value[,...]]</span></code></dt><dd><p>This is used to enable an accelerator. Depending on the target
-architecture, kvm, xen, hax, hvf, nvmm, whpx or tcg can be available. By
+architecture, kvm, xen, hvf, nvmm, whpx or tcg can be available. By
 default, tcg is used. If there is more than one accelerator
 specified, the next one is used if the previous one fails to
 initialize.</p>
@@ -284,6 +284,19 @@ could be a good initial value if you have no idea which is the best.
 Set this value to 0 to disable the feature.  By default, this feature
 is disabled (dirty-ring-size=0).  When enabled, KVM will instead
 record dirty pages in a bitmap.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">eager-split-size=n</span></code></dt><dd><p>KVM implements dirty page logging at the PAGE_SIZE granularity and
+enabling dirty-logging on a huge-page requires breaking it into
+PAGE_SIZE pages in the first place. KVM on ARM does this splitting
+lazily by default. There are performance benefits in doing huge-page
+split eagerly, especially in situations where TLBI costs associated
+with break-before-make sequences are considerable and also if guest
+workloads are read intensive. The size here specifies how many pages
+to break at a time and needs to be a valid block size which is
+1GB/2MB/4KB, 32MB/16KB and 512MB/64KB for 4KB/16KB/64KB PAGE_SIZE
+respectively. Be wary of specifying a higher size as it will have an
+impact on the memory. By default, this feature is disabled
+(eager-split-size=0).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">notify-vmexit=run|internal-error|disable,notify-window=n</span></code></dt><dd><p>Enables or disables notify VM exit support on x86 host and specify
 the corresponding notify window to trigger the VM exit if enabled.
@@ -596,19 +609,23 @@ PC/Windows hosts.</p>
 </div>
 <p>The default is <code class="docutils literal notranslate"><span class="pre">en-us</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-audio-help</span></code></dt><dd><p>Will show the -audiodev equivalent of the currently specified
-(deprecated) environment variables.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-audio</span> <span class="pre">[driver=]driver,model=value[,prop[=value][,...]]</span></code></dt><dd><p>This option is a shortcut for configuring both the guest audio
-hardware and the host audio backend in one go.
-The driver option is the same as with the corresponding <code class="docutils literal notranslate"><span class="pre">-audiodev</span></code> option below.
-The guest hardware model can be set with <code class="docutils literal notranslate"><span class="pre">model=modelname</span></code>.</p>
-<p>Use <code class="docutils literal notranslate"><span class="pre">driver=help</span></code> to list the available drivers,
-and <code class="docutils literal notranslate"><span class="pre">model=help</span></code> to list the available device types.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-audio</span> <span class="pre">[driver=]driver[,model=value][,prop[=value][,...]]</span></code></dt><dd><p>If the <code class="docutils literal notranslate"><span class="pre">model</span></code> option is specified, <code class="docutils literal notranslate"><span class="pre">-audio</span></code> is a shortcut
+for configuring both the guest audio hardware and the host audio
+backend in one go. The guest hardware model can be set with
+<code class="docutils literal notranslate"><span class="pre">model=modelname</span></code>.  Use <code class="docutils literal notranslate"><span class="pre">model=help</span></code> to list the available
+device types.</p>
 <p>The following two example do exactly the same, to show how <code class="docutils literal notranslate"><span class="pre">-audio</span></code>
 can be used to shorten the command line length:</p>
 <pre class="literal-block">qemu-system-x86_64 -audiodev pa,id=pa -device sb16,audiodev=pa
 qemu-system-x86_64 -audio pa,model=sb16</pre>
+<p>If the <code class="docutils literal notranslate"><span class="pre">model</span></code> option is not specified, <code class="docutils literal notranslate"><span class="pre">-audio</span></code> is used to
+configure a default audio backend that will be used whenever the
+<code class="docutils literal notranslate"><span class="pre">audiodev</span></code> property is not set on a device or machine.  In
+particular, <code class="docutils literal notranslate"><span class="pre">-audio</span> <span class="pre">none</span></code> ensures that no audio is produced even
+for machines that have embedded sound hardware.</p>
+<p>In both cases, the driver option is the same as with the corresponding
+<code class="docutils literal notranslate"><span class="pre">-audiodev</span></code> option below.  Use <code class="docutils literal notranslate"><span class="pre">driver=help</span></code> to list the available
+drivers.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-audiodev</span> <span class="pre">[driver=]driver,id=id[,prop[=value][,...]]</span></code></dt><dd><p>Adds a new audio backend driver identified by id. There are global
 and driver specific properties. Some values can be set differently
@@ -915,12 +932,16 @@ the System Emulation Users Guide).</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-hdc</span> <span class="pre">file</span></code></dt><dd><p></p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-hdd</span> <span class="pre">file</span></code></dt><dd><p>Use file as hard disk 0, 1, 2 or 3 image (see the <a class="reference internal" href="images.html#disk-images"><span class="std std-ref">Disk Images</span></a>
-chapter in the System Emulation Users Guide).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-hdd</span> <span class="pre">file</span></code></dt><dd><p>Use file as hard disk 0, 1, 2 or 3 image on the default bus of the
+emulated machine (this is for example the IDE bus on most x86 machines,
+but it can also be SCSI, virtio or something else on other target
+architectures). See also the <a class="reference internal" href="images.html#disk-images"><span class="std std-ref">Disk Images</span></a> chapter in the System
+Emulation Users Guide.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-cdrom</span> <span class="pre">file</span></code></dt><dd><p>Use file as CD-ROM image (you cannot use <code class="docutils literal notranslate"><span class="pre">-hdc</span></code> and <code class="docutils literal notranslate"><span class="pre">-cdrom</span></code> at
-the same time). You can use the host CD-ROM by using <code class="docutils literal notranslate"><span class="pre">/dev/cdrom</span></code>
-as filename.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-cdrom</span> <span class="pre">file</span></code></dt><dd><p>Use file as CD-ROM image on the default bus of the emulated machine
+(which is IDE1 master on x86, so you cannot use <code class="docutils literal notranslate"><span class="pre">-hdc</span></code> and <code class="docutils literal notranslate"><span class="pre">-cdrom</span></code>
+at the same time there). On systems that support it, you can use the
+host CD-ROM by using <code class="docutils literal notranslate"><span class="pre">/dev/cdrom</span></code> as filename.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-blockdev</span> <span class="pre">option[,option[,option[,...]]]</span></code></dt><dd><p>Define a new block driver node. Some of the options apply to all
 block drivers, other options are only accepted for a specific block
@@ -1077,9 +1098,13 @@ frees clusters in the qcow2 file (on/off; default: on)</p>
 issued on other occasions where a cluster gets freed
 (on/off; default: off)</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">discard-no-unref</span></code></dt><dd><p>When enabled, discards from the guest will not cause cluster
-allocations to be relinquished. This prevents qcow2 fragmentation
-that would be caused by such discards. Besides potential
+<dt><code class="docutils literal notranslate"><span class="pre">discard-no-unref</span></code></dt><dd><p>When enabled, data clusters will remain preallocated when they are
+no longer used, e.g. because they are discarded or converted to
+zero clusters. As usual, whether the old data is discarded or kept
+on the protocol level (i.e. in the image file) depends on the
+setting of the pass-discard-request option. Keeping the clusters
+preallocated prevents qcow2 fragmentation that would otherwise be
+caused by freeing and re-allocating them later. Besides potential
 performance degradation, such fragmentation can lead to increased
 allocation of clusters past the end of the image file,
 resulting in image files whose file length can grow much larger
@@ -1978,7 +2003,7 @@ eno1             UP             50:54:00:00:00:42 &lt;BROADCAST,MULTICAST,UP,LOW
 <section id="hxtool-5">
 <h2>Network options<a class="headerlink" href="#hxtool-5" title="Permalink to this heading"></a></h2>
 <dl>
-<dt><code class="docutils literal notranslate"><span class="pre">-nic</span> <span class="pre">[tap|bridge|user|l2tpv3|vde|netmap|vhost-user|socket][,...][,mac=macaddr][,model=mn]</span></code></dt><dd><p>This option is a shortcut for configuring both the on-board
+<dt><code class="docutils literal notranslate"><span class="pre">-nic</span> <span class="pre">[tap|bridge|user|l2tpv3|vde|netmap|af-xdp|vhost-user|socket][,...][,mac=macaddr][,model=mn]</span></code></dt><dd><p>This option is a shortcut for configuring both the on-board
 (default) guest NIC hardware and the host network backend in one go.
 The host backend options are the same as with the corresponding
 <code class="docutils literal notranslate"><span class="pre">-netdev</span></code> options below. The guest NIC model can be set with
@@ -2275,6 +2300,43 @@ QEMU has been compiled with vde support enabled.</p>
 vde_switch -F -sock /tmp/myswitch
 # launch QEMU instance
 qemu-system-x86_64 linux.img -nic vde,sock=/tmp/myswitch</pre>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">af-xdp,id=str,ifname=name[,mode=native|skb][,force-copy=on|off][,queues=n][,start-queue=m][,inhibit=on|off][,sock-fds=x:y:...:z]</span></code></dt><dd><p>Configure AF_XDP backend to connect to a network interface ‘name’
+using AF_XDP socket.  A specific program attach mode for a default
+XDP program can be forced with ‘mode’, defaults to best-effort,
+where the likely most performant mode will be in use.  Number of queues
+‘n’ should generally match the number or queues in the interface,
+defaults to 1.  Traffic arriving on non-configured device queues will
+not be delivered to the network backend.</p>
+<pre class="literal-block"># set number of queues to 4
+ethtool -L eth0 combined 4
+# launch QEMU instance
+qemu-system-x86_64 linux.img -device virtio-net-pci,netdev=n1 \
+    -netdev af-xdp,id=n1,ifname=eth0,queues=4</pre>
+<p>‘start-queue’ option can be specified if a particular range of queues
+[m, m + n] should be in use.  For example, this is may be necessary in
+order to use certain NICs in native mode.  Kernel allows the driver to
+create a separate set of XDP queues on top of regular ones, and only
+these queues can be used for AF_XDP sockets.  NICs that work this way
+may also require an additional traffic redirection with ethtool to these
+special queues.</p>
+<pre class="literal-block"># set number of queues to 1
+ethtool -L eth0 combined 1
+# redirect all the traffic to the second queue (id: 1)
+# note: drivers may require non-empty key/mask pair.
+ethtool -N eth0 flow-type ether \
+    dst 00:00:00:00:00:00 m FF:FF:FF:FF:FF:FE action 1
+ethtool -N eth0 flow-type ether \
+    dst 00:00:00:00:00:01 m FF:FF:FF:FF:FF:FE action 1
+# launch QEMU instance
+qemu-system-x86_64 linux.img -device virtio-net-pci,netdev=n1 \
+    -netdev af-xdp,id=n1,ifname=eth0,queues=1,start-queue=1</pre>
+<p>XDP program can also be loaded externally.  In this case ‘inhibit’ option
+should be set to ‘on’ and ‘sock-fds’ provided with file descriptors for
+already open but not bound XDP sockets already added to a socket map for
+corresponding queues.  One socket per queue.</p>
+<pre class="literal-block">qemu-system-x86_64 linux.img -device virtio-net-pci,netdev=n1 \
+    -netdev af-xdp,id=n1,ifname=eth0,queues=3,inhibit=on,sock-fds=15:16:17</pre>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">vhost-user,chardev=id[,vhostforce=on|off][,queues=n]</span></code></dt><dd><p>Establish a vhost-user netdev, backed by a chardev id. The chardev
 should be a unix domain socket backed one. The vhost-user uses a
@@ -2635,8 +2697,13 @@ or in multiboot format.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">-initrd</span> <span class="pre">file</span></code></dt><dd><p>Use file as initial ram disk.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-initrd</span> <span class="pre">&quot;file1</span> <span class="pre">arg=foo,file2&quot;</span></code></dt><dd><p>This syntax is only available with multiboot.</p>
-<p>Use file1 and file2 as modules and pass arg=foo as parameter to the
-first module.</p>
+<p>Use file1 and file2 as modules and pass <code class="docutils literal notranslate"><span class="pre">arg=foo</span></code> as parameter to the
+first module. Commas can be provided in module parameters by doubling
+them on the command line to escape them:</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-initrd</span> <span class="pre">&quot;bzImage</span> <span class="pre">earlyprintk=xen,,keep</span> <span class="pre">root=/dev/xvda1,initrd.img&quot;</span></code></dt><dd><p>Multiboot only. Use bzImage as the first module with
+“<code class="docutils literal notranslate"><span class="pre">earlyprintk=xen,keep</span> <span class="pre">root=/dev/xvda1</span></code>” as its command line,
+and initrd.img as the second module.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-dtb</span> <span class="pre">file</span></code></dt><dd><p>Use file as a device tree binary (dtb) image and pass it to the
 kernel on boot.</p>
@@ -3062,7 +3129,10 @@ escape character to Control-t.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">unix:socketpath</span></code></dt><dd><p>Prepare for incoming migration, listen on a given unix socket.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">fd:fd</span></code></dt><dd><p>Accept incoming migration from a given filedescriptor.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">fd:fd</span></code></dt><dd><p>Accept incoming migration from a given file descriptor.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">file:filename[,offset=offset]</span></code></dt><dd><p>Accept incoming migration from a given file starting at offset.
+offset allows the common size suffixes, or a 0x prefix, but not both.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">exec:cmdline</span></code></dt><dd><p>Accept incoming migration as an output from specified external
 command.</p>
@@ -3242,7 +3312,7 @@ names, line numbers and JITted code.</p>
 they are specified. Note that the ‘id’ property must be set. These
 objects are placed in the ‘/objects’ path.</p>
 <dl>
-<dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">memory-backend-file,id=id,size=size,mem-path=dir,share=on|off,discard-data=on|off,merge=on|off,dump=on|off,prealloc=on|off,host-nodes=host-nodes,policy=default|preferred|bind|interleave,align=align,offset=offset,readonly=on|off</span></code></dt><dd><p>Creates a memory file backend object, which can be used to back
+<dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">memory-backend-file,id=id,size=size,mem-path=dir,share=on|off,discard-data=on|off,merge=on|off,dump=on|off,prealloc=on|off,host-nodes=host-nodes,policy=default|preferred|bind|interleave,align=align,offset=offset,readonly=on|off,rom=on|off|auto</span></code></dt><dd><p>Creates a memory file backend object, which can be used to back
 the guest RAM with huge pages.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">id</span></code> parameter is a unique ID that will be used to
 reference this memory region in other parameters, e.g. <code class="docutils literal notranslate"><span class="pre">-numa</span></code>,
@@ -3312,6 +3382,19 @@ requires support from both the host kernel (since Linux kernel
 option.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">readonly</span></code> option specifies whether the backing file is opened
 read-only or read-write (default).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">rom</span></code> option specifies whether to create Read Only Memory
+(ROM) that cannot be modified by the VM. Any write attempts to such
+ROM will be denied. Most use cases want proper RAM instead of ROM.
+However, selected use cases, like R/O NVDIMMs, can benefit from
+ROM. If set to <code class="docutils literal notranslate"><span class="pre">on</span></code>, create ROM; if set to <code class="docutils literal notranslate"><span class="pre">off</span></code>, create
+writable RAM; if set to <code class="docutils literal notranslate"><span class="pre">auto</span></code> (default), the value of the
+<code class="docutils literal notranslate"><span class="pre">readonly</span></code> option is used. This option is primarily helpful when
+we want to have writable RAM in configurations that would
+traditionally create ROM before the <code class="docutils literal notranslate"><span class="pre">rom</span></code> option was introduced:
+VM templating, where we want to open a file readonly
+(<code class="docutils literal notranslate"><span class="pre">readonly=on</span></code>) and mark the memory to be private for QEMU
+(<code class="docutils literal notranslate"><span class="pre">share=off</span></code>). For this use case, we need writable RAM instead
+of ROM, and want to also set <code class="docutils literal notranslate"><span class="pre">rom=off</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">memory-backend-ram,id=id,merge=on|off,dump=on|off,share=on|off,prealloc=on|off,size=size,host-nodes=host-nodes,policy=default|preferred|bind|interleave</span></code></dt><dd><p>Creates a memory backend object, which can be used to back the
 guest RAM. Memory backend objects offer more control than the
@@ -4012,7 +4095,7 @@ qemu-system-x86_64 -drive file=/tmp/test.qcow2</pre>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

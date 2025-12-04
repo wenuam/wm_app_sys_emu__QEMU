@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -99,6 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -343,16 +343,19 @@ userspace.</p>
 <h1>TCG VCPU Features<a class="headerlink" href="#tcg-vcpu-features" title="Permalink to this heading"></a></h1>
 <p>TCG VCPU features are CPU features that are specific to TCG.
 Below is the list of TCG VCPU features and their descriptions.</p>
-<dl>
-<dt><code class="docutils literal notranslate"><span class="pre">pauth-impdef</span></code></dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">FEAT_Pauth</span></code> is enabled, either the <em>impdef</em> (Implementation
-Defined) algorithm is enabled or the <em>architected</em> QARMA algorithm
-is enabled.  By default the impdef algorithm is disabled, and QARMA
-is enabled.</p>
-<p>The architected QARMA algorithm has good cryptographic properties,
-but can be quite slow to emulate.  The impdef algorithm used by QEMU
-is non-cryptographic but significantly faster.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">pauth</span></code></dt><dd><p>Enable or disable <code class="docutils literal notranslate"><span class="pre">FEAT_Pauth</span></code> entirely.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">pauth-impdef</span></code></dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">pauth</span></code> is enabled, select the QEMU implementation defined algorithm.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">pauth-qarma3</span></code></dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">pauth</span></code> is enabled, select the architected QARMA3 algorithm.</p>
 </dd>
 </dl>
+<p>Without either <code class="docutils literal notranslate"><span class="pre">pauth-impdef</span></code> or <code class="docutils literal notranslate"><span class="pre">pauth-qarma3</span></code> enabled,
+the architected QARMA5 algorithm is used.  The architected QARMA5
+and QARMA3 algorithms have good cryptographic properties, but can
+be quite slow to emulate.  The impdef algorithm used by QEMU is
+non-cryptographic but significantly faster.</p>
 </section>
 <section id="sve-cpu-properties">
 <h1>SVE CPU Properties<a class="headerlink" href="#sve-cpu-properties" title="Permalink to this heading"></a></h1>
@@ -622,7 +625,7 @@ removed in some future QEMU release.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

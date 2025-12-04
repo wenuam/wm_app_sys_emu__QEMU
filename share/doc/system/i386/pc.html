@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -98,6 +97,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -177,6 +177,14 @@ must be told to not have parallel ports to have working GUS.</p>
 machine property, i.e.</p>
 <pre class="literal-block">qemu-system-x86_64 some.img -audiodev &lt;backend&gt;,id=&lt;name&gt; -machine pcspk-audiodev=&lt;name&gt;</pre>
 </section>
+<section id="machine-specific-options">
+<h2>Machine-specific options<a class="headerlink" href="#machine-specific-options" title="Permalink to this heading"></a></h2>
+<p>It supports the following machine-specific options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">x-south-bridge=PIIX3|piix4-isa</span></code> (Experimental option to select a particular
+south bridge. Default: <code class="docutils literal notranslate"><span class="pre">PIIX3</span></code>)</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -201,7 +209,7 @@ machine property, i.e.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

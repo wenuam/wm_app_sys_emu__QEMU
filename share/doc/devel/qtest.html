@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -383,6 +383,24 @@ like vsprintf().</p>
 arguments are subject to word splitting and shell evaluation.</p>
 </dd>
 </dl>
+<p><strong>Return</strong></p>
+<p><code class="xref c c-type docutils literal notranslate"><span class="pre">QTestState</span></code> instance.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.qtest_init_with_env">
+<span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qtest_init_with_env</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">var</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">extra_args</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_init_with_env" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*var</span></code></dt><dd><p>Environment variable from where to take the QEMU binary</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*extra_args</span></code></dt><dd><p>Other arguments to pass to QEMU.  CAUTION: these
+arguments are subject to word splitting and shell evaluation.</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>Like qtest_init(), but use a different environment variable for the
+QEMU binary.</p>
 <p><strong>Return</strong></p>
 <p><code class="xref c c-type docutils literal notranslate"><span class="pre">QTestState</span></code> instance.</p>
 <dl class="c function">
@@ -797,6 +815,23 @@ whose path is specified by <strong>string</strong>.</p>
 <p><strong>Description</strong></p>
 <p>Associate qtest irqs with the GPIO-out pins of the device
 whose path is specified by <strong>string</strong>.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.qtest_irq_intercept_out_named">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qtest_irq_intercept_out_named</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">s</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qom_path</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_irq_intercept_out_named" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">QTestState</span> <span class="pre">*s</span></code></dt><dd><p><code class="xref c c-type docutils literal notranslate"><span class="pre">QTestState</span></code> instance to operate on.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*qom_path</span></code></dt><dd><p>QOM path of a device.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*name</span></code></dt><dd><p>Name of the GPIO out pin</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>Associate a qtest irq with the named GPIO-out pin of the device
+whose path is specified by <strong>string</strong> and whose name is <strong>name</strong>.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qtest_set_irq_in">
 <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qtest_set_irq_in</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">s</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">string</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">irq</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">level</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_set_irq_in" title="Permalink to this definition"></a><br /></dt>
@@ -1424,6 +1459,44 @@ supported after ‘%’.</p>
 <p>Sends a QMP message with file descriptors to QEMU and
 asserts that a ‘return’ key is present in the response.</p>
 <dl class="c function">
+<dt class="sig sig-object c" id="c.qtest_qmp_assert_failure_ref">
+<span class="n"><span class="pre">QDict</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qtest_qmp_assert_failure_ref</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qts</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">fmt</span></span>, <span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_qmp_assert_failure_ref" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">QTestState</span> <span class="pre">*qts</span></code></dt><dd><p>QTestState instance to operate on</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*fmt</span></code></dt><dd><p>QMP message to send to qemu, formatted like
+qobject_from_jsonf_nofail().  See parse_interpolation() for what’s
+supported after ‘%’.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">...</span></code></dt><dd><p>variable arguments</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>Sends a QMP message to QEMU, asserts that an ‘error’ key is present in
+the response, and returns the response.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.qtest_vqmp_assert_failure_ref">
+<span class="n"><span class="pre">QDict</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qtest_vqmp_assert_failure_ref</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qts</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">fmt</span></span>, <span class="n"><span class="pre">va_list</span></span><span class="w"> </span><span class="n"><span class="pre">args</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_vqmp_assert_failure_ref" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">QTestState</span> <span class="pre">*qts</span></code></dt><dd><p>QTestState instance to operate on</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*fmt</span></code></dt><dd><p>QMP message to send to qemu, formatted like
+qobject_from_jsonf_nofail().  See parse_interpolation() for what’s
+supported after ‘%’.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">va_list</span> <span class="pre">args</span></code></dt><dd><p>variable arguments for <strong>fmt</strong></p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>Sends a QMP message to QEMU, asserts that an ‘error’ key is present in
+the response, and returns the response.</p>
+<dl class="c function">
 <dt class="sig sig-object c" id="c.qtest_qmp_assert_success_ref">
 <span class="n"><span class="pre">QDict</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qtest_qmp_assert_success_ref</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qts</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">fmt</span></span>, <span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_qmp_assert_success_ref" title="Permalink to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -1522,6 +1595,21 @@ asserts that a ‘return’ key is present in the response.</p>
 </dd>
 </dl>
 <dl class="c function">
+<dt class="sig sig-object c" id="c.qtest_resolve_machine_alias">
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qtest_resolve_machine_alias</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">var</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">alias</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_resolve_machine_alias" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*var</span></code></dt><dd><p>Environment variable from where to take the QEMU binary</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*alias</span></code></dt><dd><p>The alias to resolve</p>
+</dd>
+</dl>
+<p><strong>Return</strong></p>
+<p>the machine type corresponding to the alias if any,
+otherwise NULL.</p>
+<dl class="c function">
 <dt class="sig sig-object c" id="c.qtest_has_machine">
 <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qtest_has_machine</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">machine</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_has_machine" title="Permalink to this definition"></a><br /></dt>
 <dd></dd></dl>
@@ -1533,6 +1621,20 @@ asserts that a ‘return’ key is present in the response.</p>
 </dl>
 <p><strong>Return</strong></p>
 <p>true if the machine is available in the target binary.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.qtest_has_machine_with_env">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qtest_has_machine_with_env</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">var</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">machine</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_has_machine_with_env" title="Permalink to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*var</span></code></dt><dd><p>Environment variable from where to take the QEMU binary</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*machine</span></code></dt><dd><p>The machine to look for</p>
+</dd>
+</dl>
+<p><strong>Return</strong></p>
+<p>true if the machine is available in the specified binary.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qtest_has_device">
 <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qtest_has_device</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">device</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qtest_has_device" title="Permalink to this definition"></a><br /></dt>
@@ -1758,7 +1860,7 @@ environment variable must point to the qemu-img file.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

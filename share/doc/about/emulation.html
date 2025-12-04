@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -250,8 +250,9 @@ causing most hypervisors to trap and fault on them.</p>
 <p class="admonition-title">Warning</p>
 <p>Semihosting inherently bypasses any isolation there may be between
 the guest and the host. As a result a program using semihosting can
-happily trash your host system. You should only ever run trusted
-code with semihosting enabled.</p>
+happily trash your host system. Some semihosting calls (e.g.
+<code class="docutils literal notranslate"><span class="pre">SYS_READC</span></code>) can block execution indefinitely. You should only
+ever run trusted code with semihosting enabled.</p>
 </div>
 <section id="redirection">
 <h3>Redirection<a class="headerlink" href="#redirection" title="Permalink to this heading"></a></h3>
@@ -347,7 +348,7 @@ magically processing line endings can be confusing.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="license.html">QEMU and this manual are released under the

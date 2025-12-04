@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XENPVH (xenpvh) &mdash; QEMU  documentation</title>
+  <title>Xen Device Emulation Backend (xenpvh) &mdash; QEMU  documentation</title>
       <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
       <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -99,6 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -125,7 +125,7 @@
           <li class="breadcrumb-item"><a href="../index.html">System Emulation</a></li>
           <li class="breadcrumb-item"><a href="../targets.html">QEMU System Emulator Targets</a></li>
           <li class="breadcrumb-item"><a href="../target-arm.html">Arm System emulator</a></li>
-      <li class="breadcrumb-item active">XENPVH (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)</li>
+      <li class="breadcrumb-item active">Xen Device Emulation Backend (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/arm/xenpvh.rst" class="fa fa-gitlab"> Edit on GitLab</a>
       </li>
@@ -135,26 +135,35 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="xenpvh-xenpvh">
-<h1>XENPVH (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)<a class="headerlink" href="#xenpvh-xenpvh" title="Permalink to this heading"></a></h1>
-<p>This machine creates a IOREQ server to register/connect with Xen Hypervisor.</p>
-<p>When TPM is enabled, this machine also creates a tpm-tis-device at a user input
-tpm base address, adds a TPM emulator and connects to a swtpm application
-running on host machine via chardev socket. This enables xenpvh to support TPM
-functionalities for a guest domain.</p>
-<p>More information about TPM use and installing swtpm linux application can be
-found at: docs/specs/tpm.rst.</p>
-<p>Example for starting swtpm on host machine:
-.. code-block:: console</p>
-<blockquote>
-<div><p>mkdir /tmp/vtpm2
-swtpm socket –tpmstate dir=/tmp/vtpm2 –ctrl type=unixio,path=/tmp/vtpm2/swtpm-sock &amp;</p>
-</div></blockquote>
-<p>Sample QEMU xenpvh commands for running and connecting with Xen:
-.. code-block:: console</p>
-<blockquote>
-<div><p>qemu-system-aarch64 -xen-domid 1 -chardev socket,id=libxl-cmd,path=qmp-libxl-1,server=on,wait=off -mon chardev=libxl-cmd,mode=control -chardev socket,id=libxenstat-cmd,path=qmp-libxenstat-1,server=on,wait=off -mon chardev=libxenstat-cmd,mode=control -xen-attach -name guest0 -vnc none -display none -nographic -machine xenpvh -m 1301 -chardev socket,id=chrtpm,path=tmp/vtpm2/swtpm-sock -tpmdev emulator,id=tpm0,chardev=chrtpm -machine tpm-base-addr=0x0C000000</p>
-</div></blockquote>
+  <section id="xen-device-emulation-backend-xenpvh">
+<h1>Xen Device Emulation Backend (<code class="docutils literal notranslate"><span class="pre">xenpvh</span></code>)<a class="headerlink" href="#xen-device-emulation-backend-xenpvh" title="Permalink to this heading"></a></h1>
+<p>This machine is a little unusual compared to others as QEMU just acts
+as an IOREQ server to register/connect with Xen Hypervisor. Control of
+the VMs themselves is left to the Xen tooling.</p>
+<p>When TPM is enabled, this machine also creates a tpm-tis-device at a
+user input tpm base address, adds a TPM emulator and connects to a
+swtpm application running on host machine via chardev socket. This
+enables xenpvh to support TPM functionalities for a guest domain.</p>
+<p>More information about TPM use and installing swtpm linux application
+can be found in the <a class="reference internal" href="../../specs/tpm.html#tpm-device"><span class="std std-ref">QEMU TPM Device</span></a> section.</p>
+<p>Example for starting swtpm on host machine:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">mkdir /tmp/vtpm2</span>
+<span class="go">swtpm socket --tpmstate dir=/tmp/vtpm2 \</span>
+<span class="go">  --ctrl type=unixio,path=/tmp/vtpm2/swtpm-sock &amp;</span>
+</pre></div>
+</div>
+<p>Sample QEMU xenpvh commands for running and connecting with Xen:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">qemu-system-aarch64 -xen-domid 1 \</span>
+<span class="go">  -chardev socket,id=libxl-cmd,path=qmp-libxl-1,server=on,wait=off \</span>
+<span class="go">  -mon chardev=libxl-cmd,mode=control \</span>
+<span class="go">  -chardev socket,id=libxenstat-cmd,path=qmp-libxenstat-1,server=on,wait=off \</span>
+<span class="go">  -mon chardev=libxenstat-cmd,mode=control \</span>
+<span class="go">  -xen-attach -name guest0 -vnc none -display none -nographic \</span>
+<span class="go">  -machine xenpvh -m 1301 \</span>
+<span class="go">  -chardev socket,id=chrtpm,path=tmp/vtpm2/swtpm-sock \</span>
+<span class="go">  -tpmdev emulator,id=tpm0,chardev=chrtpm -machine tpm-base-addr=0x0C000000</span>
+</pre></div>
+</div>
 <p>In above QEMU command, last two lines are for connecting xenpvh QEMU to swtpm
 via chardev socket.</p>
 </section>
@@ -181,7 +190,7 @@ via chardev socket.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

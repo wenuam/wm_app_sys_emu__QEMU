@@ -34,7 +34,7 @@
               <img src="_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -921,6 +921,8 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="devel/memory.html#c.address_space_cache_destroy">address_space_cache_destroy (C function)</a>
 </li>
+      <li><a href="devel/memory.html#c.address_space_cache_init_empty">address_space_cache_init_empty (C function)</a>
+</li>
       <li><a href="devel/memory.html#c.address_space_cache_invalidate">address_space_cache_invalidate (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.address_space_destroy">address_space_destroy (C function)</a>
@@ -933,10 +935,10 @@
 </li>
       <li><a href="devel/memory.html#c.address_space_remove_listeners">address_space_remove_listeners (C function)</a>
 </li>
-      <li><a href="devel/memory.html#c.address_space_rw">address_space_rw (C function)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="devel/memory.html#c.address_space_rw">address_space_rw (C function)</a>
+</li>
       <li><a href="devel/memory.html#c.address_space_set">address_space_set (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.address_space_write">address_space_write (C function)</a>
@@ -1704,6 +1706,8 @@
 </li>
       <li><a href="devel/memory.html#c.memory_region_iommu_replay">memory_region_iommu_replay (C function)</a>
 </li>
+      <li><a href="devel/memory.html#c.memory_region_iommu_set_iova_ranges">memory_region_iommu_set_iova_ranges (C function)</a>
+</li>
       <li><a href="devel/memory.html#c.memory_region_iommu_set_page_size_mask">memory_region_iommu_set_page_size_mask (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_region_is_logging">memory_region_is_logging (C function)</a>
@@ -1979,6 +1983,8 @@
 </li>
       <li><a href="devel/qom-api.html#c.object_property_set_default_int">object_property_set_default_int (C function)</a>
 </li>
+      <li><a href="devel/qom-api.html#c.object_property_set_default_list">object_property_set_default_list (C function)</a>
+</li>
       <li><a href="devel/qom-api.html#c.object_property_set_default_str">object_property_set_default_str (C function)</a>
 </li>
       <li><a href="devel/qom-api.html#c.object_property_set_default_uint">object_property_set_default_uint (C function)</a>
@@ -2053,6 +2059,10 @@
         <li><a href="system/images.html#cmdoption-image-formats-arg-parallels">image-formats command line option</a>, <a href="system/qemu-block-drivers.html#cmdoption-image-formats-arg-parallels">[1]</a>
 </li>
       </ul></li>
+      <li><a href="devel/pci.html#c.pci_setup_iommu">pci_setup_iommu (C function)</a>
+</li>
+      <li><a href="devel/pci.html#c.PCIIOMMUOps">PCIIOMMUOps (C struct)</a>
+</li>
       <li>
     prealloc-align
 
@@ -2903,11 +2913,15 @@
 </li>
       <li><a href="devel/qtest.html#c.qtest_has_machine">qtest_has_machine (C function)</a>
 </li>
+      <li><a href="devel/qtest.html#c.qtest_has_machine_with_env">qtest_has_machine_with_env (C function)</a>
+</li>
       <li><a href="devel/qtest.html#c.qtest_hmp">qtest_hmp (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_inb">qtest_inb (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_init">qtest_init (C function)</a>
+</li>
+      <li><a href="devel/qtest.html#c.qtest_init_with_env">qtest_init_with_env (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_init_with_serial">qtest_init_with_serial (C function)</a>
 </li>
@@ -2922,6 +2936,8 @@
       <li><a href="devel/qtest.html#c.qtest_irq_intercept_in">qtest_irq_intercept_in (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_irq_intercept_out">qtest_irq_intercept_out (C function)</a>
+</li>
+      <li><a href="devel/qtest.html#c.qtest_irq_intercept_out_named">qtest_irq_intercept_out_named (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_kill_qemu">qtest_kill_qemu (C function)</a>
 </li>
@@ -2944,6 +2960,8 @@
       <li><a href="devel/qtest.html#c.qtest_qmp">qtest_qmp (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_qmp_add_client">qtest_qmp_add_client (C function)</a>
+</li>
+      <li><a href="devel/qtest.html#c.qtest_qmp_assert_failure_ref">qtest_qmp_assert_failure_ref (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_qmp_assert_success">qtest_qmp_assert_success (C function)</a>
 </li>
@@ -2999,6 +3017,8 @@
 </li>
       <li><a href="devel/qtest.html#c.qtest_remove_abrt_handler">qtest_remove_abrt_handler (C function)</a>
 </li>
+      <li><a href="devel/qtest.html#c.qtest_resolve_machine_alias">qtest_resolve_machine_alias (C function)</a>
+</li>
       <li><a href="devel/qtest.html#c.qtest_rtas_call">qtest_rtas_call (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_set_expected_status">qtest_set_expected_status (C function)</a>
@@ -3012,6 +3032,8 @@
       <li><a href="devel/qtest.html#c.qtest_vinitf">qtest_vinitf (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_vqmp">qtest_vqmp (C function)</a>
+</li>
+      <li><a href="devel/qtest.html#c.qtest_vqmp_assert_failure_ref">qtest_vqmp_assert_failure_ref (C function)</a>
 </li>
       <li><a href="devel/qtest.html#c.qtest_vqmp_assert_success">qtest_vqmp_assert_success (C function)</a>
 </li>
@@ -3390,7 +3412,7 @@
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="about/license.html">QEMU and this manual are released under the

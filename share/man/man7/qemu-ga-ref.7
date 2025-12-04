@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-GA-REF" "7" "Aug 22, 2023" "8.1.0" "QEMU"
+.TH "QEMU-GA-REF" "7" "Dec 24, 2023" "8.2.0" "QEMU"
 .SH NAME
 qemu-ga-ref \- QEMU Guest Agent Protocol Reference
 .SS Contents
@@ -1518,12 +1518,14 @@ signal number (linux) or unhandled exception code (windows)
 if the process was abnormally terminated.
 .TP
 .B \fBout\-data\fP: \fBstring\fP (optional)
-base64\-encoded stdout of the process
+base64\-encoded stdout of the process. This field will only
+be populated after the process exits.
 .TP
 .B \fBerr\-data\fP: \fBstring\fP (optional)
-base64\-encoded stderr of the process Note: \fBout\-data\fP and
+base64\-encoded stderr of the process. Note: \fBout\-data\fP and
 \fBerr\-data\fP are present only if \(aqcapture\-output\(aq was specified for
-\(aqguest\-exec\(aq
+\(aqguest\-exec\(aq. This field will only be populated after the process
+exits.
 .TP
 .B \fBout\-truncated\fP: \fBboolean\fP (optional)
 true if stdout was not fully captured due to size

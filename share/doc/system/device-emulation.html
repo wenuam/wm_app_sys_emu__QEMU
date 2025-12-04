@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -71,7 +71,9 @@
 <li class="toctree-l4"><a class="reference internal" href="devices/nvme.html">NVMe Emulation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/usb.html">USB emulation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/vhost-user.html">vhost-user back ends</a></li>
+<li class="toctree-l4"><a class="reference internal" href="devices/virtio-gpu.html">virtio-gpu</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/virtio-pmem.html">virtio pmem</a></li>
+<li class="toctree-l4"><a class="reference internal" href="devices/virtio-snd.html">virtio sound</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/vhost-user-rng.html">QEMU vhost-user-rng - RNG emulation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/canokey.html">CanoKey QEMU</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/usb-u2f.html">Universal Second Factor (U2F) USB Key Device</a></li>
@@ -94,7 +96,6 @@
 <li class="toctree-l2"><a class="reference internal" href="secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -104,6 +105,7 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -216,7 +218,9 @@ in a PCI slot to the exclusive use of the guest.</p>
 <li class="toctree-l1"><a class="reference internal" href="devices/nvme.html">NVMe Emulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/usb.html">USB emulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/vhost-user.html">vhost-user back ends</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devices/virtio-gpu.html">virtio-gpu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/virtio-pmem.html">virtio pmem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devices/virtio-snd.html">virtio sound</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/vhost-user-rng.html">QEMU vhost-user-rng - RNG emulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/canokey.html">CanoKey QEMU</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/usb-u2f.html">Universal Second Factor (U2F) USB Key Device</a></li>
@@ -248,7 +252,7 @@ in a PCI slot to the exclusive use of the guest.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

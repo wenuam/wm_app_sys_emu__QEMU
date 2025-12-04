@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -345,7 +345,9 @@ against their x509 distinguished name.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-v">
 <span id="cmdoption-qemu-nbd-verbose"></span><span class="sig-name descname"><span class="pre">-v</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--verbose</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-v" title="Permalink to this definition"></a></dt>
-<dd><p>Display extra debugging information.</p>
+<dd><p>Display extra debugging information. This option also keeps the original
+<em>STDERR</em> stream open if the <code class="docutils literal notranslate"><span class="pre">qemu-nbd</span></code> process is daemonized due to
+other options like <a class="reference internal" href="#cmdoption-qemu-nbd-fork"><code class="xref std std-option docutils literal notranslate"><span class="pre">--fork</span></code></a> or <a class="reference internal" href="#cmdoption-qemu-nbd-c"><code class="xref std std-option docutils literal notranslate"><span class="pre">-c</span></code></a>.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -468,7 +470,7 @@ serving on port 10809, and authenticating via PSK:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

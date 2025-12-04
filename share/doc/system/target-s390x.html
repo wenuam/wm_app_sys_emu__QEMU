@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -97,6 +96,7 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -209,6 +209,22 @@ or vfio-ap is also available.</p>
 <li class="toctree-l2"><a class="reference internal" href="s390x/protvirt.html#boot-process">Boot Process</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="s390x/cpu-topology.html">CPU topology on s390x</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="s390x/cpu-topology.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s390x/cpu-topology.html#enabling-cpu-topology">Enabling CPU topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="s390x/cpu-topology.html#default-topology-usage">Default topology usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="s390x/cpu-topology.html#hot-plug">Hot plug</a></li>
+<li class="toctree-l3"><a class="reference internal" href="s390x/cpu-topology.html#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="s390x/cpu-topology.html#polarization-entitlement-and-dedication">Polarization, entitlement and dedication</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="s390x/cpu-topology.html#polarization">Polarization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="s390x/cpu-topology.html#entitlement">Entitlement</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="s390x/cpu-topology.html#defining-the-topology-on-the-command-line">Defining the topology on the command line</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
@@ -236,7 +252,7 @@ or vfio-ap is also available.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -224,7 +224,7 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-img-arg-rebase">
-<span class="sig-name descname"><span class="pre">rebase</span></span><span class="sig-prename descclassname"> <span class="pre">[--object</span> <span class="pre">OBJECTDEF]</span> <span class="pre">[--image-opts]</span> <span class="pre">[-U]</span> <span class="pre">[-q]</span> <span class="pre">[-f</span> <span class="pre">FMT]</span> <span class="pre">[-t</span> <span class="pre">CACHE]</span> <span class="pre">[-T</span> <span class="pre">SRC_CACHE]</span> <span class="pre">[-p]</span> <span class="pre">[-u]</span> <span class="pre">-b</span> <span class="pre">BACKING_FILE</span> <span class="pre">[-F</span> <span class="pre">BACKING_FMT]</span> <span class="pre">FILENAME</span></span><a class="headerlink" href="#cmdoption-qemu-img-arg-rebase" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">rebase</span></span><span class="sig-prename descclassname"> <span class="pre">[--object</span> <span class="pre">OBJECTDEF]</span> <span class="pre">[--image-opts]</span> <span class="pre">[-U]</span> <span class="pre">[-q]</span> <span class="pre">[-f</span> <span class="pre">FMT]</span> <span class="pre">[-t</span> <span class="pre">CACHE]</span> <span class="pre">[-T</span> <span class="pre">SRC_CACHE]</span> <span class="pre">[-p]</span> <span class="pre">[-u]</span> <span class="pre">[-c]</span> <span class="pre">-b</span> <span class="pre">BACKING_FILE</span> <span class="pre">[-F</span> <span class="pre">BACKING_FMT]</span> <span class="pre">FILENAME</span></span><a class="headerlink" href="#cmdoption-qemu-img-arg-rebase" title="Permalink to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="std option">
@@ -294,7 +294,10 @@ below for further description.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-img-common-opts-c">
 <span class="sig-name descname"><span class="pre">-c</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-img-common-opts-c" title="Permalink to this definition"></a></dt>
-<dd><p>Indicates that target image must be compressed (qcow format only).</p>
+<dd><p>Indicates that target image must be compressed (qcow/qcow2 and vmdk with
+streamOptimized subformat only).</p>
+<p>For qcow2, the compression algorithm can be specified with the <code class="docutils literal notranslate"><span class="pre">-o</span>
+<span class="pre">compression_type=...</span></code> option (see below).</p>
 </dd></dl>
 
 <dl class="std option">
@@ -851,7 +854,7 @@ to copy.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-img-commands-arg-rebase">
-<span class="sig-name descname"><span class="pre">rebase</span></span><span class="sig-prename descclassname"> <span class="pre">[--object</span> <span class="pre">OBJECTDEF]</span> <span class="pre">[--image-opts]</span> <span class="pre">[-U]</span> <span class="pre">[-q]</span> <span class="pre">[-f</span> <span class="pre">FMT]</span> <span class="pre">[-t</span> <span class="pre">CACHE]</span> <span class="pre">[-T</span> <span class="pre">SRC_CACHE]</span> <span class="pre">[-p]</span> <span class="pre">[-u]</span> <span class="pre">-b</span> <span class="pre">BACKING_FILE</span> <span class="pre">[-F</span> <span class="pre">BACKING_FMT]</span> <span class="pre">FILENAME</span></span><a class="headerlink" href="#cmdoption-qemu-img-commands-arg-rebase" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">rebase</span></span><span class="sig-prename descclassname"> <span class="pre">[--object</span> <span class="pre">OBJECTDEF]</span> <span class="pre">[--image-opts]</span> <span class="pre">[-U]</span> <span class="pre">[-q]</span> <span class="pre">[-f</span> <span class="pre">FMT]</span> <span class="pre">[-t</span> <span class="pre">CACHE]</span> <span class="pre">[-T</span> <span class="pre">SRC_CACHE]</span> <span class="pre">[-p]</span> <span class="pre">[-u]</span> <span class="pre">[-c]</span> <span class="pre">-b</span> <span class="pre">BACKING_FILE</span> <span class="pre">[-F</span> <span class="pre">BACKING_FMT]</span> <span class="pre">FILENAME</span></span><a class="headerlink" href="#cmdoption-qemu-img-commands-arg-rebase" title="Permalink to this definition"></a></dt>
 <dd><p>Changes the backing file of an image. Only the formats <code class="docutils literal notranslate"><span class="pre">qcow2</span></code> and
 <code class="docutils literal notranslate"><span class="pre">qed</span></code> support changing the backing file.</p>
 <p>The backing file is changed to <em>BACKING_FILE</em> and (if the image format of
@@ -871,7 +874,9 @@ will take care of keeping the guest-visible content of <em>FILENAME</em>
 unchanged.</p>
 <p>In order to achieve this, any clusters that differ between
 <em>BACKING_FILE</em> and the old backing file of <em>FILENAME</em> are merged
-into <em>FILENAME</em> before actually changing the backing file.</p>
+into <em>FILENAME</em> before actually changing the backing file. With the
+<code class="docutils literal notranslate"><span class="pre">-c</span></code> option specified, the clusters which are being merged (but not
+the entire <em>FILENAME</em> image) are compressed when written.</p>
 <p>Note that the safe mode is an expensive operation, comparable to
 converting an image. It only works if the old backing file still
 exists.</p>
@@ -948,7 +953,7 @@ may not be zero, depending on the storage location.</p>
 <blockquote>
 <div><p>QEMU image format, the most versatile format. Use it to have smaller
 images (useful if your filesystem does not supports holes, for example
-on Windows), optional AES encryption, zlib based compression and
+on Windows), optional AES encryption, zlib or zstd based compression and
 support of multiple VM snapshots.</p>
 <p>Supported options:</p>
 <dl>
@@ -961,6 +966,15 @@ clusters, which allow efficient copy-on-read for sparse images.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">backing_file</span></code></dt><dd><p>File name of a base image (see <code class="docutils literal notranslate"><span class="pre">create</span></code> subcommand)</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">backing_fmt</span></code></dt><dd><p>Image format of the base image</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">compression_type</span></code></dt><dd><p>This option configures which compression algorithm will be used for
+compressed clusters on the image. Note that setting this option doesn’t yet
+cause the image to actually receive compressed writes. It is most commonly
+used with the <code class="docutils literal notranslate"><span class="pre">-c</span></code> option of <code class="docutils literal notranslate"><span class="pre">qemu-img</span> <span class="pre">convert</span></code>, but can also be used
+with the <code class="docutils literal notranslate"><span class="pre">compress</span></code> filter driver or backup block jobs with compression
+enabled.</p>
+<p>Valid values are <code class="docutils literal notranslate"><span class="pre">zlib</span></code> and <code class="docutils literal notranslate"><span class="pre">zstd</span></code>. For images that use
+<code class="docutils literal notranslate"><span class="pre">compat=0.10</span></code>, only <code class="docutils literal notranslate"><span class="pre">zlib</span></code> compression is available.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">encryption</span></code></dt><dd><p>If this option is set to <code class="docutils literal notranslate"><span class="pre">on</span></code>, the image is encrypted with
 128-bit AES-CBC.</p>
@@ -1097,7 +1111,7 @@ images to either raw or qcow2 in order to achieve good performance.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

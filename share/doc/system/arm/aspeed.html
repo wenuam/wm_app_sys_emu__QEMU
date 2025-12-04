@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -99,6 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -240,7 +240,7 @@ OpenBMC jenkins :</p>
 <span class="w">      </span>-initrd<span class="w"> </span>rootfs.cpio
 </pre></div>
 </div>
-<p>The image should be attached as an MTD drive. Run :</p>
+<p>To boot the machine from the flash image, use an MTD drive :</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-arm<span class="w"> </span>-M<span class="w"> </span>romulus-bmc<span class="w"> </span>-nic<span class="w"> </span>user<span class="w"> </span><span class="se">\</span>
 <span class="w">      </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>obmc-phosphor-image-romulus.static.mtd,format<span class="o">=</span>raw,if<span class="o">=</span>mtd<span class="w"> </span>-nographic
 </pre></div>
@@ -251,20 +251,39 @@ OpenBMC jenkins :</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">execute-in-place</span></code> which emulates the boot from the CE0 flash
 device by using the FMC controller to load the instructions, and
 not simply from RAM. This takes a little longer.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">fmc-model</span></code> to change the FMC Flash model. FW needs support for
-the chip model to boot.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">spi-model</span></code> to change the SPI Flash model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fmc-model</span></code> to change the default FMC Flash model. FW needs
+support for the chip model to boot.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spi-model</span></code> to change the default SPI Flash model.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">bmc-console</span></code> to change the default console device. Most of the
 machines use the <code class="docutils literal notranslate"><span class="pre">UART5</span></code> device for a boot console, which is
 mapped on <code class="docutils literal notranslate"><span class="pre">/dev/ttyS4</span></code> under Linux, but it is not always the
 case.</p></li>
 </ul>
 </div></blockquote>
-<p>For instance, to start the <code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code> machine with a different
-FMC chip and a bigger (64M) SPI chip, use :</p>
+<p>To use other flash models, for instance a different FMC chip and a
+bigger (64M) SPI for the <code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code> machine, run :</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-M<span class="w"> </span>ast2500-evb,fmc-model<span class="o">=</span>mx25l25635e,spi-model<span class="o">=</span>mx66u51235f
 </pre></div>
 </div>
+<p>When more flexibility is needed to define the flash devices, to use
+different flash models or define all flash devices (up to 8), the
+<code class="docutils literal notranslate"><span class="pre">-nodefaults</span></code> QEMU option can be used to avoid creating the default
+flash devices.</p>
+<p>Flash devices should then be created from the command line and attached
+to a block device :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-arm<span class="w"> </span>-M<span class="w"> </span>ast2600-evb<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-blockdev<span class="w"> </span>node-name<span class="o">=</span>fmc0,driver<span class="o">=</span>file,filename<span class="o">=</span>/path/to/fmc0.img<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-device<span class="w"> </span>mx66u51235f,bus<span class="o">=</span>ssi.0,cs<span class="o">=</span>0x0,drive<span class="o">=</span>fmc0<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-blockdev<span class="w"> </span>node-name<span class="o">=</span>fmc1,driver<span class="o">=</span>file,filename<span class="o">=</span>/path/to/fmc1.img<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-device<span class="w"> </span>mx66u51235f,bus<span class="o">=</span>ssi.0,cs<span class="o">=</span>0x1,drive<span class="o">=</span>fmc1<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-blockdev<span class="w"> </span>node-name<span class="o">=</span>spi1,driver<span class="o">=</span>file,filename<span class="o">=</span>/path/to/spi1.img<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-device<span class="w"> </span>mx66u51235f,cs<span class="o">=</span>0x0,bus<span class="o">=</span>ssi.1,drive<span class="o">=</span>spi1<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-nographic<span class="w"> </span>-nodefaults
+</pre></div>
+</div>
+<p>In that case, the machine boots fetching instructions from the FMC0
+device. It is slower to start but closer to what HW does. Using the
+machine option <code class="docutils literal notranslate"><span class="pre">execute-in-place</span></code> has a similar effect.</p>
 <p>To change the boot console and use device <code class="docutils literal notranslate"><span class="pre">UART3</span></code> (<code class="docutils literal notranslate"><span class="pre">/dev/ttyS2</span></code>
 under Linux), use :</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-M<span class="w"> </span>ast2500-evb,bmc-console<span class="o">=</span>uart3
@@ -397,7 +416,7 @@ $<span class="w"> </span><span class="o">(</span>qemu<span class="o">)</span><sp
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

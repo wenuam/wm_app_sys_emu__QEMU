@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -99,6 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -193,6 +193,9 @@ address <code class="docutils literal notranslate"><span class="pre">0x10013000<
 <code class="docutils literal notranslate"><span class="pre">vexpress-a15</span></code>, and have IRQs from 40 upwards. If a dtb is
 provided on the command line then QEMU will edit it to include
 suitable entries describing these transports for the guest.</p></li>
+<li><p>QEMU does not currently support either dynamic or static remapping
+of the area of memory at address 0: it is always mapped to alias
+the first flash bank</p></li>
 </ul>
 <section id="booting-a-linux-kernel">
 <h2>Booting a Linux kernel<a class="headerlink" href="#booting-a-linux-kernel" title="Permalink to this heading"></a></h2>
@@ -242,7 +245,7 @@ DTB you could also add devices to the virtio-mmio bus.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -99,6 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -193,10 +193,12 @@ a system reset or system poweroff</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cortex-a57</span></code> (64-bit)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cortex-a72</span></code> (64-bit)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cortex-a76</span></code> (64-bit)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cortex-a710</span></code> (64-bit)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">a64fx</span></code> (64-bit)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">host</span></code> (with KVM only)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">neoverse-n1</span></code> (64-bit)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">neoverse-v1</span></code> (64-bit)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">neoverse-n2</span></code> (64-bit)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">max</span></code> (same as <code class="docutils literal notranslate"><span class="pre">host</span></code> for KVM; best possible emulation with TCG)</p></li>
 </ul>
 <p>Note that the default is <code class="docutils literal notranslate"><span class="pre">cortex-a15</span></code>, so for an AArch64 guest you must
@@ -349,7 +351,7 @@ the DTB is at the start of RAM (0x4000_0000)</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

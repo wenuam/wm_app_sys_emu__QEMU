@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Arm CPU Features" href="cpu-features.html" />
-    <link rel="prev" title="XENPVH (xenpvh)" href="xenpvh.html" /> 
+    <link rel="prev" title="Xen Device Emulation Backend (xenpvh)" href="xenpvh.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -37,7 +37,7 @@
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -68,7 +68,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../secrets.html">Providing secret data to QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../authz.html">Client authorization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../gdb.html">GDB usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../gdb.html#relocating-code">Relocating code</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../replay.html">Record/replay</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../managed-startup.html">Managed start up options</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../bootindex.html">Managing device boot order with bootindex properties</a></li>
@@ -99,6 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -148,6 +148,7 @@ the following architecture extensions:</p>
 <li><p>FEAT_BBM at level 2 (Translation table break-before-make levels)</p></li>
 <li><p>FEAT_BF16 (AArch64 BFloat16 instructions)</p></li>
 <li><p>FEAT_BTI (Branch Target Identification)</p></li>
+<li><p>FEAT_CRC32 (CRC32 instructions)</p></li>
 <li><p>FEAT_CSV2 (Cache speculation variant 2)</p></li>
 <li><p>FEAT_CSV2_1p1 (Cache speculation variant 2, version 1.1)</p></li>
 <li><p>FEAT_CSV2_1p2 (Cache speculation variant 2, version 1.2)</p></li>
@@ -161,19 +162,25 @@ the following architecture extensions:</p>
 <li><p>FEAT_DotProd (Advanced SIMD dot product instructions)</p></li>
 <li><p>FEAT_DoubleFault (Double Fault Extension)</p></li>
 <li><p>FEAT_E0PD (Preventing EL0 access to halves of address maps)</p></li>
+<li><p>FEAT_EPAC (Enhanced pointer authentication)</p></li>
 <li><p>FEAT_ETS (Enhanced Translation Synchronization)</p></li>
 <li><p>FEAT_EVT (Enhanced Virtualization Traps)</p></li>
 <li><p>FEAT_FCMA (Floating-point complex number instructions)</p></li>
 <li><p>FEAT_FGT (Fine-Grained Traps)</p></li>
 <li><p>FEAT_FHM (Floating-point half-precision multiplication instructions)</p></li>
 <li><p>FEAT_FP16 (Half-precision floating-point data processing)</p></li>
+<li><p>FEAT_FPAC (Faulting on AUT* instructions)</p></li>
+<li><p>FEAT_FPACCOMBINE (Faulting on combined pointer authentication instructions)</p></li>
 <li><p>FEAT_FRINTTS (Floating-point to integer instructions)</p></li>
 <li><p>FEAT_FlagM (Flag manipulation instructions v2)</p></li>
 <li><p>FEAT_FlagM2 (Enhancements to flag manipulation instructions)</p></li>
 <li><p>FEAT_GTG (Guest translation granule size)</p></li>
 <li><p>FEAT_HAFDBS (Hardware management of the access flag and dirty bit state)</p></li>
+<li><p>FEAT_HBC (Hinted conditional branches)</p></li>
 <li><p>FEAT_HCX (Support for the HCRX_EL2 register)</p></li>
 <li><p>FEAT_HPDS (Hierarchical permission disables)</p></li>
+<li><p>FEAT_HPDS2 (Translation table page-based hardware attributes)</p></li>
+<li><p>FEAT_HPMN0 (Setting of MDCR_EL2.HPMN to zero)</p></li>
 <li><p>FEAT_I8MM (AArch64 Int8 matrix multiplication instructions)</p></li>
 <li><p>FEAT_IDST (ID space trap handling)</p></li>
 <li><p>FEAT_IESB (Implicit error synchronization event)</p></li>
@@ -186,13 +193,18 @@ the following architecture extensions:</p>
 <li><p>FEAT_LSE (Large System Extensions)</p></li>
 <li><p>FEAT_LSE2 (Large System Extensions v2)</p></li>
 <li><p>FEAT_LVA (Large Virtual Address space)</p></li>
+<li><p>FEAT_MOPS (Standardization of memory operations)</p></li>
 <li><p>FEAT_MTE (Memory Tagging Extension)</p></li>
 <li><p>FEAT_MTE2 (Memory Tagging Extension)</p></li>
 <li><p>FEAT_MTE3 (MTE Asymmetric Fault Handling)</p></li>
+<li><p>FEAT_PACIMP (Pointer authentication - IMPLEMENTATION DEFINED algorithm)</p></li>
+<li><p>FEAT_PACQARMA3 (Pointer authentication - QARMA3 algorithm)</p></li>
+<li><p>FEAT_PACQARMA5 (Pointer authentication - QARMA5 algorithm)</p></li>
 <li><p>FEAT_PAN (Privileged access never)</p></li>
 <li><p>FEAT_PAN2 (AT S1E1R and AT S1E1W instruction variants affected by PSTATE.PAN)</p></li>
 <li><p>FEAT_PAN3 (Support for SCTLR_ELx.EPAN)</p></li>
 <li><p>FEAT_PAuth (Pointer authentication)</p></li>
+<li><p>FEAT_PAuth2 (Enhancements to pointer authentication)</p></li>
 <li><p>FEAT_PMULL (PMULL, PMULL2 instructions)</p></li>
 <li><p>FEAT_PMUv3p1 (PMU Extensions v3.1)</p></li>
 <li><p>FEAT_PMUv3p4 (PMU Extensions v3.4)</p></li>
@@ -217,6 +229,7 @@ the following architecture extensions:</p>
 <li><p>FEAT_SME_I16I64 (16-bit to 64-bit integer widening outer product instructions)</p></li>
 <li><p>FEAT_SPECRES (Speculation restriction instructions)</p></li>
 <li><p>FEAT_SSBS (Speculative Store Bypass Safe)</p></li>
+<li><p>FEAT_TIDCP1 (EL0 use of IMPLEMENTATION DEFINED functionality)</p></li>
 <li><p>FEAT_TLBIOS (TLB invalidate instructions in Outer Shareable domain)</p></li>
 <li><p>FEAT_TLBIRANGE (TLB invalidate range instructions)</p></li>
 <li><p>FEAT_TTCNP (Translation table Common not private translations)</p></li>
@@ -271,7 +284,7 @@ M-profile.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="xenpvh.html" class="btn btn-neutral float-left" title="XENPVH (xenpvh)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="xenpvh.html" class="btn btn-neutral float-left" title="Xen Device Emulation Backend (xenpvh)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="cpu-features.html" class="btn btn-neutral float-right" title="Arm CPU Features" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -289,7 +302,7 @@ M-profile.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

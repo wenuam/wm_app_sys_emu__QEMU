@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -411,6 +411,13 @@ used as a gitlab-CI runner, you can set this variable to enable the
 tests that require this kind of host. The runner should be tagged with
 both “centos_stream_8” and “x86_64”.</p>
 </section>
+<section id="ccache-disable">
+<h4>CCACHE_DISABLE<a class="headerlink" href="#ccache-disable" title="Permalink to this heading"></a></h4>
+<p>The jobs are configured to use “ccache” by default since this typically
+reduces compilation time, at the cost of increased storage. If the
+use of “ccache” is suspected to be hurting the overall job execution
+time, setting the “CCACHE_DISABLE=1” env variable to disable it.</p>
+</section>
 </section>
 </section>
 <section id="jobs-on-custom-runners">
@@ -555,7 +562,7 @@ would contain:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -74,6 +74,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="modules.html">QEMU modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pci.html">PCI subsystem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qom-api.html">QEMU Object Model (QOM) API Reference</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qdev-api.html">QEMU Device (qdev) API Reference</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ui.html">QEMU UI subsystem</a></li>
@@ -461,6 +462,7 @@ accesses.</p></li>
   <span class="n">hwaddr</span> <span class="n">offset_within_address_space</span><span class="p">;</span>
   <span class="nb">bool</span> <span class="n">readonly</span><span class="p">;</span>
   <span class="nb">bool</span> <span class="n">nonvolatile</span><span class="p">;</span>
+  <span class="nb">bool</span> <span class="n">unmergeable</span><span class="p">;</span>
 <span class="p">};</span>
 </pre></div>
 </div>
@@ -480,6 +482,8 @@ relative to the region’s address space</p>
 <dt><code class="docutils literal notranslate"><span class="pre">readonly</span></code></dt><dd><p>writes to this section are ignored</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">nonvolatile</span></code></dt><dd><p>this section is non-volatile</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">unmergeable</span></code></dt><dd><p>this section should not get merged with adjacent sections</p>
 </dd>
 </dl>
 <dl class="c struct">
@@ -892,7 +896,7 @@ must be unique within any device</p>
 RAM memory region to be migrated; that is the responsibility of the caller.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.memory_region_init_ram_from_file">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">memory_region_init_ram_from_file</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">MemoryRegion</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mr</span></span>, <a class="reference internal" href="qom-api.html#c.Object" title="Object"><span class="n"><span class="pre">Object</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">owner</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">size</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">align</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">ram_flags</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">path</span></span>, <span class="n"><span class="pre">ram_addr_t</span></span><span class="w"> </span><span class="n"><span class="pre">offset</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">readonly</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.memory_region_init_ram_from_file" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">memory_region_init_ram_from_file</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">MemoryRegion</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">mr</span></span>, <a class="reference internal" href="qom-api.html#c.Object" title="Object"><span class="n"><span class="pre">Object</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">owner</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">size</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">align</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">ram_flags</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">path</span></span>, <span class="n"><span class="pre">ram_addr_t</span></span><span class="w"> </span><span class="n"><span class="pre">offset</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.memory_region_init_ram_from_file" title="Permalink to this definition"></a><br /></dt>
 <dd><p>Initialize RAM memory region with a mmap-ed backend.</p>
 </dd></dl>
 
@@ -911,13 +915,12 @@ must be unique within any device</p>
 (getpagesize()) will be used.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">ram_flags</span></code></dt><dd><p>RamBlock flags. Supported flags: RAM_SHARED, RAM_PMEM,
-RAM_NORESERVE,</p>
+RAM_NORESERVE, RAM_PROTECTED, RAM_NAMED_FILE, RAM_READONLY,
+RAM_READONLY_FD</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*path</span></code></dt><dd><p>the path in which to allocate the RAM.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">ram_addr_t</span> <span class="pre">offset</span></code></dt><dd><p>offset within the file referenced by path</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">bool</span> <span class="pre">readonly</span></code></dt><dd><p>true to open <strong>path</strong> for reading, false for read/write.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Error</span> <span class="pre">**errp</span></code></dt><dd><p>pointer to Error*, to store an error if it happens.</p>
 </dd>
@@ -942,7 +945,8 @@ RAM memory region to be migrated; that is the responsibility of the caller.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">uint64_t</span> <span class="pre">size</span></code></dt><dd><p>size of the region.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">uint32_t</span> <span class="pre">ram_flags</span></code></dt><dd><p>RamBlock flags. Supported flags: RAM_SHARED, RAM_PMEM,
-RAM_NORESERVE, RAM_PROTECTED.</p>
+RAM_NORESERVE, RAM_PROTECTED, RAM_NAMED_FILE, RAM_READONLY,
+RAM_READONLY_FD</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">fd</span></code></dt><dd><p>the fd to mmap.</p>
 </dd>
@@ -1481,6 +1485,21 @@ attribute.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">IOMMUMemoryRegion</span> <span class="pre">*iommu_mr</span></code></dt><dd><p>IOMMU memory region</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">uint64_t</span> <span class="pre">page_size_mask</span></code></dt><dd><p>supported page size mask</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Error</span> <span class="pre">**errp</span></code></dt><dd><p>pointer to Error*, to store an error if it happens.</p>
+</dd>
+</dl>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.memory_region_iommu_set_iova_ranges">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">memory_region_iommu_set_iova_ranges</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">IOMMUMemoryRegion</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">iommu</span></span>, <span class="n"><span class="pre">GList</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">iova_ranges</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.memory_region_iommu_set_iova_ranges" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Set the usable IOVA ranges for a given IOMMU MR region</p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">IOMMUMemoryRegion</span> <span class="pre">*iommu</span></code></dt><dd><p>IOMMU memory region</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GList</span> <span class="pre">*iova_ranges</span></code></dt><dd><p>list of ordered IOVA ranges (at least one range)</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Error</span> <span class="pre">**errp</span></code></dt><dd><p>pointer to Error*, to store an error if it happens.</p>
 </dd>
@@ -2403,6 +2422,20 @@ be written to.</p>
 or failed (eg unassigned memory, device rejected the transaction,
 IOMMU fault).</p>
 <dl class="c function">
+<dt class="sig sig-object c" id="c.address_space_cache_init_empty">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">address_space_cache_init_empty</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">MemoryRegionCache</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cache</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.address_space_cache_init_empty" title="Permalink to this definition"></a><br /></dt>
+<dd><p>Initialize empty <code class="xref c c-type docutils literal notranslate"><span class="pre">MemoryRegionCache</span></code></p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">MemoryRegionCache</span> <span class="pre">*cache</span></code></dt><dd><p>The <code class="xref c c-type docutils literal notranslate"><span class="pre">MemoryRegionCache</span></code> to operate on.</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>Initializes <code class="xref c c-type docutils literal notranslate"><span class="pre">MemoryRegionCache</span></code> structure without memory region attached.
+Cache initialized this way can only be safely destroyed, but not used.</p>
+<dl class="c function">
 <dt class="sig sig-object c" id="c.address_space_cache_invalidate">
 <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">address_space_cache_invalidate</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">MemoryRegionCache</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">cache</span></span>, <span class="n"><span class="pre">hwaddr</span></span><span class="w"> </span><span class="n"><span class="pre">addr</span></span>, <span class="n"><span class="pre">hwaddr</span></span><span class="w"> </span><span class="n"><span class="pre">access_len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.address_space_cache_invalidate" title="Permalink to this definition"></a><br /></dt>
 <dd><p>complete a write to a <code class="xref c c-type docutils literal notranslate"><span class="pre">MemoryRegionCache</span></code></p>
@@ -2534,7 +2567,7 @@ IOMMU fault).</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

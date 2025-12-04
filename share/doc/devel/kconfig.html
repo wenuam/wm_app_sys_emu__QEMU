@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -399,7 +399,7 @@ of a library on the host.</p>
 variable:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>host_kconfig = \
   (have_tpm ? [&#39;CONFIG_TPM=y&#39;] : []) + \
-  (&#39;CONFIG_LINUX&#39; in config_host ? [&#39;CONFIG_LINUX=y&#39;] : []) + \
+  (targetos == &#39;linux&#39; ? [&#39;CONFIG_LINUX=y&#39;] : []) + \
   (have_ivshmem ? [&#39;CONFIG_IVSHMEM=y&#39;] : []) + \
   ...
 </pre></div>
@@ -429,7 +429,7 @@ variable:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

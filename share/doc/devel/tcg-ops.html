@@ -37,7 +37,7 @@
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                8.1.0
+                8.2.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -674,7 +674,15 @@ or may require additional canonicalization.</div>
 </div>
 </td>
 </tr>
-<tr class="row-even"><td><p>movcond_i32/i64 <em>dest</em>, <em>c1</em>, <em>c2</em>, <em>v1</em>, <em>v2</em>, <em>cond</em></p></td>
+<tr class="row-even"><td><p>negsetcond_i32/i64 <em>dest</em>, <em>t1</em>, <em>t2</em>, <em>cond</em></p></td>
+<td><div class="line-block">
+<div class="line"><em>dest</em> = -(<em>t1</em> <em>cond</em> <em>t2</em>)</div>
+<div class="line"><br /></div>
+<div class="line">Set <em>dest</em> to -1 if (<em>t1</em> <em>cond</em> <em>t2</em>) is true, otherwise set to 0.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>movcond_i32/i64 <em>dest</em>, <em>c1</em>, <em>c2</em>, <em>v1</em>, <em>v2</em>, <em>cond</em></p></td>
 <td><div class="line-block">
 <div class="line"><em>dest</em> = (<em>c1</em> <em>cond</em> <em>c2</em> ? <em>v1</em> : <em>v2</em>)</div>
 <div class="line"><br /></div>
@@ -921,9 +929,10 @@ latter specifies the length of the element (if applicable) in log2 8-bit units.
 E.g. VECL = 1 -&gt; 64 &lt;&lt; 1 -&gt; v128, and VECE = 2 -&gt; 1 &lt;&lt; 2 -&gt; i32.</p>
 <table class="docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p>mov_vec <em>v0</em>, <em>v1</em>
-ld_vec <em>v0</em>, <em>t1</em>
-st_vec <em>v0</em>, <em>t1</em></p></td>
+<tr class="row-odd"><td><p>mov_vec <em>v0</em>, <em>v1</em></p>
+<p>ld_vec <em>v0</em>, <em>t1</em></p>
+<p>st_vec <em>v0</em>, <em>t1</em></p>
+</td>
 <td><div class="line-block">
 <div class="line">Move, load and store.</div>
 </div>
@@ -1114,14 +1123,15 @@ sub2_i32, brcond2_i32).</p>
 <p>On a 64 bit target, the values are transferred between 32 and 64-bit
 registers using the following ops:</p>
 <ul class="simple">
-<li><p>trunc_shr_i64_i32</p></li>
+<li><p>extrl_i64_i32</p></li>
+<li><p>extrh_i64_i32</p></li>
 <li><p>ext_i32_i64</p></li>
 <li><p>extu_i32_i64</p></li>
 </ul>
 <p>They ensure that the values are correctly truncated or extended when
 moved from a 32-bit to a 64-bit register or vice-versa. Note that the
-trunc_shr_i64_i32 is an optional op. It is not necessary to implement
-it if all the following conditions are met:</p>
+extrl_i64_i32 and extrh_i64_i32 are optional ops. It is not necessary
+to implement them if all the following conditions are met:</p>
 <ul class="simple">
 <li><p>64-bit registers can hold 32-bit values</p></li>
 <li><p>32-bit values in a 64-bit register do not need to stay zero or
@@ -1215,7 +1225,7 @@ x86 guest uses it to improve the condition codes optimisation.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 8.1.0.</p>
+<p>This documentation is for QEMU version 8.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-NBD" "8" "Aug 22, 2023" "8.1.0" "QEMU"
+.TH "QEMU-NBD" "8" "Dec 24, 2023" "8.2.0" "QEMU"
 .SH NAME
 qemu-nbd \- QEMU Disk Network Block Device Server
 .SH SYNOPSIS
@@ -250,7 +250,9 @@ against their x509 distinguished name.
 .INDENT 0.0
 .TP
 .B \-v, \-\-verbose
-Display extra debugging information.
+Display extra debugging information. This option also keeps the original
+\fISTDERR\fP stream open if the \fBqemu\-nbd\fP process is daemonized due to
+other options like \fI\%\-\-fork\fP or \fI\%\-c\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
