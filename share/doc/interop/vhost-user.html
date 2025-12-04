@@ -1,27 +1,29 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vhost-user Protocol &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Vhost-user-gpu Protocol" href="vhost-user-gpu.html" />
-    <link rel="prev" title="QEMU Storage Daemon QMP Reference Manual" href="qemu-storage-daemon-qmp-ref.html" /> 
+    <link rel="prev" title="vfio-user Protocol Specification" href="vfio-user.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -63,12 +62,15 @@
 <li class="toctree-l2"><a class="reference internal" href="nbd.html">QEMU NBD protocol support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="parallels.html">Parallels Expandable Image File Format</a></li>
 <li class="toctree-l2"><a class="reference internal" href="prl-xml.html">Parallels Disk Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qcow2.html">Qcow2 Image File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qed_spec.html">QED Image File Format Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qmp-spec.html">QEMU Machine Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga.html">QEMU Guest Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga-ref.html">QEMU Guest Agent Protocol Reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html">QEMU QMP Reference Manual</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html">QEMU Storage Daemon QMP Reference Manual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vfio-user.html">vfio-user Protocol Specification</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Vhost-user Protocol</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#introduction">Introduction</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#support-for-platforms-other-than-linux">Support for platforms other than Linux</a></li>
@@ -111,6 +113,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -130,7 +133,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Management and Interoperability</a></li>
       <li class="breadcrumb-item active">Vhost-user Protocol</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/interop/vhost-user.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/interop/vhost-user.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -139,7 +142,7 @@
            <div itemprop="articleBody">
              
   <section id="vhost-user-protocol">
-<span id="vhost-user-proto"></span><h1><a class="toc-backref" href="#id3" role="doc-backlink">Vhost-user Protocol</a><a class="headerlink" href="#vhost-user-protocol" title="Permalink to this heading"></a></h1>
+<span id="vhost-user-proto"></span><h1><a class="toc-backref" href="#id3" role="doc-backlink">Vhost-user Protocol</a><a class="headerlink" href="#vhost-user-protocol" title="Link to this heading"></a></h1>
 <nav class="contents" id="table-of-contents">
 <p class="topic-title">Table of Contents</p>
 <ul class="simple">
@@ -211,7 +214,7 @@
 </ul>
 </nav>
 <section id="introduction">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <p>This protocol is aiming to complement the <code class="docutils literal notranslate"><span class="pre">ioctl</span></code> interface used to
 control the vhost implementation in the Linux kernel. It implements
 the control plane needed to establish virtqueue sharing with a user
@@ -231,7 +234,7 @@ conventions</span></a>.</p>
 <p>The <em>front-end</em> and <em>back-end</em> can be either a client (i.e. connecting) or
 server (listening) in the socket communication.</p>
 <section id="support-for-platforms-other-than-linux">
-<h3><a class="toc-backref" href="#id5" role="doc-backlink">Support for platforms other than Linux</a><a class="headerlink" href="#support-for-platforms-other-than-linux" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Support for platforms other than Linux</a><a class="headerlink" href="#support-for-platforms-other-than-linux" title="Link to this heading"></a></h3>
 <p>While vhost-user was initially developed targeting Linux, nowadays it
 is supported on any platform that provides the following features:</p>
 <ul class="simple">
@@ -250,7 +253,7 @@ should not be interpreted.</p></li>
 </section>
 </section>
 <section id="message-specification">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Message Specification</a><a class="headerlink" href="#message-specification" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Message Specification</a><a class="headerlink" href="#message-specification" title="Link to this heading"></a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>All numbers are in the machine native byte order.</p>
@@ -266,7 +269,7 @@ should not be interpreted.</p></li>
 </tbody>
 </table>
 <section id="header">
-<h3><a class="toc-backref" href="#id7" role="doc-backlink">Header</a><a class="headerlink" href="#header" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Header</a><a class="headerlink" href="#header" title="Link to this heading"></a></h3>
 <dl class="field-list simple">
 <dt class="field-odd">request<span class="colon">:</span></dt>
 <dd class="field-odd"><p>32-bit type of the request</p>
@@ -288,10 +291,10 @@ details.</p></li>
 </dl>
 </section>
 <section id="payload">
-<h3><a class="toc-backref" href="#id8" role="doc-backlink">Payload</a><a class="headerlink" href="#payload" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Payload</a><a class="headerlink" href="#payload" title="Link to this heading"></a></h3>
 <p>Depending on the request type, <strong>payload</strong> can be:</p>
 <section id="a-single-64-bit-integer">
-<h4><a class="toc-backref" href="#id9" role="doc-backlink">A single 64-bit integer</a><a class="headerlink" href="#a-single-64-bit-integer" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id9" role="doc-backlink">A single 64-bit integer</a><a class="headerlink" href="#a-single-64-bit-integer" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>u64</p></td>
@@ -305,7 +308,7 @@ details.</p></li>
 </dl>
 </section>
 <section id="a-vring-state-description">
-<h4><a class="toc-backref" href="#id10" role="doc-backlink">A vring state description</a><a class="headerlink" href="#a-vring-state-description" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id10" role="doc-backlink">A vring state description</a><a class="headerlink" href="#a-vring-state-description" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>index</p></td>
@@ -323,7 +326,7 @@ details.</p></li>
 </dl>
 </section>
 <section id="a-vring-descriptor-index-for-split-virtqueues">
-<h4><a class="toc-backref" href="#id11" role="doc-backlink">A vring descriptor index for split virtqueues</a><a class="headerlink" href="#a-vring-descriptor-index-for-split-virtqueues" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id11" role="doc-backlink">A vring descriptor index for split virtqueues</a><a class="headerlink" href="#a-vring-descriptor-index-for-split-virtqueues" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>vring index</p></td>
@@ -348,7 +351,7 @@ wrapped by the ring size.</p></li>
 </dl>
 </section>
 <section id="vring-descriptor-indices-for-packed-virtqueues">
-<h4><a class="toc-backref" href="#id12" role="doc-backlink">Vring descriptor indices for packed virtqueues</a><a class="headerlink" href="#vring-descriptor-indices-for-packed-virtqueues" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id12" role="doc-backlink">Vring descriptor indices for packed virtqueues</a><a class="headerlink" href="#vring-descriptor-indices-for-packed-virtqueues" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>vring index</p></td>
@@ -376,7 +379,7 @@ is not wrapped by the ring size.</p></li>
 </dl>
 </section>
 <section id="a-vring-address-description">
-<h4><a class="toc-backref" href="#id13" role="doc-backlink">A vring address description</a><a class="headerlink" href="#a-vring-address-description" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id13" role="doc-backlink">A vring address description</a><a class="headerlink" href="#a-vring-address-description" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>index</p></td>
@@ -412,7 +415,7 @@ is not wrapped by the ring size.</p></li>
 been negotiated. Otherwise it is a user address.</p>
 </section>
 <section id="memory-region-description">
-<span id="id1"></span><h4><a class="toc-backref" href="#id14" role="doc-backlink">Memory region description</a><a class="headerlink" href="#memory-region-description" title="Permalink to this heading"></a></h4>
+<span id="id1"></span><h4><a class="toc-backref" href="#id14" role="doc-backlink">Memory region description</a><a class="headerlink" href="#memory-region-description" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>guest address</p></td>
@@ -471,7 +474,7 @@ amount of memory at once and unmap it after it is used.</p></li>
 </dl>
 </section>
 <section id="single-memory-region-description">
-<h4><a class="toc-backref" href="#id15" role="doc-backlink">Single memory region description</a><a class="headerlink" href="#single-memory-region-description" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id15" role="doc-backlink">Single memory region description</a><a class="headerlink" href="#single-memory-region-description" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>padding</p></td>
@@ -489,7 +492,7 @@ amount of memory at once and unmap it after it is used.</p></li>
 </dl>
 </section>
 <section id="multiple-memory-regions-description">
-<h4><a class="toc-backref" href="#id16" role="doc-backlink">Multiple Memory regions description</a><a class="headerlink" href="#multiple-memory-regions-description" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id16" role="doc-backlink">Multiple Memory regions description</a><a class="headerlink" href="#multiple-memory-regions-description" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>num regions</p></td>
@@ -513,7 +516,7 @@ amount of memory at once and unmap it after it is used.</p></li>
 </dl>
 </section>
 <section id="log-description">
-<h4><a class="toc-backref" href="#id17" role="doc-backlink">Log description</a><a class="headerlink" href="#log-description" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id17" role="doc-backlink">Log description</a><a class="headerlink" href="#log-description" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>log size</p></td>
@@ -533,7 +536,7 @@ logged)</p>
 </dl>
 </section>
 <section id="an-iotlb-message">
-<h4><a class="toc-backref" href="#id18" role="doc-backlink">An IOTLB message</a><a class="headerlink" href="#an-iotlb-message" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id18" role="doc-backlink">An IOTLB message</a><a class="headerlink" href="#an-iotlb-message" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>iova</p></td>
@@ -571,7 +574,7 @@ logged)</p>
 </dl>
 </section>
 <section id="virtio-device-config-space">
-<h4><a class="toc-backref" href="#id19" role="doc-backlink">Virtio device config space</a><a class="headerlink" href="#virtio-device-config-space" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id19" role="doc-backlink">Virtio device config space</a><a class="headerlink" href="#virtio-device-config-space" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>offset</p></td>
@@ -600,7 +603,7 @@ device’s configuration space</p>
 </dl>
 </section>
 <section id="vring-area-description">
-<h4><a class="toc-backref" href="#id20" role="doc-backlink">Vring area description</a><a class="headerlink" href="#vring-area-description" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id20" role="doc-backlink">Vring area description</a><a class="headerlink" href="#vring-area-description" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>u64</p></td>
@@ -623,7 +626,7 @@ supplied file descriptor</p>
 </dl>
 </section>
 <section id="inflight-description">
-<h4><a class="toc-backref" href="#id21" role="doc-backlink">Inflight description</a><a class="headerlink" href="#inflight-description" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id21" role="doc-backlink">Inflight description</a><a class="headerlink" href="#inflight-description" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>mmap size</p></td>
@@ -650,7 +653,7 @@ of the supplied file descriptor</p>
 </dl>
 </section>
 <section id="vhostusershared">
-<h4><a class="toc-backref" href="#id22" role="doc-backlink">VhostUserShared</a><a class="headerlink" href="#vhostusershared" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id22" role="doc-backlink">VhostUserShared</a><a class="headerlink" href="#vhostusershared" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>UUID</p></td>
@@ -665,7 +668,7 @@ two 16-bit values) are stored in big endian.</p>
 </dl>
 </section>
 <section id="device-state-transfer-parameters">
-<h4><a class="toc-backref" href="#id23" role="doc-backlink">Device state transfer parameters</a><a class="headerlink" href="#device-state-transfer-parameters" title="Permalink to this heading"></a></h4>
+<h4><a class="toc-backref" href="#id23" role="doc-backlink">Device state transfer parameters</a><a class="headerlink" href="#device-state-transfer-parameters" title="Link to this heading"></a></h4>
 <table class="docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p>transfer direction</p></td>
@@ -700,7 +703,7 @@ iterative migration while the device is running.</p>
 </section>
 </section>
 <section id="c-structure">
-<h3><a class="toc-backref" href="#id24" role="doc-backlink">C structure</a><a class="headerlink" href="#c-structure" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">C structure</a><a class="headerlink" href="#c-structure" title="Link to this heading"></a></h3>
 <p>In QEMU the vhost-user message is implemented with the following struct:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">VhostUserMsg</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">VhostUserRequest</span><span class="w"> </span><span class="n">request</span><span class="p">;</span>
@@ -723,7 +726,7 @@ iterative migration while the device is running.</p>
 </section>
 </section>
 <section id="communication">
-<h2><a class="toc-backref" href="#id25" role="doc-backlink">Communication</a><a class="headerlink" href="#communication" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">Communication</a><a class="headerlink" href="#communication" title="Link to this heading"></a></h2>
 <p>The protocol for vhost-user is based on the existing implementation of
 vhost for the Linux Kernel. Most messages that can be sent via the
 Unix domain socket implementing vhost-user have an equivalent ioctl to
@@ -781,7 +784,7 @@ fashion. Old vhost-user front-end and back-end implementations continue to
 work even though they are not aware of vhost-user protocol feature
 negotiation.</p>
 <section id="ring-states">
-<h3><a class="toc-backref" href="#id26" role="doc-backlink">Ring states</a><a class="headerlink" href="#ring-states" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">Ring states</a><a class="headerlink" href="#ring-states" title="Link to this heading"></a></h3>
 <p>Rings have two independent states: started/stopped, and enabled/disabled.</p>
 <ul class="simple">
 <li><p>While a ring is stopped, the back-end must not process the ring at
@@ -808,7 +811,7 @@ back-end must enable all rings immediately.</p>
 <p>While processing the rings (whether they are enabled or not), the back-end
 must support changing some configuration aspects on the fly.</p>
 <section id="suspended-device-state">
-<span id="id2"></span><h4><a class="toc-backref" href="#id27" role="doc-backlink">Suspended device state</a><a class="headerlink" href="#suspended-device-state" title="Permalink to this heading"></a></h4>
+<span id="id2"></span><h4><a class="toc-backref" href="#id27" role="doc-backlink">Suspended device state</a><a class="headerlink" href="#suspended-device-state" title="Link to this heading"></a></h4>
 <p>While all vrings are stopped, the device is <em>suspended</em>.  In addition to
 not processing any vring (because they are stopped), the device must:</p>
 <ul class="simple">
@@ -820,7 +823,7 @@ not processing any vring (because they are stopped), the device must:</p>
 </section>
 </section>
 <section id="multiple-queue-support">
-<h3><a class="toc-backref" href="#id28" role="doc-backlink">Multiple queue support</a><a class="headerlink" href="#multiple-queue-support" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">Multiple queue support</a><a class="headerlink" href="#multiple-queue-support" title="Link to this heading"></a></h3>
 <p>Many devices have a fixed number of virtqueues.  In this case the front-end
 already knows the number of available virtqueues without communicating with the
 back-end.</p>
@@ -847,7 +850,7 @@ devices with a fixed number of virtqueues.  Only true multiqueue devices
 require this protocol feature.</p>
 </section>
 <section id="migration">
-<h3><a class="toc-backref" href="#id29" role="doc-backlink">Migration</a><a class="headerlink" href="#migration" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id29" role="doc-backlink">Migration</a><a class="headerlink" href="#migration" title="Link to this heading"></a></h3>
 <p>During live migration, the front-end may need to track the modifications
 the back-end makes to the memory mapped regions. The front-end should mark
 the dirty pages in a log. Once it complies to this logging, it may
@@ -901,7 +904,7 @@ it performs WAKE ioctl’s on the userfaultfd to wake the stalled
 back-end.  The front-end indicates support for this via the
 <code class="docutils literal notranslate"><span class="pre">VHOST_USER_PROTOCOL_F_PAGEFAULT</span></code> feature.</p>
 <section id="migrating-back-end-state">
-<span id="migrating-backend-state"></span><h4><a class="toc-backref" href="#id30" role="doc-backlink">Migrating back-end state</a><a class="headerlink" href="#migrating-back-end-state" title="Permalink to this heading"></a></h4>
+<span id="migrating-backend-state"></span><h4><a class="toc-backref" href="#id30" role="doc-backlink">Migrating back-end state</a><a class="headerlink" href="#migrating-back-end-state" title="Link to this heading"></a></h4>
 <p>Migrating device state involves transferring the state from one
 back-end, called the source, to another back-end, called the
 destination.  After migration, the destination transparently resumes
@@ -968,7 +971,7 @@ successful or not.</p>
 </section>
 </section>
 <section id="memory-access">
-<h3><a class="toc-backref" href="#id31" role="doc-backlink">Memory access</a><a class="headerlink" href="#memory-access" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id31" role="doc-backlink">Memory access</a><a class="headerlink" href="#memory-access" title="Link to this heading"></a></h3>
 <p>The front-end sends a list of vhost memory regions to the back-end using the
 <code class="docutils literal notranslate"><span class="pre">VHOST_USER_SET_MEM_TABLE</span></code> message.  Each region has two base
 addresses: a guest address and a user address.</p>
@@ -988,7 +991,7 @@ translated to user addresses via the IOTLB.</p></li>
 </ul>
 </section>
 <section id="iommu-support">
-<h3><a class="toc-backref" href="#id32" role="doc-backlink">IOMMU support</a><a class="headerlink" href="#iommu-support" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id32" role="doc-backlink">IOMMU support</a><a class="headerlink" href="#iommu-support" title="Link to this heading"></a></h3>
 <p>When the <code class="docutils literal notranslate"><span class="pre">VIRTIO_F_IOMMU_PLATFORM</span></code> feature has been negotiated, the
 front-end sends IOTLB entries update &amp; invalidation by sending
 <code class="docutils literal notranslate"><span class="pre">VHOST_USER_IOTLB_MSG</span></code> requests to the back-end with a <code class="docutils literal notranslate"><span class="pre">struct</span>
@@ -1020,7 +1023,7 @@ messages, as the back-end sends IOTLB miss messages for the guest virtual
 memory areas it needs to access.</p>
 </section>
 <section id="back-end-communication">
-<span id="backend-communication"></span><h3><a class="toc-backref" href="#id33" role="doc-backlink">Back-end communication</a><a class="headerlink" href="#back-end-communication" title="Permalink to this heading"></a></h3>
+<span id="backend-communication"></span><h3><a class="toc-backref" href="#id33" role="doc-backlink">Back-end communication</a><a class="headerlink" href="#back-end-communication" title="Link to this heading"></a></h3>
 <p>An optional communication channel is provided if the back-end declares
 <code class="docutils literal notranslate"><span class="pre">VHOST_USER_PROTOCOL_F_BACKEND_REQ</span></code> protocol feature, to allow the
 back-end to make requests to the front-end.</p>
@@ -1033,7 +1036,7 @@ each message) to front-end via ancillary data using this fd communication
 channel.</p>
 </section>
 <section id="inflight-i-o-tracking">
-<h3><a class="toc-backref" href="#id34" role="doc-backlink">Inflight I/O tracking</a><a class="headerlink" href="#inflight-i-o-tracking" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id34" role="doc-backlink">Inflight I/O tracking</a><a class="headerlink" href="#inflight-i-o-tracking" title="Link to this heading"></a></h3>
 <p>To support reconnecting after restart or crash, back-end may need to
 resubmit inflight I/Os. If virtqueue is processed in order, we can
 easily achieve that by getting the inflight descriptors from
@@ -1271,7 +1274,7 @@ counter value</p></li>
 </ol>
 </section>
 <section id="in-band-notifications">
-<h3><a class="toc-backref" href="#id35" role="doc-backlink">In-band notifications</a><a class="headerlink" href="#in-band-notifications" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id35" role="doc-backlink">In-band notifications</a><a class="headerlink" href="#in-band-notifications" title="Link to this heading"></a></h3>
 <p>In some limited situations (e.g. for simulation) it is desirable to
 have the kick, call and error (if used) signals done via in-band
 messages instead of asynchronous eventfd notifications. This can be
@@ -1292,7 +1295,7 @@ should close the connection as a response to a
 notifications feature flag without the other two.</p>
 </section>
 <section id="protocol-features">
-<h3><a class="toc-backref" href="#id36" role="doc-backlink">Protocol features</a><a class="headerlink" href="#protocol-features" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id36" role="doc-backlink">Protocol features</a><a class="headerlink" href="#protocol-features" title="Link to this heading"></a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define VHOST_USER_PROTOCOL_F_MQ                    0</span>
 <span class="cp">#define VHOST_USER_PROTOCOL_F_LOG_SHMFD             1</span>
 <span class="cp">#define VHOST_USER_PROTOCOL_F_RARP                  2</span>
@@ -1317,7 +1320,7 @@ notifications feature flag without the other two.</p>
 </div>
 </section>
 <section id="front-end-message-types">
-<h3><a class="toc-backref" href="#id37" role="doc-backlink">Front-end message types</a><a class="headerlink" href="#front-end-message-types" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id37" role="doc-backlink">Front-end message types</a><a class="headerlink" href="#front-end-message-types" title="Link to this heading"></a></h3>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">VHOST_USER_GET_FEATURES</span></code></dt><dd><dl class="field-list simple">
 <dt class="field-odd">id<span class="colon">:</span></dt>
@@ -2303,7 +2306,7 @@ non-zero value is an error.</p>
 </dl>
 </section>
 <section id="back-end-message-types">
-<h3><a class="toc-backref" href="#id38" role="doc-backlink">Back-end message types</a><a class="headerlink" href="#back-end-message-types" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id38" role="doc-backlink">Back-end message types</a><a class="headerlink" href="#back-end-message-types" title="Link to this heading"></a></h3>
 <p>For this type of message, the request is sent by the back-end and the reply
 is sent by the front-end.</p>
 <dl>
@@ -2499,7 +2502,7 @@ operation fails, no fd is sent to the backend.</p>
 </dl>
 </section>
 <section id="vhost-user-protocol-f-reply-ack">
-<span id="reply-ack"></span><h3><a class="toc-backref" href="#id39" role="doc-backlink">VHOST_USER_PROTOCOL_F_REPLY_ACK</a><a class="headerlink" href="#vhost-user-protocol-f-reply-ack" title="Permalink to this heading"></a></h3>
+<span id="reply-ack"></span><h3><a class="toc-backref" href="#id39" role="doc-backlink">VHOST_USER_PROTOCOL_F_REPLY_ACK</a><a class="headerlink" href="#vhost-user-protocol-f-reply-ack" title="Link to this heading"></a></h3>
 <p>The original vhost-user specification only demands replies for certain
 commands. This differs from the vhost protocol implementation where
 commands are sent over an <code class="docutils literal notranslate"><span class="pre">ioctl()</span></code> call and block until the back-end
@@ -2520,7 +2523,7 @@ section for details.)</p>
 </section>
 </section>
 <section id="backend-program-conventions">
-<span id="backend-conventions"></span><h2><a class="toc-backref" href="#id40" role="doc-backlink">Backend program conventions</a><a class="headerlink" href="#backend-program-conventions" title="Permalink to this heading"></a></h2>
+<span id="backend-conventions"></span><h2><a class="toc-backref" href="#id40" role="doc-backlink">Backend program conventions</a><a class="headerlink" href="#backend-program-conventions" title="Link to this heading"></a></h2>
 <p>vhost-user back-ends can provide various devices &amp; services and may
 need to be configured manually depending on the use case. However, it
 is a good idea to follow the conventions listed here when
@@ -2578,7 +2581,7 @@ capabilities.</p>
 </pre></div>
 </div>
 <section id="vhost-user-input">
-<h3><a class="toc-backref" href="#id41" role="doc-backlink">vhost-user-input</a><a class="headerlink" href="#vhost-user-input" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id41" role="doc-backlink">vhost-user-input</a><a class="headerlink" href="#vhost-user-input" title="Link to this heading"></a></h3>
 <p>Command line options:</p>
 <dl class="option-list">
 <dt><kbd><span class="option">--evdev-path=<var>PATH</var></span></kbd></dt>
@@ -2592,7 +2595,7 @@ capabilities.</p>
 </dl>
 </section>
 <section id="vhost-user-gpu">
-<h3><a class="toc-backref" href="#id42" role="doc-backlink">vhost-user-gpu</a><a class="headerlink" href="#vhost-user-gpu" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id42" role="doc-backlink">vhost-user-gpu</a><a class="headerlink" href="#vhost-user-gpu" title="Link to this heading"></a></h3>
 <p>Command line options:</p>
 <dl class="option-list">
 <dt><kbd><span class="option">--render-node=<var>PATH</var></span></kbd></dt>
@@ -2606,7 +2609,7 @@ capabilities.</p>
 </dl>
 </section>
 <section id="vhost-user-blk">
-<h3><a class="toc-backref" href="#id43" role="doc-backlink">vhost-user-blk</a><a class="headerlink" href="#vhost-user-blk" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id43" role="doc-backlink">vhost-user-blk</a><a class="headerlink" href="#vhost-user-blk" title="Link to this heading"></a></h3>
 <p>Command line options:</p>
 <dl class="option-list">
 <dt><kbd><span class="option">--blk-file=<var>PATH</var></span></kbd></dt>
@@ -2626,14 +2629,14 @@ capabilities.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="qemu-storage-daemon-qmp-ref.html" class="btn btn-neutral float-left" title="QEMU Storage Daemon QMP Reference Manual" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="vfio-user.html" class="btn btn-neutral float-left" title="vfio-user Protocol Specification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="vhost-user-gpu.html" class="btn btn-neutral float-right" title="Vhost-user-gpu Protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -2644,7 +2647,7 @@ capabilities.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

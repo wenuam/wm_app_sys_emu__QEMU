@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Locked Counters (aka QemuLockCnt) &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -79,8 +78,10 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -101,7 +102,7 @@
           <li class="breadcrumb-item"><a href="index-api.html">Internal QEMU APIs</a></li>
       <li class="breadcrumb-item active">Locked Counters (aka <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/lockcnt.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/lockcnt.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -110,7 +111,7 @@
            <div itemprop="articleBody">
              
   <section id="locked-counters-aka-qemulockcnt">
-<h1>Locked Counters (aka <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code>)<a class="headerlink" href="#locked-counters-aka-qemulockcnt" title="Permalink to this heading"></a></h1>
+<h1>Locked Counters (aka <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code>)<a class="headerlink" href="#locked-counters-aka-qemulockcnt" title="Link to this heading"></a></h1>
 <p>QEMU often uses reference counts to track data structures that are being
 accessed and should not be freed.  For example, a loop that invoke
 callbacks like this is not safe:</p>
@@ -180,7 +181,7 @@ With reference counting, reclamation is deterministic.</p></li>
 <p>This file documents <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code>, an abstraction for using reference
 counting in code that has to be both thread-safe and reentrant.</p>
 <section id="qemulockcnt-concepts">
-<h2><code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code> concepts<a class="headerlink" href="#qemulockcnt-concepts" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code> concepts<a class="headerlink" href="#qemulockcnt-concepts" title="Link to this heading"></a></h2>
 <p>A <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code> comprises both a counter and a mutex; it has primitives
 to increment and decrement the counter, and to take and release the
 mutex.  The counter notes how many visits to the data structures are
@@ -267,10 +268,10 @@ concurrent with a visit to the list of bottom halves; 2) it only has
 three instructions in the critical path, two assignments and a <code class="docutils literal notranslate"><span class="pre">smp_wmb()</span></code>.</p>
 </section>
 <section id="qemulockcnt-api">
-<h2><code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code> API<a class="headerlink" href="#qemulockcnt-api" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code> API<a class="headerlink" href="#qemulockcnt-api" title="Link to this heading"></a></h2>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_init">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_init</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_init" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_init</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_init" title="Link to this definition"></a><br /></dt>
 <dd><p>initialize a QemuLockcnt</p>
 </dd></dl>
 
@@ -284,7 +285,7 @@ three instructions in the critical path, two assignments and a <code class="docu
 for usage.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_destroy">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_destroy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_destroy" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_destroy</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_destroy" title="Link to this definition"></a><br /></dt>
 <dd><p>destroy a QemuLockcnt</p>
 </dd></dl>
 
@@ -297,7 +298,7 @@ for usage.</p>
 <p>Destroy lockcnt’s mutex.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_inc">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_inc</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_inc" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_inc</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_inc" title="Link to this definition"></a><br /></dt>
 <dd><p>increment a QemuLockCnt’s counter</p>
 </dd></dl>
 
@@ -324,7 +325,7 @@ AB-BA deadlocks.  This is a sample deadlock scenario:</p>
 </div>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_dec">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_dec</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_dec" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_dec</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_dec" title="Link to this definition"></a><br /></dt>
 <dd><p>decrement a QemuLockCnt’s counter</p>
 </dd></dl>
 
@@ -335,7 +336,7 @@ AB-BA deadlocks.  This is a sample deadlock scenario:</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_dec_and_lock">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_dec_and_lock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_dec_and_lock" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_dec_and_lock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_dec_and_lock" title="Link to this definition"></a><br /></dt>
 <dd><p>decrement a QemuLockCnt’s counter and possibly lock it.</p>
 </dd></dl>
 
@@ -349,7 +350,7 @@ AB-BA deadlocks.  This is a sample deadlock scenario:</p>
 the mutex and return true.  Otherwise, return false.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_dec_if_lock">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_dec_if_lock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_dec_if_lock" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_dec_if_lock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_dec_if_lock" title="Link to this definition"></a><br /></dt>
 <dd><p>possibly decrement a QemuLockCnt’s counter and lock it.</p>
 </dd></dl>
 
@@ -363,7 +364,7 @@ the mutex and return true.  Otherwise, return false.</p>
 the mutex and return true.  Otherwise, return false.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_lock">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_lock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_lock" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_lock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_lock" title="Link to this definition"></a><br /></dt>
 <dd><p>lock a QemuLockCnt’s mutex.</p>
 </dd></dl>
 
@@ -378,7 +379,7 @@ also zero.  You can use qemu_lockcnt_count to check for this inside a
 critical section.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_unlock">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_unlock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_unlock" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_unlock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_unlock" title="Link to this definition"></a><br /></dt>
 <dd><p>release a QemuLockCnt’s mutex.</p>
 </dd></dl>
 
@@ -389,7 +390,7 @@ critical section.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_inc_and_unlock">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_inc_and_unlock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_inc_and_unlock" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_inc_and_unlock</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_inc_and_unlock" title="Link to this definition"></a><br /></dt>
 <dd><p>combined unlock/increment on a QemuLockCnt.</p>
 </dd></dl>
 
@@ -407,7 +408,7 @@ qemu_lockcnt_inc(lockcnt);</p>
 <p>but more efficient.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_lockcnt_count">
-<span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_count</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_count" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_lockcnt_count</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QemuLockCnt</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">lockcnt</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_lockcnt_count" title="Link to this definition"></a><br /></dt>
 <dd><p>query a LockCnt’s count.</p>
 </dd></dl>
 
@@ -422,7 +423,7 @@ lockcnt is locked, one can usefully check whether the count
 is non-zero.</p>
 </section>
 <section id="qemulockcnt-usage">
-<h2><code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code> usage<a class="headerlink" href="#qemulockcnt-usage" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code> usage<a class="headerlink" href="#qemulockcnt-usage" title="Link to this heading"></a></h2>
 <p>This section explains the typical usage patterns for <code class="docutils literal notranslate"><span class="pre">QemuLockCnt</span></code> functions.</p>
 <p>Setting a variable to a non-NULL value can be done between
 <code class="docutils literal notranslate"><span class="pre">qemu_lockcnt_lock</span></code> and <code class="docutils literal notranslate"><span class="pre">qemu_lockcnt_unlock</span></code>:</p>
@@ -530,7 +531,7 @@ because there is no special task to do if the count goes from 1 to 0.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -541,7 +542,7 @@ because there is no special task to do if the count goes from 1 to 0.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

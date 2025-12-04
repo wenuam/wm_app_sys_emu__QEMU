@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>POWER9 XIVE interrupt controller &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -95,9 +94,12 @@
 <li class="toctree-l2"><a class="reference internal" href="rapl-msr.html">RAPL MSR support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rocker.html">Rocker Network Switch Register Programming Guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="riscv-iommu.html">RISC-V IOMMU support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv-aia.html">RISC-V AIA support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aspeed-intc.html">ASPEED Interrupt Controller</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -117,7 +119,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Guest Hardware Specifications</a></li>
       <li class="breadcrumb-item active">POWER9 XIVE interrupt controller</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/specs/ppc-xive.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/specs/ppc-xive.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -126,7 +128,7 @@
            <div itemprop="articleBody">
              
   <section id="power9-xive-interrupt-controller">
-<h1>POWER9 XIVE interrupt controller<a class="headerlink" href="#power9-xive-interrupt-controller" title="Permalink to this heading"></a></h1>
+<h1>POWER9 XIVE interrupt controller<a class="headerlink" href="#power9-xive-interrupt-controller" title="Link to this heading"></a></h1>
 <p>The POWER9 processor comes with a new interrupt controller
 architecture, called XIVE as “eXternal Interrupt Virtualization
 Engine”.</p>
@@ -136,7 +138,7 @@ deliver interrupts directly to virtual processors without hypervisor
 assistance. This removes the context switches required for the
 delivery process.</p>
 <section id="xive-architecture">
-<h2>XIVE architecture<a class="headerlink" href="#xive-architecture" title="Permalink to this heading"></a></h2>
+<h2>XIVE architecture<a class="headerlink" href="#xive-architecture" title="Link to this heading"></a></h2>
 <p>The XIVE IC is composed of three sub-engines, each taking care of a
 processing layer of external interrupts:</p>
 <ul class="simple">
@@ -189,7 +191,7 @@ thread.</p></li>
 </pre></div>
 </div>
 <section id="xive-internal-tables">
-<h3>XIVE internal tables<a class="headerlink" href="#xive-internal-tables" title="Permalink to this heading"></a></h3>
+<h3>XIVE internal tables<a class="headerlink" href="#xive-internal-tables" title="Link to this heading"></a></h3>
 <p>Each of the sub-engines uses a set of tables to redirect interrupts
 from event sources to CPU threads.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                                        <span class="o">+-------+</span>
@@ -231,7 +233,7 @@ the processor HW threads. It maintains the interrupt context state of
 each thread in a NVT table.</p>
 </section>
 <section id="xive-thread-interrupt-context">
-<h3>XIVE thread interrupt context<a class="headerlink" href="#xive-thread-interrupt-context" title="Permalink to this heading"></a></h3>
+<h3>XIVE thread interrupt context<a class="headerlink" href="#xive-thread-interrupt-context" title="Link to this heading"></a></h3>
 <p>The XIVE presenter can generate four different exceptions to its
 HW threads:</p>
 <ul class="simple">
@@ -251,7 +253,7 @@ acknowledgment among other things. The most important ones being :</p>
 <li><p>Notification Source Register (NSR)</p></li>
 </ul>
 <section id="tima">
-<h4>TIMA<a class="headerlink" href="#tima" title="Permalink to this heading"></a></h4>
+<h4>TIMA<a class="headerlink" href="#tima" title="Link to this heading"></a></h4>
 <p>The Thread Interrupt Management registers are accessible through a
 specific MMIO region, called the Thread Interrupt Management Area
 (TIMA), four aligned pages, each exposing a different view of the
@@ -263,7 +265,7 @@ is for the hypervisor, ring 1 view. The third (page address ending in
 address ending in <code class="docutils literal notranslate"><span class="pre">0b11</span></code>) is for user level, ring 3 view.</p>
 </section>
 <section id="interrupt-flow-from-an-o-s-perspective">
-<h4>Interrupt flow from an O/S perspective<a class="headerlink" href="#interrupt-flow-from-an-o-s-perspective" title="Permalink to this heading"></a></h4>
+<h4>Interrupt flow from an O/S perspective<a class="headerlink" href="#interrupt-flow-from-an-o-s-perspective" title="Link to this heading"></a></h4>
 <p>After an event data has been enqueued in the O/S Event Queue, the IVPE
 raises the bit corresponding to the priority of the pending interrupt
 in the register IBP (Interrupt Pending Buffer) to indicate that an
@@ -283,7 +285,7 @@ MMIO operation on the ESB management page of the associate source.</p>
 </section>
 </section>
 <section id="overview-of-the-qemu-models-for-xive">
-<h2>Overview of the QEMU models for XIVE<a class="headerlink" href="#overview-of-the-qemu-models-for-xive" title="Permalink to this heading"></a></h2>
+<h2>Overview of the QEMU models for XIVE<a class="headerlink" href="#overview-of-the-qemu-models-for-xive" title="Link to this heading"></a></h2>
 <p>The XiveSource models the IVSE in general, internal and external. It
 handles the source ESBs and the MMIO interface to control them.</p>
 <p>The XiveNotifier is a small helper interface interconnecting the
@@ -316,7 +318,7 @@ the CPU for interrupt management.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -327,7 +329,7 @@ the CPU for interrupt management.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

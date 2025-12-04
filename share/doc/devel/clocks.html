@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modelling a clock tree in QEMU &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -89,6 +88,7 @@
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
@@ -97,8 +97,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -119,7 +121,7 @@
           <li class="breadcrumb-item"><a href="index-internals.html">Internal Subsystem Information</a></li>
       <li class="breadcrumb-item active">Modelling a clock tree in QEMU</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/clocks.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/clocks.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -128,9 +130,9 @@
            <div itemprop="articleBody">
              
   <section id="modelling-a-clock-tree-in-qemu">
-<h1>Modelling a clock tree in QEMU<a class="headerlink" href="#modelling-a-clock-tree-in-qemu" title="Permalink to this heading"></a></h1>
+<h1>Modelling a clock tree in QEMU<a class="headerlink" href="#modelling-a-clock-tree-in-qemu" title="Link to this heading"></a></h1>
 <section id="what-are-clocks">
-<h2>What are clocks?<a class="headerlink" href="#what-are-clocks" title="Permalink to this heading"></a></h2>
+<h2>What are clocks?<a class="headerlink" href="#what-are-clocks" title="Link to this heading"></a></h2>
 <p>Clocks are QOM objects developed for the purpose of modelling the
 distribution of clocks in QEMU.</p>
 <p>They allow us to model the clock distribution of a platform and detect
@@ -173,7 +175,7 @@ related functions are defined in the <code class="docutils literal notranslate">
 header.</p>
 </section>
 <section id="the-clock-state">
-<h2>The clock state<a class="headerlink" href="#the-clock-state" title="Permalink to this heading"></a></h2>
+<h2>The clock state<a class="headerlink" href="#the-clock-state" title="Link to this heading"></a></h2>
 <p>The state of a clock is its period; it is stored as an integer
 representing it in units of 2 <sup>-32</sup> ns. The special value of 0 is used to
 represent the clock being inactive or gated. The clocks do not model
@@ -193,7 +195,7 @@ every clock state setter or getter. The suffixes are:</p>
 that the clock is disabled.</p>
 </section>
 <section id="adding-a-new-clock">
-<h2>Adding a new clock<a class="headerlink" href="#adding-a-new-clock" title="Permalink to this heading"></a></h2>
+<h2>Adding a new clock<a class="headerlink" href="#adding-a-new-clock" title="Link to this heading"></a></h2>
 <p>Adding clocks to a device must be done during the init method of the Device
 instance.</p>
 <p>To add an input clock to a device, the function <code class="docutils literal notranslate"><span class="pre">qdev_init_clock_in()</span></code>
@@ -266,7 +268,7 @@ connecting the clocks together and devices will fetch the right value during
 the first reset.</p>
 </section>
 <section id="clock-callbacks">
-<h2>Clock callbacks<a class="headerlink" href="#clock-callbacks" title="Permalink to this heading"></a></h2>
+<h2>Clock callbacks<a class="headerlink" href="#clock-callbacks" title="Link to this heading"></a></h2>
 <p>You can give a clock a callback function in several ways:</p>
 <blockquote>
 <div><ul class="simple">
@@ -306,7 +308,7 @@ callback which listens for all of the events you are interested in,
 and use the <code class="docutils literal notranslate"><span class="pre">event</span></code> argument to identify which event has happened.</p>
 </section>
 <section id="retrieving-clocks-from-a-device">
-<h2>Retrieving clocks from a device<a class="headerlink" href="#retrieving-clocks-from-a-device" title="Permalink to this heading"></a></h2>
+<h2>Retrieving clocks from a device<a class="headerlink" href="#retrieving-clocks-from-a-device" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">qdev_get_clock_in()</span></code> and <code class="docutils literal notranslate"><span class="pre">dev_get_clock_out()</span></code> are available to
 get the clock inputs or outputs of a device. For example:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Clock</span><span class="w"> </span><span class="o">*</span><span class="n">clk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qdev_get_clock_in</span><span class="p">(</span><span class="n">DEVICE</span><span class="p">(</span><span class="n">mydev</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;clk_in&quot;</span><span class="p">);</span>
@@ -318,7 +320,7 @@ get the clock inputs or outputs of a device. For example:</p>
 </div>
 </section>
 <section id="connecting-two-clocks-together">
-<h2>Connecting two clocks together<a class="headerlink" href="#connecting-two-clocks-together" title="Permalink to this heading"></a></h2>
+<h2>Connecting two clocks together<a class="headerlink" href="#connecting-two-clocks-together" title="Link to this heading"></a></h2>
 <p>To connect two clocks together, use the <code class="docutils literal notranslate"><span class="pre">clock_set_source()</span></code> function.
 Given two clocks <code class="docutils literal notranslate"><span class="pre">clk1</span></code>, and <code class="docutils literal notranslate"><span class="pre">clk2</span></code>, <code class="docutils literal notranslate"><span class="pre">clock_set_source(clk2,</span> <span class="pre">clk1);</span></code>
 configures <code class="docutils literal notranslate"><span class="pre">clk2</span></code> to follow the <code class="docutils literal notranslate"><span class="pre">clk1</span></code> period changes. Every time <code class="docutils literal notranslate"><span class="pre">clk1</span></code>
@@ -360,7 +362,7 @@ clocks get the new clock period value: <em>Clock 2</em>, <em>Clock 3</em> and <e
 after it is connected.</p>
 </section>
 <section id="clock-multiplier-and-divider-settings">
-<h2>Clock multiplier and divider settings<a class="headerlink" href="#clock-multiplier-and-divider-settings" title="Permalink to this heading"></a></h2>
+<h2>Clock multiplier and divider settings<a class="headerlink" href="#clock-multiplier-and-divider-settings" title="Link to this heading"></a></h2>
 <p>By default, when clocks are connected together, the child
 clocks run with the same period as their source (parent) clock.
 The Clock API supports a built-in period multiplier/divider
@@ -383,7 +385,7 @@ or both were changed by the call.</p>
 multiplier or divider you must call clock_propagate() yourself.</p>
 </section>
 <section id="unconnected-input-clocks">
-<h2>Unconnected input clocks<a class="headerlink" href="#unconnected-input-clocks" title="Permalink to this heading"></a></h2>
+<h2>Unconnected input clocks<a class="headerlink" href="#unconnected-input-clocks" title="Link to this heading"></a></h2>
 <p>A newly created input clock is disabled (period of 0). This means the
 clock will be considered as disabled until the period is updated. If
 the clock remains unconnected it will always keep its initial value
@@ -411,7 +413,7 @@ zero. You should use the clock callback to find out when the clock
 period changes.</p>
 </section>
 <section id="fetching-clock-frequency-period">
-<h2>Fetching clock frequency/period<a class="headerlink" href="#fetching-clock-frequency-period" title="Permalink to this heading"></a></h2>
+<h2>Fetching clock frequency/period<a class="headerlink" href="#fetching-clock-frequency-period" title="Link to this heading"></a></h2>
 <p>To get the current state of a clock, use the functions <code class="docutils literal notranslate"><span class="pre">clock_get()</span></code>
 or <code class="docutils literal notranslate"><span class="pre">clock_get_hz()</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">clock_get()</span></code> returns the period of the clock in its fully precise
@@ -448,7 +450,7 @@ the <code class="docutils literal notranslate"><span class="pre">qtest</span></c
 being run normally.</p>
 </section>
 <section id="calculating-expiry-deadlines">
-<h2>Calculating expiry deadlines<a class="headerlink" href="#calculating-expiry-deadlines" title="Permalink to this heading"></a></h2>
+<h2>Calculating expiry deadlines<a class="headerlink" href="#calculating-expiry-deadlines" title="Link to this heading"></a></h2>
 <p>A commonly required operation for a clock is to calculate how long
 it will take for the clock to tick N times; this can then be used
 to set a timer expiry deadline. Use the function <code class="docutils literal notranslate"><span class="pre">clock_ticks_to_ns()</span></code>,
@@ -474,7 +476,7 @@ rather than simply passing it to a QEMUTimer function like
 in those calculations, of course.)</p>
 </section>
 <section id="obtaining-tick-counts">
-<h2>Obtaining tick counts<a class="headerlink" href="#obtaining-tick-counts" title="Permalink to this heading"></a></h2>
+<h2>Obtaining tick counts<a class="headerlink" href="#obtaining-tick-counts" title="Link to this heading"></a></h2>
 <p>For calculations where you need to know the number of ticks in
 a given duration, use <code class="docutils literal notranslate"><span class="pre">clock_ns_to_ticks()</span></code>. This function handles
 possible non-whole-number-of-nanoseconds periods and avoids
@@ -485,7 +487,7 @@ very short period) the output value is truncated, so effectively
 the 64-bit output wraps around.</p>
 </section>
 <section id="changing-a-clock-period">
-<h2>Changing a clock period<a class="headerlink" href="#changing-a-clock-period" title="Permalink to this heading"></a></h2>
+<h2>Changing a clock period<a class="headerlink" href="#changing-a-clock-period" title="Link to this heading"></a></h2>
 <p>A device can change its outputs using the <code class="docutils literal notranslate"><span class="pre">clock_update()</span></code>,
 <code class="docutils literal notranslate"><span class="pre">clock_update_ns()</span></code> or <code class="docutils literal notranslate"><span class="pre">clock_update_hz()</span></code> function. It will trigger
 updates on every connected input.</p>
@@ -516,7 +518,7 @@ be separated from triggering the side-effects. This is often required
 to factorize code to handle reset and migration in devices.</p>
 </section>
 <section id="aliasing-clocks">
-<h2>Aliasing clocks<a class="headerlink" href="#aliasing-clocks" title="Permalink to this heading"></a></h2>
+<h2>Aliasing clocks<a class="headerlink" href="#aliasing-clocks" title="Link to this heading"></a></h2>
 <p>Sometimes, one needs to forward, or inherit, a clock from another
 device.  Typically, when doing device composition, a device might
 expose a sub-device’s clock without interfering with it.  The function
@@ -559,7 +561,7 @@ diagram describes the example with an input clock:</p>
 </div>
 </section>
 <section id="migration">
-<h2>Migration<a class="headerlink" href="#migration" title="Permalink to this heading"></a></h2>
+<h2>Migration<a class="headerlink" href="#migration" title="Link to this heading"></a></h2>
 <p>Clock state is not migrated automatically. Every device must handle its
 clock migration. Alias clocks must not be migrated.</p>
 <p>To ensure clock states are restored correctly during migration, there
@@ -612,7 +614,7 @@ will trigger side effects to other devices in an unknown state.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -623,7 +625,7 @@ will trigger side effects to other devices in an unknown state.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

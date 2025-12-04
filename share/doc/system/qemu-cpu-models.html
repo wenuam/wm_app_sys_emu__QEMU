@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU / KVM CPU model configuration &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" /> 
@@ -34,9 +36,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -54,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -72,7 +72,7 @@
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">QEMU / KVM CPU model configuration</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/qemu-cpu-models.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/qemu-cpu-models.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -81,21 +81,21 @@
            <div itemprop="articleBody">
              
   <section id="qemu-kvm-cpu-model-configuration">
-<h1>QEMU / KVM CPU model configuration<a class="headerlink" href="#qemu-kvm-cpu-model-configuration" title="Permalink to this heading"></a></h1>
+<h1>QEMU / KVM CPU model configuration<a class="headerlink" href="#qemu-kvm-cpu-model-configuration" title="Link to this heading"></a></h1>
 <section id="synopsis">
-<h2>Synopsis<a class="headerlink" href="#synopsis" title="Permalink to this heading"></a></h2>
+<h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h2>
 <p>QEMU CPU Modelling Infrastructure manual</p>
 </section>
 <section id="description">
-<h2>Description<a class="headerlink" href="#description" title="Permalink to this heading"></a></h2>
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading"></a></h2>
 <section id="recommendations-for-kvm-cpu-model-configuration-on-x86-hosts">
-<h3>Recommendations for KVM CPU model configuration on x86 hosts<a class="headerlink" href="#recommendations-for-kvm-cpu-model-configuration-on-x86-hosts" title="Permalink to this heading"></a></h3>
+<h3>Recommendations for KVM CPU model configuration on x86 hosts<a class="headerlink" href="#recommendations-for-kvm-cpu-model-configuration-on-x86-hosts" title="Link to this heading"></a></h3>
 <p>The information that follows provides recommendations for configuring
 CPU models on x86 hosts. The goals are to maximise performance, while
 protecting guest OS against various CPU hardware flaws, and optionally
 enabling live migration between hosts with heterogeneous CPU models.</p>
 <section id="two-ways-to-configure-cpu-models-with-qemu-kvm">
-<h4>Two ways to configure CPU models with QEMU / KVM<a class="headerlink" href="#two-ways-to-configure-cpu-models-with-qemu-kvm" title="Permalink to this heading"></a></h4>
+<h4>Two ways to configure CPU models with QEMU / KVM<a class="headerlink" href="#two-ways-to-configure-cpu-models-with-qemu-kvm" title="Link to this heading"></a></h4>
 <ol class="arabic">
 <li><p><strong>Host passthrough</strong></p>
 <p>This passes the host CPU model features, model, stepping, exactly to
@@ -124,7 +124,7 @@ CPU, as they would with “Host passthrough”, but gives much of the
 benefit of passthrough, while making live migration safe.</p>
 </section>
 <section id="abi-compatibility-levels-for-cpu-models">
-<h4>ABI compatibility levels for CPU models<a class="headerlink" href="#abi-compatibility-levels-for-cpu-models" title="Permalink to this heading"></a></h4>
+<h4>ABI compatibility levels for CPU models<a class="headerlink" href="#abi-compatibility-levels-for-cpu-models" title="Link to this heading"></a></h4>
 <p>The x86_64 architecture has a number of <a class="reference external" href="https://gitlab.com/x86-psABIs/x86-64-ABI/">ABI compatibility levels</a>
 defined. Traditionally most operating systems and toolchains would
 only target the original baseline ABI. It is expected that in
@@ -136,7 +136,7 @@ In addition to what is listed, there are also many CPU model
 aliases which resolve to a different CPU model version,
 depending on the machine type is in use.</p>
 <table class="docutils align-default" id="id1">
-<caption><span class="caption-text">x86-64 ABI compatibility levels</span><a class="headerlink" href="#id1" title="Permalink to this table"></a></caption>
+<caption><span class="caption-text">x86-64 ABI compatibility levels</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 40.0%" />
 <col style="width: 15.0%" />
@@ -649,7 +649,7 @@ depending on the machine type is in use.</p>
 </table>
 </section>
 <section id="preferred-cpu-models-for-intel-x86-hosts">
-<h4>Preferred CPU models for Intel x86 hosts<a class="headerlink" href="#preferred-cpu-models-for-intel-x86-hosts" title="Permalink to this heading"></a></h4>
+<h4>Preferred CPU models for Intel x86 hosts<a class="headerlink" href="#preferred-cpu-models-for-intel-x86-hosts" title="Link to this heading"></a></h4>
 <p>The following CPU models are preferred for use on Intel hosts.
 Administrators / applications are recommended to use the CPU model that
 matches the generation of the host CPUs in use. In a deployment with a
@@ -657,6 +657,13 @@ mixture of host CPU models between machines, if live migration
 compatibility is required, use the newest CPU model that is compatible
 across all desired hosts.</p>
 <dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ClearwaterForest</span></code></dt><dd><p>Intel Xeon Processor (ClearwaterForest, 2025)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SierraForest</span></code>, <code class="docutils literal notranslate"><span class="pre">SierraForest-v2</span></code></dt><dd><p>Intel Xeon Processor (SierraForest, 2024), SierraForest-v2 mitigates
+the GDS and RFDS vulnerabilities with stepping 3.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GraniteRapids</span></code>, <code class="docutils literal notranslate"><span class="pre">GraniteRapids-v2</span></code></dt><dd><p>Intel Xeon Processor (GraniteRapids, 2024)</p>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">Cascadelake-Server</span></code>, <code class="docutils literal notranslate"><span class="pre">Cascadelake-Server-noTSX</span></code></dt><dd><p>Intel Xeon Processor (Cascade Lake, 2019), with “stepping” levels 6
 or 7 only.  (The Cascade Lake Xeon processor with <em>stepping 5 is
 vulnerable to MDS variants</em>.)</p>
@@ -684,7 +691,7 @@ vulnerable to MDS variants</em>.)</p>
 </dl>
 </section>
 <section id="important-cpu-features-for-intel-x86-hosts">
-<h4>Important CPU features for Intel x86 hosts<a class="headerlink" href="#important-cpu-features-for-intel-x86-hosts" title="Permalink to this heading"></a></h4>
+<h4>Important CPU features for Intel x86 hosts<a class="headerlink" href="#important-cpu-features-for-intel-x86-hosts" title="Link to this heading"></a></h4>
 <p>The following are important CPU features that should be used on Intel
 x86 hosts, when available in the host CPU. Some of them require explicit
 configuration to enable, as they are not included by default in some, or
@@ -732,15 +739,15 @@ can be used for guest CPUs.</p>
 to any of the MDS variants ([MFBDS] CVE-2018-12130, [MLPDS]
 CVE-2018-12127, [MSBDS] CVE-2018-12126).</p>
 <p>This is an MSR (Model-Specific Register) feature rather than a CPUID feature,
-so it will not appear in the Linux <code class="docutils literal notranslate"><span class="pre">/proc/cpuinfo</span></code> in the host or
+therefore it will not appear in the Linux <code class="docutils literal notranslate"><span class="pre">/proc/cpuinfo</span></code> in the host or
 guest.  Instead, the host kernel uses it to populate the MDS
 vulnerability file in <code class="docutils literal notranslate"><span class="pre">sysfs</span></code>.</p>
 <p>So it should only be enabled for VMs if the host reports &#64;code{Not
 affected} in the <code class="docutils literal notranslate"><span class="pre">/sys/devices/system/cpu/vulnerabilities/mds</span></code> file.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">taa-no</span></code></dt><dd><p>Recommended to inform that the guest that the host is <code class="docutils literal notranslate"><span class="pre">not</span></code>
+<dt><code class="docutils literal notranslate"><span class="pre">taa-no</span></code></dt><dd><p>Recommended to inform the guest that the host is <code class="docutils literal notranslate"><span class="pre">not</span></code>
 vulnerable to CVE-2019-11135, TSX Asynchronous Abort (TAA).</p>
-<p>This too is an MSR feature, so it does not show up in the Linux
+<p>This is also an MSR feature, therefore it does not show up in the Linux
 <code class="docutils literal notranslate"><span class="pre">/proc/cpuinfo</span></code> in the host or guest.</p>
 <p>It should only be enabled for VMs if the host reports <code class="docutils literal notranslate"><span class="pre">Not</span> <span class="pre">affected</span></code>
 in the <code class="docutils literal notranslate"><span class="pre">/sys/devices/system/cpu/vulnerabilities/tsx_async_abort</span></code>
@@ -756,7 +763,7 @@ Intel’s <a class="reference external" href="https://software.intel.com/securit
 enabled; <em>and</em> (b) the guest has <code class="docutils literal notranslate"><span class="pre">rtm</span></code> CPU flag enabled.</p>
 <p>By disabling TSX, KVM-based guests can avoid paying the price of
 mitigating TSX-based attacks.</p>
-<p>Note that <code class="docutils literal notranslate"><span class="pre">tsx-ctrl</span></code> too is an MSR feature, so it does not show
+<p>Note that <code class="docutils literal notranslate"><span class="pre">tsx-ctrl</span></code> is also an MSR feature, therefore it does not show
 up in the Linux <code class="docutils literal notranslate"><span class="pre">/proc/cpuinfo</span></code> in the host or guest.</p>
 <p>To validate that Intel TSX is indeed disabled for the guest, there are
 two ways: (a) check for the <em>absence</em> of <code class="docutils literal notranslate"><span class="pre">rtm</span></code> in the guest’s
@@ -764,10 +771,34 @@ two ways: (a) check for the <em>absence</em> of <code class="docutils literal no
 <code class="docutils literal notranslate"><span class="pre">/sys/devices/system/cpu/vulnerabilities/tsx_async_abort</span></code> file in
 the guest should report <code class="docutils literal notranslate"><span class="pre">Mitigation:</span> <span class="pre">TSX</span> <span class="pre">disabled</span></code>.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">bhi-no</span></code></dt><dd><p>Recommended to inform the guest that the host is <code class="docutils literal notranslate"><span class="pre">not</span></code>
+vulnerable to CVE-2022-0001, Branch History Injection (BHI).</p>
+<p>This is also an MSR feature, therefore it does not show up in the Linux
+<code class="docutils literal notranslate"><span class="pre">/proc/cpuinfo</span></code> in the host or guest.</p>
+<p>It should only be enabled for VMs if the host reports
+<code class="docutils literal notranslate"><span class="pre">BHI:</span> <span class="pre">Not</span> <span class="pre">affected</span></code> in the
+<code class="docutils literal notranslate"><span class="pre">/sys/devices/system/cpu/vulnerabilities/spectre_v2</span></code> file.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gds-no</span></code></dt><dd><p>Recommended to inform the guest that the host is <code class="docutils literal notranslate"><span class="pre">not</span></code>
+vulnerable to CVE-2022-40982, Gather Data Sampling (GDS).</p>
+<p>This is also an MSR feature, therefore it does not show up in the Linux
+<code class="docutils literal notranslate"><span class="pre">/proc/cpuinfo</span></code> in the host or guest.</p>
+<p>It should only be enabled for VMs if the host reports <code class="docutils literal notranslate"><span class="pre">Not</span> <span class="pre">affected</span></code>
+in the <code class="docutils literal notranslate"><span class="pre">/sys/devices/system/cpu/vulnerabilities/gather_data_sampling</span></code>
+file.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">rfds-no</span></code></dt><dd><p>Recommended to inform the guest that the host is <code class="docutils literal notranslate"><span class="pre">not</span></code>
+vulnerable to CVE-2023-28746, Register File Data Sampling (RFDS).</p>
+<p>This is also an MSR feature, therefore it does not show up in the Linux
+<code class="docutils literal notranslate"><span class="pre">/proc/cpuinfo</span></code> in the host or guest.</p>
+<p>It should only be enabled for VMs if the host reports <code class="docutils literal notranslate"><span class="pre">Not</span> <span class="pre">affected</span></code>
+in the <code class="docutils literal notranslate"><span class="pre">/sys/devices/system/cpu/vulnerabilities/reg_file_data_sampling</span></code>
+file.</p>
+</dd>
 </dl>
 </section>
 <section id="preferred-cpu-models-for-amd-x86-hosts">
-<h4>Preferred CPU models for AMD x86 hosts<a class="headerlink" href="#preferred-cpu-models-for-amd-x86-hosts" title="Permalink to this heading"></a></h4>
+<h4>Preferred CPU models for AMD x86 hosts<a class="headerlink" href="#preferred-cpu-models-for-amd-x86-hosts" title="Link to this heading"></a></h4>
 <p>The following CPU models are preferred for use on AMD hosts.
 Administrators / applications are recommended to use the CPU model that
 matches the generation of the host CPUs in use. In a deployment with a
@@ -790,7 +821,7 @@ across all desired hosts.</p>
 </dl>
 </section>
 <section id="important-cpu-features-for-amd-x86-hosts">
-<h4>Important CPU features for AMD x86 hosts<a class="headerlink" href="#important-cpu-features-for-amd-x86-hosts" title="Permalink to this heading"></a></h4>
+<h4>Important CPU features for AMD x86 hosts<a class="headerlink" href="#important-cpu-features-for-amd-x86-hosts" title="Link to this heading"></a></h4>
 <p>The following are important CPU features that should be used on AMD x86
 hosts, when available in the host CPU. Some of them require explicit
 configuration to enable, as they are not included by default in some, or
@@ -841,7 +872,7 @@ exclusive with virt-ssbd and amd-ssbd.</p>
 </dl>
 </section>
 <section id="default-x86-cpu-models">
-<h4>Default x86 CPU models<a class="headerlink" href="#default-x86-cpu-models" title="Permalink to this heading"></a></h4>
+<h4>Default x86 CPU models<a class="headerlink" href="#default-x86-cpu-models" title="Link to this heading"></a></h4>
 <p>The default QEMU CPU models are designed such that they can run on all
 hosts.  If an application does not wish to do perform any host
 compatibility checks before launching guests, the default is guaranteed
@@ -860,7 +891,7 @@ guests, when no <code class="docutils literal notranslate"><span class="pre">-cp
 provided in libvirt XML.</p>
 </section>
 <section id="other-non-recommended-x86-cpus">
-<h4>Other non-recommended x86 CPUs<a class="headerlink" href="#other-non-recommended-x86-cpus" title="Permalink to this heading"></a></h4>
+<h4>Other non-recommended x86 CPUs<a class="headerlink" href="#other-non-recommended-x86-cpus" title="Link to this heading"></a></h4>
 <p>The following CPUs models are compatible with most AMD and Intel x86
 hosts, but their usage is discouraged, as they expose a very limited
 featureset, which prevents guests having optimal performance.</p>
@@ -877,11 +908,11 @@ required for running virtual machines.</p>
 </section>
 </section>
 <section id="syntax-for-configuring-cpu-models">
-<h3>Syntax for configuring CPU models<a class="headerlink" href="#syntax-for-configuring-cpu-models" title="Permalink to this heading"></a></h3>
+<h3>Syntax for configuring CPU models<a class="headerlink" href="#syntax-for-configuring-cpu-models" title="Link to this heading"></a></h3>
 <p>The examples below illustrate the approach to configuring the various
 CPU models / features in QEMU and libvirt.</p>
 <section id="qemu-command-line">
-<h4>QEMU command line<a class="headerlink" href="#qemu-command-line" title="Permalink to this heading"></a></h4>
+<h4>QEMU command line<a class="headerlink" href="#qemu-command-line" title="Link to this heading"></a></h4>
 <p>Host passthrough:</p>
 <pre class="literal-block">qemu-system-x86_64 -cpu host</pre>
 <p>Host passthrough with feature customization:</p>
@@ -892,7 +923,7 @@ CPU models / features in QEMU and libvirt.</p>
 <pre class="literal-block">qemu-system-x86_64 -cpu Westmere,pcid=on,...</pre>
 </section>
 <section id="libvirt-guest-xml">
-<h4>Libvirt guest XML<a class="headerlink" href="#libvirt-guest-xml" title="Permalink to this heading"></a></h4>
+<h4>Libvirt guest XML<a class="headerlink" href="#libvirt-guest-xml" title="Link to this heading"></a></h4>
 <p>Host passthrough:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">cpu</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;host-passthrough&#39;</span><span class="o">/&gt;</span>
 </pre></div>
@@ -930,12 +961,12 @@ CPU models / features in QEMU and libvirt.</p>
 </pre></div>
 </div>
 <section id="supported-cpu-model-configurations-on-mips-hosts">
-<h5>Supported CPU model configurations on MIPS hosts<a class="headerlink" href="#supported-cpu-model-configurations-on-mips-hosts" title="Permalink to this heading"></a></h5>
+<h5>Supported CPU model configurations on MIPS hosts<a class="headerlink" href="#supported-cpu-model-configurations-on-mips-hosts" title="Link to this heading"></a></h5>
 <p>QEMU supports variety of MIPS CPU models:</p>
 </section>
 </section>
 <section id="supported-cpu-models-for-mips32-hosts">
-<h4>Supported CPU models for MIPS32 hosts<a class="headerlink" href="#supported-cpu-models-for-mips32-hosts" title="Permalink to this heading"></a></h4>
+<h4>Supported CPU models for MIPS32 hosts<a class="headerlink" href="#supported-cpu-models-for-mips32-hosts" title="Link to this heading"></a></h4>
 <p>The following CPU models are supported for use on MIPS32 hosts.
 Administrators / applications are recommended to use the CPU model that
 matches the generation of the host CPUs in use. In a deployment with a
@@ -960,7 +991,7 @@ across all desired hosts.</p>
 </dl>
 </section>
 <section id="supported-cpu-models-for-mips64-hosts">
-<h4>Supported CPU models for MIPS64 hosts<a class="headerlink" href="#supported-cpu-models-for-mips64-hosts" title="Permalink to this heading"></a></h4>
+<h4>Supported CPU models for MIPS64 hosts<a class="headerlink" href="#supported-cpu-models-for-mips64-hosts" title="Link to this heading"></a></h4>
 <p>The following CPU models are supported for use on MIPS64 hosts.
 Administrators / applications are recommended to use the CPU model that
 matches the generation of the host CPUs in use. In a deployment with a
@@ -993,7 +1024,7 @@ across all desired hosts.</p>
 </dl>
 </section>
 <section id="supported-cpu-models-for-nanomips-hosts">
-<h4>Supported CPU models for nanoMIPS hosts<a class="headerlink" href="#supported-cpu-models-for-nanomips-hosts" title="Permalink to this heading"></a></h4>
+<h4>Supported CPU models for nanoMIPS hosts<a class="headerlink" href="#supported-cpu-models-for-nanomips-hosts" title="Link to this heading"></a></h4>
 <p>The following CPU models are supported for use on nanoMIPS hosts.
 Administrators / applications are recommended to use the CPU model that
 matches the generation of the host CPUs in use. In a deployment with a
@@ -1006,7 +1037,7 @@ across all desired hosts.</p>
 </dl>
 </section>
 <section id="preferred-cpu-models-for-mips-hosts">
-<h4>Preferred CPU models for MIPS hosts<a class="headerlink" href="#preferred-cpu-models-for-mips-hosts" title="Permalink to this heading"></a></h4>
+<h4>Preferred CPU models for MIPS hosts<a class="headerlink" href="#preferred-cpu-models-for-mips-hosts" title="Link to this heading"></a></h4>
 <p>The following CPU models are preferred for use on different MIPS hosts:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">MIPS</span> <span class="pre">III</span></code></dt><dd><p>R4000</p>
@@ -1022,7 +1053,7 @@ across all desired hosts.</p>
 </section>
 </section>
 <section id="see-also">
-<h2>See also<a class="headerlink" href="#see-also" title="Permalink to this heading"></a></h2>
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <p>The HTML documentation of QEMU for more precise information and Linux user mode emulator invocation.</p>
 </section>
 </section>
@@ -1035,7 +1066,7 @@ across all desired hosts.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1046,7 +1077,7 @@ across all desired hosts.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

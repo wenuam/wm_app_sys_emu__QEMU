@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Block driver correctness testing with blkverify &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -62,9 +61,10 @@
 <li class="toctree-l3"><a class="reference internal" href="main.html">Testing in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a></li>
 <li class="toctree-l3"><a class="reference internal" href="functional.html">Functional testing with Python</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html">Integration testing with Avocado</a></li>
 <li class="toctree-l3"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS testing using biosbits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html">CI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html">Continuous Integration (CI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#custom-ci-cd-variables">Custom CI/CD variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#jobs-on-custom-runners">Jobs on Custom Runners</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="blkdebug.html">Block I/O error injection using <code class="docutils literal notranslate"><span class="pre">blkdebug</span></code></a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Block driver correctness testing with <code class="docutils literal notranslate"><span class="pre">blkverify</span></code></a><ul>
@@ -78,8 +78,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -100,7 +102,7 @@
           <li class="breadcrumb-item"><a href="index.html">Testing QEMU</a></li>
       <li class="breadcrumb-item active">Block driver correctness testing with <code class="docutils literal notranslate"><span class="pre">blkverify</span></code></li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/testing/blkverify.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/testing/blkverify.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -109,9 +111,9 @@
            <div itemprop="articleBody">
              
   <section id="block-driver-correctness-testing-with-blkverify">
-<h1>Block driver correctness testing with <code class="docutils literal notranslate"><span class="pre">blkverify</span></code><a class="headerlink" href="#block-driver-correctness-testing-with-blkverify" title="Permalink to this heading"></a></h1>
+<h1>Block driver correctness testing with <code class="docutils literal notranslate"><span class="pre">blkverify</span></code><a class="headerlink" href="#block-driver-correctness-testing-with-blkverify" title="Link to this heading"></a></h1>
 <section id="introduction">
-<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h2>
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <p>This document describes how to use the <code class="docutils literal notranslate"><span class="pre">blkverify</span></code> protocol to test that a block
 driver is operating correctly.</p>
 <p>It is difficult to test and debug block drivers against real guests.  Often
@@ -123,7 +125,7 @@ driver.</p>
 time bad data is read and reporting the disk sector that is corrupted.</p>
 </section>
 <section id="how-it-works">
-<h2>How it works<a class="headerlink" href="#how-it-works" title="Permalink to this heading"></a></h2>
+<h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">blkverify</span></code> protocol has two child block devices, the “test” device and the
 “raw” device.  Read/write operations are mirrored to both devices so their
 state should always be in sync.</p>
@@ -136,7 +138,7 @@ raise an error if it is not identical.  This makes it possible to catch the
 first instance where corrupt data is read.</p>
 </section>
 <section id="example">
-<h2>Example<a class="headerlink" href="#example" title="Permalink to this heading"></a></h2>
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
 <p>Imagine raw.img has 0xcd repeated throughout its first sector:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ./qemu-io -c &#39;read -v 0 512&#39; raw.img
 00000000:  cd cd cd cd cd cd cd cd cd cd cd cd cd cd cd cd  ................
@@ -187,7 +189,7 @@ to explore the contents of the disk image at the sector in question.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -198,7 +200,7 @@ to explore the contents of the disk image at the sector in question.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

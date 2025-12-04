@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subchannel passthrough via vfio-ccw &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -96,7 +96,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -104,6 +106,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -125,7 +128,7 @@
           <li class="breadcrumb-item"><a href="../target-s390x.html">s390x System emulator</a></li>
       <li class="breadcrumb-item active">Subchannel passthrough via vfio-ccw</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/s390x/vfio-ccw.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/s390x/vfio-ccw.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -134,16 +137,16 @@
            <div itemprop="articleBody">
              
   <section id="subchannel-passthrough-via-vfio-ccw">
-<h1>Subchannel passthrough via vfio-ccw<a class="headerlink" href="#subchannel-passthrough-via-vfio-ccw" title="Permalink to this heading"></a></h1>
+<h1>Subchannel passthrough via vfio-ccw<a class="headerlink" href="#subchannel-passthrough-via-vfio-ccw" title="Link to this heading"></a></h1>
 <p>vfio-ccw (based upon the mediated vfio device infrastructure) allows to
 make certain I/O subchannels and their devices available to a guest. The
 host will not interact with those subchannels/devices any more.</p>
 <p>Note that while vfio-ccw should work with most non-QDIO devices, only ECKD
 DASDs have really been tested.</p>
 <section id="example-configuration">
-<h2>Example configuration<a class="headerlink" href="#example-configuration" title="Permalink to this heading"></a></h2>
+<h2>Example configuration<a class="headerlink" href="#example-configuration" title="Link to this heading"></a></h2>
 <section id="step-1-configure-the-host-device">
-<h3>Step 1: configure the host device<a class="headerlink" href="#step-1-configure-the-host-device" title="Permalink to this heading"></a></h3>
+<h3>Step 1: configure the host device<a class="headerlink" href="#step-1-configure-the-host-device" title="Link to this heading"></a></h3>
 <p>As every mdev is identified by a uuid, the first step is to obtain one:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">root</span><span class="nd">@host</span> <span class="o">~</span><span class="p">]</span><span class="c1"># uuidgen</span>
 <span class="mf">7e270</span><span class="n">a25</span><span class="o">-</span><span class="n">e163</span><span class="o">-</span><span class="mi">4922</span><span class="o">-</span><span class="n">af60</span><span class="o">-</span><span class="mi">757</span><span class="n">fc8ed48c6</span>
@@ -183,7 +186,7 @@ I/O subchannel driver and bind it to the vfio-ccw driver:</p>
 </ul>
 </section>
 <section id="step-2-configure-qemu">
-<h3>Step 2: configure QEMU<a class="headerlink" href="#step-2-configure-qemu" title="Permalink to this heading"></a></h3>
+<h3>Step 2: configure QEMU<a class="headerlink" href="#step-2-configure-qemu" title="Link to this heading"></a></h3>
 <ul>
 <li><p>Reference the created mediated device and (optionally) pick a device id to
 be presented in the guest (here, <code class="docutils literal notranslate"><span class="pre">fe.0.1234</span></code>, which will end up visible
@@ -226,7 +229,7 @@ in the guest as <code class="docutils literal notranslate"><span class="pre">0.0
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -237,7 +240,7 @@ in the guest as <code class="docutils literal notranslate"><span class="pre">0.0
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

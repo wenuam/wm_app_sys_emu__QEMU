@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mapped-ram &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -79,6 +78,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
@@ -87,8 +87,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -111,7 +113,7 @@
           <li class="breadcrumb-item"><a href="features.html">Migration features</a></li>
       <li class="breadcrumb-item active">Mapped-ram</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/migration/mapped-ram.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/migration/mapped-ram.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -120,7 +122,7 @@
            <div itemprop="articleBody">
              
   <section id="mapped-ram">
-<h1>Mapped-ram<a class="headerlink" href="#mapped-ram" title="Permalink to this heading"></a></h1>
+<h1>Mapped-ram<a class="headerlink" href="#mapped-ram" title="Link to this heading"></a></h1>
 <p>Mapped-ram is a new stream format for the RAM section designed to
 supplement the existing <code class="docutils literal notranslate"><span class="pre">file:</span></code> migration and make it compatible
 with <code class="docutils literal notranslate"><span class="pre">multifd</span></code>. This enables parallel migration of a guest’s RAM to
@@ -137,7 +139,7 @@ usage of O_DIRECT for save/restore of the migration stream as the
 pages are ensured to be written respecting O_DIRECT alignment
 restrictions.</p>
 <section id="usage">
-<h2>Usage<a class="headerlink" href="#usage" title="Permalink to this heading"></a></h2>
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
 <p>On both source and destination, enable the <code class="docutils literal notranslate"><span class="pre">multifd</span></code> and
 <code class="docutils literal notranslate"><span class="pre">mapped-ram</span></code> capabilities:</p>
 <blockquote>
@@ -156,7 +158,7 @@ the source side before migrating.</p>
 </div></blockquote>
 </section>
 <section id="use-cases">
-<h2>Use-cases<a class="headerlink" href="#use-cases" title="Permalink to this heading"></a></h2>
+<h2>Use-cases<a class="headerlink" href="#use-cases" title="Link to this heading"></a></h2>
 <p>The mapped-ram feature was designed for use cases where the migration
 stream will be directed to a file in the filesystem and not
 immediately restored on the destination VM<a class="footnote-reference brackets" href="#alternatives" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>. These could be
@@ -184,7 +186,7 @@ mapped-ram in this scenario is portability since background-snapshot
 depends on async dirty tracking (KVM_GET_DIRTY_LOG) which is not
 supported outside of Linux.</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="alternatives" role="note">
+<aside class="footnote brackets" id="alternatives" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>While this same effect could be obtained with the usage of
 snapshots or the <code class="docutils literal notranslate"><span class="pre">file:</span></code> migration alone, mapped-ram provides
@@ -194,7 +196,7 @@ a performance increase for VMs with larger RAM sizes (10s to
 </aside>
 </section>
 <section id="ram-section-format">
-<h2>RAM section format<a class="headerlink" href="#ram-section-format" title="Permalink to this heading"></a></h2>
+<h2>RAM section format<a class="headerlink" href="#ram-section-format" title="Link to this heading"></a></h2>
 <p>Instead of having a sequential stream of pages that follow the
 RAMBlock headers, the dirty pages for a RAMBlock follow its header
 instead. This ensures that each RAM page has a fixed offset in the
@@ -246,7 +248,7 @@ migration file.</p></li>
 </dl>
 </section>
 <section id="restrictions">
-<h2>Restrictions<a class="headerlink" href="#restrictions" title="Permalink to this heading"></a></h2>
+<h2>Restrictions<a class="headerlink" href="#restrictions" title="Link to this heading"></a></h2>
 <p>Since pages are written to their relative offsets and out of order
 (due to the memory dirtying patterns), streaming channels such as
 sockets are not supported. A seekable channel such as a file is
@@ -269,7 +271,7 @@ states.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -280,7 +282,7 @@ states.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

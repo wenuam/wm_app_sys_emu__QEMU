@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>System Emulation &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -77,7 +76,9 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -85,6 +86,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -103,7 +105,7 @@
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">System Emulation</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/index.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/index.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -112,7 +114,7 @@
            <div itemprop="articleBody">
              
   <section id="system-emulation">
-<span id="id1"></span><h1>System Emulation<a class="headerlink" href="#system-emulation" title="Permalink to this heading"></a></h1>
+<span id="id1"></span><h1>System Emulation<a class="headerlink" href="#system-emulation" title="Link to this heading"></a></h1>
 <p>This section of the manual is the overall guide for users using QEMU
 for full system emulation (as opposed to user-mode emulation).
 This includes working with hypervisors such as KVM, Xen
@@ -152,7 +154,9 @@ or Hypervisor.Framework.</p>
 <li class="toctree-l3"><a class="reference internal" href="devices/can.html">CAN Bus Emulation Support</a></li>
 <li class="toctree-l3"><a class="reference internal" href="devices/ccid.html">Chip Card Interface Device (CCID)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="devices/cxl.html">Compute Express Link (CXL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="devices/vfio-user.html">vfio-user</a></li>
 <li class="toctree-l3"><a class="reference internal" href="devices/ivshmem.html">Inter-VM Shared Memory device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="devices/ivshmem-flat.html">Inter-VM Shared Memory Flat Device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="devices/keyboard.html">Sparc32 keyboard</a></li>
 <li class="toctree-l3"><a class="reference internal" href="devices/net.html">Network emulation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="devices/nvme.html">NVMe Emulation</a></li>
@@ -310,6 +314,10 @@ or Hypervisor.Framework.</p>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="target-loongarch.html">LoongArch System emulator</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="target-loongarch.html#board-specific-documentation">Board-specific documentation</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="target-mips.html">MIPS System emulator</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="target-mips.html#supported-cpu-model-configurations-on-mips-hosts">Supported CPU model configurations on MIPS hosts</a></li>
@@ -379,6 +387,16 @@ or Hypervisor.Framework.</p>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html#supported-mechanisms">Supported mechanisms</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="igvm.html">Independent Guest Virtual Machine (IGVM) support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html#further-information-on-igvm">Further Information on IGVM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html#supported-platforms">Supported Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html#limitations-when-using-igvm-with-amd-sev-sev-es-and-sev-snp">Limitations when using IGVM with AMD SEV, SEV-ES and SEV-SNP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html#initial-cpu-state-with-vmsa">Initial CPU state with VMSA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html#firmware-images-with-igvm">Firmware Images with IGVM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html#running-a-guest-configured-using-igvm">Running a guest configured using IGVM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html#references">References</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="vm-templating.html#overview">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vm-templating.html#security-alert">!!! Security Alert !!!</a></li>
@@ -392,6 +410,7 @@ or Hypervisor.Framework.</p>
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </div>
 </section>
@@ -407,7 +426,7 @@ or Hypervisor.Framework.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -418,7 +437,7 @@ or Hypervisor.Framework.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

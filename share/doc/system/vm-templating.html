@@ -1,27 +1,29 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU VM templating &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="User Mode Emulation" href="../user/index.html" />
-    <link rel="prev" title="Confidential Guest Support" href="confidential-guest-support.html" /> 
+    <link rel="next" title="Compsable SR-IOV device" href="sriov.html" />
+    <link rel="prev" title="Independent Guest Virtual Machine (IGVM) support" href="igvm.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -77,6 +76,7 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">QEMU VM templating</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#security-alert">!!! Security Alert !!!</a></li>
@@ -90,6 +90,7 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -97,6 +98,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -116,7 +118,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation</a></li>
       <li class="breadcrumb-item active">QEMU VM templating</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/vm-templating.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/vm-templating.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -125,12 +127,12 @@
            <div itemprop="articleBody">
              
   <section id="qemu-vm-templating">
-<h1>QEMU VM templating<a class="headerlink" href="#qemu-vm-templating" title="Permalink to this heading"></a></h1>
+<h1>QEMU VM templating<a class="headerlink" href="#qemu-vm-templating" title="Link to this heading"></a></h1>
 <p>This document explains how to use VM templating in QEMU.</p>
 <p>For now, the focus is on VM memory aspects, and not about how to save and
 restore other VM state (i.e., migrate-to-file with <code class="docutils literal notranslate"><span class="pre">x-ignore-shared</span></code>).</p>
 <section id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Permalink to this heading"></a></h2>
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <p>With VM templating, a single template VM serves as the starting point for
 new VMs. This allows for fast and efficient replication of VMs, resulting
 in fast startup times and reduced memory consumption.</p>
@@ -141,7 +143,7 @@ stay private and don’t modify the original template VM or any other
 created VM.</p>
 </section>
 <section id="security-alert">
-<h2>!!! Security Alert !!!<a class="headerlink" href="#security-alert" title="Permalink to this heading"></a></h2>
+<h2>!!! Security Alert !!!<a class="headerlink" href="#security-alert" title="Link to this heading"></a></h2>
 <p>When effectively cloning VMs by VM templating, hardware identifiers
 (such as UUIDs and NIC MAC addresses), and similar data in the guest OS
 (such as machine IDs, SSH keys, certificates) that are supposed to be
@@ -150,7 +152,7 @@ created VM.</p>
 use case, which might involve vmgenid, hot(un)plug of NIC, etc..</p>
 </section>
 <section id="memory-configuration">
-<h2>Memory configuration<a class="headerlink" href="#memory-configuration" title="Permalink to this heading"></a></h2>
+<h2>Memory configuration<a class="headerlink" href="#memory-configuration" title="Link to this heading"></a></h2>
 <p>In order to create the template VM, we have to make sure that VM memory
 ends up in a file, from where it can be reused for the new VMs:</p>
 <p>Supply VM RAM via memory-backend-file, with <code class="docutils literal notranslate"><span class="pre">share=on</span></code> (modifications go
@@ -183,26 +185,26 @@ memory backends accordingly.</p>
 template VM or when starting new VMs based on a template VM.</p>
 </section>
 <section id="incompatible-features">
-<h2>Incompatible features<a class="headerlink" href="#incompatible-features" title="Permalink to this heading"></a></h2>
+<h2>Incompatible features<a class="headerlink" href="#incompatible-features" title="Link to this heading"></a></h2>
 <p>Some features are incompatible with VM templating, as the underlying file
 cannot be modified to discard VM RAM, or to actually share memory with
 another process.</p>
 <section id="vhost-user-and-multi-process-qemu">
-<h3>vhost-user and multi-process QEMU<a class="headerlink" href="#vhost-user-and-multi-process-qemu" title="Permalink to this heading"></a></h3>
+<h3>vhost-user and multi-process QEMU<a class="headerlink" href="#vhost-user-and-multi-process-qemu" title="Link to this heading"></a></h3>
 <p>vhost-user and multi-process QEMU are incompatible with VM templating.
 These technologies rely on shared memory, however, the template VMs
 don’t actually share memory (<code class="docutils literal notranslate"><span class="pre">share=off</span></code>), even though they are
 file-based.</p>
 </section>
 <section id="virtio-balloon">
-<h3>virtio-balloon<a class="headerlink" href="#virtio-balloon" title="Permalink to this heading"></a></h3>
+<h3>virtio-balloon<a class="headerlink" href="#virtio-balloon" title="Link to this heading"></a></h3>
 <p>virtio-balloon inflation and “free page reporting” cannot discard VM RAM
 and will repeatedly report errors. While virtio-balloon can be used
 for template VMs (e.g., report VM RAM stats), “free page reporting”
 should be disabled and the balloon should not be inflated.</p>
 </section>
 <section id="virtio-mem">
-<h3>virtio-mem<a class="headerlink" href="#virtio-mem" title="Permalink to this heading"></a></h3>
+<h3>virtio-mem<a class="headerlink" href="#virtio-mem" title="Link to this heading"></a></h3>
 <p>virtio-mem cannot discard VM RAM that is managed by the virtio-mem
 device. virtio-mem will fail early when realizing the device. To use
 VM templating with virtio-mem, either hotplug virtio-mem devices to the
@@ -211,7 +213,7 @@ new VM, or don’t supply any memory to the template VM using virtio-mem
 virtio-mem device.</p>
 </section>
 <section id="vm-migration">
-<h3>VM migration<a class="headerlink" href="#vm-migration" title="Permalink to this heading"></a></h3>
+<h3>VM migration<a class="headerlink" href="#vm-migration" title="Link to this heading"></a></h3>
 <p>For VM migration, “x-release-ram” similarly relies on discarding of VM
 RAM on the migration source to free up migrated RAM, and will
 repeatedly report errors.</p>
@@ -227,14 +229,14 @@ that postcopy live migration usually only works on selected filesystems
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="confidential-guest-support.html" class="btn btn-neutral float-left" title="Confidential Guest Support" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../user/index.html" class="btn btn-neutral float-right" title="User Mode Emulation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="igvm.html" class="btn btn-neutral float-left" title="Independent Guest Virtual Machine (IGVM) support" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sriov.html" class="btn btn-neutral float-right" title="Compsable SR-IOV device" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -245,7 +247,7 @@ that postcopy live migration usually only works on selected filesystems
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

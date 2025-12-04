@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Multi-process QEMU &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -80,6 +79,7 @@
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
@@ -88,8 +88,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -110,7 +112,7 @@
           <li class="breadcrumb-item"><a href="index-internals.html">Internal Subsystem Information</a></li>
       <li class="breadcrumb-item active">Multi-process QEMU</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/multi-process.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/multi-process.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -119,7 +121,7 @@
            <div itemprop="articleBody">
              
   <section id="multi-process-qemu">
-<h1>Multi-process QEMU<a class="headerlink" href="#multi-process-qemu" title="Permalink to this heading"></a></h1>
+<h1>Multi-process QEMU<a class="headerlink" href="#multi-process-qemu" title="Link to this heading"></a></h1>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is the design document for multi-process QEMU. It does not
@@ -144,7 +146,7 @@ attack. Separating QEMU reduces the attack surface by aiding to
 limit each component in the system to only access the resources that
 it needs to perform its job.</p>
 <section id="qemu-services">
-<h2>QEMU services<a class="headerlink" href="#qemu-services" title="Permalink to this heading"></a></h2>
+<h2>QEMU services<a class="headerlink" href="#qemu-services" title="Link to this heading"></a></h2>
 <p>QEMU can be broadly described as providing three main services. One is a
 VM control point, where VMs can be created, migrated, re-configured, and
 destroyed. A second is to emulate the CPU instructions within the VM,
@@ -152,7 +154,7 @@ often accelerated by HW virtualization features such as Intel’s VT
 extensions. Finally, it provides IO services to the VM by emulating HW
 IO devices, such as disk and network devices.</p>
 <section id="a-multi-process-qemu">
-<h3>A multi-process QEMU<a class="headerlink" href="#a-multi-process-qemu" title="Permalink to this heading"></a></h3>
+<h3>A multi-process QEMU<a class="headerlink" href="#a-multi-process-qemu" title="Link to this heading"></a></h3>
 <p>A multi-process QEMU involves separating QEMU services into separate
 host processes. Each of these processes can be given only the privileges
 it needs to provide its service, e.g., a disk service could be given
@@ -171,7 +173,7 @@ control process.</p>
 </section>
 </section>
 <section id="separating-io-services">
-<h2>Separating IO services<a class="headerlink" href="#separating-io-services" title="Permalink to this heading"></a></h2>
+<h2>Separating IO services<a class="headerlink" href="#separating-io-services" title="Link to this heading"></a></h2>
 <p>Separating IO services into individual host processes is a good place to
 begin for a couple of reasons. One is the sheer number of IO devices QEMU
 can emulate provides a large surface of interfaces which could potentially
@@ -182,7 +184,7 @@ can be separated from the QEMU functions that manage the emulation of
 guest CPU instructions. The devices emulated in the separate process are
 referred to as remote devices.</p>
 <section id="qemu-device-emulation">
-<h3>QEMU device emulation<a class="headerlink" href="#qemu-device-emulation" title="Permalink to this heading"></a></h3>
+<h3>QEMU device emulation<a class="headerlink" href="#qemu-device-emulation" title="Link to this heading"></a></h3>
 <p>QEMU uses an object oriented SW architecture for device emulation code.
 Configured objects are all compiled into the QEMU binary, then objects
 are instantiated by name when used by the guest VM. For example, the
@@ -195,13 +197,13 @@ instantiate a parent object before calling the device’s instantiation
 code.</p>
 </section>
 <section id="current-separation-models">
-<h3>Current separation models<a class="headerlink" href="#current-separation-models" title="Permalink to this heading"></a></h3>
+<h3>Current separation models<a class="headerlink" href="#current-separation-models" title="Link to this heading"></a></h3>
 <p>In order to separate the device emulation code from the CPU emulation
 code, the device object code must run in a different process. There are
 a couple of existing QEMU features that can run emulation code
 separately from the main QEMU process. These are examined below.</p>
 <section id="vhost-user-model">
-<h4>vhost user model<a class="headerlink" href="#vhost-user-model" title="Permalink to this heading"></a></h4>
+<h4>vhost user model<a class="headerlink" href="#vhost-user-model" title="Link to this heading"></a></h4>
 <p>Virtio guest device drivers can be connected to vhost user applications
 in order to perform their IO operations. This model uses special virtio
 device drivers in the guest and vhost user device objects in QEMU, but
@@ -210,7 +212,7 @@ mission-mode IO is performed by the application. The vhost user
 application is a daemon process that can be contacted via a known UNIX
 domain socket.</p>
 <section id="vhost-socket">
-<h5>vhost socket<a class="headerlink" href="#vhost-socket" title="Permalink to this heading"></a></h5>
+<h5>vhost socket<a class="headerlink" href="#vhost-socket" title="Link to this heading"></a></h5>
 <p>As mentioned above, one of the tasks of the vhost device object within
 QEMU is to contact the vhost application and send it configuration
 information about this device instance. As part of the configuration
@@ -219,7 +221,7 @@ the socket, which then can be used by the vhost user application in
 various ways, some of which are described below.</p>
 </section>
 <section id="vhost-mmio-store-acceleration">
-<h5>vhost MMIO store acceleration<a class="headerlink" href="#vhost-mmio-store-acceleration" title="Permalink to this heading"></a></h5>
+<h5>vhost MMIO store acceleration<a class="headerlink" href="#vhost-mmio-store-acceleration" title="Link to this heading"></a></h5>
 <p>VMs are often run using HW virtualization features via the KVM kernel
 driver. This driver allows QEMU to accelerate the emulation of guest CPU
 instructions by running the guest in a virtual HW mode. When the guest
@@ -236,7 +238,7 @@ application can directly receive MMIO store notifications from the KVM
 driver, instead of needing them to be sent to the QEMU process first.</p>
 </section>
 <section id="vhost-interrupt-acceleration">
-<h5>vhost interrupt acceleration<a class="headerlink" href="#vhost-interrupt-acceleration" title="Permalink to this heading"></a></h5>
+<h5>vhost interrupt acceleration<a class="headerlink" href="#vhost-interrupt-acceleration" title="Link to this heading"></a></h5>
 <p>Another optimization used by the vhost application is the ability to
 directly inject interrupts into the VM via the KVM driver, again,
 bypassing the need to send the interrupt back to the QEMU process first.
@@ -246,7 +248,7 @@ written. This irqfd file descriptor is then passed to the vhost user
 application program.</p>
 </section>
 <section id="vhost-access-to-guest-memory">
-<h5>vhost access to guest memory<a class="headerlink" href="#vhost-access-to-guest-memory" title="Permalink to this heading"></a></h5>
+<h5>vhost access to guest memory<a class="headerlink" href="#vhost-access-to-guest-memory" title="Link to this heading"></a></h5>
 <p>The vhost application is also allowed to directly access guest memory,
 instead of needing to send the data as messages to QEMU. This is also
 done with file descriptors sent to the vhost user application by QEMU.
@@ -261,7 +263,7 @@ QEMU on cache misses, and in turn receiving flush requests from QEMU
 when mappings are purged.</p>
 </section>
 <section id="applicability-to-device-separation">
-<h5>applicability to device separation<a class="headerlink" href="#applicability-to-device-separation" title="Permalink to this heading"></a></h5>
+<h5>applicability to device separation<a class="headerlink" href="#applicability-to-device-separation" title="Link to this heading"></a></h5>
 <p>Much of the vhost model can be re-used by separated device emulation. In
 particular, the ideas of using a socket between QEMU and the device
 emulation application, using a file descriptor to inject interrupts into
@@ -292,14 +294,14 @@ emulation applications will need to include the QEMU block objects.</p>
 </section>
 </section>
 <section id="new-separation-model-based-on-proxy-objects">
-<h2>New separation model based on proxy objects<a class="headerlink" href="#new-separation-model-based-on-proxy-objects" title="Permalink to this heading"></a></h2>
+<h2>New separation model based on proxy objects<a class="headerlink" href="#new-separation-model-based-on-proxy-objects" title="Link to this heading"></a></h2>
 <p>A different model based on proxy objects in the QEMU program
 communicating with remote emulation programs could provide separation
 while minimizing the changes needed to the device emulation code. The
 rest of this section is a discussion of how a proxy object model would
 work.</p>
 <section id="remote-emulation-processes">
-<h3>Remote emulation processes<a class="headerlink" href="#remote-emulation-processes" title="Permalink to this heading"></a></h3>
+<h3>Remote emulation processes<a class="headerlink" href="#remote-emulation-processes" title="Link to this heading"></a></h3>
 <p>The remote emulation process will run the QEMU object hierarchy without
 modification. The device emulation objects will be also be based on the
 QEMU code, because for anything but the simplest device, it would not be
@@ -321,7 +323,7 @@ configuration might be to put all controllers of the same device class
 (e.g., disk, network, etc.) in a single process, so that all backends of
 the same type can be managed by a single QMP monitor.</p>
 <section id="communication-with-qemu">
-<h4>communication with QEMU<a class="headerlink" href="#communication-with-qemu" title="Permalink to this heading"></a></h4>
+<h4>communication with QEMU<a class="headerlink" href="#communication-with-qemu" title="Link to this heading"></a></h4>
 <p>The first argument to the remote emulation process will be a Unix domain
 socket that connects with the Proxy object. This is a required argument.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">disk</span><span class="o">-</span><span class="n">proc</span> <span class="o">&lt;</span><span class="n">socket</span> <span class="n">number</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">backend</span> <span class="nb">list</span><span class="o">&gt;</span>
@@ -329,7 +331,7 @@ socket that connects with the Proxy object. This is a required argument.</p>
 </div>
 </section>
 <section id="remote-process-qmp-monitor">
-<h4>remote process QMP monitor<a class="headerlink" href="#remote-process-qmp-monitor" title="Permalink to this heading"></a></h4>
+<h4>remote process QMP monitor<a class="headerlink" href="#remote-process-qmp-monitor" title="Link to this heading"></a></h4>
 <p>Remote emulation processes can be monitored via QMP, similar to QEMU
 itself. The QMP monitor socket is specified the same as for a QEMU
 process:</p>
@@ -340,7 +342,7 @@ process:</p>
 </section>
 </section>
 <section id="qemu-command-line">
-<h3>QEMU command line<a class="headerlink" href="#qemu-command-line" title="Permalink to this heading"></a></h3>
+<h3>QEMU command line<a class="headerlink" href="#qemu-command-line" title="Link to this heading"></a></h3>
 <p>Each remote device emulated in a remote process on the host is
 represented as a <em>-device</em> of type <em>pci-proxy-dev</em>. A socket
 sub-option to this option specifies the Unix socket that connects
@@ -352,19 +354,19 @@ be the same id as used in the remote process.</p>
 <p>can be used to add a device emulated in a remote process</p>
 </section>
 <section id="qemu-management-of-remote-processes">
-<h3>QEMU management of remote processes<a class="headerlink" href="#qemu-management-of-remote-processes" title="Permalink to this heading"></a></h3>
+<h3>QEMU management of remote processes<a class="headerlink" href="#qemu-management-of-remote-processes" title="Link to this heading"></a></h3>
 <p>QEMU is not aware of the type of type of the remote PCI device. It is
 a pass through device as far as QEMU is concerned.</p>
 <section id="communication-with-emulation-process">
-<h4>communication with emulation process<a class="headerlink" href="#communication-with-emulation-process" title="Permalink to this heading"></a></h4>
+<h4>communication with emulation process<a class="headerlink" href="#communication-with-emulation-process" title="Link to this heading"></a></h4>
 <section id="primary-channel">
-<h5>primary channel<a class="headerlink" href="#primary-channel" title="Permalink to this heading"></a></h5>
+<h5>primary channel<a class="headerlink" href="#primary-channel" title="Link to this heading"></a></h5>
 <p>The primary channel (referred to as com in the code) is used to bootstrap
 the remote process. It is also used to pass on device-agnostic commands
 like reset.</p>
 </section>
 <section id="per-device-channels">
-<h5>per-device channels<a class="headerlink" href="#per-device-channels" title="Permalink to this heading"></a></h5>
+<h5>per-device channels<a class="headerlink" href="#per-device-channels" title="Link to this heading"></a></h5>
 <p>Each remote device communicates with QEMU using a dedicated communication
 channel. The proxy object sets up this channel using the primary
 channel during its initialization.</p>
@@ -372,7 +374,7 @@ channel during its initialization.</p>
 </section>
 </section>
 <section id="qemu-device-proxy-objects">
-<h3>QEMU device proxy objects<a class="headerlink" href="#qemu-device-proxy-objects" title="Permalink to this heading"></a></h3>
+<h3>QEMU device proxy objects<a class="headerlink" href="#qemu-device-proxy-objects" title="Link to this heading"></a></h3>
 <p>QEMU has an object model based on sub-classes inherited from the
 “object” super-class. The sub-classes that are of interest here are the
 “device” and “bus” sub-classes whose child sub-classes make up the
@@ -387,7 +389,7 @@ it replaces.</p>
 <p>It is worth noting that the same proxy object is used to mediate with
 all types of remote PCI devices.</p>
 <section id="object-initialization">
-<h4>object initialization<a class="headerlink" href="#object-initialization" title="Permalink to this heading"></a></h4>
+<h4>object initialization<a class="headerlink" href="#object-initialization" title="Link to this heading"></a></h4>
 <p>The Proxy device objects are initialized in the exact same manner in
 which any other QEMU device would be initialized.</p>
 <p>In addition, the Proxy objects perform the following two tasks:
@@ -396,13 +398,13 @@ using this channel
 - Uses the “id” sub-option to connect to the emulated device on the
 separate process</p>
 <section id="class-init">
-<h5>class_init<a class="headerlink" href="#class-init" title="Permalink to this heading"></a></h5>
+<h5>class_init<a class="headerlink" href="#class-init" title="Link to this heading"></a></h5>
 <p>The <code class="docutils literal notranslate"><span class="pre">class_init()</span></code> method of a proxy object will, in general behave
 similarly to the object it replaces, including setting any static
 properties and methods needed by the proxy.</p>
 </section>
 <section id="instance-init-realize">
-<h5>instance_init / realize<a class="headerlink" href="#instance-init-realize" title="Permalink to this heading"></a></h5>
+<h5>instance_init / realize<a class="headerlink" href="#instance-init-realize" title="Link to this heading"></a></h5>
 <p>The <code class="docutils literal notranslate"><span class="pre">instance_init()</span></code> and <code class="docutils literal notranslate"><span class="pre">realize()</span></code> functions would only need to
 perform tasks related to being a proxy, such are registering its own
 MMIO handlers, or creating a child bus that other proxy devices can be
@@ -413,7 +415,7 @@ tree within the QEMU process.</p>
 </section>
 </section>
 <section id="address-space-registration">
-<h4>address space registration<a class="headerlink" href="#address-space-registration" title="Permalink to this heading"></a></h4>
+<h4>address space registration<a class="headerlink" href="#address-space-registration" title="Link to this heading"></a></h4>
 <p>Most devices are driven by guest device driver accesses to IO addresses
 or ports. The QEMU device emulation code uses QEMU’s memory region
 function calls (such as <code class="docutils literal notranslate"><span class="pre">memory_region_init_io()</span></code>) to add callback
@@ -427,14 +429,14 @@ own callbacks. When invoked by QEMU as a result of a guest IO operation,
 they will forward the operation to the device emulation process.</p>
 </section>
 <section id="pci-config-space">
-<h4>PCI config space<a class="headerlink" href="#pci-config-space" title="Permalink to this heading"></a></h4>
+<h4>PCI config space<a class="headerlink" href="#pci-config-space" title="Link to this heading"></a></h4>
 <p>PCI devices also have a configuration space that can be accessed by the
 guest driver. Guest accesses to this space is not handled by the device
 emulation object, but by its PCI parent object. Much of this space is
 read-only, but certain registers (especially BAR and MSI-related ones)
 need to be propagated to the emulation process.</p>
 <section id="pci-parent-proxy">
-<h5>PCI parent proxy<a class="headerlink" href="#pci-parent-proxy" title="Permalink to this heading"></a></h5>
+<h5>PCI parent proxy<a class="headerlink" href="#pci-parent-proxy" title="Link to this heading"></a></h5>
 <p>One way to propagate guest PCI config accesses is to create a
 “pci-device-proxy” class that can serve as the parent of a PCI device
 proxy object. This class’s parent would be “pci-device” and it would
@@ -444,7 +446,7 @@ program.</p>
 </section>
 </section>
 <section id="interrupt-receipt">
-<h4>interrupt receipt<a class="headerlink" href="#interrupt-receipt" title="Permalink to this heading"></a></h4>
+<h4>interrupt receipt<a class="headerlink" href="#interrupt-receipt" title="Link to this heading"></a></h4>
 <p>A proxy for a device that generates interrupts will need to create a
 socket to receive interrupt indications from the emulation process. An
 incoming interrupt indication would then be sent up to its bus parent to
@@ -452,7 +454,7 @@ be injected into the guest. For example, a PCI device object may use
 <code class="docutils literal notranslate"><span class="pre">pci_set_irq()</span></code>.</p>
 </section>
 <section id="live-migration">
-<h4>live migration<a class="headerlink" href="#live-migration" title="Permalink to this heading"></a></h4>
+<h4>live migration<a class="headerlink" href="#live-migration" title="Link to this heading"></a></h4>
 <p>The proxy will register to save and restore any <em>vmstate</em> it needs over
 a live migration event. The device proxy does not need to manage the
 remote device’s <em>vmstate</em>; that will be handled by the remote process
@@ -460,11 +462,11 @@ proxy (see below).</p>
 </section>
 </section>
 <section id="qemu-remote-device-operation">
-<h3>QEMU remote device operation<a class="headerlink" href="#qemu-remote-device-operation" title="Permalink to this heading"></a></h3>
+<h3>QEMU remote device operation<a class="headerlink" href="#qemu-remote-device-operation" title="Link to this heading"></a></h3>
 <p>Generic device operations, such as DMA, will be performed by the remote
 process proxy by sending messages to the remote process.</p>
 <section id="dma-operations">
-<h4>DMA operations<a class="headerlink" href="#dma-operations" title="Permalink to this heading"></a></h4>
+<h4>DMA operations<a class="headerlink" href="#dma-operations" title="Link to this heading"></a></h4>
 <p>DMA operations would be handled much like vhost applications do. One of
 the initial messages sent to the emulation process is a guest memory
 table. Each entry in this table consists of a file descriptor and size
@@ -475,7 +477,7 @@ must be backed by shared file-backed memory, for example, using
 as RAM for the machine.</p>
 </section>
 <section id="iommu-operations">
-<h4>IOMMU operations<a class="headerlink" href="#iommu-operations" title="Permalink to this heading"></a></h4>
+<h4>IOMMU operations<a class="headerlink" href="#iommu-operations" title="Link to this heading"></a></h4>
 <p>When the emulated system includes an IOMMU, the remote process proxy in
 QEMU will need to create a socket for IOMMU requests from the emulation
 process. It will handle those requests with an
@@ -487,7 +489,7 @@ to the memory region that will forward unmaps to the emulation process
 over the IOMMU socket.</p>
 </section>
 <section id="device-hot-plug-via-qmp">
-<h4>device hot-plug via QMP<a class="headerlink" href="#device-hot-plug-via-qmp" title="Permalink to this heading"></a></h4>
+<h4>device hot-plug via QMP<a class="headerlink" href="#device-hot-plug-via-qmp" title="Link to this heading"></a></h4>
 <p>An QMP “device_add” command can add a device emulated by a remote
 process. It will also have “rid” option to the command, just as the
 <em>-device</em> command line option does. The remote process may either be one
@@ -497,7 +499,7 @@ forward the new device’s JSON description to the corresponding emulation
 process.</p>
 </section>
 <section id="id1">
-<h4>live migration<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h4>
+<h4>live migration<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
 <p>The remote process proxy will also register for live migration
 notifications with <code class="docutils literal notranslate"><span class="pre">vmstate_register()</span></code>. When called to save state,
 the proxy will send the remote process a secondary socket file
@@ -510,7 +512,7 @@ order to restore the devices there.</p>
 </section>
 </section>
 <section id="device-emulation-in-remote-process">
-<h3>device emulation in remote process<a class="headerlink" href="#device-emulation-in-remote-process" title="Permalink to this heading"></a></h3>
+<h3>device emulation in remote process<a class="headerlink" href="#device-emulation-in-remote-process" title="Link to this heading"></a></h3>
 <p>The parts of QEMU that the emulation program will need include the
 object model; the memory emulation objects; the device emulation objects
 of the targeted device, and any dependent devices; and, the device’s
@@ -518,7 +520,7 @@ backends. It will also need code to setup the machine environment,
 handle requests from the QEMU process, and route machine-level requests
 (such as interrupts or IOMMU mappings) back to the QEMU process.</p>
 <section id="initialization">
-<h4>initialization<a class="headerlink" href="#initialization" title="Permalink to this heading"></a></h4>
+<h4>initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h4>
 <p>The process initialization sequence will follow the same sequence
 followed by QEMU. It will first initialize the backend objects, then
 device emulation objects. The JSON descriptions sent by the QEMU process
@@ -550,7 +552,7 @@ and added to the <em>system_memory</em> memory region with
 required for architectures where PCI memory overlaps with RAM memory.</p>
 </section>
 <section id="mmio-handling">
-<h4>MMIO handling<a class="headerlink" href="#mmio-handling" title="Permalink to this heading"></a></h4>
+<h4>MMIO handling<a class="headerlink" href="#mmio-handling" title="Link to this heading"></a></h4>
 <p>The device emulation objects will use <code class="docutils literal notranslate"><span class="pre">memory_region_init_io()</span></code> to
 install their MMIO handlers, and <code class="docutils literal notranslate"><span class="pre">pci_register_bar()</span></code> to associate
 those handlers with a PCI BAR, as they do within QEMU currently.</p>
@@ -561,7 +563,7 @@ accomplish that, guest BAR programming must also be forwarded from QEMU
 to the emulation process.</p>
 </section>
 <section id="interrupt-injection">
-<h4>interrupt injection<a class="headerlink" href="#interrupt-injection" title="Permalink to this heading"></a></h4>
+<h4>interrupt injection<a class="headerlink" href="#interrupt-injection" title="Link to this heading"></a></h4>
 <p>When device emulation wants to inject an interrupt into the VM, the
 request climbs the device’s bus object hierarchy until the point where a
 bus object knows how to signal the interrupt to the guest. The details
@@ -589,7 +591,7 @@ install an address space handler at that address which forwards the MSI
 message back to QEMU.</p>
 </section>
 <section id="id2">
-<h4>DMA operations<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h4>
+<h4>DMA operations<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
 <p>When a emulation object wants to DMA into or out of guest memory, it
 first must use dma_memory_map() to convert the DMA address to a local
 virtual address. The emulation process memory region objects setup above
@@ -597,7 +599,7 @@ will be used to translate the DMA address to a local virtual address the
 device emulation code can access.</p>
 </section>
 <section id="iommu">
-<h4>IOMMU<a class="headerlink" href="#iommu" title="Permalink to this heading"></a></h4>
+<h4>IOMMU<a class="headerlink" href="#iommu" title="Link to this heading"></a></h4>
 <p>When an IOMMU is in use in QEMU, DMA translation uses IOMMU memory
 regions to translate the DMA address to a guest physical address before
 that physical address can be translated to a local virtual address. The
@@ -619,7 +621,7 @@ These happen when the guest IOMMU driver purges an entry from the
 guest’s translation table.</p>
 </section>
 <section id="id3">
-<h4>live migration<a class="headerlink" href="#id3" title="Permalink to this heading"></a></h4>
+<h4>live migration<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
 <p>When a remote process receives a live migration indication from QEMU, it
 will set up a channel using the received file descriptor with
 <code class="docutils literal notranslate"><span class="pre">qio_channel_socket_new_fd()</span></code>. This channel will be used to create a
@@ -630,7 +632,7 @@ restore the device state.</p>
 </section>
 </section>
 <section id="accelerating-device-emulation">
-<h3>Accelerating device emulation<a class="headerlink" href="#accelerating-device-emulation" title="Permalink to this heading"></a></h3>
+<h3>Accelerating device emulation<a class="headerlink" href="#accelerating-device-emulation" title="Link to this heading"></a></h3>
 <p>The messages that are required to be sent between QEMU and the emulation
 process can add considerable latency to IO operations. The optimizations
 described below attempt to ameliorate this effect by allowing the
@@ -650,7 +652,7 @@ that the emulation process can use to receive MMIO notifications. QEMU
 would create both descriptors using the KVM driver, and pass the slave
 descriptor to the emulation process via an initialization message.</p>
 <section id="data-structures">
-<h4>data structures<a class="headerlink" href="#data-structures" title="Permalink to this heading"></a></h4>
+<h4>data structures<a class="headerlink" href="#data-structures" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p>guest physical range</p></li>
 </ul>
@@ -754,7 +756,7 @@ MMIO request to the emulation program. The access map can also inform
 the KVM drive which size accesses are allowed to the image.</p>
 </section>
 <section id="master-descriptor">
-<h4>master descriptor<a class="headerlink" href="#master-descriptor" title="Permalink to this heading"></a></h4>
+<h4>master descriptor<a class="headerlink" href="#master-descriptor" title="Link to this heading"></a></h4>
 <p>The master descriptor is used by QEMU to configure the new KVM device.
 The descriptor would be returned by the KVM driver when QEMU issues a
 <em>KVM_CREATE_DEVICE</em> <code class="docutils literal notranslate"><span class="pre">ioctl()</span></code> with a <em>KVM_DEV_TYPE_USER</em> type.</p>
@@ -803,7 +805,7 @@ to destroy the slave descriptor; and free any memory allocated by the
 driver, as well as the <em>kvm_device</em> structure itself.</p>
 </section>
 <section id="slave-descriptor">
-<h4>slave descriptor<a class="headerlink" href="#slave-descriptor" title="Permalink to this heading"></a></h4>
+<h4>slave descriptor<a class="headerlink" href="#slave-descriptor" title="Link to this heading"></a></h4>
 <p>The slave descriptor will have its own file operations vector, which
 responds to system calls on the descriptor performed by the device
 emulation program.</p>
@@ -855,7 +857,7 @@ and the KVM driver can satisfy guest loads from the shadow image without
 needing to wait for the emulation program.</p>
 </section>
 <section id="kvm-io-device-ops">
-<h4>kvm_io_device ops<a class="headerlink" href="#kvm-io-device-ops" title="Permalink to this heading"></a></h4>
+<h4>kvm_io_device ops<a class="headerlink" href="#kvm-io-device-ops" title="Link to this heading"></a></h4>
 <p>Each KVM per-CPU thread can handle MMIO operation on behalf of the guest
 VM. KVM will use the MMIO’s guest physical address to search for a
 matching <em>kvm_io_device</em> to see if the MMIO can be handled by the KVM
@@ -882,7 +884,7 @@ the per-CPU scoreboard, in order to implement the PCI ordering
 constraint above.</p>
 </section>
 <section id="interrupt-acceleration">
-<h4>interrupt acceleration<a class="headerlink" href="#interrupt-acceleration" title="Permalink to this heading"></a></h4>
+<h4>interrupt acceleration<a class="headerlink" href="#interrupt-acceleration" title="Link to this heading"></a></h4>
 <p>This performance optimization would work much like a vhost user
 application does, where the QEMU process sets up <em>eventfds</em> that cause
 the device’s corresponding interrupt to be triggered by the KVM driver.
@@ -890,7 +892,7 @@ These irq file descriptors are sent to the emulation process at
 initialization, and are used when the emulation code raises a device
 interrupt.</p>
 <section id="intx-acceleration">
-<h5>intx acceleration<a class="headerlink" href="#intx-acceleration" title="Permalink to this heading"></a></h5>
+<h5>intx acceleration<a class="headerlink" href="#intx-acceleration" title="Link to this heading"></a></h5>
 <p>Traditional PCI pin interrupts are level based, so, in addition to an
 irq file descriptor, a re-sampling file descriptor needs to be sent to
 the emulation program. This second file descriptor allows multiple
@@ -913,7 +915,7 @@ descriptor from its route, then assigning it the new route. (see
 <code class="docutils literal notranslate"><span class="pre">vfio_intx_update()</span></code>)</p>
 </section>
 <section id="msi-x-acceleration">
-<h5>MSI/X acceleration<a class="headerlink" href="#msi-x-acceleration" title="Permalink to this heading"></a></h5>
+<h5>MSI/X acceleration<a class="headerlink" href="#msi-x-acceleration" title="Link to this heading"></a></h5>
 <p>MSI/X interrupts are sent as DMA transactions to the host. The interrupt
 data contains a vector that is programmed by the guest, A device may have
 multiple MSI interrupts associated with it, so multiple irq descriptors
@@ -936,20 +938,20 @@ consistent between QEMU and the emulation program.</p>
 </section>
 <hr class="docutils" />
 <section id="disaggregated-cpu-emulation">
-<h2>Disaggregated CPU emulation<a class="headerlink" href="#disaggregated-cpu-emulation" title="Permalink to this heading"></a></h2>
+<h2>Disaggregated CPU emulation<a class="headerlink" href="#disaggregated-cpu-emulation" title="Link to this heading"></a></h2>
 <p>After IO services have been disaggregated, a second phase would be to
 separate a process to handle CPU instruction emulation from the main
 QEMU control function. There are no object separation points for this
 code, so the first task would be to create one.</p>
 </section>
 <section id="host-access-controls">
-<h2>Host access controls<a class="headerlink" href="#host-access-controls" title="Permalink to this heading"></a></h2>
+<h2>Host access controls<a class="headerlink" href="#host-access-controls" title="Link to this heading"></a></h2>
 <p>Separating QEMU relies on the host OS’s access restriction mechanisms to
 enforce that the differing processes can only access the objects they
 are entitled to. There are a couple types of mechanisms usually provided
 by general purpose OSs.</p>
 <section id="discretionary-access-control">
-<h3>Discretionary access control<a class="headerlink" href="#discretionary-access-control" title="Permalink to this heading"></a></h3>
+<h3>Discretionary access control<a class="headerlink" href="#discretionary-access-control" title="Link to this heading"></a></h3>
 <p>Discretionary access control allows each user to control who can access
 their files. In Linux, this type of control is usually too coarse for
 QEMU separation, since it only provides three separate access controls:
@@ -959,14 +961,14 @@ need a separate user ID to provide access control, which is likely to be
 unwieldy for dynamically created VMs.</p>
 </section>
 <section id="mandatory-access-control">
-<h3>Mandatory access control<a class="headerlink" href="#mandatory-access-control" title="Permalink to this heading"></a></h3>
+<h3>Mandatory access control<a class="headerlink" href="#mandatory-access-control" title="Link to this heading"></a></h3>
 <p>Mandatory access control allows the OS to add an additional set of
 controls on top of discretionary access for the OS to control. It also
 adds other attributes to processes and files such as types, roles, and
 categories, and can establish rules for how processes and files can
 interact.</p>
 <section id="type-enforcement">
-<h4>Type enforcement<a class="headerlink" href="#type-enforcement" title="Permalink to this heading"></a></h4>
+<h4>Type enforcement<a class="headerlink" href="#type-enforcement" title="Link to this heading"></a></h4>
 <p>Type enforcement assigns a <em>type</em> attribute to processes and files, and
 allows rules to be written on what operations a process with a given
 type can perform on a file with a given type. QEMU separation could take
@@ -982,7 +984,7 @@ and non-network emulation process, and only that type can access the
 host tun/tap device used to provide guest networking.</p>
 </section>
 <section id="category-enforcement">
-<h4>Category enforcement<a class="headerlink" href="#category-enforcement" title="Permalink to this heading"></a></h4>
+<h4>Category enforcement<a class="headerlink" href="#category-enforcement" title="Link to this heading"></a></h4>
 <p>Category enforcement assigns a set of numbers within a given range to
 the process or file. The process is granted access to the file if the
 process’s set is a superset of the file’s set. This enforcement can be
@@ -1011,7 +1013,7 @@ accessing resources assigned to other classes.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1022,7 +1024,7 @@ accessing resources assigned to other classes.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

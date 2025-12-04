@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Role of Maintainers &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -67,10 +66,12 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="style.html">QEMU Coding Style</a></li>
 <li class="toctree-l3"><a class="reference internal" href="submitting-a-patch.html">Submitting a Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="code-provenance.html">Code provenance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trivial-patches.html">Trivial Patches</a></li>
 <li class="toctree-l3"><a class="reference internal" href="stable-process.html">QEMU and the stable process</a></li>
 <li class="toctree-l3"><a class="reference internal" href="submitting-a-pull-request.html">Submitting a Pull Request</a></li>
 <li class="toctree-l3"><a class="reference internal" href="secure-coding-practices.html">Secure Coding Practices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">Rust in QEMU</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
@@ -78,8 +79,10 @@
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -100,7 +103,7 @@
           <li class="breadcrumb-item"><a href="index-process.html">QEMU Community Processes</a></li>
       <li class="breadcrumb-item active">The Role of Maintainers</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/maintainers.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/maintainers.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -109,7 +112,7 @@
            <div itemprop="articleBody">
              
   <section id="the-role-of-maintainers">
-<span id="maintainers"></span><h1>The Role of Maintainers<a class="headerlink" href="#the-role-of-maintainers" title="Permalink to this heading"></a></h1>
+<span id="maintainers"></span><h1>The Role of Maintainers<a class="headerlink" href="#the-role-of-maintainers" title="Link to this heading"></a></h1>
 <p>Maintainers are a critical part of the project’s contributor ecosystem.
 They come from a wide range of backgrounds from unpaid hobbyists
 working in their spare time to employees who work on the project as
@@ -127,7 +130,7 @@ including overload and burnout. Like everyone else they are subject
 to project’s <a class="reference internal" href="code-of-conduct.html#code-of-conduct"><span class="std std-ref">Code of Conduct</span></a> and should also be exemplars of
 excellent community collaborators.</p>
 <section id="the-maintainers-file">
-<h2>The MAINTAINERS file<a class="headerlink" href="#the-maintainers-file" title="Permalink to this heading"></a></h2>
+<h2>The MAINTAINERS file<a class="headerlink" href="#the-maintainers-file" title="Link to this heading"></a></h2>
 <p>The <a class="reference external" href="https://gitlab.com/qemu-project/qemu/-/blob/master/MAINTAINERS">MAINTAINERS</a>
 file contains the canonical list of who is a maintainer. The file
 is machine readable so an appropriately configured git (see
@@ -136,7 +139,7 @@ patches that touch their area of code.</p>
 <p>The file also describes the status of the area of code to give an idea
 of how actively that section is maintained.</p>
 <table class="docutils align-default" id="id3">
-<caption><span class="caption-text">Meaning of support status in MAINTAINERS</span><a class="headerlink" href="#id3" title="Permalink to this table"></a></caption>
+<caption><span class="caption-text">Meaning of support status in MAINTAINERS</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 75.0%" />
@@ -171,7 +174,7 @@ the code comes with no warranty and the project makes no guarantees
 about dealing with bugs or features requests.</p>
 </section>
 <section id="becoming-a-reviewer">
-<h2>Becoming a reviewer<a class="headerlink" href="#becoming-a-reviewer" title="Permalink to this heading"></a></h2>
+<h2>Becoming a reviewer<a class="headerlink" href="#becoming-a-reviewer" title="Link to this heading"></a></h2>
 <p>Most maintainers start by becoming subsystem reviewers. While anyone
 is welcome to review code on the mailing list getting added to the
 MAINTAINERS file with a line like:</p>
@@ -183,7 +186,7 @@ spontaneous feedback. This will ensure that patches touching a given
 subsystem will automatically be CC’d to you.</p>
 </section>
 <section id="becoming-a-maintainer">
-<h2>Becoming a maintainer<a class="headerlink" href="#becoming-a-maintainer" title="Permalink to this heading"></a></h2>
+<h2>Becoming a maintainer<a class="headerlink" href="#becoming-a-maintainer" title="Link to this heading"></a></h2>
 <p>Maintainers are volunteers who put themselves forward or have been
 asked by others to keep an eye on an area of code. They have generally
 demonstrated to the community, usually via contributions and code
@@ -198,7 +201,7 @@ after discussion with other contributors.</p>
 <p>Once the patch is reviewed and merged the only other step is to make
 sure your GPG key is signed.</p>
 <section id="maintainer-gpg-keys">
-<span id="maintainer-keys"></span><h3>Maintainer GPG Keys<a class="headerlink" href="#maintainer-gpg-keys" title="Permalink to this heading"></a></h3>
+<span id="maintainer-keys"></span><h3>Maintainer GPG Keys<a class="headerlink" href="#maintainer-gpg-keys" title="Link to this heading"></a></h3>
 <p>GPG is used to sign pull requests so they can be identified as really
 coming from the maintainer. If your key is not already signed by
 members of the QEMU community, you should make arrangements to attend
@@ -208,7 +211,7 @@ key signed by an attendee. Key signing requires meeting another
 community member <strong>in person</strong><a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> so please make appropriate
 arrangements.</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id2" role="note">
+<aside class="footnote brackets" id="id2" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>In recent pandemic times we have had to exercise some
 flexibility here. Maintainers still need to sign their pull
@@ -230,7 +233,7 @@ requests though.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -241,7 +244,7 @@ requests though.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

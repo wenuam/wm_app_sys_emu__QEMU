@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-BLOCK-DRIVERS" "7" "Dec 20, 2024" "9.2.0" "QEMU"
+.TH "QEMU-BLOCK-DRIVERS" "7" "Aug 26, 2025" "10.1.0" "QEMU"
 .SH NAME
 qemu-block-drivers \- QEMU block drivers reference
 .SH SYNOPSIS
@@ -545,11 +545,9 @@ directory tree. In order to use it, just type:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 linux.img \-hdb fat:/my_directory
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -561,11 +559,9 @@ Floppies can be emulated with the \fB:floppy:\fP option:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 linux.img \-fda fat:floppy:/my_directory
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -574,11 +570,9 @@ A read/write support is available for testing (beta stage) with the
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 linux.img \-fda fat:floppy:rw:/my_directory
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -600,11 +594,9 @@ protocol.
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 linux.img \-hdb nbd://my_nbd_server.mydomain.org:1024/
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -613,11 +605,9 @@ of an inet socket:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 linux.img \-hdb nbd+unix://?socket=/tmp/my_socket
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -625,11 +615,9 @@ In this case, the block device must be exported using \fBqemu\-nbd\fP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-nbd \-\-socket=/tmp/my_socket my_disk.qcow2
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -637,11 +625,9 @@ The use of \fBqemu\-nbd\fP allows sharing of a disk between several guests:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-nbd \-\-socket=/tmp/my_socket \-\-share=2 my_disk.qcow2
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -649,12 +635,10 @@ and then you can use it with two guests:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 linux1.img \-hdb nbd+unix://?socket=/tmp/my_socket
 qemu\-system\-x86_64 linux2.img \-hdb nbd+unix://?socket=/tmp/my_socket
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -663,12 +647,10 @@ own embedded NBD server), you must specify an export name in the URI:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-cdrom nbd://localhost/debian\-500\-ppc\-netinst
 qemu\-system\-x86_64 \-cdrom nbd://localhost/openSUSE\-11.1\-ppc\-netinst
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -677,13 +659,11 @@ also available.  Here are some example of the older syntax:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 linux.img \-hdb nbd:my_nbd_server.mydomain.org:1024
 qemu\-system\-x86_64 linux2.img \-hdb nbd:unix:/tmp/my_socket
 qemu\-system\-x86_64 \-cdrom nbd:localhost:10809:exportname=debian\-500\-ppc\-netinst
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS iSCSI LUNs
@@ -706,11 +686,9 @@ In QEMU, iSCSI devices are described using special iSCSI URLs. URL syntax:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 iscsi://[<username>[%<password>]@]<host>[:<port>]/<target\-iqn\-name>/<lun>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -721,13 +699,11 @@ variables to have these not show up in the process list:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 export LIBISCSI_CHAP_USERNAME=<username>
 export LIBISCSI_CHAP_PASSWORD=<password>
 iscsi://<host>/<target\-iqn\-name>/<lun>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -745,11 +721,9 @@ Setting a specific initiator name to use when logging in to the target:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 \-iscsi initiator\-name=iqn.qemu.test:my\-initiator
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -757,11 +731,9 @@ Controlling which type of header digest to negotiate with the target:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 \-iscsi header\-digest=CRC32C|CRC32C\-NONE|NONE\-CRC32C|NONE
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -769,16 +741,14 @@ These can also be set via a configuration file:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 [iscsi]
   user = \(dqCHAP username\(dq
   password = \(dqCHAP password\(dq
   initiator\-name = \(dqiqn.qemu.test:my\-initiator\(dq
   # header digest is one of CRC32C|CRC32C\-NONE|NONE\-CRC32C|NONE
   header\-digest = \(dqCRC32C\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -786,16 +756,14 @@ Setting the target name allows different options for different targets:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 [iscsi \(dqiqn.target.name\(dq]
   user = \(dqCHAP username\(dq
   password = \(dqCHAP password\(dq
   initiator\-name = \(dqiqn.qemu.test:my\-initiator\(dq
   # header digest is one of CRC32C|CRC32C\-NONE|NONE\-CRC32C|NONE
   header\-digest = \(dqCRC32C\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -803,8 +771,7 @@ How to use a configuration file to set iSCSI configuration options:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat >iscsi.conf <<EOF
 [iscsi]
   user = \(dqme\(dq
@@ -815,8 +782,7 @@ EOF
 
 qemu\-system\-x86_64 \-drive file=iscsi://127.0.0.1/iqn.qemu.test/1 \e
   \-readconfig iscsi.conf
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -827,8 +793,7 @@ systems as the package \(aqscsi\-target\-utils\(aq.
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tgtd \-\-iscsi portal=127.0.0.1:3260
 tgtadm \-\-lld iscsi \-\-op new \-\-mode target \-\-tid 1 \-T iqn.qemu.test
 tgtadm \-\-lld iscsi \-\-mode logicalunit \-\-op new \-\-tid 1 \-\-lun 1 \e
@@ -840,8 +805,7 @@ tgtadm \-\-lld iscsi \-\-op bind \-\-mode target \-\-tid 1 \-I ALL
 qemu\-system\-x86_64 \-iscsi initiator\-name=iqn.qemu.test:my\-initiator \e
   \-boot d \-drive file=iscsi://127.0.0.1/iqn.qemu.test/1 \e
   \-cdrom iscsi://127.0.0.1/iqn.qemu.test/2
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS GlusterFS disk images
@@ -854,12 +818,10 @@ URI:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-drive file=gluster[+TYPE]://[HOST}[:PORT]]/VOLUME/PATH
                              [?socket=...][,file.debug=9][,file.logfile=...]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -867,15 +829,13 @@ JSON:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \(aqjson:{\(dqdriver\(dq:\(dqqcow2\(dq,
                          \(dqfile\(dq:{\(dqdriver\(dq:\(dqgluster\(dq,
                                   \(dqvolume\(dq:\(dqtestvol\(dq,\(dqpath\(dq:\(dqa.img\(dq,\(dqdebug\(dq:9,\(dqlogfile\(dq:\(dq...\(dq,
                                   \(dqserver\(dq:[{\(dqtype\(dq:\(dqtcp\(dq,\(dqhost\(dq:\(dq...\(dq,\(dqport\(dq:\(dq...\(dq},
                                             {\(dqtype\(dq:\(dqunix\(dq,\(dqsocket\(dq:\(dq...\(dq}]}}\(aq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -914,11 +874,9 @@ You can create a GlusterFS disk image with the command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-img create gluster://HOST/VOLUME/PATH SIZE
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -926,8 +884,7 @@ Examples
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-drive file=gluster://1.2.3.4/testvol/a.img
 qemu\-system\-x86_64 \-drive file=gluster+tcp://1.2.3.4/testvol/a.img
 qemu\-system\-x86_64 \-drive file=gluster+tcp://1.2.3.4:24007/testvol/dir/a.img
@@ -946,8 +903,7 @@ qemu\-system\-x86_64 \-drive driver=qcow2,file.driver=gluster,file.volume=testvo
                                      file.debug=9,file.logfile=/var/log/qemu\-gluster.log,
                                      file.server.0.type=tcp,file.server.0.host=1.2.3.4,file.server.0.port=24007,
                                      file.server.1.type=unix,file.server.1.socket=/var/run/glusterd.socket
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Secure Shell (ssh) disk images
@@ -957,11 +913,9 @@ by using the ssh protocol:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-drive file=ssh://[USER@]SERVER[:PORT]/PATH[?host_key_check=HOST_KEY_CHECK]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -969,11 +923,9 @@ Alternative syntax using properties:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-drive file.driver=ssh[,file.user=USER],file.host=SERVER[,file.port=PORT],file.path=PATH[,file.host_key_check=HOST_KEY_CHECK]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1003,11 +955,9 @@ must be given as a hex encoded string:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 host_key_check=sha256:04ce2ae89ff4295a6b9c4111640bdcb3297858ee55cb434d9dd88796e93aa795
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1020,8 +970,7 @@ QEMU using a command such as:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 $ for key in \(gagrep 10.33.8.112 known_hosts | awk \(aq{print $3}\(aq\(ga
   do
     echo $key | base64 \-d | sha256sum
@@ -1029,8 +978,7 @@ $ for key in \(gagrep 10.33.8.112 known_hosts | awk \(aq{print $3}\(aq\(ga
   6c3aa525beda9dc83eadfbd7e5ba7d976ecb59575d1633c87cd06ed2ed6e366f  \-
   12214fd9ea5b408086f98ecccd9958609bd9ac7c0ea316734006bc7818b45dc8  \-
   d36420137bcbd101209ef70c3b15dc07362fbe0fa53c5b135eba6e6afa82f0ce  \-
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1049,11 +997,9 @@ print a warning when \fBfsync\fP is not supported:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 warning: ssh server ssh.example.com:22 does not support fsync
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1076,8 +1022,7 @@ driver.  For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 # modprobe vfio\-pci
 # lspci \-n \-s 0000:06:0d.0
 06:0d.0 0401: 1102:0002 (rev 08)
@@ -1085,8 +1030,7 @@ driver.  For example:
 # echo 1102 0002 > /sys/bus/pci/drivers/vfio\-pci/new_id
 
 # qemu\-system\-x86_64 \-drive file=nvme://HOST:BUS:SLOT.FUNC/NAMESPACE
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1094,11 +1038,9 @@ Alternative syntax using properties:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-drive file.driver=nvme,file.device=HOST:BUS:SLOT.FUNC,file.namespace=NAMESPACE
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1145,11 +1087,9 @@ under a format driver. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 \-blockdev driver=qcow2,file.filename=/path/to/image,file.locking=off,file.driver=file
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1189,6 +1129,6 @@ user mode emulator invocation.
 .SH AUTHOR
 Fabrice Bellard and the QEMU Project developers
 .SH COPYRIGHT
-2024, The QEMU Project Developers
+2025, The QEMU Project Developers
 .\" Generated by docutils manpage writer.
 .

@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU&lt;-&gt;ACPI BIOS memory hotplug interface &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -95,9 +94,12 @@
 <li class="toctree-l2"><a class="reference internal" href="rapl-msr.html">RAPL MSR support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rocker.html">Rocker Network Switch Register Programming Guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="riscv-iommu.html">RISC-V IOMMU support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv-aia.html">RISC-V AIA support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aspeed-intc.html">ASPEED Interrupt Controller</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -117,7 +119,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Guest Hardware Specifications</a></li>
       <li class="breadcrumb-item active">QEMU&lt;-&gt;ACPI BIOS memory hotplug interface</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/specs/acpi_mem_hotplug.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/specs/acpi_mem_hotplug.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -126,13 +128,13 @@
            <div itemprop="articleBody">
              
   <section id="qemu-acpi-bios-memory-hotplug-interface">
-<h1>QEMU&lt;-&gt;ACPI BIOS memory hotplug interface<a class="headerlink" href="#qemu-acpi-bios-memory-hotplug-interface" title="Permalink to this heading"></a></h1>
+<h1>QEMU&lt;-&gt;ACPI BIOS memory hotplug interface<a class="headerlink" href="#qemu-acpi-bios-memory-hotplug-interface" title="Link to this heading"></a></h1>
 <p>ACPI BIOS GPE.3 handler is dedicated for notifying OS about memory hot-add
 and hot-remove events.</p>
 <section id="memory-hot-plug-interface-io-port-0xa00-0xa17-1-4-byte-access">
-<h2>Memory hot-plug interface (IO port 0xa00-0xa17, 1-4 byte access)<a class="headerlink" href="#memory-hot-plug-interface-io-port-0xa00-0xa17-1-4-byte-access" title="Permalink to this heading"></a></h2>
+<h2>Memory hot-plug interface (IO port 0xa00-0xa17, 1-4 byte access)<a class="headerlink" href="#memory-hot-plug-interface-io-port-0xa00-0xa17-1-4-byte-access" title="Link to this heading"></a></h2>
 <section id="read-access-behavior">
-<h3>Read access behavior<a class="headerlink" href="#read-access-behavior" title="Permalink to this heading"></a></h3>
+<h3>Read access behavior<a class="headerlink" href="#read-access-behavior" title="Link to this heading"></a></h3>
 <dl>
 <dt>[0x0-0x3]</dt><dd><p>Lo part of memory device phys address</p>
 </dd>
@@ -165,7 +167,7 @@ no device eject request to OSPM was issued.</p>
 </dl>
 </section>
 <section id="write-access-behavior">
-<h3>Write access behavior<a class="headerlink" href="#write-access-behavior" title="Permalink to this heading"></a></h3>
+<h3>Write access behavior<a class="headerlink" href="#write-access-behavior" title="Link to this heading"></a></h3>
 <dl>
 <dt>[0x0-0x3]</dt><dd><p>Memory device slot selector, selects active memory device.
 All following accesses to other registers in 0xa00-0xa17
@@ -210,7 +212,7 @@ all bits set to 1.</p></li>
 </section>
 </section>
 <section id="memory-hot-remove-process-diagram">
-<h2>Memory hot remove process diagram<a class="headerlink" href="#memory-hot-remove-process-diagram" title="Permalink to this heading"></a></h2>
+<h2>Memory hot remove process diagram<a class="headerlink" href="#memory-hot-remove-process-diagram" title="Link to this heading"></a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+-------------+</span>     <span class="o">+-----------------------+</span>      <span class="o">+------------------+</span>
 <span class="o">|</span>  <span class="mf">1.</span> <span class="n">QEMU</span>    <span class="o">|</span>     <span class="o">|</span> <span class="mf">2.</span> <span class="n">QEMU</span>               <span class="o">|</span>      <span class="o">|</span><span class="mf">3.</span> <span class="n">QEMU</span>           <span class="o">|</span>
 <span class="o">|</span>  <span class="n">device_del</span> <span class="o">+----&gt;+</span> <span class="n">device</span> <span class="n">unplug</span> <span class="n">request</span> <span class="o">+-----&gt;+</span><span class="n">Send</span> <span class="n">SCI</span> <span class="n">to</span> <span class="n">guest</span><span class="p">,</span><span class="o">|</span>
@@ -264,7 +266,7 @@ all bits set to 1.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -275,7 +277,7 @@ all bits set to 1.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Emulation &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -95,7 +95,7 @@
           <li class="breadcrumb-item"><a href="index.html">About QEMU</a></li>
       <li class="breadcrumb-item active">Emulation</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/about/emulation.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/about/emulation.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -104,13 +104,13 @@
            <div itemprop="articleBody">
              
   <section id="emulation">
-<h1>Emulation<a class="headerlink" href="#emulation" title="Permalink to this heading"></a></h1>
+<h1>Emulation<a class="headerlink" href="#emulation" title="Link to this heading"></a></h1>
 <p>QEMU’s Tiny Code Generator (TCG) provides the ability to emulate a
 number of CPU architectures on any supported host platform. Both
 <a class="reference internal" href="../system/index.html#system-emulation"><span class="std std-ref">System Emulation</span></a> and <a class="reference internal" href="../user/index.html#user-mode-emulation"><span class="std std-ref">User Mode Emulation</span></a> are supported
 depending on the guest architecture.</p>
-<table class="docutils align-default" id="id2">
-<caption><span class="caption-text">Supported Guest Architectures for Emulation</span><a class="headerlink" href="#id2" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Supported Guest Architectures for Emulation</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 30.0%" />
 <col style="width: 10.0%" />
@@ -223,7 +223,7 @@ depending on the guest architecture.</p>
 </tbody>
 </table>
 <section id="semihosting">
-<span id="id1"></span><h2>Semihosting<a class="headerlink" href="#semihosting" title="Permalink to this heading"></a></h2>
+<span id="id1"></span><h2>Semihosting<a class="headerlink" href="#semihosting" title="Link to this heading"></a></h2>
 <p>Semihosting is a feature defined by the owner of the architecture to
 allow programs to interact with a debugging host system. On real
 hardware this is usually provided by an In-circuit emulator (ICE)
@@ -249,7 +249,7 @@ happily trash your host system. Some semihosting calls (e.g.
 ever run trusted code with semihosting enabled.</p>
 </div>
 <section id="redirection">
-<h3>Redirection<a class="headerlink" href="#redirection" title="Permalink to this heading"></a></h3>
+<h3>Redirection<a class="headerlink" href="#redirection" title="Link to this heading"></a></h3>
 <p>Semihosting calls can be re-directed to a (potentially remote) gdb
 during debugging via the <a class="reference internal" href="../system/gdb.html#gdb-usage"><span class="std std-ref">gdbstub</span></a>. Output to the
 semihosting console is configured as a <code class="docutils literal notranslate"><span class="pre">chardev</span></code> so can be
@@ -257,7 +257,7 @@ redirected to a file, pipe or socket like any other <code class="docutils litera
 device.</p>
 </section>
 <section id="supported-targets">
-<h3>Supported Targets<a class="headerlink" href="#supported-targets" title="Permalink to this heading"></a></h3>
+<h3>Supported Targets<a class="headerlink" href="#supported-targets" title="Link to this heading"></a></h3>
 <p>Most targets offer similar semihosting implementations with some
 minor changes to define the appropriate instruction to encode the
 semihosting call and which registers hold the parameters. They tend to
@@ -276,8 +276,8 @@ is performed on input or output. This is because gdb semihosting
 support doesn’t make the distinction between the modes and
 magically processing line endings can be confusing.</p>
 </div>
-<table class="docutils align-default" id="id3">
-<caption><span class="caption-text">Guest Architectures supporting Semihosting</span><a class="headerlink" href="#id3" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-text">Guest Architectures supporting Semihosting</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 10.0%" />
 <col style="width: 10.0%" />
@@ -304,7 +304,7 @@ magically processing line endings can be confusing.</p>
 </tr>
 <tr class="row-odd"><td><p>RISC-V</p></td>
 <td><p>System and User-mode</p></td>
-<td><p><a class="reference external" href="https://github.com/riscv/riscv-semihosting-spec/blob/main/riscv-semihosting-spec.adoc">https://github.com/riscv/riscv-semihosting-spec/blob/main/riscv-semihosting-spec.adoc</a></p></td>
+<td><p><a class="reference external" href="https://github.com/riscv-non-isa/riscv-semihosting/blob/main/riscv-semihosting.adoc">https://github.com/riscv-non-isa/riscv-semihosting/blob/main/riscv-semihosting.adoc</a></p></td>
 </tr>
 <tr class="row-even"><td><p>Xtensa</p></td>
 <td><p>System</p></td>
@@ -315,7 +315,7 @@ magically processing line endings can be confusing.</p>
 </section>
 </section>
 <section id="tcg-plugins">
-<h2>TCG Plugins<a class="headerlink" href="#tcg-plugins" title="Permalink to this heading"></a></h2>
+<span id="id2"></span><h2>TCG Plugins<a class="headerlink" href="#tcg-plugins" title="Link to this heading"></a></h2>
 <p>QEMU TCG plugins provide a way for users to run experiments taking
 advantage of the total system control emulation can have over a guest.
 It provides a mechanism for plugins to subscribe to events during
@@ -327,7 +327,7 @@ to all load and store operations.</p>
 <p>See the developer section of the manual for details about
 <a class="reference internal" href="../devel/tcg-plugins.html#tcg-plugins"><span class="std std-ref">writing plugins</span></a>.</p>
 <section id="usage">
-<h3>Usage<a class="headerlink" href="#usage" title="Permalink to this heading"></a></h3>
+<h3>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h3>
 <p>Any QEMU binary with TCG support has plugins enabled by default.
 Earlier releases needed to be explicitly enabled with:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">configure</span> <span class="o">--</span><span class="n">enable</span><span class="o">-</span><span class="n">plugins</span>
@@ -358,7 +358,7 @@ To show output, you may use this additional parameter:</p>
 </div>
 </section>
 <section id="example-plugins">
-<h3>Example Plugins<a class="headerlink" href="#example-plugins" title="Permalink to this heading"></a></h3>
+<h3>Example Plugins<a class="headerlink" href="#example-plugins" title="Link to this heading"></a></h3>
 <p>There are a number of plugins included with QEMU and you are
 encouraged to contribute your own plugins plugins upstream. There is a
 <code class="docutils literal notranslate"><span class="pre">contrib/plugins</span></code> directory where they can go. There are also some
@@ -366,13 +366,13 @@ basic plugins that are used to test and exercise the API during the
 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">check-tcg</span></code> target in <code class="docutils literal notranslate"><span class="pre">tests/tcg/plugins</span></code> that are never the
 less useful for basic analysis.</p>
 <section id="empty">
-<h4>Empty<a class="headerlink" href="#empty" title="Permalink to this heading"></a></h4>
+<h4>Empty<a class="headerlink" href="#empty" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">tests/tcg/plugins/empty.c</span></code></p>
 <p>Purely a test plugin for measuring the overhead of the plugins system
 itself. Does no instrumentation.</p>
 </section>
 <section id="basic-blocks">
-<h4>Basic Blocks<a class="headerlink" href="#basic-blocks" title="Permalink to this heading"></a></h4>
+<h4>Basic Blocks<a class="headerlink" href="#basic-blocks" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">tests/tcg/plugins/bb.c</span></code></p>
 <p>A very basic plugin which will measure execution in coarse terms as
 each basic block is executed. By default the results are shown once
@@ -384,8 +384,8 @@ bb&#39;s: 2277338, insns: 158483046
 </pre></div>
 </div>
 <p>Behaviour can be tweaked with the following arguments:</p>
-<table class="docutils align-default" id="id4">
-<caption><span class="caption-text">Basic Block plugin arguments</span><a class="headerlink" href="#id4" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Basic Block plugin arguments</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -406,12 +406,12 @@ bb&#39;s: 2277338, insns: 158483046
 </table>
 </section>
 <section id="basic-block-vectors">
-<h4>Basic Block Vectors<a class="headerlink" href="#basic-block-vectors" title="Permalink to this heading"></a></h4>
+<h4>Basic Block Vectors<a class="headerlink" href="#basic-block-vectors" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/bbv.c</span></code></p>
 <p>The bbv plugin allows you to generate basic block vectors for use with the
 <a class="reference external" href="https://cseweb.ucsd.edu/~calder/simpoint/">SimPoint</a> analysis tool.</p>
-<table class="docutils align-default" id="id5">
-<caption><span class="caption-text">Basic block vectors arguments</span><a class="headerlink" href="#id5" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Basic block vectors arguments</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -443,7 +443,7 @@ $ du sha1.0.bb
 </div>
 </section>
 <section id="instruction">
-<h4>Instruction<a class="headerlink" href="#instruction" title="Permalink to this heading"></a></h4>
+<h4>Instruction<a class="headerlink" href="#instruction" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">tests/tcg/plugins/insn.c</span></code></p>
 <p>This is a basic instruction level instrumentation which can count the
 number of instructions executed on each core/thread:</p>
@@ -463,8 +463,8 @@ total insns: 63135
 </pre></div>
 </div>
 <p>Behaviour can be tweaked with the following arguments:</p>
-<table class="docutils align-default" id="id6">
-<caption><span class="caption-text">Instruction plugin arguments</span><a class="headerlink" href="#id6" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">Instruction plugin arguments</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -506,7 +506,7 @@ example:</p>
 other options.</p>
 </section>
 <section id="memory">
-<h4>Memory<a class="headerlink" href="#memory" title="Permalink to this heading"></a></h4>
+<h4>Memory<a class="headerlink" href="#memory" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">tests/tcg/plugins/mem.c</span></code></p>
 <p>Basic instruction level memory instrumentation:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ qemu-aarch64 -plugin tests/plugin/libmem.so,inline=true \
@@ -516,8 +516,8 @@ inline mem accesses: 79525013
 </pre></div>
 </div>
 <p>Behaviour can be tweaked with the following arguments:</p>
-<table class="docutils align-default" id="id7">
-<caption><span class="caption-text">Memory plugin arguments</span><a class="headerlink" href="#id7" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-text">Memory plugin arguments</span><a class="headerlink" href="#id8" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -541,7 +541,7 @@ inline mem accesses: 79525013
 </table>
 </section>
 <section id="system-calls">
-<h4>System Calls<a class="headerlink" href="#system-calls" title="Permalink to this heading"></a></h4>
+<h4>System Calls<a class="headerlink" href="#system-calls" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">tests/tcg/plugins/syscall.c</span></code></p>
 <p>A basic syscall tracing plugin. This only works for user-mode. By
 default it will give a summary of syscall stats at the end of the
@@ -572,8 +572,8 @@ syscall no.  calls  errors
 </pre></div>
 </div>
 <p>Behaviour can be tweaked with the following arguments:</p>
-<table class="docutils align-default" id="id8">
-<caption><span class="caption-text">Syscall plugin arguments</span><a class="headerlink" href="#id8" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-text">Syscall plugin arguments</span><a class="headerlink" href="#id9" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -594,13 +594,13 @@ syscall no.  calls  errors
 </table>
 </section>
 <section id="test-inline-operations">
-<h4>Test inline operations<a class="headerlink" href="#test-inline-operations" title="Permalink to this heading"></a></h4>
+<h4>Test inline operations<a class="headerlink" href="#test-inline-operations" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">tests/plugins/inline.c</span></code></p>
 <p>This plugin is used for testing all inline operations, conditional callbacks and
 scoreboard. It prints a per-cpu summary of all events.</p>
 </section>
 <section id="hot-blocks">
-<h4>Hot Blocks<a class="headerlink" href="#hot-blocks" title="Permalink to this heading"></a></h4>
+<h4>Hot Blocks<a class="headerlink" href="#hot-blocks" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/hotblocks.c</span></code></p>
 <p>The hotblocks plugin allows you to examine the where hot paths of
 execution are in your program. Once the program has finished you will
@@ -623,7 +623,7 @@ pc, tcount, icount, ecount
 </div>
 </section>
 <section id="hot-pages">
-<h4>Hot Pages<a class="headerlink" href="#hot-pages" title="Permalink to this heading"></a></h4>
+<h4>Hot Pages<a class="headerlink" href="#hot-pages" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/hotpages.c</span></code></p>
 <p>Similar to hotblocks but this time tracks memory accesses:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ qemu-aarch64 \
@@ -639,8 +639,8 @@ Addr, RCPUs, Reads, WCPUs, Writes
 </pre></div>
 </div>
 <p>The hotpages plugin can be configured using the following arguments:</p>
-<table class="docutils align-default" id="id9">
-<caption><span class="caption-text">Hot pages arguments</span><a class="headerlink" href="#id9" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-text">Hot pages arguments</span><a class="headerlink" href="#id10" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -665,7 +665,7 @@ memory address. (Default: entries are sorted by the sum of reads and writes)</p>
 </table>
 </section>
 <section id="instruction-distribution">
-<h4>Instruction Distribution<a class="headerlink" href="#instruction-distribution" title="Permalink to this heading"></a></h4>
+<h4>Instruction Distribution<a class="headerlink" href="#instruction-distribution" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/howvec.c</span></code></p>
 <p>This is an instruction classifier so can be used to count different
 types of instructions. It has a number of options to refine which get
@@ -727,7 +727,7 @@ source code of the plugin at the moment, specifically the <code class="docutils 
 argument in the InsnClassExecCount tables.</p>
 </section>
 <section id="lockstep-execution">
-<h4>Lockstep Execution<a class="headerlink" href="#lockstep-execution" title="Permalink to this heading"></a></h4>
+<h4>Lockstep Execution<a class="headerlink" href="#lockstep-execution" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/lockstep.c</span></code></p>
 <p>This is a debugging tool for developers who want to find out when and
 where execution diverges after a subtle change to TCG code generation.
@@ -760,12 +760,12 @@ communicate over:</p>
 </div>
 </section>
 <section id="hardware-profile">
-<h4>Hardware Profile<a class="headerlink" href="#hardware-profile" title="Permalink to this heading"></a></h4>
+<h4>Hardware Profile<a class="headerlink" href="#hardware-profile" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/hwprofile.c</span></code></p>
 <p>The hwprofile tool can only be used with system emulation and allows
 the user to see what hardware is accessed how often. It has a number of options:</p>
-<table class="docutils align-default" id="id10">
-<caption><span class="caption-text">Hardware Profile arguments</span><a class="headerlink" href="#id10" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-text">Hardware Profile arguments</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -811,7 +811,7 @@ a device. Example output:</p>
 </table>
 </section>
 <section id="execution-log">
-<h4>Execution Log<a class="headerlink" href="#execution-log" title="Permalink to this heading"></a></h4>
+<h4>Execution Log<a class="headerlink" href="#execution-log" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/execlog.c</span></code></p>
 <p>The execlog tool traces executed instructions with memory access. It can be used
 for debugging and security analysis purposes.
@@ -860,7 +860,7 @@ instructions. You can use the ifilter to catch these cases:</p>
 </div>
 </section>
 <section id="cache-modelling">
-<h4>Cache Modelling<a class="headerlink" href="#cache-modelling" title="Permalink to this heading"></a></h4>
+<h4>Cache Modelling<a class="headerlink" href="#cache-modelling" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/cache.c</span></code></p>
 <p>Cache modelling plugin that measures the performance of a given L1 cache
 configuration, and optionally a unified L2 per-core cache when a given working
@@ -889,8 +889,8 @@ address, fetch misses, instruction
 </pre></div>
 </div>
 <p>The plugin has a number of arguments, all of them are optional:</p>
-<table class="docutils align-default" id="id11">
-<caption><span class="caption-text">Cache modelling arguments</span><a class="headerlink" href="#id11" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-text">Cache modelling arguments</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -950,7 +950,7 @@ size = 2MB, associativity = 16-way, block size = 64B).</p></td>
 </table>
 </section>
 <section id="stop-on-trigger">
-<h4>Stop on Trigger<a class="headerlink" href="#stop-on-trigger" title="Permalink to this heading"></a></h4>
+<h4>Stop on Trigger<a class="headerlink" href="#stop-on-trigger" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">contrib/plugins/stoptrigger.c</span></code></p>
 <p>The stoptrigger plugin allows to setup triggers to stop emulation.
 It can be used for research purposes to launch some code and precisely stop it
@@ -971,7 +971,7 @@ configured for each trigger using <code class="docutils literal notranslate"><sp
 </div>
 </section>
 <section id="limit-instructions-per-second">
-<h4>Limit instructions per second<a class="headerlink" href="#limit-instructions-per-second" title="Permalink to this heading"></a></h4>
+<h4>Limit instructions per second<a class="headerlink" href="#limit-instructions-per-second" title="Link to this heading"></a></h4>
 <p>This plugin can limit the number of Instructions Per Second that are executed:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span># get number of instructions
 $ num_insn=$(./build/qemu-x86_64 -plugin ./build/tests/plugin/libinsn.so -d plugin /bin/true |&amp; grep total | sed -e &#39;s/.*: //&#39;)
@@ -980,8 +980,8 @@ $ time ./build/qemu-x86_64 -plugin ./build/contrib/plugins/libips.so,ips=$(($num
 real 10.000s
 </pre></div>
 </div>
-<table class="docutils align-default" id="id12">
-<caption><span class="caption-text">IPS arguments</span><a class="headerlink" href="#id12" title="Permalink to this table"></a></caption>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-text">IPS arguments</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 80.0%" />
@@ -996,13 +996,18 @@ real 10.000s
 <td><p>Maximum number of instructions per cpu that can be executed in one second.
 The plugin will sleep when the given number of instructions is reached.</p></td>
 </tr>
+<tr class="row-odd"><td><p>ipq=N</p></td>
+<td><p>Instructions per quantum. How many instructions before we re-calculate time.
+The lower the number the more accurate time will be, but the less efficient the plugin.
+Defaults to ips/10</p></td>
+</tr>
 </tbody>
 </table>
 </section>
 </section>
 </section>
 <section id="other-emulation-features">
-<h2>Other emulation features<a class="headerlink" href="#other-emulation-features" title="Permalink to this heading"></a></h2>
+<h2>Other emulation features<a class="headerlink" href="#other-emulation-features" title="Link to this heading"></a></h2>
 <p>When running system emulation you can also enable deterministic
 execution which allows for repeatable record/replay debugging. See
 <a class="reference internal" href="../system/replay.html#replay"><span class="std std-ref">Record/Replay</span></a> for more details.</p>
@@ -1020,7 +1025,7 @@ execution which allows for repeatable record/replay debugging. See
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1031,7 +1036,7 @@ execution which allows for repeatable record/replay debugging. See
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="license.html">QEMU and this manual are released under the

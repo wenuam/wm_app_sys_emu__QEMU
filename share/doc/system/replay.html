@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Record/replay &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -87,7 +86,9 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -95,6 +96,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -114,7 +116,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation</a></li>
       <li class="breadcrumb-item active">Record/replay</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/replay.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/replay.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -123,7 +125,7 @@
            <div itemprop="articleBody">
              
   <span class="target" id="replay"></span><section id="record-replay">
-<h1>Record/replay<a class="headerlink" href="#record-replay" title="Permalink to this heading"></a></h1>
+<h1>Record/replay<a class="headerlink" href="#record-replay" title="Link to this heading"></a></h1>
 <p>Record/replay functions are used for the deterministic replay of qemu execution.
 Execution recording writes a non-deterministic events log, which can be later
 used for replaying the execution anywhere and for unlimited number of times.
@@ -184,7 +186,7 @@ automatically when such devices are enabled.</p></li>
 </ul>
 </div></blockquote>
 <section id="core-idea">
-<h2>Core idea<a class="headerlink" href="#core-idea" title="Permalink to this heading"></a></h2>
+<h2>Core idea<a class="headerlink" href="#core-idea" title="Link to this heading"></a></h2>
 <p>Record/replay system is based on saving and replaying non-deterministic
 events (e.g. keyboard input) and simulating deterministic ones (e.g. reading
 from HDD or memory of the VM). Saving only non-deterministic events makes
@@ -199,7 +201,7 @@ can be replayed by simulating the behavior of virtual machine starting from
 initial state.</p>
 </section>
 <section id="instruction-counting">
-<h2>Instruction counting<a class="headerlink" href="#instruction-counting" title="Permalink to this heading"></a></h2>
+<h2>Instruction counting<a class="headerlink" href="#instruction-counting" title="Link to this heading"></a></h2>
 <p>QEMU should work in icount mode to use record/replay feature. icount was
 designed to allow deterministic execution in absence of external inputs
 of the virtual machine. Record/replay feature is enabled through <code class="docutils literal notranslate"><span class="pre">-icount</span></code>
@@ -207,7 +209,7 @@ command-line option, making possible deterministic execution of the machine,
 interacting with user or network.</p>
 </section>
 <section id="block-devices">
-<span id="block-label"></span><h2>Block devices<a class="headerlink" href="#block-devices" title="Permalink to this heading"></a></h2>
+<span id="block-label"></span><h2>Block devices<a class="headerlink" href="#block-devices" title="Link to this heading"></a></h2>
 <p>Block devices record/replay module intercepts calls of
 bdrv coroutine functions at the top of block drivers stack.
 To record and replay block operations the drive must be configured
@@ -221,7 +223,7 @@ as following:</p>
 controller. Therefore all disk requests may be recorded and replayed.</p>
 </section>
 <section id="snapshotting">
-<span id="snapshotting-label"></span><h2>Snapshotting<a class="headerlink" href="#snapshotting" title="Permalink to this heading"></a></h2>
+<span id="snapshotting-label"></span><h2>Snapshotting<a class="headerlink" href="#snapshotting" title="Link to this heading"></a></h2>
 <p>New VM snapshots may be created in replay mode. They can be used later
 to recover the desired VM state. All VM states created in replay mode
 are associated with the moment of time in the replay scenario.
@@ -256,7 +258,7 @@ for storing VM snapshots. Here is the example of the command line for this:</p>
 for VM snapshots only.</p>
 </section>
 <section id="network-devices">
-<span id="network-label"></span><h2>Network devices<a class="headerlink" href="#network-devices" title="Permalink to this heading"></a></h2>
+<span id="network-label"></span><h2>Network devices<a class="headerlink" href="#network-devices" title="Link to this heading"></a></h2>
 <p>Record and replay for network interactions is performed with the network filter.
 Each backend must have its own instance of the replay filter as follows:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">netdev</span> <span class="n">user</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">net1</span> <span class="o">-</span><span class="n">device</span> <span class="n">rtl8139</span><span class="p">,</span><span class="n">netdev</span><span class="o">=</span><span class="n">net1</span>
@@ -270,7 +272,7 @@ injected into the network device. All interactions with network backend
 in replay mode are disabled.</p>
 </section>
 <section id="audio-devices">
-<h2>Audio devices<a class="headerlink" href="#audio-devices" title="Permalink to this heading"></a></h2>
+<h2>Audio devices<a class="headerlink" href="#audio-devices" title="Link to this heading"></a></h2>
 <p>Audio data is recorded and replay automatically. The command line for recording
 and replaying must contain identical specifications of audio hardware, e.g.:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">audio</span> <span class="n">pa</span><span class="p">,</span><span class="n">model</span><span class="o">=</span><span class="n">ac97</span>
@@ -278,14 +280,14 @@ and replaying must contain identical specifications of audio hardware, e.g.:</p>
 </div>
 </section>
 <section id="serial-ports">
-<h2>Serial ports<a class="headerlink" href="#serial-ports" title="Permalink to this heading"></a></h2>
+<h2>Serial ports<a class="headerlink" href="#serial-ports" title="Link to this heading"></a></h2>
 <p>Serial ports input is recorded and replay automatically. The command lines
 for recording and replaying must contain identical number of ports in record
 and replay modes, but their backends may differ.
 E.g., <code class="docutils literal notranslate"><span class="pre">-serial</span> <span class="pre">stdio</span></code> in record mode, and <code class="docutils literal notranslate"><span class="pre">-serial</span> <span class="pre">null</span></code> in replay mode.</p>
 </section>
 <section id="reverse-debugging">
-<h2>Reverse debugging<a class="headerlink" href="#reverse-debugging" title="Permalink to this heading"></a></h2>
+<h2>Reverse debugging<a class="headerlink" href="#reverse-debugging" title="Link to this heading"></a></h2>
 <p>Reverse debugging allows “executing” the program in reverse direction.
 GDB remote protocol supports “reverse step” and “reverse continue”
 commands. The first one steps single instruction backwards in time,
@@ -344,7 +346,7 @@ temporary snapshots (existing within the session).</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -355,7 +357,7 @@ temporary snapshots (existing within the session).</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

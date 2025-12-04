@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NVMe Emulation &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -59,7 +58,9 @@
 <li class="toctree-l4"><a class="reference internal" href="can.html">CAN Bus Emulation Support</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ccid.html">Chip Card Interface Device (CCID)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="cxl.html">Compute Express Link (CXL)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vfio-user.html">vfio-user</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ivshmem.html">Inter-VM Shared Memory device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ivshmem-flat.html">Inter-VM Shared Memory Flat Device</a></li>
 <li class="toctree-l4"><a class="reference internal" href="keyboard.html">Sparc32 keyboard</a></li>
 <li class="toctree-l4"><a class="reference internal" href="net.html">Network emulation</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">NVMe Emulation</a></li>
@@ -100,7 +101,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -108,6 +111,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -128,7 +132,7 @@
           <li class="breadcrumb-item"><a href="../device-emulation.html">Device Emulation</a></li>
       <li class="breadcrumb-item active">NVMe Emulation</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/devices/nvme.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/devices/nvme.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -137,7 +141,7 @@
            <div itemprop="articleBody">
              
   <section id="nvme-emulation">
-<h1>NVMe Emulation<a class="headerlink" href="#nvme-emulation" title="Permalink to this heading"></a></h1>
+<h1>NVMe Emulation<a class="headerlink" href="#nvme-emulation" title="Link to this heading"></a></h1>
 <p>QEMU provides NVMe emulation through the <code class="docutils literal notranslate"><span class="pre">nvme</span></code>, <code class="docutils literal notranslate"><span class="pre">nvme-ns</span></code> and
 <code class="docutils literal notranslate"><span class="pre">nvme-subsys</span></code> devices.</p>
 <p>See the following sections for specific information on</p>
@@ -150,9 +154,9 @@ Protection</a>,</p></li>
 </ul>
 </div></blockquote>
 <section id="adding-nvme-devices">
-<h2>Adding NVMe Devices<a class="headerlink" href="#adding-nvme-devices" title="Permalink to this heading"></a></h2>
+<h2>Adding NVMe Devices<a class="headerlink" href="#adding-nvme-devices" title="Link to this heading"></a></h2>
 <section id="controller-emulation">
-<h3>Controller Emulation<a class="headerlink" href="#controller-emulation" title="Permalink to this heading"></a></h3>
+<h3>Controller Emulation<a class="headerlink" href="#controller-emulation" title="Link to this heading"></a></h3>
 <p>The QEMU emulated NVMe controller implements version 1.4 of the NVM Express
 specification. All mandatory features are implement with a couple of exceptions
 and limitations:</p>
@@ -184,10 +188,16 @@ deprecated <code class="docutils literal notranslate"><span class="pre">num_queu
 Vendor ID. Set this to <code class="docutils literal notranslate"><span class="pre">on</span></code> to revert to the unallocated Intel ID
 previously used.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ocp</span></code> (default: <code class="docutils literal notranslate"><span class="pre">off</span></code>)</dt><dd><p>The Open Compute Project defines the Datacenter NVMe SSD Specification that
+sits on top of NVMe. It describes additional commands and NVMe behaviors
+specific for the Datacenter. When this option is <code class="docutils literal notranslate"><span class="pre">on</span></code> OCP features such as
+the SMART / Health information extended log become available in the
+controller. We emulate version 5 of this log page.</p>
+</dd>
 </dl>
 </section>
 <section id="additional-namespaces">
-<h3>Additional Namespaces<a class="headerlink" href="#additional-namespaces" title="Permalink to this heading"></a></h3>
+<h3>Additional Namespaces<a class="headerlink" href="#additional-namespaces" title="Link to this heading"></a></h3>
 <p>In the simplest possible invocation sketched above, the device only support a
 single namespace with the namespace identifier <code class="docutils literal notranslate"><span class="pre">1</span></code>. To support multiple
 namespaces and additional features, the <code class="docutils literal notranslate"><span class="pre">nvme-ns</span></code> device must be used.</p>
@@ -226,7 +236,7 @@ parameter on the controller device).</p>
 </dl>
 </section>
 <section id="nvm-subsystems">
-<h3>NVM Subsystems<a class="headerlink" href="#nvm-subsystems" title="Permalink to this heading"></a></h3>
+<h3>NVM Subsystems<a class="headerlink" href="#nvm-subsystems" title="Link to this heading"></a></h3>
 <p>Additional features becomes available if the controller device (<code class="docutils literal notranslate"><span class="pre">nvme</span></code>) is
 linked to an NVM Subsystem device (<code class="docutils literal notranslate"><span class="pre">nvme-subsys</span></code>).</p>
 <p>The NVM Subsystem emulation allows features such as shared namespaces and
@@ -265,9 +275,9 @@ controllers.</p>
 </section>
 </section>
 <section id="optional-features">
-<h2>Optional Features<a class="headerlink" href="#optional-features" title="Permalink to this heading"></a></h2>
+<h2>Optional Features<a class="headerlink" href="#optional-features" title="Link to this heading"></a></h2>
 <section id="controller-memory-buffer">
-<h3>Controller Memory Buffer<a class="headerlink" href="#controller-memory-buffer" title="Permalink to this heading"></a></h3>
+<h3>Controller Memory Buffer<a class="headerlink" href="#controller-memory-buffer" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">nvme</span></code> device parameters related to the Controller Memory Buffer support:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">cmb_size_mb=UINT32</span></code> (default: <code class="docutils literal notranslate"><span class="pre">0</span></code>)</dt><dd><p>This adds a Controller Memory Buffer of the given size at offset zero in BAR
@@ -281,7 +291,7 @@ CMB.</p>
 </dl>
 </section>
 <section id="simple-copy">
-<h3>Simple Copy<a class="headerlink" href="#simple-copy" title="Permalink to this heading"></a></h3>
+<h3>Simple Copy<a class="headerlink" href="#simple-copy" title="Link to this heading"></a></h3>
 <p>The device includes support for TP 4065 (“Simple Copy Command”). A number of
 additional <code class="docutils literal notranslate"><span class="pre">nvme-ns</span></code> device parameters may be used to control the Copy
 command limits:</p>
@@ -299,7 +309,7 @@ source ranges that may be used in a Copy command. This is a 0’s based value.</
 </dl>
 </section>
 <section id="zoned-namespaces">
-<h3>Zoned Namespaces<a class="headerlink" href="#zoned-namespaces" title="Permalink to this heading"></a></h3>
+<h3>Zoned Namespaces<a class="headerlink" href="#zoned-namespaces" title="Link to this heading"></a></h3>
 <p>A namespaces may be “Zoned” as defined by TP 4053 (“Zoned Namespaces”). Set
 <code class="docutils literal notranslate"><span class="pre">zoned=on</span></code> on an <code class="docutils literal notranslate"><span class="pre">nvme-ns</span></code> device to configure it as a zoned namespace.</p>
 <p>The namespace may be configured with additional parameters</p>
@@ -329,7 +339,7 @@ has this property inherit the <code class="docutils literal notranslate"><span c
 </dl>
 </section>
 <section id="flexible-data-placement">
-<h3>Flexible Data Placement<a class="headerlink" href="#flexible-data-placement" title="Permalink to this heading"></a></h3>
+<h3>Flexible Data Placement<a class="headerlink" href="#flexible-data-placement" title="Link to this heading"></a></h3>
 <p>The device may be configured to support TP4146 (“Flexible Data Placement”) by
 configuring it (<code class="docutils literal notranslate"><span class="pre">fdp=on</span></code>) on the subsystem:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">device</span> <span class="n">nvme</span><span class="o">-</span><span class="n">subsys</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">nvme</span><span class="o">-</span><span class="n">subsys</span><span class="o">-</span><span class="mi">0</span><span class="p">,</span><span class="n">nqn</span><span class="o">=</span><span class="n">subsys0</span><span class="p">,</span><span class="n">fdp</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">fdp</span><span class="o">.</span><span class="n">nruh</span><span class="o">=</span><span class="mi">16</span>
@@ -360,7 +370,7 @@ the controller will assign the controller-specified reclaim unit handle to
 placement handle identifier 0.</p>
 </section>
 <section id="metadata">
-<h3>Metadata<a class="headerlink" href="#metadata" title="Permalink to this heading"></a></h3>
+<h3>Metadata<a class="headerlink" href="#metadata" title="Link to this heading"></a></h3>
 <p>The virtual namespace device supports LBA metadata in the form separate
 metadata (<code class="docutils literal notranslate"><span class="pre">MPTR</span></code>-based) and extended LBAs.</p>
 <dl class="simple">
@@ -371,7 +381,7 @@ metadata (<code class="docutils literal notranslate"><span class="pre">MPTR</spa
 </dl>
 </section>
 <section id="end-to-end-data-protection">
-<h3>End-to-End Data Protection<a class="headerlink" href="#end-to-end-data-protection" title="Permalink to this heading"></a></h3>
+<h3>End-to-End Data Protection<a class="headerlink" href="#end-to-end-data-protection" title="Link to this heading"></a></h3>
 <p>The virtual namespace device supports DIF- and DIX-based protection information
 (depending on <code class="docutils literal notranslate"><span class="pre">mset</span></code>).</p>
 <dl class="simple">
@@ -391,7 +401,7 @@ information format. This requires at least 16 bytes of metadata. Note that
 </dl>
 </section>
 <section id="virtualization-enhancements-and-sr-iov-experimental-support">
-<h3>Virtualization Enhancements and SR-IOV (Experimental Support)<a class="headerlink" href="#virtualization-enhancements-and-sr-iov-experimental-support" title="Permalink to this heading"></a></h3>
+<h3>Virtualization Enhancements and SR-IOV (Experimental Support)<a class="headerlink" href="#virtualization-enhancements-and-sr-iov-experimental-support" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">nvme</span></code> device supports Single Root I/O Virtualization and Sharing
 along with Virtualization Enhancements. The controller has to be linked to
 an NVM Subsystem device (<code class="docutils literal notranslate"><span class="pre">nvme-subsys</span></code>) for use with SR-IOV.</p>
@@ -476,7 +486,7 @@ controller are:</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -487,7 +497,7 @@ controller are:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

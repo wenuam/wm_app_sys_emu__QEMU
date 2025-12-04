@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Boot devices on s390x &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -96,7 +96,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -104,6 +106,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -125,7 +128,7 @@
           <li class="breadcrumb-item"><a href="../target-s390x.html">s390x System emulator</a></li>
       <li class="breadcrumb-item active">Boot devices on s390x</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/s390x/bootdevices.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/s390x/bootdevices.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -134,9 +137,9 @@
            <div itemprop="articleBody">
              
   <section id="boot-devices-on-s390x">
-<h1>Boot devices on s390x<a class="headerlink" href="#boot-devices-on-s390x" title="Permalink to this heading"></a></h1>
+<h1>Boot devices on s390x<a class="headerlink" href="#boot-devices-on-s390x" title="Link to this heading"></a></h1>
 <section id="booting-with-bootindex-parameter">
-<h2>Booting with bootindex parameter<a class="headerlink" href="#booting-with-bootindex-parameter" title="Permalink to this heading"></a></h2>
+<h2>Booting with bootindex parameter<a class="headerlink" href="#booting-with-bootindex-parameter" title="Link to this heading"></a></h2>
 <p>For classical mainframe guests (i.e. LPAR or z/VM installations), you always
 have to explicitly specify the disk where you want to boot from (or “IPL” from,
 in s390x-speak – IPL means “Initial Program Load”).</p>
@@ -164,7 +167,7 @@ boot device. The old-fashioned <code class="docutils literal notranslate"><span 
 also <code class="docutils literal notranslate"><span class="pre">-boot</span> <span class="pre">once=...</span></code>) is not supported on s390x.</p>
 </section>
 <section id="booting-without-bootindex-parameter">
-<h2>Booting without bootindex parameter<a class="headerlink" href="#booting-without-bootindex-parameter" title="Permalink to this heading"></a></h2>
+<h2>Booting without bootindex parameter<a class="headerlink" href="#booting-without-bootindex-parameter" title="Link to this heading"></a></h2>
 <p>The QEMU guest firmware (the so-called s390-ccw bios) has also some rudimentary
 support for scanning through the available block devices. So in case you did
 not specify a boot device with the <code class="docutils literal notranslate"><span class="pre">bootindex</span></code> property, there is still a
@@ -184,7 +187,7 @@ recommended to specify a CD-ROM device via <code class="docutils literal notrans
 above) instead.</p>
 </section>
 <section id="selecting-kernels-with-the-loadparm-property">
-<h2>Selecting kernels with the <code class="docutils literal notranslate"><span class="pre">loadparm</span></code> property<a class="headerlink" href="#selecting-kernels-with-the-loadparm-property" title="Permalink to this heading"></a></h2>
+<h2>Selecting kernels with the <code class="docutils literal notranslate"><span class="pre">loadparm</span></code> property<a class="headerlink" href="#selecting-kernels-with-the-loadparm-property" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">s390-ccw-virtio</span></code> machine supports the so-called <code class="docutils literal notranslate"><span class="pre">loadparm</span></code> parameter
 which can be used to select the kernel on the disk of the guest that the
 s390-ccw bios should boot. When starting QEMU, it can be specified like this:</p>
@@ -226,7 +229,7 @@ only used for devices with an assigned <code class="docutils literal notranslate
 is used when attempting to boot without a <code class="docutils literal notranslate"><span class="pre">bootindex</span></code>.</p>
 </section>
 <section id="booting-from-a-network-device">
-<h2>Booting from a network device<a class="headerlink" href="#booting-from-a-network-device" title="Permalink to this heading"></a></h2>
+<h2>Booting from a network device<a class="headerlink" href="#booting-from-a-network-device" title="Link to this heading"></a></h2>
 <p>The firmware that ships with QEMU includes a small TFTP network bootloader
 for virtio-net-ccw devices.  The <code class="docutils literal notranslate"><span class="pre">bootindex</span></code> property is especially
 important for booting via the network. If you don’t specify the <code class="docutils literal notranslate"><span class="pre">bootindex</span></code>
@@ -257,7 +260,7 @@ information).</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -268,7 +271,7 @@ information).</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

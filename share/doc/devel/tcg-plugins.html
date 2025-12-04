@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU TCG Plugins &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,8 +75,10 @@
 <li class="toctree-l3"><a class="reference internal" href="replay.html">Execution Record/Replay</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -98,7 +99,7 @@
           <li class="breadcrumb-item"><a href="index-tcg.html">TCG Emulation</a></li>
       <li class="breadcrumb-item active">QEMU TCG Plugins</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/tcg-plugins.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/tcg-plugins.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -107,11 +108,11 @@
            <div itemprop="articleBody">
              
   <section id="qemu-tcg-plugins">
-<span id="tcg-plugins"></span><h1>QEMU TCG Plugins<a class="headerlink" href="#qemu-tcg-plugins" title="Permalink to this heading"></a></h1>
+<span id="tcg-plugins"></span><h1>QEMU TCG Plugins<a class="headerlink" href="#qemu-tcg-plugins" title="Link to this heading"></a></h1>
 <section id="writing-plugins">
-<h2>Writing plugins<a class="headerlink" href="#writing-plugins" title="Permalink to this heading"></a></h2>
+<h2>Writing plugins<a class="headerlink" href="#writing-plugins" title="Link to this heading"></a></h2>
 <section id="api-versioning">
-<h3>API versioning<a class="headerlink" href="#api-versioning" title="Permalink to this heading"></a></h3>
+<h3>API versioning<a class="headerlink" href="#api-versioning" title="Link to this heading"></a></h3>
 <p>This is a new feature for QEMU and it does allow people to develop
 out-of-tree plugins that can be dynamically linked into a running QEMU
 process. However the project reserves the right to change or break the
@@ -132,7 +133,7 @@ incremented if new APIs are added. The minimum API version will be
 incremented if existing APIs are changed or removed.</p>
 </section>
 <section id="lifetime-of-the-query-handle">
-<h3>Lifetime of the query handle<a class="headerlink" href="#lifetime-of-the-query-handle" title="Permalink to this heading"></a></h3>
+<h3>Lifetime of the query handle<a class="headerlink" href="#lifetime-of-the-query-handle" title="Link to this heading"></a></h3>
 <p>Each callback provides an opaque anonymous information handle which
 can usually be further queried to find out information about a
 translation, instruction or operation. The handles themselves are only
@@ -141,7 +142,7 @@ information that is needed is extracted during the callback and saved
 by the plugin.</p>
 </section>
 <section id="plugin-life-cycle">
-<h3>Plugin life cycle<a class="headerlink" href="#plugin-life-cycle" title="Permalink to this heading"></a></h3>
+<h3>Plugin life cycle<a class="headerlink" href="#plugin-life-cycle" title="Link to this heading"></a></h3>
 <p>First the plugin is loaded and the public qemu_plugin_install function
 is called. The plugin will then register callbacks for various plugin
 events. Generally plugins will register a handler for the <em>atexit</em>
@@ -164,7 +165,7 @@ binaries, compared to classic callbacks.</p>
 invoked.</p>
 </section>
 <section id="exposure-of-qemu-internals">
-<h3>Exposure of QEMU internals<a class="headerlink" href="#exposure-of-qemu-internals" title="Permalink to this heading"></a></h3>
+<h3>Exposure of QEMU internals<a class="headerlink" href="#exposure-of-qemu-internals" title="Link to this heading"></a></h3>
 <p>The plugin architecture actively avoids leaking implementation details
 about how QEMU’s translation works to the plugins. While there are
 conceptions such as translation time and translation blocks the
@@ -173,7 +174,7 @@ details of instructions and system configuration only through the
 exported <em>qemu_plugin</em> functions.</p>
 <p>However the following assumptions can be made:</p>
 <section id="translation-blocks">
-<h4>Translation Blocks<a class="headerlink" href="#translation-blocks" title="Permalink to this heading"></a></h4>
+<h4>Translation Blocks<a class="headerlink" href="#translation-blocks" title="Link to this heading"></a></h4>
 <p>All code will go through a translation phase although not all
 translations will be necessarily be executed. You need to instrument
 actual executions to track what is happening.</p>
@@ -188,7 +189,7 @@ instrument them directly. However asynchronous interrupts will not
 change control flow mid-block.</p>
 </section>
 <section id="instructions">
-<h4>Instructions<a class="headerlink" href="#instructions" title="Permalink to this heading"></a></h4>
+<h4>Instructions<a class="headerlink" href="#instructions" title="Link to this heading"></a></h4>
 <p>Instruction instrumentation runs before the instruction executes. You
 can be can be sure the instruction will be dispatched, but you can’t
 be sure it will complete. Generally this will be because of a
@@ -198,14 +199,14 @@ instrument the next instruction as well. See the <code class="docutils literal n
 for examples of how to track this and finalise details after execution.</p>
 </section>
 <section id="memory-accesses">
-<h4>Memory Accesses<a class="headerlink" href="#memory-accesses" title="Permalink to this heading"></a></h4>
+<h4>Memory Accesses<a class="headerlink" href="#memory-accesses" title="Link to this heading"></a></h4>
 <p>Memory callbacks are called after a successful load or store.
 Unsuccessful operations (i.e. faults) will not be visible to memory
 instrumentation although the execution side effects can be observed
 (e.g. entering a exception handler).</p>
 </section>
 <section id="system-idle-and-resume-states">
-<h4>System Idle and Resume States<a class="headerlink" href="#system-idle-and-resume-states" title="Permalink to this heading"></a></h4>
+<h4>System Idle and Resume States<a class="headerlink" href="#system-idle-and-resume-states" title="Link to this heading"></a></h4>
 <p>The <code class="docutils literal notranslate"><span class="pre">qemu_plugin_register_vcpu_idle_cb</span></code> and
 <code class="docutils literal notranslate"><span class="pre">qemu_plugin_register_vcpu_resume_cb</span></code> functions can be used to track
 when CPUs go into and return from sleep states when waiting for
@@ -216,9 +217,9 @@ chance for the CPU to idle.</p>
 </section>
 </section>
 <section id="internals">
-<h2>Internals<a class="headerlink" href="#internals" title="Permalink to this heading"></a></h2>
+<h2>Internals<a class="headerlink" href="#internals" title="Link to this heading"></a></h2>
 <section id="locking">
-<h3>Locking<a class="headerlink" href="#locking" title="Permalink to this heading"></a></h3>
+<h3>Locking<a class="headerlink" href="#locking" title="Link to this heading"></a></h3>
 <p>We have to ensure we cannot deadlock, particularly under MTTCG. For
 this we acquire a lock when called from plugin code. We also keep the
 list of callbacks under RCU so that we do not have to hold the lock
@@ -247,19 +248,19 @@ has executed while all vCPUs are quiescent.</p>
 </section>
 </section>
 <section id="plugin-api">
-<h1>Plugin API<a class="headerlink" href="#plugin-api" title="Permalink to this heading"></a></h1>
+<h1>Plugin API<a class="headerlink" href="#plugin-api" title="Link to this heading"></a></h1>
 <p>The following API is generated from the inline documentation in
 <code class="docutils literal notranslate"><span class="pre">include/qemu/qemu-plugin.h</span></code>. Please ensure any updates to the API
 include the full kernel-doc annotations.</p>
 <dl class="c type">
 <dt class="sig sig-object c" id="c.qemu_plugin_id_t">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_id_t" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_id_t" title="Link to this definition"></a><br /></dt>
 <dd><p>Unique plugin ID</p>
 </dd></dl>
 
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.qemu_info_t">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_info_t</span></span></span><a class="headerlink" href="#c.qemu_info_t" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_info_t</span></span></span><a class="headerlink" href="#c.qemu_info_t" title="Link to this definition"></a><br /></dt>
 <dd><p>system information for plugins</p>
 </dd></dl>
 
@@ -300,7 +301,7 @@ example it might only be suitable for running on some guest
 architectures or when under full system emulation.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_install">
-<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_install</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_info_t" title="qemu_info_t"><span class="n"><span class="pre">qemu_info_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">argc</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">argv</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_install" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_install</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_info_t" title="qemu_info_t"><span class="n"><span class="pre">qemu_info_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">argc</span></span>, <span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">argv</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_install" title="Link to this definition"></a><br /></dt>
 <dd><p>Install a plugin</p>
 </dd></dl>
 
@@ -327,7 +328,7 @@ loaded plugin.</p>
 <p>0 on successful loading, !0 for an error.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.qemu_plugin_simple_cb_t">
-<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_simple_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_simple_cb_t" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_simple_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_simple_cb_t" title="Link to this definition"></a><br /></dt>
 <dd><p><strong>Typedef</strong>: simple callback</p>
 </dd></dl>
 
@@ -344,7 +345,7 @@ loaded plugin.</p>
 <p>This callback passes no information aside from the unique <strong>id</strong>.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.qemu_plugin_udata_cb_t">
-<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_udata_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_udata_cb_t" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_udata_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_udata_cb_t" title="Link to this definition"></a><br /></dt>
 <dd><p><strong>Typedef</strong>: callback with user data</p>
 </dd></dl>
 
@@ -362,7 +363,7 @@ was registered.</p>
 </dl>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.qemu_plugin_vcpu_simple_cb_t">
-<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_vcpu_simple_cb_t" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_vcpu_simple_cb_t" title="Link to this definition"></a><br /></dt>
 <dd><p><strong>Typedef</strong>: vcpu callback</p>
 </dd></dl>
 
@@ -379,7 +380,7 @@ was registered.</p>
 </dl>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.qemu_plugin_vcpu_udata_cb_t">
-<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_vcpu_udata_cb_t" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_vcpu_udata_cb_t" title="Link to this definition"></a><br /></dt>
 <dd><p><strong>Typedef</strong>: vcpu callback</p>
 </dd></dl>
 
@@ -397,7 +398,7 @@ was registered.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_uninstall">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_uninstall</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_simple_cb_t" title="qemu_plugin_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_uninstall" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_uninstall</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_simple_cb_t" title="qemu_plugin_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_uninstall" title="Link to this definition"></a><br /></dt>
 <dd><p>Uninstall a plugin</p>
 </dd></dl>
 
@@ -416,7 +417,7 @@ plugin receives callbacks until <strong>cb</strong> is called.</p>
 <p>Calling this function from qemu_plugin_install() is a bug.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_reset">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_simple_cb_t" title="qemu_plugin_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_reset" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_simple_cb_t" title="qemu_plugin_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_reset" title="Link to this definition"></a><br /></dt>
 <dd><p>Reset a plugin</p>
 </dd></dl>
 
@@ -434,7 +435,7 @@ Plugins are reset asynchronously, and therefore the given plugin receives
 callbacks until <strong>cb</strong> is called.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_init_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_init_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_init_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_init_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_init_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register a vCPU initialization callback</p>
 </dd></dl>
 
@@ -450,7 +451,7 @@ callbacks until <strong>cb</strong> is called.</p>
 <p>See also: qemu_plugin_register_vcpu_exit_cb()</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_exit_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_exit_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_exit_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_exit_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_exit_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register a vCPU exit callback</p>
 </dd></dl>
 
@@ -466,7 +467,7 @@ callbacks until <strong>cb</strong> is called.</p>
 <p>See also: qemu_plugin_register_vcpu_init_cb()</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_idle_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_idle_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_idle_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_idle_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_idle_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register a vCPU idle callback</p>
 </dd></dl>
 
@@ -481,7 +482,7 @@ callbacks until <strong>cb</strong> is called.</p>
 <p>The <strong>cb</strong> function is called every time a vCPU idles.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_resume_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_resume_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_resume_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_resume_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_resume_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register a vCPU resume callback</p>
 </dd></dl>
 
@@ -496,7 +497,7 @@ callbacks until <strong>cb</strong> is called.</p>
 <p>The <strong>cb</strong> function is called every time a vCPU resumes execution.</p>
 <dl class="c type">
 <dt class="sig sig-object c" id="c.qemu_plugin_u64">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64</span></span></span><a class="headerlink" href="#c.qemu_plugin_u64" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64</span></span></span><a class="headerlink" href="#c.qemu_plugin_u64" title="Link to this definition"></a><br /></dt>
 <dd><p>uint64_t member of an entry in a scoreboard</p>
 </dd></dl>
 
@@ -505,7 +506,7 @@ callbacks until <strong>cb</strong> is called.</p>
 located at a specified offset. Inline operations expect this as entry.</p>
 <dl class="c enum">
 <dt class="sig sig-object c" id="c.qemu_plugin_cb_flags">
-<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></span><a class="headerlink" href="#c.qemu_plugin_cb_flags" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></span><a class="headerlink" href="#c.qemu_plugin_cb_flags" title="Link to this definition"></a><br /></dt>
 <dd><p>type of callback</p>
 </dd></dl>
 
@@ -518,12 +519,9 @@ located at a specified offset. Inline operations expect this as entry.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">QEMU_PLUGIN_CB_RW_REGS</span></code></dt><dd><p>callback reads and writes the CPU’s regs</p>
 </dd>
 </dl>
-<p><strong>Note</strong></p>
-<p>currently QEMU_PLUGIN_CB_RW_REGS is unused, plugins cannot change
-system register state.</p>
 <dl class="c enum">
 <dt class="sig sig-object c" id="c.qemu_plugin_cond">
-<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_cond</span></span></span><a class="headerlink" href="#c.qemu_plugin_cond" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_cond</span></span></span><a class="headerlink" href="#c.qemu_plugin_cond" title="Link to this definition"></a><br /></dt>
 <dd><p>condition to enable callback</p>
 </dd></dl>
 
@@ -548,7 +546,7 @@ system register state.</p>
 </dl>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.qemu_plugin_vcpu_tb_trans_cb_t">
-<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_tb_trans_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_vcpu_tb_trans_cb_t" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_tb_trans_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_vcpu_tb_trans_cb_t" title="Link to this definition"></a><br /></dt>
 <dd><p><strong>Typedef</strong>: translation callback</p>
 </dd></dl>
 
@@ -565,7 +563,7 @@ system register state.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_tb_trans_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_tb_trans_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_tb_trans_cb_t" title="qemu_plugin_vcpu_tb_trans_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_tb_trans_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_tb_trans_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_tb_trans_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_tb_trans_cb_t" title="qemu_plugin_vcpu_tb_trans_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_tb_trans_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_tb_trans_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register a translate cb</p>
 </dd></dl>
 
@@ -585,7 +583,7 @@ callbacks to be triggered when the block or individual instruction
 executes.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_tb_exec_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_tb_exec_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_udata_cb_t" title="qemu_plugin_vcpu_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_tb_exec_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_tb_exec_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_udata_cb_t" title="qemu_plugin_vcpu_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_tb_exec_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register execution callback</p>
 </dd></dl>
 
@@ -604,7 +602,7 @@ executes.</p>
 <p>The <strong>cb</strong> function is called every time a translated unit executes.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_tb_exec_cond_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_tb_exec_cond_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_udata_cb_t" title="qemu_plugin_vcpu_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cond" title="qemu_plugin_cond"><span class="n"><span class="pre">qemu_plugin_cond</span></span></a><span class="w"> </span><span class="n"><span class="pre">cond</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_tb_exec_cond_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_tb_exec_cond_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_udata_cb_t" title="qemu_plugin_vcpu_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cond" title="qemu_plugin_cond"><span class="n"><span class="pre">qemu_plugin_cond</span></span></a><span class="w"> </span><span class="n"><span class="pre">cond</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_tb_exec_cond_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register conditional callback</p>
 </dd></dl>
 
@@ -634,7 +632,7 @@ If condition QEMU_PLUGIN_COND_NEVER, condition is never interpreted and
 callback is never installed.</p>
 <dl class="c enum">
 <dt class="sig sig-object c" id="c.qemu_plugin_op">
-<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_op</span></span></span><a class="headerlink" href="#c.qemu_plugin_op" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_op</span></span></span><a class="headerlink" href="#c.qemu_plugin_op" title="Link to this definition"></a><br /></dt>
 <dd><p>describes an inline op</p>
 </dd></dl>
 
@@ -647,7 +645,7 @@ callback is never installed.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_tb_exec_inline_per_vcpu">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_tb_exec_inline_per_vcpu</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_op" title="qemu_plugin_op"><span class="n"><span class="pre">qemu_plugin_op</span></span></a><span class="w"> </span><span class="n"><span class="pre">op</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_tb_exec_inline_per_vcpu" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_tb_exec_inline_per_vcpu</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_op" title="qemu_plugin_op"><span class="n"><span class="pre">qemu_plugin_op</span></span></a><span class="w"> </span><span class="n"><span class="pre">op</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_tb_exec_inline_per_vcpu" title="Link to this definition"></a><br /></dt>
 <dd><p>execution inline op</p>
 </dd></dl>
 
@@ -666,7 +664,7 @@ callback is never installed.</p>
 <p>Insert an inline op on a given scoreboard entry.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_insn_exec_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_insn_exec_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_udata_cb_t" title="qemu_plugin_vcpu_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_insn_exec_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_insn_exec_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_udata_cb_t" title="qemu_plugin_vcpu_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_insn_exec_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register insn execution cb</p>
 </dd></dl>
 
@@ -685,7 +683,7 @@ callback is never installed.</p>
 <p>The <strong>cb</strong> function is called every time an instruction is executed</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_insn_exec_cond_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_insn_exec_cond_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_udata_cb_t" title="qemu_plugin_vcpu_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cond" title="qemu_plugin_cond"><span class="n"><span class="pre">qemu_plugin_cond</span></span></a><span class="w"> </span><span class="n"><span class="pre">cond</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_insn_exec_cond_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_insn_exec_cond_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_udata_cb_t" title="qemu_plugin_vcpu_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cond" title="qemu_plugin_cond"><span class="n"><span class="pre">qemu_plugin_cond</span></span></a><span class="w"> </span><span class="n"><span class="pre">cond</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_insn_exec_cond_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>conditional insn execution cb</p>
 </dd></dl>
 
@@ -715,7 +713,7 @@ If condition QEMU_PLUGIN_COND_NEVER, condition is never interpreted and
 callback is never installed.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_insn_exec_inline_per_vcpu">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_insn_exec_inline_per_vcpu</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_op" title="qemu_plugin_op"><span class="n"><span class="pre">qemu_plugin_op</span></span></a><span class="w"> </span><span class="n"><span class="pre">op</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_insn_exec_inline_per_vcpu" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_insn_exec_inline_per_vcpu</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_op" title="qemu_plugin_op"><span class="n"><span class="pre">qemu_plugin_op</span></span></a><span class="w"> </span><span class="n"><span class="pre">op</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_insn_exec_inline_per_vcpu" title="Link to this definition"></a><br /></dt>
 <dd><p>insn exec inline op</p>
 </dd></dl>
 
@@ -734,7 +732,7 @@ callback is never installed.</p>
 <p>Insert an inline op to every time an instruction executes.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_tb_n_insns">
-<span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_tb_n_insns</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_tb_n_insns" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_tb_n_insns</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_tb_n_insns" title="Link to this definition"></a><br /></dt>
 <dd><p>query helper for number of insns in TB</p>
 </dd></dl>
 
@@ -747,7 +745,7 @@ callback is never installed.</p>
 <p>number of instructions in this block</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_tb_vaddr">
-<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_tb_vaddr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_tb_vaddr" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_tb_vaddr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_tb_vaddr" title="Link to this definition"></a><br /></dt>
 <dd><p>query helper for vaddr of TB start</p>
 </dd></dl>
 
@@ -760,7 +758,7 @@ callback is never installed.</p>
 <p>virtual address of block start</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_tb_get_insn">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_tb_get_insn</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">idx</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_tb_get_insn" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_tb_get_insn</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_tb</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">tb</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">idx</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_tb_get_insn" title="Link to this definition"></a><br /></dt>
 <dd><p>retrieve handle for instruction</p>
 </dd></dl>
 
@@ -779,7 +777,7 @@ lifetime of the callback.</p>
 <p>opaque handle to instruction</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_insn_data">
-<span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_data</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dest</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_data" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_data</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dest</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_data" title="Link to this definition"></a><br /></dt>
 <dd><p>copy instruction data</p>
 </dd></dl>
 
@@ -796,7 +794,7 @@ lifetime of the callback.</p>
 <p>Returns the number of bytes copied, minimum of <strong>len</strong> and insn size.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_insn_size">
-<span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_size</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_size" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_size</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_size" title="Link to this definition"></a><br /></dt>
 <dd><p>return size of instruction</p>
 </dd></dl>
 
@@ -809,7 +807,7 @@ lifetime of the callback.</p>
 <p>size of instruction in bytes</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_insn_vaddr">
-<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_vaddr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_vaddr" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_vaddr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_vaddr" title="Link to this definition"></a><br /></dt>
 <dd><p>return vaddr of instruction</p>
 </dd></dl>
 
@@ -822,7 +820,7 @@ lifetime of the callback.</p>
 <p>virtual address of instruction</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_insn_haddr">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_haddr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_haddr" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_haddr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_haddr" title="Link to this definition"></a><br /></dt>
 <dd><p>return hardware addr of instruction</p>
 </dd></dl>
 
@@ -835,7 +833,7 @@ lifetime of the callback.</p>
 <p>hardware (physical) target address of instruction</p>
 <dl class="c type">
 <dt class="sig sig-object c" id="c.qemu_plugin_meminfo_t">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_meminfo_t" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_meminfo_t" title="Link to this definition"></a><br /></dt>
 <dd><p>opaque memory transaction handle</p>
 </dd></dl>
 
@@ -844,7 +842,7 @@ lifetime of the callback.</p>
 functions.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_mem_size_shift">
-<span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_size_shift</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_size_shift" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_size_shift</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_size_shift" title="Link to this definition"></a><br /></dt>
 <dd><p>get size of access</p>
 </dd></dl>
 
@@ -857,7 +855,7 @@ functions.</p>
 <p>size of access in ^2 (0=byte, 1=16bit, 2=32bit etc…)</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_mem_is_sign_extended">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_is_sign_extended</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_is_sign_extended" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_is_sign_extended</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_is_sign_extended" title="Link to this definition"></a><br /></dt>
 <dd><p>was the access sign extended</p>
 </dd></dl>
 
@@ -870,7 +868,7 @@ functions.</p>
 <p>true if it was, otherwise false</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_mem_is_big_endian">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_is_big_endian</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_is_big_endian" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_is_big_endian</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_is_big_endian" title="Link to this definition"></a><br /></dt>
 <dd><p>was the access big endian</p>
 </dd></dl>
 
@@ -883,7 +881,7 @@ functions.</p>
 <p>true if it was, otherwise false</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_mem_is_store">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_is_store</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_is_store" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_is_store</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_is_store" title="Link to this definition"></a><br /></dt>
 <dd><p>was the access a store</p>
 </dd></dl>
 
@@ -896,7 +894,7 @@ functions.</p>
 <p>true if it was, otherwise false</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_mem_get_value">
-<span class="n"><span class="pre">qemu_plugin_mem_value</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_get_value</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_get_value" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">qemu_plugin_mem_value</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_mem_get_value</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_mem_get_value" title="Link to this definition"></a><br /></dt>
 <dd><p>return last value loaded/stored</p>
 </dd></dl>
 
@@ -909,7 +907,7 @@ functions.</p>
 <p>memory value</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_get_hwaddr">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_hwaddr</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_get_hwaddr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">vaddr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_get_hwaddr" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_hwaddr</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_get_hwaddr</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_meminfo_t" title="qemu_plugin_meminfo_t"><span class="n"><span class="pre">qemu_plugin_meminfo_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">info</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">vaddr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_get_hwaddr" title="Link to this definition"></a><br /></dt>
 <dd><p>return handle for memory operation</p>
 </dd></dl>
 
@@ -929,7 +927,7 @@ information about the handle should be recovered before the
 callback returns.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_hwaddr_is_io">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_hwaddr_is_io</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_hwaddr</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">haddr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_hwaddr_is_io" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_hwaddr_is_io</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_hwaddr</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">haddr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_hwaddr_is_io" title="Link to this definition"></a><br /></dt>
 <dd><p>query whether memory operation is IO</p>
 </dd></dl>
 
@@ -943,7 +941,7 @@ callback returns.</p>
 false if it is to RAM</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_hwaddr_phys_addr">
-<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_hwaddr_phys_addr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_hwaddr</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">haddr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_hwaddr_phys_addr" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_hwaddr_phys_addr</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_hwaddr</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">haddr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_hwaddr_phys_addr" title="Link to this definition"></a><br /></dt>
 <dd><p>query physical address for memory operation</p>
 </dd></dl>
 
@@ -958,7 +956,7 @@ false if it is to RAM</p>
 with multiple address spaces.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.qemu_plugin_vcpu_mem_cb_t">
-<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_mem_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_vcpu_mem_cb_t" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_mem_cb_t</span></span></span><a class="headerlink" href="#c.qemu_plugin_vcpu_mem_cb_t" title="Link to this definition"></a><br /></dt>
 <dd><p><strong>Typedef</strong>: memory callback function type</p>
 </dd></dl>
 
@@ -979,7 +977,7 @@ with multiple address spaces.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_mem_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_mem_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_mem_cb_t" title="qemu_plugin_vcpu_mem_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_mem_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_mem_rw</span></span><span class="w"> </span><span class="n"><span class="pre">rw</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_mem_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_mem_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_mem_cb_t" title="qemu_plugin_vcpu_mem_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_mem_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_cb_flags" title="qemu_plugin_cb_flags"><span class="n"><span class="pre">qemu_plugin_cb_flags</span></span></a><span class="w"> </span><span class="n"><span class="pre">flags</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_mem_rw</span></span><span class="w"> </span><span class="n"><span class="pre">rw</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_mem_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register memory access callback</p>
 </dd></dl>
 
@@ -1008,7 +1006,7 @@ callback so the plugin is responsible for ensuring it doesn’t get
 confused by making appropriate use of locking if required.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_vcpu_mem_inline_per_vcpu">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_mem_inline_per_vcpu</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_mem_rw</span></span><span class="w"> </span><span class="n"><span class="pre">rw</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_op" title="qemu_plugin_op"><span class="n"><span class="pre">qemu_plugin_op</span></span></a><span class="w"> </span><span class="n"><span class="pre">op</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_mem_inline_per_vcpu" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_vcpu_mem_inline_per_vcpu</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_mem_rw</span></span><span class="w"> </span><span class="n"><span class="pre">rw</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_op" title="qemu_plugin_op"><span class="n"><span class="pre">qemu_plugin_op</span></span></a><span class="w"> </span><span class="n"><span class="pre">op</span></span>, <a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">imm</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_vcpu_mem_inline_per_vcpu" title="Link to this definition"></a><br /></dt>
 <dd><p>inline op for mem access</p>
 </dd></dl>
 
@@ -1030,7 +1028,7 @@ confused by making appropriate use of locking if required.</p>
 instruction.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_request_time_control">
-<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_request_time_control</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_request_time_control" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_request_time_control</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_request_time_control" title="Link to this definition"></a><br /></dt>
 <dd><p>request the ability to control time</p>
 </dd></dl>
 
@@ -1046,7 +1044,7 @@ all but the first will fail.</p>
 <p>Returns an opaque handle or NULL if fails</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_update_ns">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_update_ns</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span>, <span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n"><span class="pre">time</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_update_ns" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_update_ns</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span>, <span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n"><span class="pre">time</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_update_ns" title="Link to this definition"></a><br /></dt>
 <dd><p>update system emulation time</p>
 </dd></dl>
 
@@ -1065,7 +1063,7 @@ time comes from the host kernel.</p>
 <p>Start time is 0.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_insn_disas">
-<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_disas</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_disas" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_disas</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_disas" title="Link to this definition"></a><br /></dt>
 <dd><p>return disassembly string for instruction</p>
 </dd></dl>
 
@@ -1078,7 +1076,7 @@ time comes from the host kernel.</p>
 <p>Returns an allocated string containing the disassembly</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_insn_symbol">
-<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_symbol</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_symbol" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_insn_symbol</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_insn</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">insn</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_insn_symbol" title="Link to this definition"></a><br /></dt>
 <dd><p>best effort symbol lookup</p>
 </dd></dl>
 
@@ -1092,7 +1090,7 @@ time comes from the host kernel.</p>
 on the binary QEMU is running having provided a symbol table.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_vcpu_for_each">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_for_each</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_vcpu_for_each" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_vcpu_for_each</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_vcpu_simple_cb_t" title="qemu_plugin_vcpu_simple_cb_t"><span class="n"><span class="pre">qemu_plugin_vcpu_simple_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_vcpu_for_each" title="Link to this definition"></a><br /></dt>
 <dd><p>iterate over the existing vCPU</p>
 </dd></dl>
 
@@ -1108,7 +1106,7 @@ on the binary QEMU is running having provided a symbol table.</p>
 <p>See also: qemu_plugin_register_vcpu_init_cb()</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_register_atexit_cb">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_atexit_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_udata_cb_t" title="qemu_plugin_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_atexit_cb" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_register_atexit_cb</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_id_t" title="qemu_plugin_id_t"><span class="n"><span class="pre">qemu_plugin_id_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">id</span></span>, <a class="reference internal" href="#c.qemu_plugin_udata_cb_t" title="qemu_plugin_udata_cb_t"><span class="n"><span class="pre">qemu_plugin_udata_cb_t</span></span></a><span class="w"> </span><span class="n"><span class="pre">cb</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">userdata</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_register_atexit_cb" title="Link to this definition"></a><br /></dt>
 <dd><p>register exit callback</p>
 </dd></dl>
 
@@ -1129,7 +1127,7 @@ after a reset/uninstall callback is called.</p>
 child threads may run before the host kernel reaps the threads.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_outs">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_outs</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">string</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_outs" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_outs</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">string</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_outs" title="Link to this definition"></a><br /></dt>
 <dd><p>output string via QEMU’s logging system</p>
 </dd></dl>
 
@@ -1140,7 +1138,7 @@ child threads may run before the host kernel reaps the threads.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_bool_parse">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_bool_parse</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">val</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ret</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_bool_parse" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_bool_parse</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">val</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ret</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_bool_parse" title="Link to this definition"></a><br /></dt>
 <dd><p>parses a boolean argument in the form of “&lt;argname&gt;=[on|yes|true|off|no|false]”</p>
 </dd></dl>
 
@@ -1158,7 +1156,7 @@ child threads may run before the host kernel reaps the threads.</p>
 argument, and false otherwise</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_path_to_binary">
-<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_path_to_binary</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_path_to_binary" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_path_to_binary</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_path_to_binary" title="Link to this definition"></a><br /></dt>
 <dd><p>path to binary file being executed</p>
 </dd></dl>
 
@@ -1174,7 +1172,7 @@ return NULL. The user should g_free() the string once no longer
 needed.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_start_code">
-<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_start_code</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_start_code" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_start_code</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_start_code" title="Link to this definition"></a><br /></dt>
 <dd><p>returns start of text segment</p>
 </dd></dl>
 
@@ -1188,7 +1186,7 @@ needed.</p>
 user-mode. Currently returns 0 for system emulation.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_end_code">
-<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_end_code</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_end_code" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_end_code</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_end_code" title="Link to this definition"></a><br /></dt>
 <dd><p>returns end of text segment</p>
 </dd></dl>
 
@@ -1202,7 +1200,7 @@ user-mode. Currently returns 0 for system emulation.</p>
 user-mode. Currently returns 0 for system emulation.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_entry_code">
-<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_entry_code</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_entry_code" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_entry_code</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_entry_code" title="Link to this definition"></a><br /></dt>
 <dd><p>returns start address for module</p>
 </dd></dl>
 
@@ -1216,13 +1214,13 @@ user-mode. Currently returns 0 for system emulation.</p>
 user-mode. Currently returns 0 for system emulation.</p>
 <dl class="c type">
 <dt class="sig sig-object c" id="c.qemu_plugin_reg_descriptor">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_reg_descriptor</span></span></span><a class="headerlink" href="#c.qemu_plugin_reg_descriptor" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_reg_descriptor</span></span></span><a class="headerlink" href="#c.qemu_plugin_reg_descriptor" title="Link to this definition"></a><br /></dt>
 <dd><p>register descriptions</p>
 </dd></dl>
 
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_get_registers">
-<span class="n"><span class="pre">GArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_get_registers</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_get_registers" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">GArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_get_registers</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_get_registers" title="Link to this definition"></a><br /></dt>
 <dd><p>return register list for current vCPU</p>
 </dd></dl>
 
@@ -1237,8 +1235,56 @@ Caller frees the array (but not the const strings).</p>
 <p>Should be used from a qemu_plugin_register_vcpu_init_cb() callback
 after the vCPU is initialised, i.e. in the vCPU context.</p>
 <dl class="c function">
+<dt class="sig sig-object c" id="c.qemu_plugin_read_register">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_read_register</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_register</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span>, <span class="n"><span class="pre">GByteArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">buf</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_read_register" title="Link to this definition"></a><br /></dt>
+<dd><p>read register for current vCPU</p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">qemu_plugin_register</span> <span class="pre">*handle</span></code></dt><dd><p>a <strong>qemu_plugin_reg_handle</strong> handle</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GByteArray</span> <span class="pre">*buf</span></code></dt><dd><p>A GByteArray for the data owned by the plugin</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>This function is only available in a context that register read access is
+explicitly requested via the QEMU_PLUGIN_CB_R_REGS flag, if called inside a
+callback that can be registered with a qemu_plugin_cb_flags argument. This
+function can also be used in any callback context that does not use a flags
+argument, such as in a callback registered with
+qemu_plugin_register_vcpu_init_cb(), except for callbacks registered with
+qemu_plugin_register_atexit_cb() and qemu_plugin_register_flush_cb().</p>
+<p>Returns the size of the read register. The content of <strong>buf</strong> is in target byte
+order. On failure returns -1.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.qemu_plugin_write_register">
+<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_write_register</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_register</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span>, <span class="n"><span class="pre">GByteArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">buf</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_write_register" title="Link to this definition"></a><br /></dt>
+<dd><p>write register for current vCPU</p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">qemu_plugin_register</span> <span class="pre">*handle</span></code></dt><dd><p>a <strong>qemu_plugin_reg_handle</strong> handle</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GByteArray</span> <span class="pre">*buf</span></code></dt><dd><p>A GByteArray for the data owned by the plugin</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>This function is only available in a context that register read access is
+explicitly requested via the QEMU_PLUGIN_CB_RW_REGS flag, if called inside a
+callback that can be registered with a qemu_plugin_cb_flags argument. This
+function can also be used in any callback context that does not use a flags
+argument, such as in a callback registered with
+qemu_plugin_register_vcpu_init_cb(), except for callbacks registered with
+qemu_plugin_register_atexit_cb() and qemu_plugin_register_flush_cb().</p>
+<p>The size of <strong>buf</strong> must be at least the size of the requested register.
+Attempting to write a register with <strong>buf</strong> smaller than the register size
+will result in a crash or other undesired behavior.</p>
+<p>Returns the number of bytes written. On failure returns 0.</p>
+<dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_read_memory_vaddr">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_read_memory_vaddr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">addr</span></span>, <span class="n"><span class="pre">GByteArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">data</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_read_memory_vaddr" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_read_memory_vaddr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">addr</span></span>, <span class="n"><span class="pre">GByteArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">data</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_read_memory_vaddr" title="Link to this definition"></a><br /></dt>
 <dd><p>read from memory using a virtual address</p>
 </dd></dl>
 
@@ -1261,26 +1307,128 @@ avoid attempting to read data which may not yet be written and should use
 the memory callback API instead.</p>
 <p>Returns true on success and false on failure.</p>
 <dl class="c function">
-<dt class="sig sig-object c" id="c.qemu_plugin_read_register">
-<span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_read_register</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_register</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">handle</span></span>, <span class="n"><span class="pre">GByteArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">buf</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_read_register" title="Permalink to this definition"></a><br /></dt>
-<dd><p>read register for current vCPU</p>
+<dt class="sig sig-object c" id="c.qemu_plugin_write_memory_vaddr">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_write_memory_vaddr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">addr</span></span>, <span class="n"><span class="pre">GByteArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_write_memory_vaddr" title="Link to this definition"></a><br /></dt>
+<dd><p>write to memory using a virtual address</p>
 </dd></dl>
 
 <p><strong>Parameters</strong></p>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">qemu_plugin_register</span> <span class="pre">*handle</span></code></dt><dd><p>a <strong>qemu_plugin_reg_handle</strong> handle</p>
+<dt><code class="docutils literal notranslate"><span class="pre">uint64_t</span> <span class="pre">addr</span></code></dt><dd><p>A virtual address to write to</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">GByteArray</span> <span class="pre">*buf</span></code></dt><dd><p>A GByteArray for the data owned by the plugin</p>
+<dt><code class="docutils literal notranslate"><span class="pre">GByteArray</span> <span class="pre">*data</span></code></dt><dd><p>A byte array containing the data to write</p>
 </dd>
 </dl>
 <p><strong>Description</strong></p>
-<p>This function is only available in a context that register read access is
-explicitly requested via the QEMU_PLUGIN_CB_R_REGS flag.</p>
-<p>Returns the size of the read register. The content of <strong>buf</strong> is in target byte
-order. On failure returns -1.</p>
+<p>The contents of <strong>data</strong> will be written to memory starting at the virtual
+address <strong>addr</strong>.</p>
+<p>This function does not guarantee consistency of writes, nor does it ensure
+that pending writes are flushed either before or after the write takes place,
+so callers should take care to only call this function in vCPU context (i.e.
+in callbacks) and avoid depending on the existence of data written using this
+function which may be overwritten afterward.</p>
+<p>Returns true on success and false on failure.</p>
+<dl class="c enum">
+<dt class="sig sig-object c" id="c.qemu_plugin_hwaddr_operation_result">
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_hwaddr_operation_result</span></span></span><a class="headerlink" href="#c.qemu_plugin_hwaddr_operation_result" title="Link to this definition"></a><br /></dt>
+<dd><p>result of a memory operation</p>
+</dd></dl>
+
+<p><strong>Constants</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">QEMU_PLUGIN_HWADDR_OPERATION_OK</span></code></dt><dd><p>hwaddr operation succeeded</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">QEMU_PLUGIN_HWADDR_OPERATION_ERROR</span></code></dt><dd><p>unexpected error occurred</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">QEMU_PLUGIN_HWADDR_OPERATION_DEVICE_ERROR</span></code></dt><dd><p>error in memory device</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">QEMU_PLUGIN_HWADDR_OPERATION_ACCESS_DENIED</span></code></dt><dd><p>permission error</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">QEMU_PLUGIN_HWADDR_OPERATION_INVALID_ADDRESS</span></code></dt><dd><p>address was invalid</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">QEMU_PLUGIN_HWADDR_OPERATION_INVALID_ADDRESS_SPACE</span></code></dt><dd><p>invalid address space</p>
+</dd>
+</dl>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.qemu_plugin_read_memory_hwaddr">
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_hwaddr_operation_result" title="qemu_plugin_hwaddr_operation_result"><span class="n"><span class="pre">qemu_plugin_hwaddr_operation_result</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_read_memory_hwaddr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">addr</span></span>, <span class="n"><span class="pre">GByteArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">data</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_read_memory_hwaddr" title="Link to this definition"></a><br /></dt>
+<dd><p>read from memory using a hardware address</p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">uint64_t</span> <span class="pre">addr</span></code></dt><dd><p>The physical address to read from</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GByteArray</span> <span class="pre">*data</span></code></dt><dd><p>A byte array to store data into</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">len</span></code></dt><dd><p>The number of bytes to read, starting from <strong>addr</strong></p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p><strong>len</strong> bytes of data is read from the current memory space for the current
+vCPU starting at <strong>addr</strong> and stored into <strong>data</strong>. If <strong>data</strong> is not large enough to
+hold <strong>len</strong> bytes, it will be expanded to the necessary size, reallocating if
+necessary. <strong>len</strong> must be greater than 0.</p>
+<p>This function does not ensure writes are flushed prior to reading, so
+callers should take care when calling this function in plugin callbacks to
+avoid attempting to read data which may not yet be written and should use
+the memory callback API instead.</p>
+<p>This function is only valid for softmmu targets.</p>
+<p>Returns a qemu_plugin_hwaddr_operation_result indicating the result of the
+operation.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.qemu_plugin_write_memory_hwaddr">
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#c.qemu_plugin_hwaddr_operation_result" title="qemu_plugin_hwaddr_operation_result"><span class="n"><span class="pre">qemu_plugin_hwaddr_operation_result</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_write_memory_hwaddr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">addr</span></span>, <span class="n"><span class="pre">GByteArray</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_write_memory_hwaddr" title="Link to this definition"></a><br /></dt>
+<dd><p>write to memory using a hardware address</p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">uint64_t</span> <span class="pre">addr</span></code></dt><dd><p>A physical address to write to</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GByteArray</span> <span class="pre">*data</span></code></dt><dd><p>A byte array containing the data to write</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>The contents of <strong>data</strong> will be written to memory starting at the hardware
+address <strong>addr</strong> in the current address space for the current vCPU.</p>
+<p>This function does not guarantee consistency of writes, nor does it ensure
+that pending writes are flushed either before or after the write takes place,
+so callers should take care when calling this function in plugin callbacks to
+avoid depending on the existence of data written using this function which
+may be overwritten afterward. In addition, this function requires that the
+pages containing the address are not locked. Practically, this means that you
+should not write instruction memory in a current translation block inside a
+callback registered with qemu_plugin_register_vcpu_tb_trans_cb.</p>
+<p>You can, for example, write instruction memory in a current translation block
+in a callback registered with qemu_plugin_register_vcpu_tb_exec_cb, although
+be aware that the write will not be flushed until after the translation block
+has finished executing.  In general, this function should be used to write
+data memory or to patch code at a known address, not in a current translation
+block.</p>
+<p>This function is only valid for softmmu targets.</p>
+<p>Returns a qemu_plugin_hwaddr_operation_result indicating the result of the
+operation.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.qemu_plugin_translate_vaddr">
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_translate_vaddr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">vaddr</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">hwaddr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_translate_vaddr" title="Link to this definition"></a><br /></dt>
+<dd><p>translate virtual address for current vCPU</p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">uint64_t</span> <span class="pre">vaddr</span></code></dt><dd><p>virtual address to translate</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">uint64_t</span> <span class="pre">*hwaddr</span></code></dt><dd><p>pointer to store the physical address</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>This function is only valid in vCPU context (i.e. in callbacks) and is only
+valid for softmmu targets.</p>
+<p>Returns true on success and false on failure.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_scoreboard_new">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_scoreboard</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_scoreboard_new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">element_size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_scoreboard_new" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_scoreboard</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_scoreboard_new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">element_size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_scoreboard_new" title="Link to this definition"></a><br /></dt>
 <dd><p>alloc a new scoreboard</p>
 </dd></dl>
 
@@ -1294,7 +1442,7 @@ order. On failure returns -1.</p>
 qemu_plugin_scoreboard_free.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_scoreboard_free">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_scoreboard_free</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_scoreboard</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">score</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_scoreboard_free" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_scoreboard_free</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_scoreboard</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">score</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_scoreboard_free" title="Link to this definition"></a><br /></dt>
 <dd><p>free a scoreboard</p>
 </dd></dl>
 
@@ -1305,7 +1453,7 @@ qemu_plugin_scoreboard_free.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_scoreboard_find">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_scoreboard_find</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_scoreboard</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">score</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">vcpu_index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_scoreboard_find" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_scoreboard_find</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">qemu_plugin_scoreboard</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">score</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">vcpu_index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_scoreboard_find" title="Link to this definition"></a><br /></dt>
 <dd><p>get pointer to an entry of a scoreboard</p>
 </dd></dl>
 
@@ -1321,7 +1469,7 @@ qemu_plugin_scoreboard_free.</p>
 address can be modified later if scoreboard is resized.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_u64_add">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64_add</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">vcpu_index</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">added</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_u64_add" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64_add</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">vcpu_index</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">added</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_u64_add" title="Link to this definition"></a><br /></dt>
 <dd><p>add a value to a qemu_plugin_u64 for a given vcpu</p>
 </dd></dl>
 
@@ -1336,7 +1484,7 @@ address can be modified later if scoreboard is resized.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_u64_get">
-<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64_get</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">vcpu_index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_u64_get" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64_get</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">vcpu_index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_u64_get" title="Link to this definition"></a><br /></dt>
 <dd><p>get value of a qemu_plugin_u64 for a given vcpu</p>
 </dd></dl>
 
@@ -1349,7 +1497,7 @@ address can be modified later if scoreboard is resized.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_u64_set">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64_set</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">vcpu_index</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">val</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_u64_set" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64_set</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span>, <span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">vcpu_index</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">val</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_u64_set" title="Link to this definition"></a><br /></dt>
 <dd><p>set value of a qemu_plugin_u64 for a given vcpu</p>
 </dd></dl>
 
@@ -1364,7 +1512,7 @@ address can be modified later if scoreboard is resized.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_plugin_u64_sum">
-<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64_sum</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_u64_sum" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_plugin_u64_sum</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.qemu_plugin_u64" title="qemu_plugin_u64"><span class="n"><span class="pre">qemu_plugin_u64</span></span></a><span class="w"> </span><span class="n"><span class="pre">entry</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_plugin_u64_sum" title="Link to this definition"></a><br /></dt>
 <dd><p>return sum of all vcpu entries in a scoreboard</p>
 </dd></dl>
 
@@ -1386,7 +1534,7 @@ address can be modified later if scoreboard is resized.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1397,7 +1545,7 @@ address can be modified later if scoreboard is resized.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

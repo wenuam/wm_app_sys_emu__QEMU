@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Multi-threaded TCG &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -77,8 +76,10 @@
 <li class="toctree-l3"><a class="reference internal" href="replay.html">Execution Record/Replay</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -99,7 +100,7 @@
           <li class="breadcrumb-item"><a href="index-tcg.html">TCG Emulation</a></li>
       <li class="breadcrumb-item active">Multi-threaded TCG</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/multi-thread-tcg.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/multi-thread-tcg.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -108,7 +109,7 @@
            <div itemprop="articleBody">
              
   <section id="multi-threaded-tcg">
-<h1>Multi-threaded TCG<a class="headerlink" href="#multi-threaded-tcg" title="Permalink to this heading"></a></h1>
+<span id="mttcg"></span><h1>Multi-threaded TCG<a class="headerlink" href="#multi-threaded-tcg" title="Link to this heading"></a></h1>
 <p>This document outlines the design for multi-threaded TCG (a.k.a MTTCG)
 system-mode emulation. user-mode emulation has always mirrored the
 thread structure of the translated executable although some of the
@@ -120,19 +121,18 @@ simplified a lot of things but became increasingly limited as systems
 being emulated gained additional cores and per-core performance gains
 for host systems started to level off.</p>
 <section id="vcpu-scheduling">
-<h2>vCPU Scheduling<a class="headerlink" href="#vcpu-scheduling" title="Permalink to this heading"></a></h2>
+<h2>vCPU Scheduling<a class="headerlink" href="#vcpu-scheduling" title="Link to this heading"></a></h2>
 <p>We introduce a new running mode where each vCPU will run on its own
 user-space thread. This is enabled by default for all FE/BE
 combinations where the host memory model is able to accommodate the
-guest (TCG_GUEST_DEFAULT_MO &amp; ~TCG_TARGET_DEFAULT_MO is zero) and the
-guest has had the required work done to support this safely
-(TARGET_SUPPORTS_MTTCG).</p>
+guest (TCGCPUOps::guest_default_memory_order &amp; ~TCG_TARGET_DEFAULT_MO is zero)
+and the guest has had the required work done to support this safely
+(TCGCPUOps::mttcg_supported).</p>
 <p>System emulation will fall back to the original round robin approach
 if:</p>
 <ul class="simple">
 <li><p>forced by –accel tcg,thread=single</p></li>
 <li><p>enabling –icount mode</p></li>
-<li><p>64 bit guests on 32 bit hosts (TCG_OVERSIZED_GUEST)</p></li>
 </ul>
 <p>In the general case of running translated code there should be no
 inter-vCPU dependencies and all vCPUs should be able to run at full
@@ -141,9 +141,9 @@ shared data structures or when the emulated architecture requires a
 coherent representation of the emulated machine state.</p>
 </section>
 <section id="shared-data-structures">
-<h2>Shared Data Structures<a class="headerlink" href="#shared-data-structures" title="Permalink to this heading"></a></h2>
+<h2>Shared Data Structures<a class="headerlink" href="#shared-data-structures" title="Link to this heading"></a></h2>
 <section id="main-run-loop">
-<h3>Main Run Loop<a class="headerlink" href="#main-run-loop" title="Permalink to this heading"></a></h3>
+<h3>Main Run Loop<a class="headerlink" href="#main-run-loop" title="Link to this heading"></a></h3>
 <p>Even when there is no code being generated there are a number of
 structures associated with the hot-path through the main run-loop.
 These are associated with looking up the next translation block to
@@ -164,9 +164,9 @@ are only taken when code generation is required or TranslationBlocks
 have their block-to-block jumps patched.</p>
 </section>
 <section id="global-tcg-state">
-<h3>Global TCG State<a class="headerlink" href="#global-tcg-state" title="Permalink to this heading"></a></h3>
+<h3>Global TCG State<a class="headerlink" href="#global-tcg-state" title="Link to this heading"></a></h3>
 <section id="user-mode-emulation">
-<h4>User-mode emulation<a class="headerlink" href="#user-mode-emulation" title="Permalink to this heading"></a></h4>
+<h4>User-mode emulation<a class="headerlink" href="#user-mode-emulation" title="Link to this heading"></a></h4>
 <p>We need to protect the entire code generation cycle including any post
 generation patching of the translated code. This also implies a shared
 translation buffer which contains code running on all cores. Any
@@ -181,13 +181,13 @@ patching.</p>
 <p>Code generation is serialised with mmap_lock().</p>
 </section>
 <section id="id1">
-<h4>!User-mode emulation<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h4>
+<h4>!User-mode emulation<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
 <p>Each vCPU has its own TCG context and associated TCG region, thereby
 requiring no locking during translation.</p>
 </section>
 </section>
 <section id="translation-blocks">
-<h3>Translation Blocks<a class="headerlink" href="#translation-blocks" title="Permalink to this heading"></a></h3>
+<h3>Translation Blocks<a class="headerlink" href="#translation-blocks" title="Link to this heading"></a></h3>
 <p>Currently the whole system shares a single code generation buffer
 which when full will force a flush of all translations and start from
 scratch again. Some operations also force a full flush of translations
@@ -255,7 +255,7 @@ as the synchronization point across threads, thereby ensuring that we only
 keep track of a single TranslationBlock for each guest code block.</p>
 </section>
 <section id="memory-maps-and-tlbs">
-<h3>Memory maps and TLBs<a class="headerlink" href="#memory-maps-and-tlbs" title="Permalink to this heading"></a></h3>
+<h3>Memory maps and TLBs<a class="headerlink" href="#memory-maps-and-tlbs" title="Link to this heading"></a></h3>
 <p>The memory handling code is fairly critical to the speed of memory
 access in the emulated system. The SoftMMU code is designed so the
 hot-path can be handled entirely within translated code. This is
@@ -304,7 +304,7 @@ some architectures which only need flushes completed by a barrier
 instruction. This could be a future optimisation.</p>
 </section>
 <section id="emulated-hardware-state">
-<h3>Emulated hardware state<a class="headerlink" href="#emulated-hardware-state" title="Permalink to this heading"></a></h3>
+<h3>Emulated hardware state<a class="headerlink" href="#emulated-hardware-state" title="Link to this heading"></a></h3>
 <p>Currently thanks to KVM work any access to IO memory is automatically protected
 by the BQL (Big QEMU Lock). Any IO region that doesn’t use the BQL is expected
 to do its own locking.</p>
@@ -326,13 +326,13 @@ often be cross vCPU.</p>
 </section>
 </section>
 <section id="memory-consistency">
-<h2>Memory Consistency<a class="headerlink" href="#memory-consistency" title="Permalink to this heading"></a></h2>
+<h2>Memory Consistency<a class="headerlink" href="#memory-consistency" title="Link to this heading"></a></h2>
 <p>Between emulated guests and host systems there are a range of memory
 consistency models. Even emulating weakly ordered systems on strongly
 ordered hosts needs to ensure things like store-after-load re-ordering
 can be prevented when the guest wants to.</p>
 <section id="memory-barriers">
-<h3>Memory Barriers<a class="headerlink" href="#memory-barriers" title="Permalink to this heading"></a></h3>
+<h3>Memory Barriers<a class="headerlink" href="#memory-barriers" title="Link to this heading"></a></h3>
 <p>Barriers (sometimes known as fences) provide a mechanism for software
 to enforce a particular ordering of memory operations from the point
 of view of external observers (e.g. another processor core). They can
@@ -384,14 +384,14 @@ following front-ends have been updated to emit fences when required:</p>
 </div></blockquote>
 </section>
 <section id="memory-control-and-maintenance">
-<h3>Memory Control and Maintenance<a class="headerlink" href="#memory-control-and-maintenance" title="Permalink to this heading"></a></h3>
+<h3>Memory Control and Maintenance<a class="headerlink" href="#memory-control-and-maintenance" title="Link to this heading"></a></h3>
 <p>This includes a class of instructions for controlling system cache
 behaviour. While QEMU doesn’t model cache behaviour these instructions
 are often seen when code modification has taken place to ensure the
 changes take effect.</p>
 </section>
 <section id="synchronisation-primitives">
-<h3>Synchronisation Primitives<a class="headerlink" href="#synchronisation-primitives" title="Permalink to this heading"></a></h3>
+<h3>Synchronisation Primitives<a class="headerlink" href="#synchronisation-primitives" title="Link to this heading"></a></h3>
 <p>There are two broad types of synchronisation primitives found in
 modern ISAs: atomic instructions and exclusive regions.</p>
 <p>The first type offer a simple atomic instruction which will guarantee
@@ -450,7 +450,7 @@ architectures semantics.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -461,7 +461,7 @@ architectures semantics.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

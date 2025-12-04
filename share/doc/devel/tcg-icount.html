@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TCG Instruction Counting &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -75,8 +74,10 @@
 <li class="toctree-l3"><a class="reference internal" href="replay.html">Execution Record/Replay</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -97,7 +98,7 @@
           <li class="breadcrumb-item"><a href="index-tcg.html">TCG Emulation</a></li>
       <li class="breadcrumb-item active">TCG Instruction Counting</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/tcg-icount.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/tcg-icount.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -106,7 +107,7 @@
            <div itemprop="articleBody">
              
   <section id="tcg-instruction-counting">
-<h1>TCG Instruction Counting<a class="headerlink" href="#tcg-instruction-counting" title="Permalink to this heading"></a></h1>
+<h1>TCG Instruction Counting<a class="headerlink" href="#tcg-instruction-counting" title="Link to this heading"></a></h1>
 <p>TCG has long supported a feature known as icount which allows for
 instruction counting during execution. This should not be confused
 with cycle accurate emulation - QEMU does not attempt to emulate how
@@ -120,7 +121,7 @@ fast on modern hardware. It can also provides for a degree of
 deterministic execution and is an essential part of the record/replay
 support in QEMU.</p>
 <section id="core-concepts">
-<h2>Core Concepts<a class="headerlink" href="#core-concepts" title="Permalink to this heading"></a></h2>
+<h2>Core Concepts<a class="headerlink" href="#core-concepts" title="Link to this heading"></a></h2>
 <p>At its heart icount is simply a count of executed instructions which
 is stored in the TimersState of QEMU’s timer sub-system. The number of
 executed instructions can then be used to calculate QEMU_CLOCK_VIRTUAL
@@ -143,7 +144,7 @@ loop and regenerate a new translation block with exactly the right
 number of instructions to take the budget to 0 meaning whatever timer
 was due to expire will expire exactly when we exit the main run loop.</p>
 <section id="dealing-with-mmio">
-<h3>Dealing with MMIO<a class="headerlink" href="#dealing-with-mmio" title="Permalink to this heading"></a></h3>
+<h3>Dealing with MMIO<a class="headerlink" href="#dealing-with-mmio" title="Link to this heading"></a></h3>
 <p>While we can adjust the instruction budget for known events like timer
 expiry we cannot do the same for MMIO. Every load/store we execute
 might potentially trigger an I/O event, at which point we will need an
@@ -157,14 +158,14 @@ up to date and accurate reading of the icount number.</p>
 </ul>
 </div></blockquote>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id2" role="note">
+<aside class="footnote brackets" id="id2" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>sometimes two instructions if dealing with delay slots</p>
 </aside>
 </aside>
 </section>
 <section id="other-i-o-operations">
-<h3>Other I/O operations<a class="headerlink" href="#other-i-o-operations" title="Permalink to this heading"></a></h3>
+<h3>Other I/O operations<a class="headerlink" href="#other-i-o-operations" title="Link to this heading"></a></h3>
 <p>MMIO isn’t the only type of operation for which we might need a
 correct and accurate clock. IO port instructions and accesses to
 system registers are the common examples here. These instructions have
@@ -202,7 +203,7 @@ the I/O, using a code fragment similar to:</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -213,7 +214,7 @@ the I/O, using a code fragment similar to:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

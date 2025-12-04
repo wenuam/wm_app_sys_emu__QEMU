@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arm CPU Features &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -82,6 +81,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -98,7 +98,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -106,6 +108,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -127,7 +130,7 @@
           <li class="breadcrumb-item"><a href="../target-arm.html">Arm System emulator</a></li>
       <li class="breadcrumb-item active">Arm CPU Features</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/arm/cpu-features.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/arm/cpu-features.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -136,7 +139,7 @@
            <div itemprop="articleBody">
              
   <section id="arm-cpu-features">
-<h1>Arm CPU Features<a class="headerlink" href="#arm-cpu-features" title="Permalink to this heading"></a></h1>
+<h1>Arm CPU Features<a class="headerlink" href="#arm-cpu-features" title="Link to this heading"></a></h1>
 <p>CPU features are optional features that a CPU of supporting type may
 choose to implement or not.  In QEMU, optional CPU features have
 corresponding boolean CPU proprieties that, when enabled, indicate
@@ -164,7 +167,7 @@ it could work with TCG.  CPU features that are specific to KVM are
 prefixed with “kvm-” and are described in “KVM VCPU Features”.</p>
 </section>
 <section id="cpu-feature-probing">
-<h1>CPU Feature Probing<a class="headerlink" href="#cpu-feature-probing" title="Permalink to this heading"></a></h1>
+<h1>CPU Feature Probing<a class="headerlink" href="#cpu-feature-probing" title="Link to this heading"></a></h1>
 <p>Determining which CPU features are available and functional for a given
 CPU type is possible with the <code class="docutils literal notranslate"><span class="pre">query-cpu-model-expansion</span></code> QMP command.
 Below are some examples where <code class="docutils literal notranslate"><span class="pre">scripts/qmp/qmp-shell</span></code> (see the top comment
@@ -249,7 +252,7 @@ vector lengths:</p>
 </ol>
 <p>Only the <code class="docutils literal notranslate"><span class="pre">pmu</span></code> CPU feature is available.</p>
 <section id="a-note-about-cpu-feature-dependencies">
-<h2>A note about CPU feature dependencies<a class="headerlink" href="#a-note-about-cpu-feature-dependencies" title="Permalink to this heading"></a></h2>
+<h2>A note about CPU feature dependencies<a class="headerlink" href="#a-note-about-cpu-feature-dependencies" title="Link to this heading"></a></h2>
 <p>It’s possible for features to have dependencies on other features. I.e.
 it may be possible to change one feature at a time without error, but
 when attempting to change all features at once an error could occur
@@ -261,7 +264,7 @@ attempt to make their desired changes all at once in order to ensure the
 collection is valid.</p>
 </section>
 <section id="a-note-about-cpu-models-and-kvm">
-<h2>A note about CPU models and KVM<a class="headerlink" href="#a-note-about-cpu-models-and-kvm" title="Permalink to this heading"></a></h2>
+<h2>A note about CPU models and KVM<a class="headerlink" href="#a-note-about-cpu-models-and-kvm" title="Link to this heading"></a></h2>
 <p>Named CPU models generally do not work with KVM.  There are a few cases
 that do work, e.g. using the named CPU model <code class="docutils literal notranslate"><span class="pre">cortex-a57</span></code> with KVM on a
 seattle host, but mostly if KVM is enabled the <code class="docutils literal notranslate"><span class="pre">host</span></code> CPU type must be
@@ -289,7 +292,7 @@ will work.</p>
 </section>
 </section>
 <section id="using-cpu-features">
-<h1>Using CPU Features<a class="headerlink" href="#using-cpu-features" title="Permalink to this heading"></a></h1>
+<h1>Using CPU Features<a class="headerlink" href="#using-cpu-features" title="Link to this heading"></a></h1>
 <p>After determining which CPU features are available and supported for a
 given CPU type, then they may be selectively enabled or disabled on the
 QEMU command line with that CPU type:</p>
@@ -307,7 +310,7 @@ properties have special semantics (see “SVE CPU Property Parsing
 Semantics”).</p>
 </section>
 <section id="kvm-vcpu-features">
-<h1>KVM VCPU Features<a class="headerlink" href="#kvm-vcpu-features" title="Permalink to this heading"></a></h1>
+<h1>KVM VCPU Features<a class="headerlink" href="#kvm-vcpu-features" title="Link to this heading"></a></h1>
 <p>KVM VCPU features are CPU features that are specific to KVM, such as
 paravirt features or features that enable CPU virtualization extensions.
 The features’ CPU properties are only available when KVM is enabled and
@@ -340,7 +343,7 @@ userspace.</p>
 </dl>
 </section>
 <section id="tcg-vcpu-features">
-<h1>TCG VCPU Features<a class="headerlink" href="#tcg-vcpu-features" title="Permalink to this heading"></a></h1>
+<h1>TCG VCPU Features<a class="headerlink" href="#tcg-vcpu-features" title="Link to this heading"></a></h1>
 <p>TCG VCPU features are CPU features that are specific to TCG.
 Below is the list of TCG VCPU features and their descriptions.</p>
 <dl class="simple">
@@ -350,15 +353,17 @@ Below is the list of TCG VCPU features and their descriptions.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">pauth-qarma3</span></code></dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">pauth</span></code> is enabled, select the architected QARMA3 algorithm.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">pauth-qarma5</span></code></dt><dd><p>When <code class="docutils literal notranslate"><span class="pre">pauth</span></code> is enabled, select the architected QARMA5 algorithm.</p>
+</dd>
 </dl>
-<p>Without either <code class="docutils literal notranslate"><span class="pre">pauth-impdef</span></code> or <code class="docutils literal notranslate"><span class="pre">pauth-qarma3</span></code> enabled,
-the architected QARMA5 algorithm is used.  The architected QARMA5
+<p>Without <code class="docutils literal notranslate"><span class="pre">pauth-impdef</span></code>, <code class="docutils literal notranslate"><span class="pre">pauth-qarma3</span></code> or <code class="docutils literal notranslate"><span class="pre">pauth-qarma5</span></code> enabled,
+the QEMU impdef algorithm is used.  The architected QARMA5
 and QARMA3 algorithms have good cryptographic properties, but can
 be quite slow to emulate.  The impdef algorithm used by QEMU is
 non-cryptographic but significantly faster.</p>
 </section>
 <section id="sve-cpu-properties">
-<h1>SVE CPU Properties<a class="headerlink" href="#sve-cpu-properties" title="Permalink to this heading"></a></h1>
+<h1>SVE CPU Properties<a class="headerlink" href="#sve-cpu-properties" title="Link to this heading"></a></h1>
 <p>There are two types of SVE CPU properties: <code class="docutils literal notranslate"><span class="pre">sve</span></code> and <code class="docutils literal notranslate"><span class="pre">sve&lt;N&gt;</span></code>.  The first
 is used to enable or disable the entire SVE feature, just as the <code class="docutils literal notranslate"><span class="pre">pmu</span></code>
 CPU property completely enables or disables the PMU.  The second type
@@ -371,7 +376,7 @@ lines (command lines full of <code class="docutils literal notranslate"><span cl
 provide the parsing semantics listed in “SVE CPU Property Parsing
 Semantics”.</p>
 <section id="sve-cpu-property-dependencies-and-constraints">
-<h2>SVE CPU Property Dependencies and Constraints<a class="headerlink" href="#sve-cpu-property-dependencies-and-constraints" title="Permalink to this heading"></a></h2>
+<h2>SVE CPU Property Dependencies and Constraints<a class="headerlink" href="#sve-cpu-property-dependencies-and-constraints" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ol class="arabic simple">
 <li><p>At least one vector length must be enabled when <code class="docutils literal notranslate"><span class="pre">sve</span></code> is enabled.</p></li>
@@ -390,7 +395,7 @@ no <code class="docutils literal notranslate"><span class="pre">sve*</span></cod
 </div></blockquote>
 </section>
 <section id="sve-cpu-property-parsing-semantics">
-<h2>SVE CPU Property Parsing Semantics<a class="headerlink" href="#sve-cpu-property-parsing-semantics" title="Permalink to this heading"></a></h2>
+<h2>SVE CPU Property Parsing Semantics<a class="headerlink" href="#sve-cpu-property-parsing-semantics" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ol class="arabic simple">
 <li><p>If SVE is disabled (<code class="docutils literal notranslate"><span class="pre">sve=off</span></code>), then which SVE vector lengths
@@ -442,7 +447,7 @@ enable at least one vector length prior to enabling SVE.</p></li>
 </div></blockquote>
 </section>
 <section id="sve-cpu-property-examples">
-<h2>SVE CPU Property Examples<a class="headerlink" href="#sve-cpu-property-examples" title="Permalink to this heading"></a></h2>
+<h2>SVE CPU Property Examples<a class="headerlink" href="#sve-cpu-property-examples" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ol class="arabic">
 <li><p>Disable SVE:</p>
@@ -500,7 +505,7 @@ $ qemu-system-aarch64 -M virt -cpu max,sve=off,sve128=off,sve=on
 </div></blockquote>
 </section>
 <section id="sve-cpu-property-recommendations">
-<h2>SVE CPU Property Recommendations<a class="headerlink" href="#sve-cpu-property-recommendations" title="Permalink to this heading"></a></h2>
+<h2>SVE CPU Property Recommendations<a class="headerlink" href="#sve-cpu-property-recommendations" title="Link to this heading"></a></h2>
 <p>The examples in “SVE CPU Property Examples” exhibit many ways to select
 vector lengths which developers may find useful in order to avoid overly
 verbose command lines.  However, the recommended way to select vector
@@ -508,7 +513,7 @@ lengths is to explicitly enable each desired length.  Therefore only
 example’s (1), (4), and (6) exhibit recommended uses of the properties.</p>
 </section>
 <section id="sme-cpu-property-examples">
-<h2>SME CPU Property Examples<a class="headerlink" href="#sme-cpu-property-examples" title="Permalink to this heading"></a></h2>
+<h2>SME CPU Property Examples<a class="headerlink" href="#sme-cpu-property-examples" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ol class="arabic">
 <li><p>Disable SME:</p>
@@ -544,7 +549,7 @@ lengths supported by <code class="docutils literal notranslate"><span class="pre
 </div></blockquote>
 </section>
 <section id="sve-user-mode-default-vector-length-property">
-<h2>SVE User-mode Default Vector Length Property<a class="headerlink" href="#sve-user-mode-default-vector-length-property" title="Permalink to this heading"></a></h2>
+<h2>SVE User-mode Default Vector Length Property<a class="headerlink" href="#sve-user-mode-default-vector-length-property" title="Link to this heading"></a></h2>
 <p>For qemu-aarch64, the cpu property <code class="docutils literal notranslate"><span class="pre">sve-default-vector-length=N</span></code> is
 defined to mirror the Linux kernel parameter file
 <code class="docutils literal notranslate"><span class="pre">/proc/sys/abi/sve_default_vector_length</span></code>.  The default length, <code class="docutils literal notranslate"><span class="pre">N</span></code>,
@@ -558,7 +563,7 @@ is set to the maximum possible length.</p>
 </section>
 </section>
 <section id="sme-cpu-properties">
-<h1>SME CPU Properties<a class="headerlink" href="#sme-cpu-properties" title="Permalink to this heading"></a></h1>
+<h1>SME CPU Properties<a class="headerlink" href="#sme-cpu-properties" title="Link to this heading"></a></h1>
 <p>The SME CPU properties are much like the SVE properties: <code class="docutils literal notranslate"><span class="pre">sme</span></code> is
 used to enable or disable the entire SME feature, and <code class="docutils literal notranslate"><span class="pre">sme&lt;N&gt;</span></code> is
 used to enable or disable specific vector lengths.  Finally,
@@ -571,7 +576,7 @@ and all vector lengths must be powers of 2.  The maximum vector
 length supported by qemu is 2048 bits.  Otherwise, there are no
 additional constraints on the set of vector lengths supported by SME.</p>
 <section id="sme-user-mode-default-vector-length-property">
-<h2>SME User-mode Default Vector Length Property<a class="headerlink" href="#sme-user-mode-default-vector-length-property" title="Permalink to this heading"></a></h2>
+<h2>SME User-mode Default Vector Length Property<a class="headerlink" href="#sme-user-mode-default-vector-length-property" title="Link to this heading"></a></h2>
 <p>For qemu-aarch64, the cpu property <code class="docutils literal notranslate"><span class="pre">sme-default-vector-length=N</span></code> is
 defined to mirror the Linux kernel parameter file
 <code class="docutils literal notranslate"><span class="pre">/proc/sys/abi/sme_default_vector_length</span></code>.  The default length, <code class="docutils literal notranslate"><span class="pre">N</span></code>,
@@ -584,7 +589,7 @@ length is set to the maximum possible length.</p>
 </section>
 </section>
 <section id="rme-cpu-properties">
-<h1>RME CPU Properties<a class="headerlink" href="#rme-cpu-properties" title="Permalink to this heading"></a></h1>
+<h1>RME CPU Properties<a class="headerlink" href="#rme-cpu-properties" title="Link to this heading"></a></h1>
 <p>The status of RME support with QEMU is experimental.  At this time we
 only support RME within the CPU proper, not within the SMMU or GIC.
 The feature is enabled by the CPU property <code class="docutils literal notranslate"><span class="pre">x-rme</span></code>, with the <code class="docutils literal notranslate"><span class="pre">x-</span></code>
@@ -592,7 +597,7 @@ prefix present as a reminder of the experimental status, and defaults off.</p>
 <p>The method for enabling RME will change in some future QEMU release
 without notice or backward compatibility.</p>
 <section id="rme-level-0-gpt-size-property">
-<h2>RME Level 0 GPT Size Property<a class="headerlink" href="#rme-level-0-gpt-size-property" title="Permalink to this heading"></a></h2>
+<h2>RME Level 0 GPT Size Property<a class="headerlink" href="#rme-level-0-gpt-size-property" title="Link to this heading"></a></h2>
 <p>To aid firmware developers in testing different possible CPU
 configurations, <code class="docutils literal notranslate"><span class="pre">x-l0gptsz=S</span></code> may be used to specify the value
 to encode into <code class="docutils literal notranslate"><span class="pre">GPCCR_EL3.L0GPTSZ</span></code>, a read-only field that
@@ -614,7 +619,7 @@ removed in some future QEMU release.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -625,7 +630,7 @@ removed in some future QEMU release.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

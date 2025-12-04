@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU Community Processes &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -62,10 +61,12 @@
 <li class="toctree-l3"><a class="reference internal" href="maintainers.html">The Role of Maintainers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="style.html">QEMU Coding Style</a></li>
 <li class="toctree-l3"><a class="reference internal" href="submitting-a-patch.html">Submitting a Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="code-provenance.html">Code provenance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trivial-patches.html">Trivial Patches</a></li>
 <li class="toctree-l3"><a class="reference internal" href="stable-process.html">QEMU and the stable process</a></li>
 <li class="toctree-l3"><a class="reference internal" href="submitting-a-pull-request.html">Submitting a Pull Request</a></li>
 <li class="toctree-l3"><a class="reference internal" href="secure-coding-practices.html">Secure Coding Practices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">Rust in QEMU</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
@@ -73,8 +74,10 @@
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -94,7 +97,7 @@
           <li class="breadcrumb-item"><a href="index.html">Developer Information</a></li>
       <li class="breadcrumb-item active">QEMU Community Processes</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/index-process.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/index-process.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -103,7 +106,7 @@
            <div itemprop="articleBody">
              
   <section id="qemu-community-processes">
-<span id="development-process"></span><h1>QEMU Community Processes<a class="headerlink" href="#qemu-community-processes" title="Permalink to this heading"></a></h1>
+<span id="development-process"></span><h1>QEMU Community Processes<a class="headerlink" href="#qemu-community-processes" title="Link to this heading"></a></h1>
 <p>Notes about how to interact with the community and how and where to submit patches.</p>
 <div class="toctree-wrapper compound">
 <ul>
@@ -132,8 +135,20 @@
 <li class="toctree-l1"><a class="reference internal" href="submitting-a-patch.html">Submitting a Patch</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="submitting-a-patch.html#writing-your-patches">Writing your Patches</a></li>
 <li class="toctree-l2"><a class="reference internal" href="submitting-a-patch.html#submitting-your-patches">Submitting your Patches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="submitting-a-patch.html#participating-in-code-review">Participating in Code Review</a></li>
+<li class="toctree-l2"><a class="reference internal" href="submitting-a-patch.html#retrieve-an-existing-series">Retrieve an existing series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="submitting-a-patch.html#id21">Participating in Code Review</a></li>
 <li class="toctree-l2"><a class="reference internal" href="submitting-a-patch.html#tips-and-tricks">Tips and Tricks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="code-provenance.html">Code provenance</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="code-provenance.html#certifying-patch-submissions">Certifying patch submissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code-provenance.html#multiple-authorship">Multiple authorship</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code-provenance.html#other-commit-tags">Other commit tags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code-provenance.html#subsystem-maintainer-requirements">Subsystem maintainer requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code-provenance.html#tools-for-adding-signed-off-by">Tools for adding <code class="docutils literal notranslate"><span class="pre">Signed-off-by</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="code-provenance.html#re-starting-abandoned-work">Re-starting abandoned work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code-provenance.html#inclusion-of-generated-files">Inclusion of generated files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="code-provenance.html#use-of-ai-content-generators">Use of AI content generators</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="trivial-patches.html">Trivial Patches</a><ul>
@@ -161,6 +176,12 @@
 <li class="toctree-l2"><a class="reference internal" href="secure-coding-practices.html#use-of-null-co-block-drivers">Use of null-co block drivers</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="rust.html">Rust in QEMU</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rust.html#building-the-rust-in-qemu-code">Building the Rust in QEMU code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html#writing-rust-code-in-qemu">Writing Rust code in QEMU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rust.html#adding-dependencies">Adding dependencies</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
@@ -176,7 +197,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -187,7 +208,7 @@
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

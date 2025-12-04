@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shakti C Reference Platform (shakti_c) &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -97,7 +97,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -105,6 +107,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -126,7 +129,7 @@
           <li class="breadcrumb-item"><a href="../target-riscv.html">RISC-V System emulator</a></li>
       <li class="breadcrumb-item active">Shakti C Reference Platform (<code class="docutils literal notranslate"><span class="pre">shakti_c</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/riscv/shakti-c.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/riscv/shakti-c.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -135,7 +138,7 @@
            <div itemprop="articleBody">
              
   <section id="shakti-c-reference-platform-shakti-c">
-<h1>Shakti C Reference Platform (<code class="docutils literal notranslate"><span class="pre">shakti_c</span></code>)<a class="headerlink" href="#shakti-c-reference-platform-shakti-c" title="Permalink to this heading"></a></h1>
+<h1>Shakti C Reference Platform (<code class="docutils literal notranslate"><span class="pre">shakti_c</span></code>)<a class="headerlink" href="#shakti-c-reference-platform-shakti-c" title="Link to this heading"></a></h1>
 <p>Shakti C Reference Platform is a reference platform based on arty a7 100t
 for the Shakti SoC.</p>
 <p>Shakti SoC is a SoC based on the Shakti C-class processor core. Shakti C
@@ -145,7 +148,7 @@ is a 64bit RV64GCSUN processor core.</p>
 <p>For more info on the Shakti C-class core, please see:
 <a class="reference external" href="https://c-class.readthedocs.io/en/latest/">https://c-class.readthedocs.io/en/latest/</a></p>
 <section id="supported-devices">
-<h2>Supported devices<a class="headerlink" href="#supported-devices" title="Permalink to this heading"></a></h2>
+<h2>Supported devices<a class="headerlink" href="#supported-devices" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">shakti_c</span></code> machine supports the following devices:</p>
 <blockquote>
 <div><ul class="simple">
@@ -157,14 +160,14 @@ is a 64bit RV64GCSUN processor core.</p>
 </div></blockquote>
 </section>
 <section id="boot-options">
-<h2>Boot options<a class="headerlink" href="#boot-options" title="Permalink to this heading"></a></h2>
+<h2>Boot options<a class="headerlink" href="#boot-options" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">shakti_c</span></code> machine can start using the standard -bios
 functionality for loading the baremetal application or opensbi.</p>
 </section>
 <section id="boot-the-machine">
-<h2>Boot the machine<a class="headerlink" href="#boot-the-machine" title="Permalink to this heading"></a></h2>
+<h2>Boot the machine<a class="headerlink" href="#boot-the-machine" title="Link to this heading"></a></h2>
 <section id="shakti-sdk">
-<h3>Shakti SDK<a class="headerlink" href="#shakti-sdk" title="Permalink to this heading"></a></h3>
+<h3>Shakti SDK<a class="headerlink" href="#shakti-sdk" title="Link to this heading"></a></h3>
 <p>Shakti SDK can be used to generate the baremetal example UART applications.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://gitlab.com/behindbytes/shakti-sdk.git
 $<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>shakti-sdk
@@ -188,7 +191,7 @@ $<span class="w"> </span>unzip<span class="w"> </span>shakti_sdk_qemu.zip
 </div>
 </section>
 <section id="opensbi">
-<h3>OpenSBI<a class="headerlink" href="#opensbi" title="Permalink to this heading"></a></h3>
+<h3>OpenSBI<a class="headerlink" href="#opensbi" title="Link to this heading"></a></h3>
 <p>We can also run OpenSBI with Test Payload.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/riscv/opensbi.git<span class="w"> </span>-b<span class="w"> </span>v0.9
 $<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>opensbi
@@ -219,7 +222,7 @@ Boot it using the below qemu command.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -230,7 +233,7 @@ Boot it using the below qemu command.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

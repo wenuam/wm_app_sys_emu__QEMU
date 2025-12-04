@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Load and Store APIs &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -91,8 +90,10 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -113,7 +114,7 @@
           <li class="breadcrumb-item"><a href="index-api.html">Internal QEMU APIs</a></li>
       <li class="breadcrumb-item active">Load and Store APIs</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/loads-stores.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/loads-stores.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -122,14 +123,14 @@
            <div itemprop="articleBody">
              
   <section id="load-and-store-apis">
-<h1>Load and Store APIs<a class="headerlink" href="#load-and-store-apis" title="Permalink to this heading"></a></h1>
+<h1>Load and Store APIs<a class="headerlink" href="#load-and-store-apis" title="Link to this heading"></a></h1>
 <p>QEMU internally has multiple families of functions for performing
 loads and stores. This document attempts to enumerate them all
 and indicate when to use them. It does not provide detailed
 documentation of each API – for that you should look at the
 documentation comments in the relevant header files.</p>
 <section id="ld-p-and-st-p">
-<h2><code class="docutils literal notranslate"><span class="pre">ld*_p</span> <span class="pre">and</span> <span class="pre">st*_p</span></code><a class="headerlink" href="#ld-p-and-st-p" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">ld*_p</span> <span class="pre">and</span> <span class="pre">st*_p</span></code><a class="headerlink" href="#ld-p-and-st-p" title="Link to this heading"></a></h2>
 <p>These functions operate on a host pointer, and should be used
 when you already have a pointer into host memory (corresponding
 to guest ram or a local buffer). They deal with doing accesses
@@ -182,7 +183,7 @@ of size <code class="docutils literal notranslate"><span class="pre">sz</span></
 </dl>
 </section>
 <section id="cpu-ld-st-mmu">
-<h2><code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}*_mmu</span></code><a class="headerlink" href="#cpu-ld-st-mmu" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}*_mmu</span></code><a class="headerlink" href="#cpu-ld-st-mmu" title="Link to this heading"></a></h2>
 <p>These functions operate on a guest virtual address, plus a context
 known as a “mmu index” which controls how that virtual address is
 translated, plus a <code class="docutils literal notranslate"><span class="pre">MemOp</span></code> which contains alignment requirements
@@ -204,7 +205,7 @@ to indicate that the guest CPU state is already synchronized, or
 the result of <code class="docutils literal notranslate"><span class="pre">GETPC()</span></code> from the top level <code class="docutils literal notranslate"><span class="pre">HELPER(foo)</span></code>
 function, which is a return address into the generated code<a class="footnote-reference brackets" href="#gpc" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="gpc" role="note">
+<aside class="footnote brackets" id="gpc" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>Note that <code class="docutils literal notranslate"><span class="pre">GETPC()</span></code> should be used with great care: calling
 it in other functions that are <em>not</em> the top level
@@ -238,7 +239,7 @@ if needed to the functions that the helper calls.</p>
 </dl>
 </section>
 <section id="cpu-ld-st-mmuidx-ra">
-<h2><code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}*_mmuidx_ra</span></code><a class="headerlink" href="#cpu-ld-st-mmuidx-ra" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}*_mmuidx_ra</span></code><a class="headerlink" href="#cpu-ld-st-mmuidx-ra" title="Link to this heading"></a></h2>
 <p>These functions work like the <code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}_mmu</span></code> functions except
 that the <code class="docutils literal notranslate"><span class="pre">mmuidx</span></code> parameter is not combined with a <code class="docutils literal notranslate"><span class="pre">MemOp</span></code>,
 and therefore there is no required alignment supplied or enforced.</p>
@@ -273,7 +274,7 @@ and therefore there is no required alignment supplied or enforced.</p>
 </dl>
 </section>
 <section id="cpu-ld-st-data-ra">
-<h2><code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}*_data_ra</span></code><a class="headerlink" href="#cpu-ld-st-data-ra" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}*_data_ra</span></code><a class="headerlink" href="#cpu-ld-st-data-ra" title="Link to this heading"></a></h2>
 <p>These functions work like the <code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}_mmuidx_ra</span></code> functions
 except that the <code class="docutils literal notranslate"><span class="pre">mmuidx</span></code> parameter is taken from the current mode
 of the guest CPU, as determined by <code class="docutils literal notranslate"><span class="pre">cpu_mmu_index(env,</span> <span class="pre">false)</span></code>.</p>
@@ -312,7 +313,7 @@ should be enforced for the access.</p>
 </dl>
 </section>
 <section id="cpu-ld-st-data">
-<h2><code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}*_data</span></code><a class="headerlink" href="#cpu-ld-st-data" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}*_data</span></code><a class="headerlink" href="#cpu-ld-st-data" title="Link to this heading"></a></h2>
 <p>These functions work like the <code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}_data_ra</span></code> functions
 except that the <code class="docutils literal notranslate"><span class="pre">retaddr</span></code> parameter is 0, and thus does not
 unwind guest CPU state.</p>
@@ -352,7 +353,7 @@ the CPU state anyway.</p>
 </dl>
 </section>
 <section id="cpu-ld-code">
-<h2><code class="docutils literal notranslate"><span class="pre">cpu_ld*_code</span></code><a class="headerlink" href="#cpu-ld-code" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">cpu_ld*_code</span></code><a class="headerlink" href="#cpu-ld-code" title="Link to this heading"></a></h2>
 <p>These functions perform a read for instruction execution.  The <code class="docutils literal notranslate"><span class="pre">mmuidx</span></code>
 parameter is taken from the current mode of the guest CPU, as determined
 by <code class="docutils literal notranslate"><span class="pre">cpu_mmu_index(env,</span> <span class="pre">true)</span></code>.  The <code class="docutils literal notranslate"><span class="pre">retaddr</span></code> parameter is 0, and
@@ -386,7 +387,7 @@ plugins for tracing.</p>
 </dl>
 </section>
 <section id="translator-ld">
-<h2><code class="docutils literal notranslate"><span class="pre">translator_ld*</span></code><a class="headerlink" href="#translator-ld" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">translator_ld*</span></code><a class="headerlink" href="#translator-ld" title="Link to this heading"></a></h2>
 <p>These functions are a wrapper for <code class="docutils literal notranslate"><span class="pre">cpu_ld*_code</span></code> which also perform
 any actions required by any tracing plugins.  They are only to be
 called during the translator callback <code class="docutils literal notranslate"><span class="pre">translate_insn</span></code>.</p>
@@ -417,7 +418,7 @@ the guest native endianness, as determined by <code class="docutils literal notr
 </dl>
 </section>
 <section id="helper-ld-st-mmu">
-<h2><code class="docutils literal notranslate"><span class="pre">helper_{ld,st}*_mmu</span></code><a class="headerlink" href="#helper-ld-st-mmu" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">helper_{ld,st}*_mmu</span></code><a class="headerlink" href="#helper-ld-st-mmu" title="Link to this heading"></a></h2>
 <p>These functions are intended primarily to be called by the code
 generated by the TCG backend.  Like the <code class="docutils literal notranslate"><span class="pre">cpu_{ld,st}_mmu</span></code> functions
 they perform accesses by guest virtual address, with a given <code class="docutils literal notranslate"><span class="pre">MemOpIdx</span></code>.</p>
@@ -448,7 +449,7 @@ value to the size of a host general register (<code class="docutils literal notr
 </dl>
 </section>
 <section id="address-space">
-<h2><code class="docutils literal notranslate"><span class="pre">address_space_*</span></code><a class="headerlink" href="#address-space" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">address_space_*</span></code><a class="headerlink" href="#address-space" title="Link to this heading"></a></h2>
 <p>These functions are the primary ones to use when emulating CPU
 or device memory accesses. They take an AddressSpace, which is the
 way QEMU defines the view of memory that a device or CPU has.
@@ -505,7 +506,7 @@ succeeded using a MemTxResult return code.</p>
 </dl>
 </section>
 <section id="address-space-write-rom">
-<h2><code class="docutils literal notranslate"><span class="pre">address_space_write_rom</span></code><a class="headerlink" href="#address-space-write-rom" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">address_space_write_rom</span></code><a class="headerlink" href="#address-space-write-rom" title="Link to this heading"></a></h2>
 <p>This function performs a write by physical address like
 <code class="docutils literal notranslate"><span class="pre">address_space_write</span></code>, except that if the write is to a ROM then
 the ROM contents will be modified, even though a write by the guest
@@ -522,7 +523,7 @@ be written to.</p>
 </dl>
 </section>
 <section id="ld-st-phys">
-<h2><code class="docutils literal notranslate"><span class="pre">{ld,st}*_phys</span></code><a class="headerlink" href="#ld-st-phys" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">{ld,st}*_phys</span></code><a class="headerlink" href="#ld-st-phys" title="Link to this heading"></a></h2>
 <p>These are functions which are identical to
 <code class="docutils literal notranslate"><span class="pre">address_space_{ld,st}*</span></code>, except that they always pass
 <code class="docutils literal notranslate"><span class="pre">MEMTXATTRS_UNSPECIFIED</span></code> for the transaction attributes, and ignore
@@ -565,7 +566,7 @@ device doing the access has no way to report such an error.</p>
 </dl>
 </section>
 <section id="cpu-physical-memory">
-<h2><code class="docutils literal notranslate"><span class="pre">cpu_physical_memory_*</span></code><a class="headerlink" href="#cpu-physical-memory" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">cpu_physical_memory_*</span></code><a class="headerlink" href="#cpu-physical-memory" title="Link to this heading"></a></h2>
 <p>These are convenience functions which are identical to
 <code class="docutils literal notranslate"><span class="pre">address_space_*</span></code> but operate specifically on the system address space,
 always pass a <code class="docutils literal notranslate"><span class="pre">MEMTXATTRS_UNSPECIFIED</span></code> set of memory attributes and
@@ -588,7 +589,7 @@ rather than using the system address space</p></li>
 </dl>
 </section>
 <section id="cpu-memory-rw-debug">
-<h2><code class="docutils literal notranslate"><span class="pre">cpu_memory_rw_debug</span></code><a class="headerlink" href="#cpu-memory-rw-debug" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">cpu_memory_rw_debug</span></code><a class="headerlink" href="#cpu-memory-rw-debug" title="Link to this heading"></a></h2>
 <p>Access CPU memory by virtual address for debug purposes.</p>
 <p>This function is intended for use by the GDB stub and similar code.
 It takes a virtual address, converts it to a physical address via
@@ -601,7 +602,7 @@ would ignore the write attempt).</p>
 <p><code class="docutils literal notranslate"><span class="pre">cpu_memory_rw_debug</span></code></p>
 </section>
 <section id="dma-memory">
-<h2><code class="docutils literal notranslate"><span class="pre">dma_memory_*</span></code><a class="headerlink" href="#dma-memory" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">dma_memory_*</span></code><a class="headerlink" href="#dma-memory" title="Link to this heading"></a></h2>
 <p>These behave like <code class="docutils literal notranslate"><span class="pre">address_space_*</span></code>, except that they perform a DMA
 barrier operation first.</p>
 <p><strong>TODO</strong>: We should provide guidance on when you need the DMA
@@ -620,7 +621,7 @@ make sure our existing code is doing things correctly.</p>
 </dl>
 </section>
 <section id="pci-dma-and-ld-st-pci-dma">
-<h2><code class="docutils literal notranslate"><span class="pre">pci_dma_*</span></code> and <code class="docutils literal notranslate"><span class="pre">{ld,st}*_pci_dma</span></code><a class="headerlink" href="#pci-dma-and-ld-st-pci-dma" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">pci_dma_*</span></code> and <code class="docutils literal notranslate"><span class="pre">{ld,st}*_pci_dma</span></code><a class="headerlink" href="#pci-dma-and-ld-st-pci-dma" title="Link to this heading"></a></h2>
 <p>These functions are specifically for PCI device models which need to
 perform accesses where the PCI device is a bus master. You pass them a
 <code class="docutils literal notranslate"><span class="pre">PCIDevice</span> <span class="pre">*</span></code> and they will do <code class="docutils literal notranslate"><span class="pre">dma_memory_*</span></code> operations on the
@@ -675,7 +676,7 @@ correct address space for that device.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -686,7 +687,7 @@ correct address space for that device.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

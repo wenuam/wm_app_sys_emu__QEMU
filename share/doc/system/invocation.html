@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Invocation &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -91,7 +90,9 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -99,6 +100,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -118,7 +120,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation</a></li>
       <li class="breadcrumb-item active">Invocation</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/invocation.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/invocation.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -127,7 +129,7 @@
            <div itemprop="articleBody">
              
   <section id="invocation">
-<span id="sec-005finvocation"></span><h1>Invocation<a class="headerlink" href="#invocation" title="Permalink to this heading"></a></h1>
+<span id="sec-005finvocation"></span><h1>Invocation<a class="headerlink" href="#invocation" title="Link to this heading"></a></h1>
 <pre class="literal-block">qemu-system-x86_64 [options] [disk_image]</pre>
 <p>disk_image is a raw hard disk image for IDE hard disk 0. Some targets do
 not need a disk image.</p>
@@ -136,7 +138,7 @@ commas, such as in “file=my,file” and “string=a,b”, it’s necessary to
 double the commas. For instance,”-fw_cfg name=z,string=a,,b” will be
 parsed as “-fw_cfg name=z,string=a,b”.</p>
 <section id="hxtool-0">
-<h2>Standard options<a class="headerlink" href="#hxtool-0" title="Permalink to this heading"></a></h2>
+<h2>Standard options<a class="headerlink" href="#hxtool-0" title="Link to this heading"></a></h2>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-h</span></code></dt><dd><p>Display help and exit</p>
 </dd>
@@ -188,6 +190,17 @@ is on.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">hmat=on|off</span></code></dt><dd><p>Enables or disables ACPI Heterogeneous Memory Attribute Table
 (HMAT) support. The default is off.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">spcr=on|off</span></code></dt><dd><p>Enables or disables ACPI Serial Port Console Redirection Table
+(SPCR) support. The default is on.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">aux-ram-share=on|off</span></code></dt><dd><p>Allocate auxiliary guest RAM as an anonymous file that is
+shareable with an external process.  This option applies to
+memory allocated as a side effect of creating various devices.
+It does not apply to memory-backend-objects, whether explicitly
+specified on the command line, or implicitly created by the -m
+command line option.  The default is off.</p>
+<p>To use the cpr-transfer migration mode, you must set aux-ram-share=on.</p>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">memory-backend='id'</span></code></dt><dd><p>An alternative to legacy <code class="docutils literal notranslate"><span class="pre">-mem-path</span></code> and <code class="docutils literal notranslate"><span class="pre">mem-prealloc</span></code> options.
 Allows to use a memory backend as main RAM.</p>
 <p>For example:</p>
@@ -233,6 +246,27 @@ interleave. Default 256 (bytes). Only 256, 512, 1k, 2k,
 4k, 8k and 16k granularities supported.</p>
 <p>Example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">machine</span> <span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">targets</span><span class="mf">.0</span><span class="o">=</span><span class="n">cxl</span><span class="mf">.0</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">targets</span><span class="mf">.1</span><span class="o">=</span><span class="n">cxl</span><span class="mf">.1</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">size</span><span class="o">=</span><span class="mi">128</span><span class="n">G</span><span class="p">,</span><span class="n">cxl</span><span class="o">-</span><span class="n">fmw</span><span class="mf">.0</span><span class="o">.</span><span class="n">interleave</span><span class="o">-</span><span class="n">granularity</span><span class="o">=</span><span class="mi">512</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">smp-cache.0.cache=cachename,smp-cache.0.topology=topologylevel</span></code></dt><dd><p>Define cache properties for SMP system.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cache=cachename</span></code> specifies the cache that the properties will be
+applied on. This field is the combination of cache level and cache
+type. It supports <code class="docutils literal notranslate"><span class="pre">l1d</span></code> (L1 data cache), <code class="docutils literal notranslate"><span class="pre">l1i</span></code> (L1 instruction
+cache), <code class="docutils literal notranslate"><span class="pre">l2</span></code> (L2 unified cache) and <code class="docutils literal notranslate"><span class="pre">l3</span></code> (L3 unified cache).</p>
+<p><code class="docutils literal notranslate"><span class="pre">topology=topologylevel</span></code> sets the cache topology level. It accepts
+CPU topology levels including <code class="docutils literal notranslate"><span class="pre">core</span></code>, <code class="docutils literal notranslate"><span class="pre">module</span></code>, <code class="docutils literal notranslate"><span class="pre">cluster</span></code>, <code class="docutils literal notranslate"><span class="pre">die</span></code>,
+<code class="docutils literal notranslate"><span class="pre">socket</span></code>, <code class="docutils literal notranslate"><span class="pre">book</span></code>, <code class="docutils literal notranslate"><span class="pre">drawer</span></code> and a special value <code class="docutils literal notranslate"><span class="pre">default</span></code>. If
+<code class="docutils literal notranslate"><span class="pre">default</span></code> is set, then the cache topology will follow the architecture’s
+default cache topology model. If another topology level is set, the cache
+will be shared at corresponding CPU topology level. For example,
+<code class="docutils literal notranslate"><span class="pre">topology=core</span></code> makes the cache shared by all threads within a core.
+The omitting cache will default to using the <code class="docutils literal notranslate"><span class="pre">default</span></code> level.</p>
+<p>The default cache topology model for an i386 PC machine is as follows:
+<code class="docutils literal notranslate"><span class="pre">l1d</span></code>, <code class="docutils literal notranslate"><span class="pre">l1i</span></code>, and <code class="docutils literal notranslate"><span class="pre">l2</span></code> caches are per <code class="docutils literal notranslate"><span class="pre">core</span></code>, while the <code class="docutils literal notranslate"><span class="pre">l3</span></code>
+cache is per <code class="docutils literal notranslate"><span class="pre">die</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">machine</span> <span class="n">smp</span><span class="o">-</span><span class="n">cache</span><span class="mf">.0</span><span class="o">.</span><span class="n">cache</span><span class="o">=</span><span class="n">l1d</span><span class="p">,</span><span class="n">smp</span><span class="o">-</span><span class="n">cache</span><span class="mf">.0</span><span class="o">.</span><span class="n">topology</span><span class="o">=</span><span class="n">core</span><span class="p">,</span><span class="n">smp</span><span class="o">-</span><span class="n">cache</span><span class="mf">.1</span><span class="o">.</span><span class="n">cache</span><span class="o">=</span><span class="n">l1i</span><span class="p">,</span><span class="n">smp</span><span class="o">-</span><span class="n">cache</span><span class="mf">.1</span><span class="o">.</span><span class="n">topology</span><span class="o">=</span><span class="n">core</span>
 </pre></div>
 </div>
 </dd>
@@ -695,7 +729,7 @@ is <code class="docutils literal notranslate"><span class="pre">default</span></
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">in|out.period-length=usecs</span></code></dt><dd><p>Sets the period length in microseconds.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">in|out.try-poll=on|off</span></code></dt><dd><p>Attempt to use poll mode with the device. Default is on.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">in|out.try-poll=on|off</span></code></dt><dd><p>Attempt to use poll mode with the device. Default is off.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">threshold=threshold</span></code></dt><dd><p>Threshold (in microseconds) when playback starts. Default is 0.</p>
 </dd>
@@ -727,7 +761,7 @@ Unix-like systems.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">in|out.buffer-count=count</span></code></dt><dd><p>Sets the count of the buffers.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">in|out.try-poll=on|of</span></code></dt><dd><p>Attempt to use poll mode with the device. Default is on.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">in|out.try-poll=on|off</span></code></dt><dd><p>Attempt to use poll mode with the device. Default is on.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">try-mmap=on|off</span></code></dt><dd><p>Try using memory mapped device access. Default is off.</p>
 </dd>
@@ -919,7 +953,7 @@ individual threads can also be enabled on Linux to aid debugging.</p>
 </dl>
 </section>
 <section id="hxtool-1">
-<h2>Block device options<a class="headerlink" href="#hxtool-1" title="Permalink to this heading"></a></h2>
+<h2>Block device options<a class="headerlink" href="#hxtool-1" title="Link to this heading"></a></h2>
 <p>The QEMU block device handling options have a long history and
 have gone through several iterations as the feature set and complexity
 of the block layer have grown. Many online guides to QEMU often
@@ -1417,7 +1451,7 @@ simultaneously.</p>
 <p>Note that <code class="docutils literal notranslate"><span class="pre">-virtfs</span></code> is actually just a convenience shortcut for its
 generalized form <code class="docutils literal notranslate"><span class="pre">-fsdev</span> <span class="pre">-device</span> <span class="pre">virtio-9p-pci</span></code>.</p>
 <p>The general form of pass-through file system options are:</p>
-<dl class="simple">
+<dl>
 <dt><code class="docutils literal notranslate"><span class="pre">local</span></code></dt><dd><p>Accesses to the filesystem are done by QEMU.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">synth</span></code></dt><dd><p>Synthetic filesystem, only used by QTests.</p>
@@ -1461,31 +1495,33 @@ host. Works only with security models “mapped-xattr” and
 <dt><code class="docutils literal notranslate"><span class="pre">mount_tag=mount_tag</span></code></dt><dd><p>Specifies the tag name to be used by the guest to mount this
 export point.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">multidevs=multidevs</span></code></dt><dd><p>Specifies how to deal with multiple devices being shared with a
-9p export. Supported behaviours are either “remap”, “forbid” or
-“warn”. The latter is the default behaviour on which virtfs 9p
-expects only one device to be shared with the same export, and
-if more than one device is shared and accessed via the same 9p
-export then only a warning message is logged (once) by qemu on
-host side. In order to avoid file ID collisions on guest you
-should either create a separate virtfs export for each device to
-be shared with guests (recommended way) or you might use “remap”
-instead which allows you to share multiple devices with only one
-export instead, which is achieved by remapping the original
-inode numbers from host to guest in a way that would prevent
-such collisions. Remapping inodes in such use cases is required
+<dt><code class="docutils literal notranslate"><span class="pre">multidevs=remap|forbid|warn</span></code></dt><dd><p>Specifies how to deal with multiple devices being shared with
+the same 9p export in order to avoid file ID collisions on guest.
+Supported behaviours are either “remap” (default), “forbid” or
+“warn”.</p>
+<p><code class="docutils literal notranslate"><span class="pre">remap</span></code> : assumes the possibility that more than one device is
+shared with the same 9p export. Therefore inode numbers from host
+are remapped for guest in a way that would prevent file ID
+collisions on guest. Remapping inodes in such cases is required
 because the original device IDs from host are never passed and
 exposed on guest. Instead all files of an export shared with
-virtfs always share the same device id on guest. So two files
+virtfs always share the same device ID on guest. So two files
 with identical inode numbers but from actually different devices
 on host would otherwise cause a file ID collision and hence
-potential misbehaviours on guest. “forbid” on the other hand
-assumes like “warn” that only one device is shared by the same
-export, however it will not only log a warning message but also
-deny access to additional devices on guest. Note though that
-“forbid” does currently not block all possible file access
-operations (e.g. readdir() would still return entries from other
-devices).</p>
+potential severe misbehaviours on guest.</p>
+<p><code class="docutils literal notranslate"><span class="pre">warn</span></code> : virtfs 9p expects only one device to be shared with
+the same export. If however more than one device is shared and
+accessed via the same 9p export then only a warning message is
+logged (once) by qemu on host side. No further action is performed
+in this case that would prevent file ID collisions on guest. This
+could thus lead to severe misbehaviours in this case like wrong
+files being accessed and data corruption on the exported tree.</p>
+<p><code class="docutils literal notranslate"><span class="pre">forbid</span></code> : assumes like “warn” that only one device is shared
+by the same 9p export, however it will not only log a warning
+message but also deny access to additional devices on guest. Note
+though that “forbid” does currently not block all possible file
+access operations (e.g. readdir() would still return entries from
+other devices).</p>
 </dd>
 </dl>
 </dd>
@@ -1494,7 +1530,7 @@ devices).</p>
 </dl>
 </section>
 <section id="hxtool-2">
-<h2>USB convenience options<a class="headerlink" href="#hxtool-2" title="Permalink to this heading"></a></h2>
+<h2>USB convenience options<a class="headerlink" href="#hxtool-2" title="Link to this heading"></a></h2>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-usb</span></code></dt><dd><p>Enable USB emulation on machine types with an on-board USB host
 controller (if not enabled by default). Note that on-board USB host
@@ -1537,7 +1573,7 @@ PS/2 mouse emulation when activated.</p>
 </dl>
 </section>
 <section id="hxtool-3">
-<h2>Display options<a class="headerlink" href="#hxtool-3" title="Permalink to this heading"></a></h2>
+<h2>Display options<a class="headerlink" href="#hxtool-3" title="Link to this heading"></a></h2>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-display</span> <span class="pre">type</span></code></dt><dd><p>Select type of display to use. Use <code class="docutils literal notranslate"><span class="pre">-display</span> <span class="pre">help</span></code> to list the available
 display types. Valid values for type are</p>
@@ -1700,6 +1736,15 @@ is auto.</p>
 Default is on.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">seamless-migration=[on|off]</span></code></dt><dd><p>Enable/disable spice seamless migration. Default is off.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">video-codec=&lt;codec&gt;</span></code></dt><dd><p>Provide the preferred codec the Spice server should use with the
+Gstreamer encoder. This option is only relevant when gl=on is
+specified. If no codec is provided, then the codec gstreamer:h264
+would be used as default. And, for the case where gl=off, the
+default codec to be used is determined by the Spice server.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">max-refresh-rate=rate</span></code></dt><dd><p>Provide the maximum refresh rate (or FPS) at which the encoding
+requests should be sent to the Spice server. Default would be 30.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">gl=[on|off]</span></code></dt><dd><p>Enable/disable OpenGL context. Default is off.</p>
 </dd>
@@ -1910,7 +1955,7 @@ control requests.</p>
 </dl>
 </section>
 <section id="hxtool-4">
-<h2>i386 target only<a class="headerlink" href="#hxtool-4" title="Permalink to this heading"></a></h2>
+<h2>i386 target only<a class="headerlink" href="#hxtool-4" title="Link to this heading"></a></h2>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-win2k-hack</span></code></dt><dd><p>Use it when installing Windows 2000 to avoid a disk full bug. After
 Windows 2000 is installed, you no longer need this option (this
@@ -1995,9 +2040,9 @@ eno1             UP             50:54:00:00:00:42 &lt;BROADCAST,MULTICAST,UP,LOW
 </dl>
 </section>
 <section id="hxtool-5">
-<h2>Network options<a class="headerlink" href="#hxtool-5" title="Permalink to this heading"></a></h2>
+<h2>Network options<a class="headerlink" href="#hxtool-5" title="Link to this heading"></a></h2>
 <dl>
-<dt><code class="docutils literal notranslate"><span class="pre">-nic</span> <span class="pre">[tap|bridge|user|l2tpv3|vde|netmap|af-xdp|vhost-user|socket][,...][,mac=macaddr][,model=mn]</span></code></dt><dd><p>This option is a shortcut for configuring both the on-board
+<dt><code class="docutils literal notranslate"><span class="pre">-nic</span> <span class="pre">[tap|passt|bridge|user|l2tpv3|vde|netmap|af-xdp|vhost-user|socket][,...][,mac=macaddr][,model=mn]</span></code></dt><dd><p>This option is a shortcut for configuring both the on-board
 (default) guest NIC hardware and the host network backend in one go.
 The host backend options are the same as with the corresponding
 <code class="docutils literal notranslate"><span class="pre">-netdev</span></code> options below. The guest NIC model can be set with
@@ -2012,6 +2057,91 @@ qemu-system-x86_64 -nic user,ipv6=off,model=e1000,mac=52:54:98:76:54:32</pre>
 override the default configuration (default NIC with “user” host
 network backend) which is activated if no other networking options
 are provided.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">passt,id=str[,option][,...]</span></code></dt><dd><p>Configure a passt network backend which requires no administrator
+privilege to run. Valid options are:</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">id=id</span></code></dt><dd><p>Assign symbolic name for use in monitor commands.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">path=file</span></code></dt><dd><p>Filename of the passt program to run. If it is not provided,
+passt command will be started with the help of the PATH environment
+variable.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">quiet=on|off</span></code></dt><dd><p>By default, <code class="docutils literal notranslate"><span class="pre">quiet=on</span></code> to disable informational message from
+passt. <code class="docutils literal notranslate"><span class="pre">quiet=on</span></code> is passed as <code class="docutils literal notranslate"><span class="pre">--quiet</span></code> to passt.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vhost-user=on|off</span></code></dt><dd><p>By default, <code class="docutils literal notranslate"><span class="pre">vhost-user=off</span></code> and QEMU uses the stream network
+backend to communicate with passt. If <code class="docutils literal notranslate"><span class="pre">vhost-user=on</span></code>, passt is
+started with <code class="docutils literal notranslate"><span class="pre">--vhost-user</span></code> and QEMU uses the vhost-user network
+backend to communicate with passt.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&#64;mtu</span></code></dt><dd><p>Assign MTU via DHCP/NDP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">address</span></code></dt><dd><p>IPv4 or IPv6 address</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">netmask</span></code></dt><dd><p>IPv4 mask</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mac</span></code></dt><dd><p>source MAC address</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gateway</span></code></dt><dd><p>IPv4 or IPv6 address as gateway</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">interface</span></code></dt><dd><p>Interface for addresses and routes</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">outbound</span></code></dt><dd><p>Bind to address as outbound source</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">outbound-if4</span></code></dt><dd><p>Bind to outbound interface for IPv4</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">outbound-if6</span></code></dt><dd><p>Bind to outbound interface for IPv6</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dns</span></code></dt><dd><p>IPv4 or IPv6 address as DNS</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">search</span></code></dt><dd><p>Search domains</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">fqdn</span></code></dt><dd><p>FQDN to configure client with</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dhcp-dns</span></code></dt><dd><p>Enable/disable DNS list in DHCP/DHCPv6/NDP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dhcp-search</span></code></dt><dd><p>Enable/disable list in DHCP/DHCPv6/NDP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">map-host-loopback</span></code></dt><dd><p>Addresse to refer to host</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">map-guest-addr</span></code></dt><dd><p>Addr to translate to guest’s address</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dns-forward</span></code></dt><dd><p>Forward DNS queries sent to</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dns-host</span></code></dt><dd><p>Host nameserver to direct queries to</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">tcp</span></code></dt><dd><p>Enable/disable TCP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">udp</span></code></dt><dd><p>Enable/disable UDP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">icmp</span></code></dt><dd><p>Enable/disable ICMP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dhcp</span></code></dt><dd><p>Enable/disable DHCP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ndp</span></code></dt><dd><p>Enable/disable NDP</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">dhcpv6</span></code></dt><dd><p>Enable/disable DHCPv6</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ra</span></code></dt><dd><p>Enable/disable route advertisements</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">freebind</span></code></dt><dd><p>Bind to any address for forwarding</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ipv4</span></code></dt><dd><p>Enable/disable IPv4</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ipv6</span></code></dt><dd><p>Enable/disable IPv6</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">tcp-ports</span></code></dt><dd><p>TCP ports to forward</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">udp-ports</span></code></dt><dd><p>UDP ports to forward</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">param=string</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">string</span></code> will be passed to passt has a command line parameter,
+we can have multiple occurences of the <code class="docutils literal notranslate"><span class="pre">param</span></code> parameter to
+pass multiple parameters to passt.</p>
+<p>For instance, to pass <code class="docutils literal notranslate"><span class="pre">--trace</span> <span class="pre">--log=trace.log</span></code>:</p>
+</dd>
+</dl>
+<pre class="literal-block">qemu-system-x86_64 -nic passt,param=--trace,param=--log=trace.log</pre>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">user,id=id[,option][,option][,...]</span></code></dt><dd><p>Configure user mode host network backend which requires no
 administrator privilege to run. Valid options are:</p>
@@ -2444,7 +2574,7 @@ vde_switch -F -sock /tmp/myswitch
 # launch QEMU instance
 qemu-system-x86_64 linux.img -nic vde,sock=/tmp/myswitch</pre>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">af-xdp,id=str,ifname=name[,mode=native|skb][,force-copy=on|off][,queues=n][,start-queue=m][,inhibit=on|off][,sock-fds=x:y:...:z]</span></code></dt><dd><p>Configure AF_XDP backend to connect to a network interface ‘name’
+<dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">af-xdp,id=str,ifname=name[,mode=native|skb][,force-copy=on|off][,queues=n][,start-queue=m][,inhibit=on|off][,sock-fds=x:y:...:z][,map-path=/path/to/socket/map][,map-start-index=i]</span></code></dt><dd><p>Configure AF_XDP backend to connect to a network interface ‘name’
 using AF_XDP socket.  A specific program attach mode for a default
 XDP program can be forced with ‘mode’, defaults to best-effort,
 where the likely most performant mode will be in use.  Number of queues
@@ -2475,11 +2605,22 @@ ethtool -N eth0 flow-type ether \
 qemu-system-x86_64 linux.img -device virtio-net-pci,netdev=n1 \
     -netdev af-xdp,id=n1,ifname=eth0,queues=1,start-queue=1</pre>
 <p>XDP program can also be loaded externally.  In this case ‘inhibit’ option
-should be set to ‘on’ and ‘sock-fds’ provided with file descriptors for
+should be set to ‘on’.  Either ‘sock-fds’ or ‘map-path’ can be used with
+‘inhibit’ enabled.  ‘sock-fds’ can be provided with file descriptors for
 already open but not bound XDP sockets already added to a socket map for
 corresponding queues.  One socket per queue.</p>
 <pre class="literal-block">qemu-system-x86_64 linux.img -device virtio-net-pci,netdev=n1 \
     -netdev af-xdp,id=n1,ifname=eth0,queues=3,inhibit=on,sock-fds=15:16:17</pre>
+<p>For the ‘inhibit’ option set to ‘on’ used together with ‘map-path’ it is
+expected that the XDP program with the socket map is already loaded on
+the networking device and the map pinned into BPF file system.  The path
+to the pinned map is then passed to QEMU which then creates the file
+descriptors and inserts them into the existing socket map.</p>
+<pre class="literal-block">qemu-system-x86_64 linux.img -device virtio-net-pci,netdev=n1 \
+    -netdev af-xdp,id=n1,ifname=eth0,queues=2,inhibit=on,map-path=/sys/fs/bpf/xsks_map</pre>
+<p>Additionally, ‘map-start-index’ can be used to specify the start offset
+for insertion into the socket map.  The combination of ‘map-path’ and
+‘sock-fds’ together is not supported.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">vhost-user,chardev=id[,vhostforce=on|off][,queues=n]</span></code></dt><dd><p>Establish a vhost-user netdev, backed by a chardev id. The chardev
 should be a unix domain socket backed one. The vhost-user uses a
@@ -2525,17 +2666,17 @@ created. QEMU can emulate several different models of network card.
 Use <code class="docutils literal notranslate"><span class="pre">-net</span> <span class="pre">nic,model=help</span></code> for a list of available devices for your
 target.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-net</span> <span class="pre">user|tap|bridge|socket|l2tpv3|vde[,...][,name=name]</span></code></dt><dd><p>Configure a host network backend (with the options corresponding to
+<dt><code class="docutils literal notranslate"><span class="pre">-net</span> <span class="pre">user|passt|tap|bridge|socket|l2tpv3|vde[,...][,name=name]</span></code></dt><dd><p>Configure a host network backend (with the options corresponding to
 the same <code class="docutils literal notranslate"><span class="pre">-netdev</span></code> option) and connect it to the emulated hub 0
 (the default hub). Use name to specify the name of the hub port.</p>
 </dd>
 </dl>
 </section>
 <section id="hxtool-6">
-<h2>Character device options<a class="headerlink" href="#hxtool-6" title="Permalink to this heading"></a></h2>
+<h2>Character device options<a class="headerlink" href="#hxtool-6" title="Link to this heading"></a></h2>
 <p>The general form of a character device option is:</p>
 <dl>
-<dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">backend,id=id[,mux=on|off][,options]</span></code></dt><dd><p>Backend is one of: <code class="docutils literal notranslate"><span class="pre">null</span></code>, <code class="docutils literal notranslate"><span class="pre">socket</span></code>, <code class="docutils literal notranslate"><span class="pre">udp</span></code>, <code class="docutils literal notranslate"><span class="pre">msmouse</span></code>,
+<dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">backend,id=id[,mux=on|off][,options]</span></code></dt><dd><p>Backend is one of: <code class="docutils literal notranslate"><span class="pre">null</span></code>, <code class="docutils literal notranslate"><span class="pre">socket</span></code>, <code class="docutils literal notranslate"><span class="pre">udp</span></code>, <code class="docutils literal notranslate"><span class="pre">msmouse</span></code>, <code class="docutils literal notranslate"><span class="pre">hub</span></code>,
 <code class="docutils literal notranslate"><span class="pre">vc</span></code>, <code class="docutils literal notranslate"><span class="pre">ringbuf</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">pipe</span></code>, <code class="docutils literal notranslate"><span class="pre">console</span></code>, <code class="docutils literal notranslate"><span class="pre">serial</span></code>,
 <code class="docutils literal notranslate"><span class="pre">pty</span></code>, <code class="docutils literal notranslate"><span class="pre">stdio</span></code>, <code class="docutils literal notranslate"><span class="pre">braille</span></code>, <code class="docutils literal notranslate"><span class="pre">parallel</span></code>,
 <code class="docutils literal notranslate"><span class="pre">spicevmc</span></code>, <code class="docutils literal notranslate"><span class="pre">spiceport</span></code>. The specific backend will determine the
@@ -2583,9 +2724,10 @@ multiplexed character backends; for instance <code class="docutils literal notra
 creates a multiplexed stdio backend connected to the serial port and
 the QEMU monitor, and <code class="docutils literal notranslate"><span class="pre">-nographic</span></code> also multiplexes the console
 and the monitor to stdio.</p>
-<p>There is currently no support for multiplexing in the other
-direction (where a single QEMU front end takes input and output from
-multiple chardevs).</p>
+<p>If you need to aggregate data in the opposite direction (where one
+QEMU frontend interface receives input and output from multiple
+backend chardev devices), please refer to the paragraph below
+regarding chardev <code class="docutils literal notranslate"><span class="pre">hub</span></code> aggregator device configuration.</p>
 <p>Every backend supports the <code class="docutils literal notranslate"><span class="pre">logfile</span></code> option, which supplies the
 path to a file to record all data transmitted via the backend. The
 <code class="docutils literal notranslate"><span class="pre">logappend</span></code> option controls whether the log file will be truncated
@@ -2663,6 +2805,40 @@ If neither is specified the device may use either protocol.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">msmouse,id=id</span></code></dt><dd><p>Forward QEMU’s emulated msmouse events to the guest. <code class="docutils literal notranslate"><span class="pre">msmouse</span></code>
 does not take any options.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">hub,id=id,chardevs.0=id[,chardevs.N=id]</span></code></dt><dd><p>Explicitly create chardev backend hub device with the possibility
+to aggregate input from multiple backend devices and forward it to
+a single frontend device. Additionally, <code class="docutils literal notranslate"><span class="pre">hub</span></code> device takes the
+output from the frontend device and sends it back to all the
+connected backend devices. This allows for seamless interaction
+between different backend devices and a single frontend
+interface. Aggregation supported for up to 4 chardev
+devices. (Since 10.0)</p>
+<p>For example, the following is a use case of 2 backend devices:
+virtual console <code class="docutils literal notranslate"><span class="pre">vc0</span></code> and a pseudo TTY <code class="docutils literal notranslate"><span class="pre">pty0</span></code> connected to
+a single virtio hvc console frontend device with a hub <code class="docutils literal notranslate"><span class="pre">hub0</span></code>
+help. Virtual console renders text to an image, which can be
+shared over the VNC protocol. In turn, pty backend provides
+bidirectional communication to the virtio hvc console over the
+pseudo TTY file. The example configuration can be as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">chardev</span> <span class="n">pty</span><span class="p">,</span><span class="n">path</span><span class="o">=/</span><span class="n">tmp</span><span class="o">/</span><span class="n">pty</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">pty0</span> \
+<span class="o">-</span><span class="n">chardev</span> <span class="n">vc</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">vc0</span> \
+<span class="o">-</span><span class="n">chardev</span> <span class="n">hub</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">hub0</span><span class="p">,</span><span class="n">chardevs</span><span class="mf">.0</span><span class="o">=</span><span class="n">pty0</span><span class="p">,</span><span class="n">chardevs</span><span class="mf">.1</span><span class="o">=</span><span class="n">vc0</span> \
+<span class="o">-</span><span class="n">device</span> <span class="n">virtconsole</span><span class="p">,</span><span class="n">chardev</span><span class="o">=</span><span class="n">hub0</span> \
+<span class="o">-</span><span class="n">vnc</span> <span class="mf">0.0.0.0</span><span class="p">:</span><span class="mi">0</span>
+</pre></div>
+</div>
+<p>Once QEMU starts VNC client and any TTY emulator can be used to
+control a single hvc console:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start TTY emulator</span>
+<span class="n">tio</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">pty</span>
+
+<span class="c1"># Start VNC client and switch to virtual console Ctrl-Alt-2</span>
+<span class="n">vncviewer</span> <span class="p">:</span><span class="mi">0</span>
+</pre></div>
+</div>
+<p>Several frontend devices is not supported. Stacking of multiplexers
+and hub devices is not supported as well.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-chardev</span> <span class="pre">vc,id=id[[,width=width][,height=height]][[,cols=cols][,rows=rows]]</span></code></dt><dd><p>Connect to a QEMU text console. <code class="docutils literal notranslate"><span class="pre">vc</span></code> may optionally be given a
 specific size.</p>
@@ -2745,7 +2921,7 @@ traffic identified by a name (preferably a fqdn).</p>
 </dl>
 </section>
 <section id="hxtool-7">
-<h2>TPM device options<a class="headerlink" href="#hxtool-7" title="Permalink to this heading"></a></h2>
+<h2>TPM device options<a class="headerlink" href="#hxtool-7" title="Link to this heading"></a></h2>
 <p>The general form of a TPM device option is:</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-tpmdev</span> <span class="pre">backend,id=id[,options]</span></code></dt><dd><p>The specific backend type will determine the applicable options. The
@@ -2797,7 +2973,7 @@ that provides connection to the software TPM server.</p>
 </dl>
 </section>
 <section id="hxtool-8">
-<h2>Boot Image or Kernel specific<a class="headerlink" href="#hxtool-8" title="Permalink to this heading"></a></h2>
+<h2>Boot Image or Kernel specific<a class="headerlink" href="#hxtool-8" title="Link to this heading"></a></h2>
 <p>There are broadly 4 ways you can boot a system with QEMU.</p>
 <blockquote>
 <div><ul class="simple">
@@ -2842,6 +3018,8 @@ Linux kernel for how kernels for that architecture must be started.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">-kernel</span> <span class="pre">bzImage</span></code></dt><dd><p>Use bzImage as kernel image. The kernel can be either a Linux kernel
 or in multiboot format.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-shim</span> <span class="pre">shim.efi</span></code></dt><dd><p>Use ‘shim.efi’ to boot the kernel</p>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-append</span> <span class="pre">cmdline</span></code></dt><dd><p>Use cmdline as kernel command line</p>
 </dd>
 </dl>
@@ -2873,7 +3051,7 @@ the guest image is:</p>
 <p><code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">guest-loader,addr=&lt;addr&gt;[,kernel=&lt;path&gt;,[bootargs=&lt;arguments&gt;]][,initrd=&lt;path&gt;]</span></code></p>
 </section>
 <section id="hxtool-9">
-<h2>Debug/Expert options<a class="headerlink" href="#hxtool-9" title="Permalink to this heading"></a></h2>
+<h2>Debug/Expert options<a class="headerlink" href="#hxtool-9" title="Link to this heading"></a></h2>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-compat</span> <span class="pre">[deprecated-input=&#64;var{input-policy}][,deprecated-output=&#64;var{output-policy}]</span></code></dt><dd><p>Set policy for handling deprecated management interfaces (experimental):</p>
 <dl class="simple">
@@ -3119,13 +3297,17 @@ option is experimental.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-S</span></code></dt><dd><p>Do not start CPU at startup (you must type ‘c’ in the monitor).</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-overcommit</span> <span class="pre">mem-lock=on|off</span></code></dt><dd><p></p>
+<dt><code class="docutils literal notranslate"><span class="pre">-overcommit</span> <span class="pre">mem-lock=on|off|on-fault</span></code></dt><dd><p></p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-overcommit</span> <span class="pre">cpu-pm=on|off</span></code></dt><dd><p>Run qemu with hints about host resource overcommit. The default is
 to assume that host overcommits all resources.</p>
 <p>Locking qemu and guest memory can be enabled via <code class="docutils literal notranslate"><span class="pre">mem-lock=on</span></code>
-(disabled by default). This works when host memory is not
-overcommitted and reduces the worst-case latency for guest.</p>
+or <code class="docutils literal notranslate"><span class="pre">mem-lock=on-fault</span></code> (disabled by default). This works when
+host memory is not overcommitted and reduces the worst-case latency for
+guest. The on-fault option is better for reducing the memory footprint
+since it makes allocations lazy, but the pages still get locked in place
+once faulted by the guest or QEMU. Note that the two options are mutually
+exclusive.</p>
 <p>Guest ability to manage power state of host cpus (increasing latency
 for other processes on the same host cpu, but decreasing latency for
 guest) can be enabled via <code class="docutils literal notranslate"><span class="pre">cpu-pm=on</span></code> (disabled by default). This
@@ -3241,13 +3423,13 @@ superscalar out of order cores with complex cache hierarchies. The
 number of instructions executed often has little or no correlation
 with actual performance.</p>
 <p>When the virtual cpu is sleeping, the virtual time will advance at
-default speed unless <code class="docutils literal notranslate"><span class="pre">sleep=on</span></code> is specified. With
-<code class="docutils literal notranslate"><span class="pre">sleep=on</span></code>, the virtual time will jump to the next timer
+default speed unless <code class="docutils literal notranslate"><span class="pre">sleep=off</span></code> is specified. With
+<code class="docutils literal notranslate"><span class="pre">sleep=off</span></code>, the virtual time will jump to the next timer
 deadline instantly whenever the virtual cpu goes to sleep mode and
 will not advance if no timer is enabled. This behavior gives
 deterministic execution times from the guest point of view.
-The default if icount is enabled is <code class="docutils literal notranslate"><span class="pre">sleep=off</span></code>.
-<code class="docutils literal notranslate"><span class="pre">sleep=on</span></code> cannot be used together with either <code class="docutils literal notranslate"><span class="pre">shift=auto</span></code>
+The default if icount is enabled is <code class="docutils literal notranslate"><span class="pre">sleep=on</span></code>.
+<code class="docutils literal notranslate"><span class="pre">sleep=off</span></code> cannot be used together with either <code class="docutils literal notranslate"><span class="pre">shift=auto</span></code>
 or <code class="docutils literal notranslate"><span class="pre">align=on</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">align=on</span></code> will activate the delay algorithm which will try to
 synchronise the host clock and the virtual clock. The goal is to
@@ -3292,6 +3474,13 @@ For instance you could use the either of the following to change the
 escape character to Control-t.</p>
 <p><code class="docutils literal notranslate"><span class="pre">-echr</span> <span class="pre">0x14</span></code>; <code class="docutils literal notranslate"><span class="pre">-echr</span> <span class="pre">20</span></code></p>
 </dd>
+</dl>
+<p>The -incoming option specifies the migration channel for an incoming
+migration.  It may be used multiple times to specify multiple
+migration channel types.  The channel type is specified in &lt;channel&gt;,
+or is ‘main’ for all other forms of -incoming.  If multiple -incoming
+options are specified for a channel type, the last one takes precedence.</p>
+<dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">tcp:[host]:port[,to=maxport][,ipv4=on|off][,ipv6=on|off]</span></code></dt><dd><p></p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">rdma:host:port[,ipv4=on|off][,ipv6=on|off]</span></code></dt><dd><p>Prepare for incoming migration, listen on a given tcp port.</p>
@@ -3306,6 +3495,18 @@ offset allows the common size suffixes, or a 0x prefix, but not both.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">exec:cmdline</span></code></dt><dd><p>Accept incoming migration as an output from specified external
 command.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">&lt;channel&gt;</span></code></dt><dd><p>Accept incoming migration on the migration channel.  For the syntax
+of &lt;channel&gt;, see the QAPI documentation of <code class="docutils literal notranslate"><span class="pre">MigrationChannel</span></code>.
+Examples:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">incoming</span> <span class="s1">&#39;{&quot;channel-type&quot;: &quot;main&quot;,</span>
+            <span class="s2">&quot;addr&quot;</span><span class="p">:</span> <span class="p">{</span> <span class="s2">&quot;transport&quot;</span><span class="p">:</span> <span class="s2">&quot;socket&quot;</span><span class="p">,</span>
+                      <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;unix&quot;</span><span class="p">,</span>
+                      <span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;my.sock&quot;</span> <span class="p">}}</span><span class="s1">&#39;</span>
+
+<span class="o">-</span><span class="n">incoming</span> <span class="n">main</span><span class="p">,</span><span class="n">addr</span><span class="o">.</span><span class="n">transport</span><span class="o">=</span><span class="n">socket</span><span class="p">,</span><span class="n">addr</span><span class="o">.</span><span class="n">type</span><span class="o">=</span><span class="n">unix</span><span class="p">,</span><span class="n">addr</span><span class="o">.</span><span class="n">path</span><span class="o">=</span><span class="n">my</span><span class="o">.</span><span class="n">sock</span>
+</pre></div>
+</div>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-incoming</span> <span class="pre">defer</span></code></dt><dd><p>Wait for the URI to be specified via migrate_incoming. The monitor
 can be used to change settings (such as migration parameters) prior
 to issuing the migrate_incoming to allow the migration to begin.</p>
@@ -3317,10 +3518,6 @@ an unmigratable state.</p>
 devices like serial port, parallel port, virtual console, monitor
 device, VGA adapter, floppy and CD-ROM drive and others. The
 <code class="docutils literal notranslate"><span class="pre">-nodefaults</span></code> option will disable all those default devices.</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-runas</span> <span class="pre">user</span></code></dt><dd><p>Immediately before starting guest execution, drop root privileges,
-switching to the specified user. This option is deprecated, use
-<code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">user=...</span></code> instead.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-prom-env</span> <span class="pre">variable=value</span></code></dt><dd><p>Set OpenBIOS nvram variable to given value (PPC, SPARC only).</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qemu</span><span class="o">-</span><span class="n">system</span><span class="o">-</span><span class="n">sparc</span> <span class="o">-</span><span class="n">prom</span><span class="o">-</span><span class="n">env</span> <span class="s1">&#39;auto-boot?=false&#39;</span> \
@@ -3443,7 +3640,7 @@ forcefully killed with SIGKILL before the main QEMU process has
 terminated completely.</p>
 <p><code class="docutils literal notranslate"><span class="pre">chroot=dir</span></code> can be used for doing a chroot to the specified directory
 immediately before starting the guest execution. This is especially useful
-in combination with -runas.</p>
+in combination with <code class="docutils literal notranslate"><span class="pre">user=...</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">user=username</span></code> or <code class="docutils literal notranslate"><span class="pre">user=uid:gid</span></code> can be used to drop root privileges
 before starting guest execution. QEMU will use the <code class="docutils literal notranslate"><span class="pre">setuid</span></code> and <code class="docutils literal notranslate"><span class="pre">setgid</span></code>
 system calls to switch to the specified identity.  Note that the
@@ -3474,7 +3671,7 @@ names, line numbers and JITted code.</p>
 </dl>
 </section>
 <section id="hxtool-10">
-<h2>Generic object creation<a class="headerlink" href="#hxtool-10" title="Permalink to this heading"></a></h2>
+<h2>Generic object creation<a class="headerlink" href="#hxtool-10" title="Link to this heading"></a></h2>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">typename[,prop1=value1,...]</span></code></dt><dd><p>Create a new object of type typename setting properties in the order
 they are specified. Note that the ‘id’ property must be set. These
@@ -3993,6 +4190,26 @@ boot with -kernel. The default is off. (Since 6.2)</p>
     -machine ...,memory-encryption=sev0 \
     .....</pre>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">igvm-cfg,file=file</span></code></dt><dd><p>Create an IGVM configuration object that defines the initial state
+of the guest using a file in that conforms to the Independent Guest
+Virtual Machine (IGVM) file format.</p>
+<p>This is currently only supported by <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">q35</span></code> and
+<code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">pc</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">file</span></code> parameter is used to specify the IGVM file to load.
+When provided, the IGVM file is used to populate the initial
+memory of the virtual machine and, depending on the platform, can
+define the initial processor state, memory map and parameters.</p>
+<p>The IGVM file is expected to contain the firmware for the virtual
+machine, therefore an <code class="docutils literal notranslate"><span class="pre">igvm-cfg</span></code> object cannot be provided along
+with other ways of specifying firmware, such as the <code class="docutils literal notranslate"><span class="pre">-bios</span></code>
+parameter on x86 machines.</p>
+<p>e.g to launch a machine providing the firmware in an IGVM file</p>
+<pre class="literal-block"># qemu-system-x86_64 \
+    ...... \
+    -object igvm-cfg,id=igvm0,file=bios.igvm \
+    -machine ...,igvm-cfg=igvm0 \
+    .....</pre>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">authz-simple,id=id,identity=string</span></code></dt><dd><p>Create an authorization object that will control access to
 network services.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">identity</span></code> parameter is identifies the user and its format
@@ -4112,7 +4329,7 @@ its default.</p>
 </dl>
 </section>
 <section id="device-url-syntax">
-<h2>Device URL Syntax<a class="headerlink" href="#device-url-syntax" title="Permalink to this heading"></a></h2>
+<h2>Device URL Syntax<a class="headerlink" href="#device-url-syntax" title="Link to this heading"></a></h2>
 <p>In addition to using normal file images for the emulated storage
 devices, QEMU can also use networked resources such as iSCSI devices.
 These are specified using a special URL syntax.</p>
@@ -4271,7 +4488,7 @@ qemu-system-x86_64 -drive file=/tmp/test.qcow2</pre>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -4282,7 +4499,7 @@ qemu-system-x86_64 -drive file=/tmp/test.qcow2</pre>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

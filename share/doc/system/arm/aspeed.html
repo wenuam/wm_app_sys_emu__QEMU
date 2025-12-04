@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aspeed family boards (ast2500-evb, ast2600-evb, ast2700-evb, bletchley-bmc, fuji-bmc, fby35-bmc, fp5280g2-bmc, g220a-bmc, palmetto-bmc, qcom-dc-scm-v1-bmc, qcom-firework-bmc, quanta-q71l-bmc, rainier-bmc, romulus-bmc, sonorapass-bmc, supermicrox11-bmc, supermicrox11spi-bmc, tiogapass-bmc, tacoma-bmc, witherspoon-bmc, yosemitev2-bmc) &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+  <title>Aspeed family boards (ast2500-evb, ast2600-evb, ast2700-evb, bletchley-bmc, fuji-bmc, gb200nvl-bmc, fby35-bmc, fp5280g2-bmc, g220a-bmc, palmetto-bmc, qcom-dc-scm-v1-bmc, qcom-firework-bmc, quanta-q71l-bmc, rainier-bmc, romulus-bmc, sonorapass-bmc, supermicrox11-bmc, supermicrox11spi-bmc, tiogapass-bmc, witherspoon-bmc, yosemitev2-bmc) &mdash; QEMU  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -82,6 +81,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -98,7 +98,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -106,6 +108,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -125,9 +128,9 @@
           <li class="breadcrumb-item"><a href="../index.html">System Emulation</a></li>
           <li class="breadcrumb-item"><a href="../targets.html">QEMU System Emulator Targets</a></li>
           <li class="breadcrumb-item"><a href="../target-arm.html">Arm System emulator</a></li>
-      <li class="breadcrumb-item active">Aspeed family boards (<code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2600-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2700-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">bletchley-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fuji-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fby35-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fp5280g2-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">g220a-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">palmetto-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">quanta-q71l-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">rainier-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">romulus-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">sonorapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11spi-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">tiogapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">tacoma-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">witherspoon-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">yosemitev2-bmc</span></code>)</li>
+      <li class="breadcrumb-item active">Aspeed family boards (<code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2600-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2700-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">bletchley-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fuji-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">gb200nvl-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fby35-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fp5280g2-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">g220a-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">palmetto-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">quanta-q71l-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">rainier-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">romulus-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">sonorapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11spi-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">tiogapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">witherspoon-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">yosemitev2-bmc</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/arm/aspeed.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/arm/aspeed.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -135,14 +138,13 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="aspeed-family-boards-ast2500-evb-ast2600-evb-ast2700-evb-bletchley-bmc-fuji-bmc-fby35-bmc-fp5280g2-bmc-g220a-bmc-palmetto-bmc-qcom-dc-scm-v1-bmc-qcom-firework-bmc-quanta-q71l-bmc-rainier-bmc-romulus-bmc-sonorapass-bmc-supermicrox11-bmc-supermicrox11spi-bmc-tiogapass-bmc-tacoma-bmc-witherspoon-bmc-yosemitev2-bmc">
-<h1>Aspeed family boards (<code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2600-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2700-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">bletchley-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fuji-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fby35-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fp5280g2-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">g220a-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">palmetto-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">quanta-q71l-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">rainier-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">romulus-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">sonorapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11spi-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">tiogapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">tacoma-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">witherspoon-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">yosemitev2-bmc</span></code>)<a class="headerlink" href="#aspeed-family-boards-ast2500-evb-ast2600-evb-ast2700-evb-bletchley-bmc-fuji-bmc-fby35-bmc-fp5280g2-bmc-g220a-bmc-palmetto-bmc-qcom-dc-scm-v1-bmc-qcom-firework-bmc-quanta-q71l-bmc-rainier-bmc-romulus-bmc-sonorapass-bmc-supermicrox11-bmc-supermicrox11spi-bmc-tiogapass-bmc-tacoma-bmc-witherspoon-bmc-yosemitev2-bmc" title="Permalink to this heading"></a></h1>
+  <section id="aspeed-family-boards-ast2500-evb-ast2600-evb-ast2700-evb-bletchley-bmc-fuji-bmc-gb200nvl-bmc-fby35-bmc-fp5280g2-bmc-g220a-bmc-palmetto-bmc-qcom-dc-scm-v1-bmc-qcom-firework-bmc-quanta-q71l-bmc-rainier-bmc-romulus-bmc-sonorapass-bmc-supermicrox11-bmc-supermicrox11spi-bmc-tiogapass-bmc-witherspoon-bmc-yosemitev2-bmc">
+<h1>Aspeed family boards (<code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2600-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">ast2700-evb</span></code>, <code class="docutils literal notranslate"><span class="pre">bletchley-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fuji-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">gb200nvl-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fby35-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">fp5280g2-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">g220a-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">palmetto-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">quanta-q71l-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">rainier-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">romulus-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">sonorapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">supermicrox11spi-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">tiogapass-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">witherspoon-bmc</span></code>, <code class="docutils literal notranslate"><span class="pre">yosemitev2-bmc</span></code>)<a class="headerlink" href="#aspeed-family-boards-ast2500-evb-ast2600-evb-ast2700-evb-bletchley-bmc-fuji-bmc-gb200nvl-bmc-fby35-bmc-fp5280g2-bmc-g220a-bmc-palmetto-bmc-qcom-dc-scm-v1-bmc-qcom-firework-bmc-quanta-q71l-bmc-rainier-bmc-romulus-bmc-sonorapass-bmc-supermicrox11-bmc-supermicrox11spi-bmc-tiogapass-bmc-witherspoon-bmc-yosemitev2-bmc" title="Link to this heading"></a></h1>
 <p>The QEMU Aspeed machines model BMCs of various OpenPOWER systems and
 Aspeed evaluation boards. They are based on different releases of the
 Aspeed SoC : the AST2400 integrating an ARM926EJ-S CPU (400MHz), the
 AST2500 with an ARM1176JZS CPU (800MHz), the AST2600
-with dual cores ARM Cortex-A7 CPUs (1.2GHz) and more recently the AST2700
-with quad cores ARM Cortex-A35 64 bits CPUs (1.6GHz)</p>
+with dual cores ARM Cortex-A7 CPUs (1.2GHz).</p>
 <p>The SoC comes with RAM, Gigabit ethernet, USB, SD/MMC, USB, SPI, I2C,
 etc.</p>
 <p>AST2400 SoC based machines :</p>
@@ -166,20 +168,16 @@ etc.</p>
 <p>AST2600 SoC based machines :</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ast2600-evb</span></code>          Aspeed AST2600 Evaluation board (Cortex-A7)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">tacoma-bmc</span></code>           OpenPOWER Witherspoon POWER9 AST2600 BMC</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rainier-bmc</span></code>          IBM Rainier POWER10 BMC</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">fuji-bmc</span></code>             Facebook Fuji BMC</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">bletchley-bmc</span></code>        Facebook Bletchley BMC</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">fby35-bmc</span></code>            Facebook fby35 BMC</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gb200nvl-bmc</span></code>         Nvidia GB200nvl BMC</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code>   Qualcomm DC-SCM V1 BMC</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code>    Qualcomm Firework BMC</p></li>
 </ul>
-<p>AST2700 SoC based machines :</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">ast2700-evb</span></code>          Aspeed AST2700 Evaluation board (Cortex-A35)</p></li>
-</ul>
 <section id="supported-devices">
-<h2>Supported devices<a class="headerlink" href="#supported-devices" title="Permalink to this heading"></a></h2>
+<h2>Supported devices<a class="headerlink" href="#supported-devices" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p>SMP (for the AST2600 Cortex-A7)</p></li>
@@ -212,7 +210,7 @@ etc.</p>
 </div></blockquote>
 </section>
 <section id="missing-devices">
-<h2>Missing devices<a class="headerlink" href="#missing-devices" title="Permalink to this heading"></a></h2>
+<h2>Missing devices<a class="headerlink" href="#missing-devices" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p>Coprocessor support</p></li>
@@ -229,7 +227,7 @@ etc.</p>
 </div></blockquote>
 </section>
 <section id="boot-options">
-<h2>Boot options<a class="headerlink" href="#boot-options" title="Permalink to this heading"></a></h2>
+<h2>Boot options<a class="headerlink" href="#boot-options" title="Link to this heading"></a></h2>
 <p>The Aspeed machines can be started using the <code class="docutils literal notranslate"><span class="pre">-kernel</span></code> and <code class="docutils literal notranslate"><span class="pre">-dtb</span></code> options
 to load a Linux kernel or from a firmware. Images can be downloaded from the
 OpenBMC jenkins :</p>
@@ -245,7 +243,7 @@ OpenBMC jenkins :</p>
 <div><p><a class="reference external" href="https://github.com/AspeedTech-BMC/openbmc/releases">https://github.com/AspeedTech-BMC/openbmc/releases</a></p>
 </div></blockquote>
 <section id="booting-from-a-kernel-image">
-<h3>Booting from a kernel image<a class="headerlink" href="#booting-from-a-kernel-image" title="Permalink to this heading"></a></h3>
+<h3>Booting from a kernel image<a class="headerlink" href="#booting-from-a-kernel-image" title="Link to this heading"></a></h3>
 <p>To boot a kernel directly from a Linux build tree:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-arm<span class="w"> </span>-M<span class="w"> </span>ast2600-evb<span class="w"> </span>-nographic<span class="w"> </span><span class="se">\</span>
 <span class="w">      </span>-kernel<span class="w"> </span>arch/arm/boot/zImage<span class="w"> </span><span class="se">\</span>
@@ -255,7 +253,7 @@ OpenBMC jenkins :</p>
 </div>
 </section>
 <section id="booting-from-a-flash-image">
-<h3>Booting from a flash image<a class="headerlink" href="#booting-from-a-flash-image" title="Permalink to this heading"></a></h3>
+<h3>Booting from a flash image<a class="headerlink" href="#booting-from-a-flash-image" title="Link to this heading"></a></h3>
 <p>The machine options specific to Aspeed to boot from a flash image are :</p>
 <blockquote>
 <div><ul class="simple">
@@ -298,7 +296,7 @@ device. It is slower to start but closer to what HW does. Using the
 machine option <code class="docutils literal notranslate"><span class="pre">execute-in-place</span></code> has a similar effect.</p>
 </section>
 <section id="booting-from-an-emmc-image">
-<h3>Booting from an eMMC image<a class="headerlink" href="#booting-from-an-emmc-image" title="Permalink to this heading"></a></h3>
+<h3>Booting from an eMMC image<a class="headerlink" href="#booting-from-an-emmc-image" title="Link to this heading"></a></h3>
 <p>The machine options specific to Aspeed machines to boot from an eMMC
 image are :</p>
 <blockquote>
@@ -351,7 +349,7 @@ associated backend directly on the command line, such as :</p>
 refactor the sdhci bus model.</p>
 </section>
 <section id="other-booting-options">
-<h3>Other booting options<a class="headerlink" href="#other-booting-options" title="Permalink to this heading"></a></h3>
+<h3>Other booting options<a class="headerlink" href="#other-booting-options" title="Link to this heading"></a></h3>
 <p>Other machine options specific to Aspeed machines are :</p>
 <blockquote>
 <div><ul class="simple">
@@ -367,15 +365,86 @@ under Linux), use :</p>
 </pre></div>
 </div>
 </section>
+</section>
+</section>
+<section id="aspeed-2700-family-boards-ast2700-evb">
+<h1>Aspeed 2700 family boards (<code class="docutils literal notranslate"><span class="pre">ast2700-evb</span></code>)<a class="headerlink" href="#aspeed-2700-family-boards-ast2700-evb" title="Link to this heading"></a></h1>
+<p>The QEMU Aspeed machines model BMCs of Aspeed evaluation boards.
+They are based on different releases of the Aspeed SoC :
+the AST2700 with quad cores ARM Cortex-A35 64 bits CPUs (1.6GHz).</p>
+<p>The SoC comes with RAM, Gigabit ethernet, USB, SD/MMC, USB, SPI, I2C,
+etc.</p>
+<p>AST2700 SoC based machines :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ast2700-evb</span></code>          Aspeed AST2700 Evaluation board (Cortex-A35)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ast2700fc</span></code>            Aspeed AST2700 Evaluation board (Cortex-A35 + Cortex-M4)</p></li>
+</ul>
+<section id="id1">
+<h2>Supported devices<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<blockquote>
+<div><ul class="simple">
+<li><p>Interrupt Controller</p></li>
+<li><p>Timer Controller</p></li>
+<li><p>RTC Controller</p></li>
+<li><p>I2C Controller</p></li>
+<li><p>System Control Unit (SCU)</p></li>
+<li><p>SRAM mapping</p></li>
+<li><p>X-DMA Controller (basic interface)</p></li>
+<li><p>Static Memory Controller (SMC or FMC) - Only SPI Flash support</p></li>
+<li><p>SPI Memory Controller</p></li>
+<li><p>USB 2.0 Controller</p></li>
+<li><p>SD/MMC storage controllers</p></li>
+<li><p>SDRAM controller (dummy interface for basic settings and training)</p></li>
+<li><p>Watchdog Controller</p></li>
+<li><p>GPIO Controller (Master only)</p></li>
+<li><p>UART</p></li>
+<li><p>Ethernet controllers</p></li>
+<li><p>Front LEDs (PCA9552 on I2C bus)</p></li>
+<li><p>LPC Peripheral Controller (a subset of subdevices are supported)</p></li>
+<li><p>Hash/Crypto Engine (HACE) - Hash support only. TODO: Crypto</p></li>
+<li><p>ADC</p></li>
+<li><p>eMMC Boot Controller (dummy)</p></li>
+<li><p>PECI Controller (minimal)</p></li>
+<li><p>I3C Controller</p></li>
+<li><p>Internal Bridge Controller (SLI dummy)</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="id2">
+<h2>Missing devices<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<blockquote>
+<div><ul class="simple">
+<li><p>PWM and Fan Controller</p></li>
+<li><p>Slave GPIO Controller</p></li>
+<li><p>Super I/O Controller</p></li>
+<li><p>PCI-Express 1 Controller</p></li>
+<li><p>Graphic Display Controller</p></li>
+<li><p>MCTP Controller</p></li>
+<li><p>Mailbox Controller</p></li>
+<li><p>Virtual UART</p></li>
+<li><p>eSPI Controller</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="id3">
+<h2>Boot options<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Images can be downloaded from the ASPEED Forked OpenBMC GitHub release repository :</p>
+<blockquote>
+<div><p><a class="reference external" href="https://github.com/AspeedTech-BMC/openbmc/releases">https://github.com/AspeedTech-BMC/openbmc/releases</a></p>
+</div></blockquote>
 <section id="booting-the-ast2700-evb-machine">
-<h3>Booting the ast2700-evb machine<a class="headerlink" href="#booting-the-ast2700-evb-machine" title="Permalink to this heading"></a></h3>
-<p>Boot the AST2700 machine from the flash image, use an MTD drive :</p>
+<h3>Booting the ast2700-evb machine<a class="headerlink" href="#booting-the-ast2700-evb-machine" title="Link to this heading"></a></h3>
+<p>Boot the AST2700 machine from the flash image.</p>
+<p>There are two supported methods for booting the AST2700 machine with a flash image:</p>
+<p>Manual boot using <code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">loader</span></code>:</p>
+<p>It causes all 4 CPU cores to start execution from address <code class="docutils literal notranslate"><span class="pre">0x430000000</span></code>, which
+corresponds to the BL31 image load address.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">IMGDIR</span><span class="o">=</span>ast2700-default
 <span class="nv">UBOOT_SIZE</span><span class="o">=</span><span class="k">$(</span>stat<span class="w"> </span>--format<span class="o">=</span>%s<span class="w"> </span>-L<span class="w"> </span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/u-boot-nodtb.bin<span class="k">)</span>
 
 $<span class="w"> </span>qemu-system-aarch64<span class="w"> </span>-M<span class="w"> </span>ast2700-evb<span class="w"> </span><span class="se">\</span>
 <span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span>0x400000000,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/u-boot-nodtb.bin<span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span><span class="k">$((</span><span class="m">0</span>x400000000<span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="si">${</span><span class="nv">UBOOT_SIZE</span><span class="si">}</span><span class="k">))</span>,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/u-boot.dtb<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span><span class="k">$((</span><span class="m">0x400000000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="si">${</span><span class="nv">UBOOT_SIZE</span><span class="si">}</span><span class="k">))</span>,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/u-boot.dtb<span class="w"> </span><span class="se">\</span>
 <span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span>0x430000000,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/bl31.bin<span class="w"> </span><span class="se">\</span>
 <span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span>0x430080000,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/optee/tee-raw.bin<span class="w"> </span><span class="se">\</span>
 <span class="w">     </span>-device<span class="w"> </span>loader,cpu-num<span class="o">=</span><span class="m">0</span>,addr<span class="o">=</span>0x430000000<span class="w"> </span><span class="se">\</span>
@@ -387,11 +456,87 @@ $<span class="w"> </span>qemu-system-aarch64<span class="w"> </span>-M<span clas
 <span class="w">     </span>-nographic
 </pre></div>
 </div>
+<p>Boot using a virtual boot ROM (<code class="docutils literal notranslate"><span class="pre">-bios</span></code>):</p>
+<p>If users do not specify the <code class="docutils literal notranslate"><span class="pre">-bios</span> <span class="pre">option</span></code>, QEMU will attempt to load the
+default vbootrom image <code class="docutils literal notranslate"><span class="pre">ast27x0_bootrom.bin</span></code> from either the current working
+directory or the <code class="docutils literal notranslate"><span class="pre">pc-bios</span></code> directory within the QEMU source tree.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-aarch64<span class="w"> </span>-M<span class="w"> </span>ast2700-evb<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>image-bmc,format<span class="o">=</span>raw,if<span class="o">=</span>mtd<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-nographic
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-bios</span></code> option allows users to specify a custom path for the vbootrom
+image to be loaded during boot. This will load the vbootrom image from the
+specified path in the ${HOME} directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-bios<span class="w"> </span><span class="si">${</span><span class="nv">HOME</span><span class="si">}</span>/ast27x0_bootrom.bin
+</pre></div>
+</div>
+</section>
+<section id="booting-the-ast2700fc-machine">
+<h3>Booting the ast2700fc machine<a class="headerlink" href="#booting-the-ast2700fc-machine" title="Link to this heading"></a></h3>
+<p>AST2700 features four Cortex-A35 primary processors and two Cortex-M4 coprocessors.
+<strong>ast2700-evb</strong> machine focuses on emulating the four Cortex-A35 primary processors,
+<strong>ast2700fc</strong> machine extends <strong>ast2700-evb</strong> by adding support for the two Cortex-M4 coprocessors.</p>
+<p>Steps to boot the AST2700fc machine:</p>
+<ol class="arabic simple">
+<li><p>Ensure you have the following AST2700A1 binaries available in a directory</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>u-boot-nodtb.bin</p></li>
+<li><p>u-boot.dtb</p></li>
+<li><p>bl31.bin</p></li>
+<li><p>optee/tee-raw.bin</p></li>
+<li><p>image-bmc</p></li>
+<li><p>zephyr-aspeed-ssp.elf (for SSP firmware, CPU 5)</p></li>
+<li><p>zephyr-aspeed-tsp.elf (for TSP firmware, CPU 6)</p></li>
+</ul>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>Execute the following command to start <code class="docutils literal notranslate"><span class="pre">ast2700fc</span></code> machine:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">IMGDIR</span><span class="o">=</span>ast2700-default
+<span class="nv">UBOOT_SIZE</span><span class="o">=</span><span class="k">$(</span>stat<span class="w"> </span>--format<span class="o">=</span>%s<span class="w"> </span>-L<span class="w"> </span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/u-boot-nodtb.bin<span class="k">)</span>
+
+$<span class="w"> </span>qemu-system-aarch64<span class="w"> </span>-M<span class="w"> </span>ast2700fc<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span>0x400000000,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/u-boot-nodtb.bin<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span><span class="k">$((</span><span class="m">0x400000000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="si">${</span><span class="nv">UBOOT_SIZE</span><span class="si">}</span><span class="k">))</span>,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/u-boot.dtb<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span>0x430000000,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/bl31.bin<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,force-raw<span class="o">=</span>on,addr<span class="o">=</span>0x430080000,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/optee/tee-raw.bin<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,cpu-num<span class="o">=</span><span class="m">0</span>,addr<span class="o">=</span>0x430000000<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,cpu-num<span class="o">=</span><span class="m">1</span>,addr<span class="o">=</span>0x430000000<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,cpu-num<span class="o">=</span><span class="m">2</span>,addr<span class="o">=</span>0x430000000<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,cpu-num<span class="o">=</span><span class="m">3</span>,addr<span class="o">=</span>0x430000000<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/image-bmc,if<span class="o">=</span>mtd,format<span class="o">=</span>raw<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/zephyr-aspeed-ssp.elf,cpu-num<span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-device<span class="w"> </span>loader,file<span class="o">=</span><span class="si">${</span><span class="nv">IMGDIR</span><span class="si">}</span>/zephyr-aspeed-tsp.elf,cpu-num<span class="o">=</span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-serial<span class="w"> </span>pty<span class="w"> </span>-serial<span class="w"> </span>pty<span class="w"> </span>-serial<span class="w"> </span>pty<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-snapshot<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-S<span class="w"> </span>-nographic
+</pre></div>
+</div>
+<p>After launching QEMU, serial devices will be automatically redirected.
+Example output:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>char<span class="w"> </span>device<span class="w"> </span>redirected<span class="w"> </span>to<span class="w"> </span>/dev/pts/55<span class="w"> </span><span class="o">(</span>label<span class="w"> </span>serial0<span class="o">)</span>
+char<span class="w"> </span>device<span class="w"> </span>redirected<span class="w"> </span>to<span class="w"> </span>/dev/pts/56<span class="w"> </span><span class="o">(</span>label<span class="w"> </span>serial1<span class="o">)</span>
+char<span class="w"> </span>device<span class="w"> </span>redirected<span class="w"> </span>to<span class="w"> </span>/dev/pts/57<span class="w"> </span><span class="o">(</span>label<span class="w"> </span>serial2<span class="o">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>serial0: Console for the four Cortex-A35 primary processors.</p></li>
+<li><p>serial1 and serial2: Consoles for the two Cortex-M4 coprocessors.</p></li>
+</ul>
+<p>Use <code class="docutils literal notranslate"><span class="pre">tio</span></code> or another terminal emulator to connect to the consoles:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>tio<span class="w"> </span>/dev/pts/55
+$<span class="w"> </span>tio<span class="w"> </span>/dev/pts/56
+$<span class="w"> </span>tio<span class="w"> </span>/dev/pts/57
+</pre></div>
+</div>
 </section>
 </section>
 </section>
 <section id="aspeed-minibmc-family-boards-ast1030-evb">
-<h1>Aspeed minibmc family boards (<code class="docutils literal notranslate"><span class="pre">ast1030-evb</span></code>)<a class="headerlink" href="#aspeed-minibmc-family-boards-ast1030-evb" title="Permalink to this heading"></a></h1>
+<h1>Aspeed minibmc family boards (<code class="docutils literal notranslate"><span class="pre">ast1030-evb</span></code>)<a class="headerlink" href="#aspeed-minibmc-family-boards-ast1030-evb" title="Link to this heading"></a></h1>
 <p>The QEMU Aspeed machines model mini BMCs of various Aspeed evaluation
 boards. They are based on different releases of the
 Aspeed SoC : the AST1030 integrating an ARM Cortex M4F CPU (200MHz).</p>
@@ -400,8 +545,8 @@ Aspeed SoC : the AST1030 integrating an ARM Cortex M4F CPU (200MHz).</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ast1030-evb</span></code>          Aspeed AST1030 Evaluation board (Cortex-M4F)</p></li>
 </ul>
-<section id="id1">
-<h2>Supported devices<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h2>
+<section id="id4">
+<h2>Supported devices<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p>SMP (for the AST1030 Cortex-M4F)</p></li>
@@ -424,8 +569,8 @@ Aspeed SoC : the AST1030 integrating an ARM Cortex M4F CPU (200MHz).</p>
 </ul>
 </div></blockquote>
 </section>
-<section id="id2">
-<h2>Missing devices<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h2>
+<section id="id5">
+<h2>Missing devices<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p>PWM and Fan Controller</p></li>
@@ -437,8 +582,8 @@ Aspeed SoC : the AST1030 integrating an ARM Cortex M4F CPU (200MHz).</p>
 </ul>
 </div></blockquote>
 </section>
-<section id="id3">
-<h2>Boot options<a class="headerlink" href="#id3" title="Permalink to this heading"></a></h2>
+<section id="id6">
+<h2>Boot options<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
 <p>The Aspeed machines can be started using the <code class="docutils literal notranslate"><span class="pre">-kernel</span></code> to load a
 Zephyr OS or from a firmware. Images can be downloaded from the
 ASPEED GitHub release repository :</p>
@@ -464,7 +609,7 @@ ASPEED GitHub release repository :</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -475,7 +620,7 @@ ASPEED GitHub release repository :</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

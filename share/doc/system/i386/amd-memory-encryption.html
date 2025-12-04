@@ -1,26 +1,28 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMD Secure Encrypted Virtualization (SEV) &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Xtensa System emulator" href="../target-xtensa.html" />
+    <link rel="next" title="Intel Trusted Domain eXtension (TDX)" href="tdx.html" />
     <link rel="prev" title="Software Guard eXtensions (SGX)" href="sgx.html" /> 
 </head>
 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -97,7 +97,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -105,6 +107,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -126,7 +129,7 @@
           <li class="breadcrumb-item"><a href="../target-i386.html">x86 System emulator</a></li>
       <li class="breadcrumb-item active">AMD Secure Encrypted Virtualization (SEV)</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/i386/amd-memory-encryption.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/i386/amd-memory-encryption.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -135,7 +138,7 @@
            <div itemprop="articleBody">
              
   <section id="amd-secure-encrypted-virtualization-sev">
-<h1>AMD Secure Encrypted Virtualization (SEV)<a class="headerlink" href="#amd-secure-encrypted-virtualization-sev" title="Permalink to this heading"></a></h1>
+<span id="amd-sev"></span><h1>AMD Secure Encrypted Virtualization (SEV)<a class="headerlink" href="#amd-secure-encrypted-virtualization-sev" title="Link to this heading"></a></h1>
 <p>Secure Encrypted Virtualization (SEV) is a feature found on AMD processors.</p>
 <p>SEV is an extension to the AMD-V architecture which supports running encrypted
 virtual machines (VMs) under the control of KVM. Encrypted VMs have their pages
@@ -157,7 +160,7 @@ support for notifying a guest’s operating system when certain types of VMEXITs
 are about to occur. This allows the guest to selectively share information with
 the hypervisor to satisfy the requested function.</p>
 <section id="launching-sev-and-sev-es">
-<h2>Launching (SEV and SEV-ES)<a class="headerlink" href="#launching-sev-and-sev-es" title="Permalink to this heading"></a></h2>
+<h2>Launching (SEV and SEV-ES)<a class="headerlink" href="#launching-sev-and-sev-es" title="Link to this heading"></a></h2>
 <p>Boot images (such as bios) must be encrypted before a guest can be booted. The
 <code class="docutils literal notranslate"><span class="pre">MEMORY_ENCRYPT_OP</span></code> ioctl provides commands to encrypt the images: <code class="docutils literal notranslate"><span class="pre">LAUNCH_START</span></code>,
 <code class="docutils literal notranslate"><span class="pre">LAUNCH_UPDATE_DATA</span></code>, <code class="docutils literal notranslate"><span class="pre">LAUNCH_MEASURE</span></code> and <code class="docutils literal notranslate"><span class="pre">LAUNCH_FINISH</span></code>. These four commands
@@ -242,7 +245,7 @@ manage booting APs.</p></li>
 </div></blockquote>
 </section>
 <section id="calculating-expected-guest-launch-measurement">
-<h2>Calculating expected guest launch measurement<a class="headerlink" href="#calculating-expected-guest-launch-measurement" title="Permalink to this heading"></a></h2>
+<h2>Calculating expected guest launch measurement<a class="headerlink" href="#calculating-expected-guest-launch-measurement" title="Link to this heading"></a></h2>
 <p>In order to verify the guest launch measurement, The Guest Owner must compute
 it in the exact same way as it is calculated by the AMD-SP.  SEV API Spec
 (<a class="reference internal" href="#sevapi" id="id3"><span>[SEVAPI]</span></a>) section 6.5.1 describes the AMD-SP operations:</p>
@@ -279,7 +282,7 @@ or in AMD APM Volume 2 (<a class="reference internal" href="#apmvol2" id="id5"><
 <code class="docutils literal notranslate"><span class="pre">kernel_hashes_blob</span></code> and <code class="docutils literal notranslate"><span class="pre">vmsas_blob</span></code> as needed.</p>
 </section>
 <section id="launching-sev-snp">
-<h2>Launching (SEV-SNP)<a class="headerlink" href="#launching-sev-snp" title="Permalink to this heading"></a></h2>
+<h2>Launching (SEV-SNP)<a class="headerlink" href="#launching-sev-snp" title="Link to this heading"></a></h2>
 <p>Boot images (such as bios) must be encrypted before a guest can be booted. The
 <code class="docutils literal notranslate"><span class="pre">MEMORY_ENCRYPT_OP</span></code> ioctl provides commands to encrypt the images:
 <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_START</span></code>, <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_UPDATE</span></code>, and <code class="docutils literal notranslate"><span class="pre">SNP_LAUNCH_FINISH</span></code>. These
@@ -366,22 +369,22 @@ schema for the ‘sev-snp-guest’ object):</p>
 </div>
 </section>
 <section id="debugging">
-<h2>Debugging<a class="headerlink" href="#debugging" title="Permalink to this heading"></a></h2>
+<h2>Debugging<a class="headerlink" href="#debugging" title="Link to this heading"></a></h2>
 <p>Since the memory contents of a SEV guest are encrypted, hypervisor access to
 the guest memory will return cipher text. If the guest policy allows debugging,
 then a hypervisor can use the DEBUG_DECRYPT and DEBUG_ENCRYPT commands to access
 the guest memory region for debug purposes.  This is not supported in QEMU yet.</p>
 </section>
 <section id="snapshot-restore">
-<h2>Snapshot/Restore<a class="headerlink" href="#snapshot-restore" title="Permalink to this heading"></a></h2>
+<h2>Snapshot/Restore<a class="headerlink" href="#snapshot-restore" title="Link to this heading"></a></h2>
 <p>TODO</p>
 </section>
 <section id="live-migration">
-<h2>Live Migration<a class="headerlink" href="#live-migration" title="Permalink to this heading"></a></h2>
+<h2>Live Migration<a class="headerlink" href="#live-migration" title="Link to this heading"></a></h2>
 <p>TODO</p>
 </section>
 <section id="references">
-<h2>References<a class="headerlink" href="#references" title="Permalink to this heading"></a></h2>
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
 <p><a class="reference external" href="https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/white-papers/memory-encryption-white-paper.pdf">AMD Memory Encryption whitepaper</a></p>
 <div role="list" class="citation-list">
 <div class="citation" id="sevapi" role="doc-biblioentry">
@@ -413,13 +416,13 @@ the guest memory region for debug purposes.  This is not supported in QEMU yet.<
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="sgx.html" class="btn btn-neutral float-left" title="Software Guard eXtensions (SGX)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../target-xtensa.html" class="btn btn-neutral float-right" title="Xtensa System emulator" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tdx.html" class="btn btn-neutral float-right" title="Intel Trusted Domain eXtension (TDX)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -430,7 +433,7 @@ the guest memory region for debug purposes.  This is not supported in QEMU yet.<
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

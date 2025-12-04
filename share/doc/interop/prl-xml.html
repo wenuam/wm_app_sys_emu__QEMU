@@ -1,26 +1,28 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Parallels Disk Format &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Persistent reservation helper protocol" href="pr-helper.html" />
+    <link rel="next" title="Qcow2 Image File Format" href="qcow2.html" />
     <link rel="prev" title="Parallels Expandable Image File Format" href="parallels.html" /> 
 </head>
 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -72,12 +71,15 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="qcow2.html">Qcow2 Image File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qed_spec.html">QED Image File Format Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qmp-spec.html">QEMU Machine Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga.html">QEMU Guest Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga-ref.html">QEMU Guest Agent Protocol Reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html">QEMU QMP Reference Manual</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html">QEMU Storage Daemon QMP Reference Manual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vfio-user.html">vfio-user Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-user.html">Vhost-user Protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-user-gpu.html">Vhost-user-gpu Protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-vdpa.html">Vhost-vdpa Protocol</a></li>
@@ -87,6 +89,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -106,7 +109,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Management and Interoperability</a></li>
       <li class="breadcrumb-item active">Parallels Disk Format</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/interop/prl-xml.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/interop/prl-xml.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -115,7 +118,7 @@
            <div itemprop="articleBody">
              
   <section id="parallels-disk-format">
-<h1>Parallels Disk Format<a class="headerlink" href="#parallels-disk-format" title="Permalink to this heading"></a></h1>
+<h1>Parallels Disk Format<a class="headerlink" href="#parallels-disk-format" title="Link to this heading"></a></h1>
 <p>This specification contains minimal information about Parallels Disk Format,
 which is enough to properly work with QEMU. Nevertheless, Parallels Cloud Server
 and Parallels Desktop are able to add some unspecified nodes to the xml and use
@@ -127,7 +130,7 @@ other software should not use fields not covered in this document or the
 <p>A Parallels disk consists of two parts: the set of snapshots and the disk
 descriptor file, which stores information about all files and snapshots.</p>
 <section id="definitions">
-<h2>Definitions<a class="headerlink" href="#definitions" title="Permalink to this heading"></a></h2>
+<h2>Definitions<a class="headerlink" href="#definitions" title="Link to this heading"></a></h2>
 <dl class="simple">
 <dt>Snapshot</dt><dd><p>a record of the contents captured at a particular time, capable
 of storing current state. A snapshot has a UUID and a parent UUID.</p>
@@ -162,7 +165,7 @@ serves as the active image that the guest writes to.</p>
 </dl>
 </section>
 <section id="description-file">
-<h2>Description file<a class="headerlink" href="#description-file" title="Permalink to this heading"></a></h2>
+<h2>Description file<a class="headerlink" href="#description-file" title="Link to this heading"></a></h2>
 <p>All information is placed in a single XML element
 <code class="docutils literal notranslate"><span class="pre">Parallels_disk_image</span></code>.
 The element has only one attribute, <code class="docutils literal notranslate"><span class="pre">Version</span></code>, which must be <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p>
@@ -181,7 +184,7 @@ The element has only one attribute, <code class="docutils literal notranslate"><
 </pre></div>
 </div>
 <section id="disk-parameters-element">
-<h3><code class="docutils literal notranslate"><span class="pre">Disk_Parameters</span></code> element<a class="headerlink" href="#disk-parameters-element" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">Disk_Parameters</span></code> element<a class="headerlink" href="#disk-parameters-element" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">Disk_Parameters</span></code> element describes the physical layout of the
 virtual disk and some general settings.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">Disk_Parameters</span></code> element MUST contain the following child elements:</p>
@@ -201,7 +204,7 @@ such disks and should not create them.</p></li>
 </ul>
 </section>
 <section id="storagedata-element">
-<h3><code class="docutils literal notranslate"><span class="pre">StorageData</span></code> element<a class="headerlink" href="#storagedata-element" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">StorageData</span></code> element<a class="headerlink" href="#storagedata-element" title="Link to this heading"></a></h3>
 <p>This element of the file describes the root image and all snapshot images.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">StorageData</span></code> element consists of the <code class="docutils literal notranslate"><span class="pre">Storage</span></code> child element,
 as shown below:</p>
@@ -242,7 +245,7 @@ The GUID is used by the Snapshots element to reference images
 </ul>
 </section>
 <section id="snapshots-element">
-<h3><code class="docutils literal notranslate"><span class="pre">Snapshots</span></code> element<a class="headerlink" href="#snapshots-element" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">Snapshots</span></code> element<a class="headerlink" href="#snapshots-element" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">Snapshots</span></code> element describes the snapshot relations with the snapshot tree.</p>
 <p>The element contains the set of <code class="docutils literal notranslate"><span class="pre">Shot</span></code> child elements, as shown below:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">Snapshots</span><span class="o">&gt;</span>
@@ -288,13 +291,13 @@ GUID for new disks. The Top snapshot cannot have this GUID.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="parallels.html" class="btn btn-neutral float-left" title="Parallels Expandable Image File Format" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="pr-helper.html" class="btn btn-neutral float-right" title="Persistent reservation helper protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="qcow2.html" class="btn btn-neutral float-right" title="Qcow2 Image File Format" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -305,7 +308,7 @@ GUID for new disks. The Top snapshot cannot have this GUID.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

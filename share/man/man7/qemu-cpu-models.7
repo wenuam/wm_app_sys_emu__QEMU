@@ -1,3 +1,4 @@
+'\" t
 .\" Man page generated from reStructuredText.
 .
 .
@@ -27,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-CPU-MODELS" "7" "Dec 20, 2024" "9.2.0" "QEMU"
+.TH "QEMU-CPU-MODELS" "7" "Aug 26, 2025" "10.1.0" "QEMU"
 .SH NAME
 qemu-cpu-models \- QEMU CPU Models
 .SH SYNOPSIS
@@ -73,7 +74,7 @@ CPU, as they would with \(dqHost passthrough\(dq, but gives much of the
 benefit of passthrough, while making live migration safe.
 .SS ABI compatibility levels for CPU models
 .sp
-The x86_64 architecture has a number of \fI\%ABI compatibility levels\fP
+The x86_64 architecture has a number of \X'tty: link https://gitlab.com/x86-psABIs/x86-64-ABI/'\fI\%ABI compatibility levels\fP\X'tty: link'
 defined. Traditionally most operating systems and toolchains would
 only target the original baseline ABI. It is expected that in
 future OS and toolchains are likely to target newer ABIs. The
@@ -85,9 +86,8 @@ aliases which resolve to a different CPU model version,
 depending on the machine type is in use.
 .SS x86\-64 ABI compatibility levels
 .TS
-center;
-|l|l|l|l|l|.
-_
+box center;
+l|l|l|l|l.
 T{
 Model
 T}	T{
@@ -961,7 +961,6 @@ T}	T{
 T}	T{
 T}	T{
 T}
-_
 .TE
 .SS Preferred CPU models for Intel x86 hosts
 .sp
@@ -972,6 +971,16 @@ mixture of host CPU models between machines, if live migration
 compatibility is required, use the newest CPU model that is compatible
 across all desired hosts.
 .INDENT 0.0
+.TP
+.B \fBClearwaterForest\fP
+Intel Xeon Processor (ClearwaterForest, 2025)
+.TP
+.B \fBSierraForest\fP, \fBSierraForest\-v2\fP
+Intel Xeon Processor (SierraForest, 2024), SierraForest\-v2 mitigates
+the GDS and RFDS vulnerabilities with stepping 3.
+.TP
+.B \fBGraniteRapids\fP, \fBGraniteRapids\-v2\fP
+Intel Xeon Processor (GraniteRapids, 2024)
 .TP
 .B \fBCascadelake\-Server\fP, \fBCascadelake\-Server\-noTSX\fP
 Intel Xeon Processor (Cascade Lake, 2019), with \(dqstepping\(dq levels 6
@@ -1082,7 +1091,7 @@ to any of the MDS variants ([MFBDS] CVE\-2018\-12130, [MLPDS]
 CVE\-2018\-12127, [MSBDS] CVE\-2018\-12126).
 .sp
 This is an MSR (Model\-Specific Register) feature rather than a CPUID feature,
-so it will not appear in the Linux \fB/proc/cpuinfo\fP in the host or
+therefore it will not appear in the Linux \fB/proc/cpuinfo\fP in the host or
 guest.  Instead, the host kernel uses it to populate the MDS
 vulnerability file in \fBsysfs\fP\&.
 .sp
@@ -1090,10 +1099,10 @@ So it should only be enabled for VMs if the host reports @code{Not
 affected} in the \fB/sys/devices/system/cpu/vulnerabilities/mds\fP file.
 .TP
 .B \fBtaa\-no\fP
-Recommended to inform that the guest that the host is \fBnot\fP
+Recommended to inform the guest that the host is \fBnot\fP
 vulnerable to CVE\-2019\-11135, TSX Asynchronous Abort (TAA).
 .sp
-This too is an MSR feature, so it does not show up in the Linux
+This is also an MSR feature, therefore it does not show up in the Linux
 \fB/proc/cpuinfo\fP in the host or guest.
 .sp
 It should only be enabled for VMs if the host reports \fBNot affected\fP
@@ -1106,7 +1115,7 @@ Recommended to inform the guest that it can disable the Intel TSX
 processor is vulnerable, use the Intel VERW instruction (a
 processor\-level instruction that performs checks on memory access) as
 a mitigation for the TAA vulnerability.  (For details, refer to
-Intel\(aqs \fI\%deep dive into MDS\fP\&.)
+Intel\(aqs \X'tty: link https://software.intel.com/security-software-guidance/insights/deep-dive-intel-analysis-microarchitectural-data-sampling'\fI\%deep dive into MDS\fP\X'tty: link'\&.)
 .sp
 Expose this to the guest OS if and only if: (a) the host has TSX
 enabled; \fIand\fP (b) the guest has \fBrtm\fP CPU flag enabled.
@@ -1114,7 +1123,7 @@ enabled; \fIand\fP (b) the guest has \fBrtm\fP CPU flag enabled.
 By disabling TSX, KVM\-based guests can avoid paying the price of
 mitigating TSX\-based attacks.
 .sp
-Note that \fBtsx\-ctrl\fP too is an MSR feature, so it does not show
+Note that \fBtsx\-ctrl\fP is also an MSR feature, therefore it does not show
 up in the Linux \fB/proc/cpuinfo\fP in the host or guest.
 .sp
 To validate that Intel TSX is indeed disabled for the guest, there are
@@ -1122,6 +1131,39 @@ two ways: (a) check for the \fIabsence\fP of \fBrtm\fP in the guest\(aqs
 \fB/proc/cpuinfo\fP; or (b) the
 \fB/sys/devices/system/cpu/vulnerabilities/tsx_async_abort\fP file in
 the guest should report \fBMitigation: TSX disabled\fP\&.
+.TP
+.B \fBbhi\-no\fP
+Recommended to inform the guest that the host is \fBnot\fP
+vulnerable to CVE\-2022\-0001, Branch History Injection (BHI).
+.sp
+This is also an MSR feature, therefore it does not show up in the Linux
+\fB/proc/cpuinfo\fP in the host or guest.
+.sp
+It should only be enabled for VMs if the host reports
+\fBBHI: Not affected\fP in the
+\fB/sys/devices/system/cpu/vulnerabilities/spectre_v2\fP file.
+.TP
+.B \fBgds\-no\fP
+Recommended to inform the guest that the host is \fBnot\fP
+vulnerable to CVE\-2022\-40982, Gather Data Sampling (GDS).
+.sp
+This is also an MSR feature, therefore it does not show up in the Linux
+\fB/proc/cpuinfo\fP in the host or guest.
+.sp
+It should only be enabled for VMs if the host reports \fBNot affected\fP
+in the \fB/sys/devices/system/cpu/vulnerabilities/gather_data_sampling\fP
+file.
+.TP
+.B \fBrfds\-no\fP
+Recommended to inform the guest that the host is \fBnot\fP
+vulnerable to CVE\-2023\-28746, Register File Data Sampling (RFDS).
+.sp
+This is also an MSR feature, therefore it does not show up in the Linux
+\fB/proc/cpuinfo\fP in the host or guest.
+.sp
+It should only be enabled for VMs if the host reports \fBNot affected\fP
+in the \fB/sys/devices/system/cpu/vulnerabilities/reg_file_data_sampling\fP
+file.
 .UNINDENT
 .SS Preferred CPU models for AMD x86 hosts
 .sp
@@ -1273,11 +1315,9 @@ Host passthrough:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-cpu host
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1285,11 +1325,9 @@ Host passthrough with feature customization:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-cpu host,vmx=off,...
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1297,11 +1335,9 @@ Named CPU models:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-cpu Westmere
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1309,11 +1345,9 @@ Named CPU models with feature customization:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-system\-x86_64 \-cpu Westmere,pcid=on,...
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Libvirt guest XML
@@ -1322,11 +1356,9 @@ Host passthrough:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 <cpu mode=\(aqhost\-passthrough\(aq/>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1334,14 +1366,12 @@ Host passthrough with feature customization:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 <cpu mode=\(aqhost\-passthrough\(aq>
     <feature name=\(dqvmx\(dq policy=\(dqdisable\(dq/>
     ...
 </cpu>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1349,11 +1379,9 @@ Host model:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 <cpu mode=\(aqhost\-model\(aq/>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1361,14 +1389,12 @@ Host model with feature customization:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 <cpu mode=\(aqhost\-model\(aq>
     <feature name=\(dqvmx\(dq policy=\(dqdisable\(dq/>
     ...
 </cpu>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1376,13 +1402,11 @@ Named model:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 <cpu mode=\(aqcustom\(aq>
     <model name=\(dqWestmere\(dq/>
 </cpu>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1390,15 +1414,13 @@ Named model with feature customization:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 <cpu mode=\(aqcustom\(aq>
     <model name=\(dqWestmere\(dq/>
     <feature name=\(dqpcid\(dq policy=\(dqrequire\(dq/>
     ...
 </cpu>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Supported CPU model configurations on MIPS hosts
@@ -1514,6 +1536,6 @@ The HTML documentation of QEMU for more precise information and Linux user mode 
 .SH AUTHOR
 The QEMU Project developers
 .SH COPYRIGHT
-2024, The QEMU Project Developers
+2025, The QEMU Project Developers
 .\" Generated by docutils manpage writer.
 .

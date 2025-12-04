@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CanoKey QEMU &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -59,7 +58,9 @@
 <li class="toctree-l4"><a class="reference internal" href="can.html">CAN Bus Emulation Support</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ccid.html">Chip Card Interface Device (CCID)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="cxl.html">Compute Express Link (CXL)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vfio-user.html">vfio-user</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ivshmem.html">Inter-VM Shared Memory device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ivshmem-flat.html">Inter-VM Shared Memory Flat Device</a></li>
 <li class="toctree-l4"><a class="reference internal" href="keyboard.html">Sparc32 keyboard</a></li>
 <li class="toctree-l4"><a class="reference internal" href="net.html">Network emulation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="nvme.html">NVMe Emulation</a></li>
@@ -100,7 +101,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -108,6 +111,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -128,7 +132,7 @@
           <li class="breadcrumb-item"><a href="../device-emulation.html">Device Emulation</a></li>
       <li class="breadcrumb-item active">CanoKey QEMU</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/devices/canokey.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/devices/canokey.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -137,7 +141,7 @@
            <div itemprop="articleBody">
              
   <section id="canokey-qemu">
-<span id="canokey"></span><h1>CanoKey QEMU<a class="headerlink" href="#canokey-qemu" title="Permalink to this heading"></a></h1>
+<span id="canokey"></span><h1>CanoKey QEMU<a class="headerlink" href="#canokey-qemu" title="Link to this heading"></a></h1>
 <p>CanoKey <a class="footnote-reference brackets" href="#id8" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> is an open-source secure key with supports of</p>
 <ul class="simple">
 <li><p>U2F / FIDO2 with Ed25519 and HMAC-secret</p></li>
@@ -178,7 +182,7 @@ can be easily captured and analysed</p></li>
 <p>Also since this is a virtual card, it can be easily used in CI for testing
 on code coping with secure key.</p>
 <section id="building">
-<h2>Building<a class="headerlink" href="#building" title="Permalink to this heading"></a></h2>
+<h2>Building<a class="headerlink" href="#building" title="Link to this heading"></a></h2>
 <p>libcanokey-qemu is required to use CanoKey QEMU.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/canokeys/canokey-qemu
 mkdir<span class="w"> </span>canokey-qemu/build
@@ -201,7 +205,7 @@ make<span class="w"> </span>install<span class="w"> </span><span class="c1"># ma
 </div>
 </section>
 <section id="using-canokey-qemu">
-<h2>Using CanoKey QEMU<a class="headerlink" href="#using-canokey-qemu" title="Permalink to this heading"></a></h2>
+<h2>Using CanoKey QEMU<a class="headerlink" href="#using-canokey-qemu" title="Link to this heading"></a></h2>
 <p>CanoKey QEMU stores all its data on a file of the host specified by the argument
 when invoking qemu.</p>
 <pre class="literal-block">qemu-system-x86_64 -usb -device canokey,file=$HOME/.canokey-file</pre>
@@ -218,7 +222,7 @@ Bus<span class="w"> </span><span class="m">001</span><span class="w"> </span>Dev
 <p>You may setup the key as guided in <a class="footnote-reference brackets" href="#id13" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>. The console for the key is at <a class="footnote-reference brackets" href="#id14" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>.</p>
 </section>
 <section id="debugging">
-<h2>Debugging<a class="headerlink" href="#debugging" title="Permalink to this heading"></a></h2>
+<h2>Debugging<a class="headerlink" href="#debugging" title="Link to this heading"></a></h2>
 <p>CanoKey QEMU consists of two parts, <code class="docutils literal notranslate"><span class="pre">libcanokey-qemu.so</span></code> and <code class="docutils literal notranslate"><span class="pre">canokey.c</span></code>,
 the latter of which resides in QEMU. The former provides core functionality
 of a secure key while the latter provides platform-dependent functions:
@@ -236,7 +240,7 @@ line:</p>
 <pre class="literal-block">qemu-system-x86_64 -usb -device canokey,file=$HOME/.canokey-file,pcap=key.pcap</pre>
 </section>
 <section id="limitations">
-<h2>Limitations<a class="headerlink" href="#limitations" title="Permalink to this heading"></a></h2>
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
 <p>Currently libcanokey-qemu.so has dozens of global variables as it was originally
 designed for embedded systems. Thus one qemu instance can not have
 multiple CanoKey QEMU running, namely you can not</p>
@@ -246,33 +250,33 @@ multiple CanoKey QEMU running, namely you can not</p>
 can not read one canokey-file at the same time.</p>
 </section>
 <section id="references">
-<h2>References<a class="headerlink" href="#references" title="Permalink to this heading"></a></h2>
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id8" role="note">
+<aside class="footnote brackets" id="id8" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="https://canokeys.org">https://canokeys.org</a></p>
 </aside>
-<aside class="footnote brackets" id="id9" role="note">
+<aside class="footnote brackets" id="id9" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="https://docs.canokeys.org/userguide/openpgp/#supported-algorithm">https://docs.canokeys.org/userguide/openpgp/#supported-algorithm</a></p>
 </aside>
-<aside class="footnote brackets" id="id10" role="note">
+<aside class="footnote brackets" id="id10" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="https://github.com/canokeys/canokey-core">https://github.com/canokeys/canokey-core</a></p>
 </aside>
-<aside class="footnote brackets" id="id11" role="note">
+<aside class="footnote brackets" id="id11" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="https://github.com/canokeys/canokey-stm32">https://github.com/canokeys/canokey-stm32</a></p>
 </aside>
-<aside class="footnote brackets" id="id12" role="note">
+<aside class="footnote brackets" id="id12" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="https://github.com/canokeys/canokey-pigeon">https://github.com/canokeys/canokey-pigeon</a></p>
 </aside>
-<aside class="footnote brackets" id="id13" role="note">
+<aside class="footnote brackets" id="id13" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">6</a><span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="https://docs.canokeys.org/">https://docs.canokeys.org/</a></p>
 </aside>
-<aside class="footnote brackets" id="id14" role="note">
+<aside class="footnote brackets" id="id14" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">7</a><span class="fn-bracket">]</span></span>
 <p><a class="reference external" href="https://console.canokeys.org/">https://console.canokeys.org/</a></p>
 </aside>
@@ -291,7 +295,7 @@ can not read one canokey-file at the same time.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -302,7 +306,7 @@ can not read one canokey-file at the same time.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

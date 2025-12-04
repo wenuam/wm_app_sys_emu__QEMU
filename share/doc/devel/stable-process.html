@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU and the stable process &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -62,6 +61,7 @@
 <li class="toctree-l3"><a class="reference internal" href="maintainers.html">The Role of Maintainers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="style.html">QEMU Coding Style</a></li>
 <li class="toctree-l3"><a class="reference internal" href="submitting-a-patch.html">Submitting a Patch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="code-provenance.html">Code provenance</a></li>
 <li class="toctree-l3"><a class="reference internal" href="trivial-patches.html">Trivial Patches</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">QEMU and the stable process</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#qemu-stable-releases">QEMU stable releases</a></li>
@@ -72,6 +72,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="submitting-a-pull-request.html">Submitting a Pull Request</a></li>
 <li class="toctree-l3"><a class="reference internal" href="secure-coding-practices.html">Secure Coding Practices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rust.html">Rust in QEMU</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-build.html">QEMU Build System</a></li>
@@ -79,8 +80,10 @@
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -101,7 +104,7 @@
           <li class="breadcrumb-item"><a href="index-process.html">QEMU Community Processes</a></li>
       <li class="breadcrumb-item active">QEMU and the stable process</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/stable-process.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/stable-process.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -110,9 +113,9 @@
            <div itemprop="articleBody">
              
   <section id="qemu-and-the-stable-process">
-<span id="stable-process"></span><h1>QEMU and the stable process<a class="headerlink" href="#qemu-and-the-stable-process" title="Permalink to this heading"></a></h1>
+<span id="stable-process"></span><h1>QEMU and the stable process<a class="headerlink" href="#qemu-and-the-stable-process" title="Link to this heading"></a></h1>
 <section id="qemu-stable-releases">
-<h2>QEMU stable releases<a class="headerlink" href="#qemu-stable-releases" title="Permalink to this heading"></a></h2>
+<h2>QEMU stable releases<a class="headerlink" href="#qemu-stable-releases" title="Link to this heading"></a></h2>
 <p>QEMU stable releases are based upon the last released QEMU version
 and marked by an additional version number, e.g. 2.10.1. Occasionally,
 a four-number version is released, if a single urgent fix needs to go
@@ -123,7 +126,7 @@ stable releases are produced only until QEMU 2.12.0 is released, at
 which point the stable process moves to producing 2.12.x/2.12.x.y releases.</p>
 </section>
 <section id="what-should-go-into-a-stable-release">
-<h2>What should go into a stable release?<a class="headerlink" href="#what-should-go-into-a-stable-release" title="Permalink to this heading"></a></h2>
+<h2>What should go into a stable release?<a class="headerlink" href="#what-should-go-into-a-stable-release" title="Link to this heading"></a></h2>
 <p>Generally, the following patches are considered stable material:</p>
 <ul class="simple">
 <li><p>Patches that fix severe issues, like fixes for CVEs</p></li>
@@ -134,7 +137,7 @@ which point the stable process moves to producing 2.12.x/2.12.x.y releases.</p>
 for stable.</p>
 </section>
 <section id="how-to-get-a-patch-into-qemu-stable">
-<h2>How to get a patch into QEMU stable<a class="headerlink" href="#how-to-get-a-patch-into-qemu-stable" title="Permalink to this heading"></a></h2>
+<h2>How to get a patch into QEMU stable<a class="headerlink" href="#how-to-get-a-patch-into-qemu-stable" title="Link to this heading"></a></h2>
 <p>There are various ways to get a patch into stable:</p>
 <ul>
 <li><p>Preferred: Make sure that the stable maintainers are on copy when you send
@@ -160,7 +163,7 @@ on copy.</p></li>
 </ul>
 </section>
 <section id="stable-release-process">
-<h2>Stable release process<a class="headerlink" href="#stable-release-process" title="Permalink to this heading"></a></h2>
+<h2>Stable release process<a class="headerlink" href="#stable-release-process" title="Link to this heading"></a></h2>
 <p>When the stable maintainers prepare a new stable release, they will prepare
 a git branch with a release candidate and send the patches out to
 <code class="docutils literal notranslate"><span class="pre">qemu-devel&#64;nongnu.org</span></code> for review. If any of your patches are included,
@@ -183,7 +186,7 @@ is made available.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -194,7 +197,7 @@ is made available.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

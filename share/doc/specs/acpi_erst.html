@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ACPI ERST DEVICE &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -94,9 +93,12 @@
 <li class="toctree-l2"><a class="reference internal" href="rapl-msr.html">RAPL MSR support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rocker.html">Rocker Network Switch Register Programming Guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="riscv-iommu.html">RISC-V IOMMU support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv-aia.html">RISC-V AIA support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aspeed-intc.html">ASPEED Interrupt Controller</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -116,7 +118,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Guest Hardware Specifications</a></li>
       <li class="breadcrumb-item active">ACPI ERST DEVICE</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/specs/acpi_erst.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/specs/acpi_erst.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -125,7 +127,7 @@
            <div itemprop="articleBody">
              
   <section id="acpi-erst-device">
-<h1>ACPI ERST DEVICE<a class="headerlink" href="#acpi-erst-device" title="Permalink to this heading"></a></h1>
+<h1>ACPI ERST DEVICE<a class="headerlink" href="#acpi-erst-device" title="Link to this heading"></a></h1>
 <p>The ACPI ERST device is utilized to support the ACPI Error Record
 Serialization Table, ERST, functionality. This feature is designed for
 storing error records in persistent storage for future reference
@@ -143,7 +145,7 @@ implemented by most BIOS (since flash memory requires programming
 operations in order to update its contents). Furthermore, as of the
 time of this writing, Linux only supports the non-NVRAM “mode”.</p>
 <section id="background-motivation">
-<h2>Background/Motivation<a class="headerlink" href="#background-motivation" title="Permalink to this heading"></a></h2>
+<h2>Background/Motivation<a class="headerlink" href="#background-motivation" title="Link to this heading"></a></h2>
 <p>Linux uses the persistent storage filesystem, pstore, to record
 information (eg. dmesg tail) upon panics and shutdowns.  Pstore is
 independent of, and runs before, kdump.  In certain scenarios (ie.
@@ -163,7 +165,7 @@ in direct-boot environments (which would lack UEFI run-time services).</p>
 crash information, if available[3].</p>
 </section>
 <section id="configuration-usage">
-<h2>Configuration|Usage<a class="headerlink" href="#configuration-usage" title="Permalink to this heading"></a></h2>
+<h2>Configuration|Usage<a class="headerlink" href="#configuration-usage" title="Link to this heading"></a></h2>
 <p>To use ACPI ERST, a memory-backend-file object and acpi-erst device
 can be created, for example:</p>
 <blockquote>
@@ -195,7 +197,7 @@ equal to 4096 (PAGE_SIZE).</p></li>
 </div></blockquote>
 </section>
 <section id="pci-interface">
-<h2>PCI Interface<a class="headerlink" href="#pci-interface" title="Permalink to this heading"></a></h2>
+<h2>PCI Interface<a class="headerlink" href="#pci-interface" title="Link to this heading"></a></h2>
 <p>The ERST device is a PCI device with two BARs, one for accessing the
 programming registers, and the other for accessing the record exchange
 buffer.</p>
@@ -209,7 +211,7 @@ previous ACTION.</p>
 implemented maximum record size.</p>
 </section>
 <section id="backend-storage-format">
-<h2>Backend Storage Format<a class="headerlink" href="#backend-storage-format" title="Permalink to this heading"></a></h2>
+<h2>Backend Storage Format<a class="headerlink" href="#backend-storage-format" title="Link to this heading"></a></h2>
 <p>The backend storage is divided into fixed size “slots”, 8KiB in
 length, with each slot storing a single record.  Not all slots need to
 be occupied, and they need not be occupied in a contiguous fashion.
@@ -285,7 +287,7 @@ record_id_[1] may contain a CPER.</p>
 slot is available).</p>
 </section>
 <section id="references">
-<h2>References<a class="headerlink" href="#references" title="Permalink to this heading"></a></h2>
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
 <dl class="simple">
 <dt>[1] “Advanced Configuration and Power Interface Specification”,</dt><dd><p>version 4.0, June 2009.</p>
 </dd>
@@ -308,7 +310,7 @@ slot is available).</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -319,7 +321,7 @@ slot is available).</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

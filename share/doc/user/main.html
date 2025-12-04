@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU User space emulator &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -54,7 +53,12 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">User Mode Emulation</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">QEMU User space emulator</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#supported-operating-systems">Supported Operating Systems</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#features">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#features">Features</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#system-call-translation">System call translation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#posix-signal-handling">POSIX signal handling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#threading">Threading</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#linux-user-space-emulator">Linux User space emulator</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#command-line-options">Command line options</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#other-binaries">Other binaries</a></li>
@@ -74,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -93,7 +98,7 @@
           <li class="breadcrumb-item"><a href="index.html">User Mode Emulation</a></li>
       <li class="breadcrumb-item active">QEMU User space emulator</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/user/main.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/user/main.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -102,9 +107,9 @@
            <div itemprop="articleBody">
              
   <section id="qemu-user-space-emulator">
-<h1>QEMU User space emulator<a class="headerlink" href="#qemu-user-space-emulator" title="Permalink to this heading"></a></h1>
+<span id="user-mode"></span><h1>QEMU User space emulator<a class="headerlink" href="#qemu-user-space-emulator" title="Link to this heading"></a></h1>
 <section id="supported-operating-systems">
-<h2>Supported Operating Systems<a class="headerlink" href="#supported-operating-systems" title="Permalink to this heading"></a></h2>
+<h2>Supported Operating Systems<a class="headerlink" href="#supported-operating-systems" title="Link to this heading"></a></h2>
 <p>The following OS are supported in user space emulation:</p>
 <ul class="simple">
 <li><p>Linux (referred as qemu-linux-user)</p></li>
@@ -112,38 +117,50 @@
 </ul>
 </section>
 <section id="features">
-<h2>Features<a class="headerlink" href="#features" title="Permalink to this heading"></a></h2>
+<h2>Features<a class="headerlink" href="#features" title="Link to this heading"></a></h2>
 <p>QEMU user space emulation has the following notable features:</p>
-<dl>
-<dt><strong>System call translation:</strong></dt><dd><p>QEMU includes a generic system call translator. This means that the
-parameters of the system calls can be converted to fix endianness and
-32/64-bit mismatches between hosts and targets. IOCTLs can be
-converted too.</p>
-</dd>
-<dt><strong>POSIX signal handling:</strong></dt><dd><p>QEMU can redirect to the running program all signals coming from the
+<section id="system-call-translation">
+<h3>System call translation<a class="headerlink" href="#system-call-translation" title="Link to this heading"></a></h3>
+<p>System calls are the principle interface between user-space and the
+kernel. Generally the same system calls exist on all versions of the
+kernel so QEMU includes a generic system call translator. The
+translator takes care of adjusting endianess, 32/64 bit parameter size
+and then calling the equivalent host system call.</p>
+<p>QEMU can also adjust device specific <code class="docutils literal notranslate"><span class="pre">ioctl()</span></code> calls in a similar
+fashion.</p>
+</section>
+<section id="posix-signal-handling">
+<h3>POSIX signal handling<a class="headerlink" href="#posix-signal-handling" title="Link to this heading"></a></h3>
+<p>QEMU can redirect to the running program all signals coming from the
 host (such as <code class="docutils literal notranslate"><span class="pre">SIGALRM</span></code>), as well as synthesize signals from
 virtual CPU exceptions (for example <code class="docutils literal notranslate"><span class="pre">SIGFPE</span></code> when the program
 executes a division by zero).</p>
 <p>QEMU relies on the host kernel to emulate most signal system calls,
 for example to emulate the signal mask. On Linux, QEMU supports both
 normal and real-time signals.</p>
-</dd>
-<dt><strong>Threading:</strong></dt><dd><p>On Linux, QEMU can emulate the <code class="docutils literal notranslate"><span class="pre">clone</span></code> syscall and create a real
+</section>
+<section id="threading">
+<h3>Threading<a class="headerlink" href="#threading" title="Link to this heading"></a></h3>
+<p>On Linux, QEMU can emulate the <code class="docutils literal notranslate"><span class="pre">clone</span></code> syscall and create a real
 host thread (with a separate virtual CPU) for each emulated thread.
-Note that not all targets currently emulate atomic operations
-correctly. x86 and Arm use a global lock in order to preserve their
-semantics.</p>
-</dd>
-</dl>
+However as QEMU relies on the system libc to call <code class="docutils literal notranslate"><span class="pre">clone</span></code> on its
+behalf we limit the flags accepted to those it uses. Specifically this
+means flags affecting namespaces (e.g. container runtimes) are not
+supported. QEMU user-mode processes can still be run inside containers
+though.</p>
+<p>While QEMU does its best to emulate atomic operations properly
+differences between the host and guest memory models can cause issues
+for software that makes assumptions about the memory model.</p>
 <p>QEMU was conceived so that ultimately it can emulate itself. Although it
 is not very useful, it is an important test to show the power of the
 emulator.</p>
 </section>
+</section>
 <section id="linux-user-space-emulator">
-<h2>Linux User space emulator<a class="headerlink" href="#linux-user-space-emulator" title="Permalink to this heading"></a></h2>
+<span id="linux-user-mode"></span><h2>Linux User space emulator<a class="headerlink" href="#linux-user-space-emulator" title="Link to this heading"></a></h2>
 <section id="command-line-options">
-<h3>Command line options<a class="headerlink" href="#command-line-options" title="Permalink to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qemu</span><span class="o">-</span><span class="n">i386</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">d</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">L</span> <span class="n">path</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span> <span class="n">size</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">cpu</span> <span class="n">model</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">g</span> <span class="n">port</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">B</span> <span class="n">offset</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">R</span> <span class="n">size</span><span class="p">]</span> <span class="n">program</span> <span class="p">[</span><span class="n">arguments</span><span class="o">...</span><span class="p">]</span>
+<h3>Command line options<a class="headerlink" href="#command-line-options" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qemu</span><span class="o">-</span><span class="n">i386</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">d</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">L</span> <span class="n">path</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span> <span class="n">size</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">cpu</span> <span class="n">model</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">g</span> <span class="n">endpoint</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">B</span> <span class="n">offset</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">R</span> <span class="n">size</span><span class="p">]</span> <span class="n">program</span> <span class="p">[</span><span class="n">arguments</span><span class="o">...</span><span class="p">]</span>
 </pre></div>
 </div>
 <dl class="simple">
@@ -170,11 +187,19 @@ the size.</p>
 </dd>
 </dl>
 <p>Debug options:</p>
-<dl class="simple">
+<dl>
 <dt><code class="docutils literal notranslate"><span class="pre">-d</span> <span class="pre">item1,...</span></code></dt><dd><p>Activate logging of the specified items (use ‘-d help’ for a list of
 log items)</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-g</span> <span class="pre">port</span></code></dt><dd><p>Wait gdb connection to port</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-g</span> <span class="pre">endpoint</span></code></dt><dd><p>Wait gdb connection to a port (e.g., <code class="docutils literal notranslate"><span class="pre">1234</span></code>) or a unix socket (e.g.,
+<code class="docutils literal notranslate"><span class="pre">/tmp/qemu.sock</span></code>).</p>
+<p>If a unix socket path contains single <code class="docutils literal notranslate"><span class="pre">%d</span></code> placeholder (e.g.,
+<code class="docutils literal notranslate"><span class="pre">/tmp/qemu-%d.sock</span></code>), it is replaced by the emulator PID, which is useful
+when passing this option via the <code class="docutils literal notranslate"><span class="pre">QEMU_GDB</span></code> environment variable to a
+multi-process application.</p>
+<p>If the endpoint address is followed by <code class="docutils literal notranslate"><span class="pre">,suspend=n</span></code> (e.g.,
+<code class="docutils literal notranslate"><span class="pre">1234,suspend=n</span></code>), then the emulated program starts without waiting for a
+connection, which can be established at any later point in time.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-one-insn-per-tb</span></code></dt><dd><p>Run the emulation with one guest instruction per translation block.
 This slows down emulation a lot, but can be useful in some situations,
@@ -193,7 +218,7 @@ flag-style arguments don’t have decoders and will show up as numbers.</p>
 </dl>
 </section>
 <section id="other-binaries">
-<h3>Other binaries<a class="headerlink" href="#other-binaries" title="Permalink to this heading"></a></h3>
+<h3>Other binaries<a class="headerlink" href="#other-binaries" title="Link to this heading"></a></h3>
 <ul>
 <li><p>user mode (Alpha)</p>
 <ul class="simple">
@@ -265,15 +290,15 @@ SPARC32PLUS binaries (Sparc64 CPU, 32 bit ABI).</p></li>
 </section>
 </section>
 <section id="bsd-user-space-emulator">
-<h2>BSD User space emulator<a class="headerlink" href="#bsd-user-space-emulator" title="Permalink to this heading"></a></h2>
+<span id="bsd-user-mode"></span><h2>BSD User space emulator<a class="headerlink" href="#bsd-user-space-emulator" title="Link to this heading"></a></h2>
 <section id="bsd-status">
-<h3>BSD Status<a class="headerlink" href="#bsd-status" title="Permalink to this heading"></a></h3>
+<h3>BSD Status<a class="headerlink" href="#bsd-status" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>target Sparc64 on Sparc64: Some trivial programs work.</p></li>
 </ul>
 </section>
 <section id="quick-start">
-<h3>Quick Start<a class="headerlink" href="#quick-start" title="Permalink to this heading"></a></h3>
+<h3>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h3>
 <p>In order to launch a BSD process, QEMU needs the process executable
 itself and all the target dynamic libraries used by it.</p>
 <ul>
@@ -286,7 +311,7 @@ native libraries:</p>
 </ul>
 </section>
 <section id="id1">
-<h3>Command line options<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<h3>Command line options<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qemu</span><span class="o">-</span><span class="n">sparc64</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">d</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">L</span> <span class="n">path</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span> <span class="n">size</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">bsd</span> <span class="nb">type</span><span class="p">]</span> <span class="n">program</span> <span class="p">[</span><span class="n">arguments</span><span class="o">...</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -335,7 +360,7 @@ such as when trying to analyse the logs produced by the <code class="docutils li
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -346,7 +371,7 @@ such as when trying to analyse the logs produced by the <code class="docutils li
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

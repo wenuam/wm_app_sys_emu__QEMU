@@ -1,26 +1,28 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How to use the QAPI code generator &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Control-Flow Integrity (CFI)" href="control-flow-integrity.html" />
+    <link rel="next" title="The Sphinx QAPI Domain" href="qapi-domain.html" />
     <link rel="prev" title="QEMU Documentation" href="docs.html" /> 
 </head>
 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -59,6 +58,7 @@
 <li class="toctree-l2"><a class="reference internal" href="index-process.html">QEMU Community Processes</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index-build.html">QEMU Build System</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="build-system.html">The QEMU build system architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="build-environment.html">Setup build environment</a></li>
 <li class="toctree-l3"><a class="reference internal" href="kconfig.html">QEMU and Kconfig</a></li>
 <li class="toctree-l3"><a class="reference internal" href="docs.html">QEMU Documentation</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">How to use the QAPI code generator</a><ul>
@@ -69,6 +69,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#code-generation">Code generation</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="qapi-domain.html">The Sphinx QAPI Domain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="control-flow-integrity.html">Control-Flow Integrity (CFI)</a></li>
 </ul>
 </li>
@@ -76,8 +77,10 @@
 <li class="toctree-l2"><a class="reference internal" href="index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -98,7 +101,7 @@
           <li class="breadcrumb-item"><a href="index-build.html">QEMU Build System</a></li>
       <li class="breadcrumb-item active">How to use the QAPI code generator</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/qapi-code-gen.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/qapi-code-gen.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -107,9 +110,9 @@
            <div itemprop="articleBody">
              
   <section id="how-to-use-the-qapi-code-generator">
-<h1>How to use the QAPI code generator<a class="headerlink" href="#how-to-use-the-qapi-code-generator" title="Permalink to this heading"></a></h1>
+<h1>How to use the QAPI code generator<a class="headerlink" href="#how-to-use-the-qapi-code-generator" title="Link to this heading"></a></h1>
 <section id="introduction">
-<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h2>
+<span id="qapi"></span><h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <p>QAPI is a native C API within QEMU which provides management-level
 functionality to internal and external users.  For external
 users/processes, this interface is made available by a JSON-based wire
@@ -124,7 +127,7 @@ Protocol and to C.  It additionally provides guidance on maintaining
 Client JSON Protocol compatibility.</p>
 </section>
 <section id="the-qapi-schema-language">
-<h2>The QAPI schema language<a class="headerlink" href="#the-qapi-schema-language" title="Permalink to this heading"></a></h2>
+<h2>The QAPI schema language<a class="headerlink" href="#the-qapi-schema-language" title="Link to this heading"></a></h2>
 <p>The QAPI schema defines the Client JSON Protocol’s commands and
 events, as well as types used by them.  Forward references are
 allowed.</p>
@@ -136,7 +139,7 @@ types, such as <code class="docutils literal notranslate"><span class="pre">int<
 complex types (structs and unions), and alternate types (a choice
 between other types).</p>
 <section id="schema-syntax">
-<h3>Schema syntax<a class="headerlink" href="#schema-syntax" title="Permalink to this heading"></a></h3>
+<h3>Schema syntax<a class="headerlink" href="#schema-syntax" title="Link to this heading"></a></h3>
 <p>Syntax is loosely based on <a class="reference external" href="http://www.ietf.org/rfc/rfc8259.txt">JSON</a>.
 Differences:</p>
 <ul class="simple">
@@ -190,7 +193,7 @@ should not matter.</p>
 <p>These are discussed in detail below.</p>
 </section>
 <section id="built-in-types">
-<h3>Built-in Types<a class="headerlink" href="#built-in-types" title="Permalink to this heading"></a></h3>
+<h3>Built-in Types<a class="headerlink" href="#built-in-types" title="Link to this heading"></a></h3>
 <p>The following types are predefined, and map to C as follows:</p>
 <blockquote>
 <div><table class="docutils align-default">
@@ -272,7 +275,7 @@ that fits into the C integer type</p></td>
 </div></blockquote>
 </section>
 <section id="include-directives">
-<h3>Include directives<a class="headerlink" href="#include-directives" title="Permalink to this heading"></a></h3>
+<h3>Include directives<a class="headerlink" href="#include-directives" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">INCLUDE</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;include&#39;</span><span class="p">:</span> <span class="n">STRING</span> <span class="p">}</span>
 </pre></div>
@@ -291,7 +294,7 @@ an outer file.  The parser may be made stricter in the future to
 prevent incomplete include files.</p>
 </section>
 <section id="pragma-directives">
-<span id="pragma"></span><h3>Pragma directives<a class="headerlink" href="#pragma-directives" title="Permalink to this heading"></a></h3>
+<span id="pragma"></span><h3>Pragma directives<a class="headerlink" href="#pragma-directives" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PRAGMA</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;pragma&#39;</span><span class="p">:</span> <span class="p">{</span>
                <span class="s1">&#39;*doc-required&#39;</span><span class="p">:</span> <span class="n">BOOL</span><span class="p">,</span>
@@ -318,7 +321,7 @@ names may contain uppercase letters, and <code class="docutils literal notransla
 Default is none.</p>
 </section>
 <section id="enumeration-types">
-<span id="enum-value"></span><h3>Enumeration types<a class="headerlink" href="#enumeration-types" title="Permalink to this heading"></a></h3>
+<span id="enum-value"></span><h3>Enumeration types<a class="headerlink" href="#enumeration-types" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ENUM</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;enum&#39;</span><span class="p">:</span> <span class="n">STRING</span><span class="p">,</span>
          <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="p">[</span> <span class="n">ENUM</span><span class="o">-</span><span class="n">VALUE</span><span class="p">,</span> <span class="o">...</span> <span class="p">],</span>
@@ -347,7 +350,8 @@ These are of the form PREFIX_NAME, where PREFIX is derived from the
 enumeration type’s name, and NAME from the value’s name.  For the
 example above, the generator maps ‘MyEnum’ to MY_ENUM and ‘value1’ to
 VALUE1, resulting in the enumeration constant MY_ENUM_VALUE1.  The
-optional ‘prefix’ member overrides PREFIX.</p>
+optional ‘prefix’ member overrides PREFIX.  This is rarely necessary,
+and should be used with restraint.</p>
 <p>The generated C enumeration constants have values 0, 1, …, N-1 (in
 QAPI schema order), where N is the number of values.  There is an
 additional enumeration constant PREFIX__MAX with value N.</p>
@@ -359,7 +363,7 @@ schema</a> below for more on this.</p>
 below for more on this.</p>
 </section>
 <section id="type-references-and-array-types">
-<span id="type-ref"></span><h3>Type references and array types<a class="headerlink" href="#type-references-and-array-types" title="Permalink to this heading"></a></h3>
+<span id="type-ref"></span><h3>Type references and array types<a class="headerlink" href="#type-references-and-array-types" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">TYPE</span><span class="o">-</span><span class="n">REF</span> <span class="o">=</span> <span class="n">STRING</span> <span class="o">|</span> <span class="n">ARRAY</span><span class="o">-</span><span class="n">TYPE</span>
 <span class="n">ARRAY</span><span class="o">-</span><span class="n">TYPE</span> <span class="o">=</span> <span class="p">[</span> <span class="n">STRING</span> <span class="p">]</span>
@@ -370,7 +374,7 @@ below for more on this.</p>
 named by the string.  Example: <code class="docutils literal notranslate"><span class="pre">['int']</span></code> denotes an array of <code class="docutils literal notranslate"><span class="pre">int</span></code>.</p>
 </section>
 <section id="struct-types">
-<h3>Struct types<a class="headerlink" href="#struct-types" title="Permalink to this heading"></a></h3>
+<h3>Struct types<a class="headerlink" href="#struct-types" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">STRUCT</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;struct&#39;</span><span class="p">:</span> <span class="n">STRING</span><span class="p">,</span>
            <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="n">MEMBERS</span><span class="p">,</span>
@@ -419,7 +423,7 @@ the schema</a> below for more on this.</p>
 below for more on this.</p>
 </section>
 <section id="union-types">
-<h3>Union types<a class="headerlink" href="#union-types" title="Permalink to this heading"></a></h3>
+<h3>Union types<a class="headerlink" href="#union-types" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">UNION</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;union&#39;</span><span class="p">:</span> <span class="n">STRING</span><span class="p">,</span>
           <span class="s1">&#39;base&#39;</span><span class="p">:</span> <span class="p">(</span> <span class="n">MEMBERS</span> <span class="o">|</span> <span class="n">STRING</span> <span class="p">),</span>
@@ -477,7 +481,7 @@ the schema</a> below for more on this.</p>
 below for more on this.</p>
 </section>
 <section id="alternate-types">
-<h3>Alternate types<a class="headerlink" href="#alternate-types" title="Permalink to this heading"></a></h3>
+<h3>Alternate types<a class="headerlink" href="#alternate-types" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ALTERNATE</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;alternate&#39;</span><span class="p">:</span> <span class="n">STRING</span><span class="p">,</span>
               <span class="s1">&#39;data&#39;</span><span class="p">:</span> <span class="n">ALTERNATIVES</span><span class="p">,</span>
@@ -524,7 +528,7 @@ the schema</a> below for more on this.</p>
 below for more on this.</p>
 </section>
 <section id="commands">
-<h3>Commands<a class="headerlink" href="#commands" title="Permalink to this heading"></a></h3>
+<h3>Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">COMMAND</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;command&#39;</span><span class="p">:</span> <span class="n">STRING</span><span class="p">,</span>
             <span class="p">(</span>
@@ -678,7 +682,7 @@ the schema</a> below for more on this.</p>
 below for more on this.</p>
 </section>
 <section id="events">
-<h3>Events<a class="headerlink" href="#events" title="Permalink to this heading"></a></h3>
+<h3>Events<a class="headerlink" href="#events" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">EVENT</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;event&#39;</span><span class="p">:</span> <span class="n">STRING</span><span class="p">,</span>
           <span class="p">(</span>
@@ -694,8 +698,8 @@ below for more on this.</p>
 <p>Member ‘event’ names the event.  This is the event name used in the
 Client JSON Protocol.</p>
 <p>Member ‘data’ defines the event-specific data.  It defaults to an
-empty MEMBERS object.</p>
-<p>If ‘data’ is a MEMBERS object, then MEMBERS defines event-specific
+empty <a class="reference internal" href="#members">MEMBERS</a> object.</p>
+<p>If ‘data’ is a <a class="reference internal" href="#members">MEMBERS</a> object, then MEMBERS defines event-specific
 data just like a struct type’s ‘data’ defines struct type members.</p>
 <p>If ‘data’ is a STRING, then STRING names a complex type whose members
 are the event-specific data.  A union type requires <code class="docutils literal notranslate"><span class="pre">'boxed':</span> <span class="pre">true</span></code>.</p>
@@ -720,7 +724,7 @@ the schema</a> below for more on this.</p>
 below for more on this.</p>
 </section>
 <section id="features">
-<span id="feature"></span><h3>Features<a class="headerlink" href="#features" title="Permalink to this heading"></a></h3>
+<span id="feature"></span><h3>Features<a class="headerlink" href="#features" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">FEATURES</span> <span class="o">=</span> <span class="p">[</span> <span class="n">FEATURE</span><span class="p">,</span> <span class="o">...</span> <span class="p">]</span>
 <span class="n">FEATURE</span> <span class="o">=</span> <span class="n">STRING</span>
@@ -748,7 +752,7 @@ explained in section <a class="reference internal" href="#client-json-protocol-i
 <p>Intended use is to have each feature string signal that this build of
 QEMU shows a certain behaviour.</p>
 <section id="special-features">
-<h4>Special features<a class="headerlink" href="#special-features" title="Permalink to this heading"></a></h4>
+<h4>Special features<a class="headerlink" href="#special-features" title="Link to this heading"></a></h4>
 <p>Feature “deprecated” marks a command, event, enum value, or struct
 member as deprecated.  It is not supported elsewhere so far.
 Interfaces so marked may be withdrawn in future releases in accordance
@@ -759,7 +763,7 @@ so marked may be withdrawn or changed incompatibly in future releases.</p>
 </section>
 </section>
 <section id="naming-rules-and-reserved-names">
-<h3>Naming rules and reserved names<a class="headerlink" href="#naming-rules-and-reserved-names" title="Permalink to this heading"></a></h3>
+<h3>Naming rules and reserved names<a class="headerlink" href="#naming-rules-and-reserved-names" title="Link to this heading"></a></h3>
 <p>All names must begin with a letter, and contain only ASCII letters,
 digits, hyphen, and underscore.  There are two exceptions: enum values
 may start with a digit, and names that are downstream extensions (see
@@ -785,11 +789,11 @@ optional members.</p>
 <p>Names beginning with <code class="docutils literal notranslate"><span class="pre">x-</span></code> used to signify “experimental”.  This
 convention has been replaced by special feature “unstable”.</p>
 <p>Pragmas <code class="docutils literal notranslate"><span class="pre">command-name-exceptions</span></code> and <code class="docutils literal notranslate"><span class="pre">member-name-exceptions</span></code> let
-you violate naming rules.  Use for new code is strongly discouraged. See
-<a class="reference internal" href="#pragma-directives">Pragma directives</a> for details.</p>
+you violate naming rules.  Use for new code is strongly discouraged.
+See <a class="reference internal" href="#pragma-directives">Pragma directives</a> for details.</p>
 </section>
 <section id="downstream-extensions">
-<h3>Downstream extensions<a class="headerlink" href="#downstream-extensions" title="Permalink to this heading"></a></h3>
+<h3>Downstream extensions<a class="headerlink" href="#downstream-extensions" title="Link to this heading"></a></h3>
 <p>QAPI schema names that are externally visible, say in the Client JSON
 Protocol, need to be managed with care.  Names starting with a
 downstream prefix of the form __RFQDN_ are reserved for the downstream
@@ -799,11 +803,11 @@ RFQDN may only contain ASCII letters, digits, hyphen and period.</p>
 downstream command <code class="docutils literal notranslate"><span class="pre">__com.redhat_drive-mirror</span></code>.</p>
 </section>
 <section id="configuring-the-schema">
-<h3>Configuring the schema<a class="headerlink" href="#configuring-the-schema" title="Permalink to this heading"></a></h3>
+<h3>Configuring the schema<a class="headerlink" href="#configuring-the-schema" title="Link to this heading"></a></h3>
 <p>Syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">COND</span> <span class="o">=</span> <span class="n">STRING</span>
-     <span class="o">|</span> <span class="p">{</span> <span class="s1">&#39;all: [ COND, ... ] }</span>
-     <span class="o">|</span> <span class="p">{</span> <span class="s1">&#39;any: [ COND, ... ] }</span>
+     <span class="o">|</span> <span class="p">{</span> <span class="s1">&#39;all&#39;</span><span class="p">:</span> <span class="p">[</span> <span class="n">COND</span><span class="p">,</span> <span class="o">...</span> <span class="p">]</span> <span class="p">}</span>
+     <span class="o">|</span> <span class="p">{</span> <span class="s1">&#39;any&#39;</span><span class="p">:</span> <span class="p">[</span> <span class="n">COND</span><span class="p">,</span> <span class="o">...</span> <span class="p">]</span> <span class="p">}</span>
      <span class="o">|</span> <span class="p">{</span> <span class="s1">&#39;not&#39;</span><span class="p">:</span> <span class="n">COND</span> <span class="p">}</span>
 </pre></div>
 </div>
@@ -866,7 +870,7 @@ shows a conditional entity only when the condition is satisfied in
 this particular build.</p>
 </section>
 <section id="documentation-comments">
-<h3>Documentation comments<a class="headerlink" href="#documentation-comments" title="Permalink to this heading"></a></h3>
+<h3>Documentation comments<a class="headerlink" href="#documentation-comments" title="Link to this heading"></a></h3>
 <p>A multi-line comment that starts and ends with a <code class="docutils literal notranslate"><span class="pre">##</span></code> line is a
 documentation comment.</p>
 <p>If the documentation comment starts like</p>
@@ -880,28 +884,39 @@ documentation.</p>
 <p>Free-form documentation may be used to provide additional text and
 structuring content.</p>
 <section id="headings-and-subheadings">
-<h4>Headings and subheadings<a class="headerlink" href="#headings-and-subheadings" title="Permalink to this heading"></a></h4>
-<p>A free-form documentation comment containing a line which starts with
-some <code class="docutils literal notranslate"><span class="pre">=</span></code> symbols and then a space defines a section heading:</p>
+<h4>Headings and subheadings<a class="headerlink" href="#headings-and-subheadings" title="Link to this heading"></a></h4>
+<p>Free-form documentation does not start with <code class="docutils literal notranslate"><span class="pre">&#64;SYMBOL</span></code> and can contain
+arbitrary rST markup. Headings can be marked up using the standard rST
+syntax:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
-<span class="c1"># = This is a top level heading</span>
+<span class="c1"># *************************</span>
+<span class="c1"># This is a level 2 heading</span>
+<span class="c1"># *************************</span>
 <span class="c1">#</span>
 <span class="c1"># This is a free-form comment which will go under the</span>
 <span class="c1"># top level heading.</span>
 <span class="c1">##</span>
 
 <span class="c1">##</span>
-<span class="c1"># == This is a second level heading</span>
+<span class="c1"># This is a third level heading</span>
+<span class="c1"># ==============================</span>
+<span class="c1">#</span>
+<span class="c1"># Level 4</span>
+<span class="c1"># _______</span>
+<span class="c1">#</span>
+<span class="c1"># Level 5</span>
+<span class="c1"># ^^^^^^^</span>
+<span class="c1">#</span>
+<span class="c1"># Level 6</span>
+<span class="c1"># &quot;&quot;&quot;&quot;&quot;&quot;&quot;</span>
 <span class="c1">##</span>
 </pre></div>
 </div>
-<p>A heading line must be the first line of the documentation
-comment block.</p>
-<p>Section headings must always be correctly nested, so you can only
-define a third-level heading inside a second-level heading, and so on.</p>
+<p>Level 1 headings are reserved for use by the generated documentation
+page itself, leaving level 2 as the highest level that should be used.</p>
 </section>
 <section id="documentation-markup">
-<h4>Documentation markup<a class="headerlink" href="#documentation-markup" title="Permalink to this heading"></a></h4>
+<h4>Documentation markup<a class="headerlink" href="#documentation-markup" title="Link to this heading"></a></h4>
 <p>Documentation comments can use most rST markup.  In particular,
 a <code class="docutils literal notranslate"><span class="pre">::</span></code> literal block can be used for pre-formatted text:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ::</span>
@@ -931,9 +946,12 @@ first character of the first line.</p>
 <p>The usual <strong>**strong**</strong>, <em>*emphasized*</em> and <code class="docutils literal notranslate"><span class="pre">``literal``</span></code> markup
 should be used.  If you need a single literal <code class="docutils literal notranslate"><span class="pre">*</span></code>, you will need to
 backslash-escape it.</p>
-<p>Use <code class="docutils literal notranslate"><span class="pre">&#64;foo</span></code> to reference a name in the schema.  This is an rST
-extension.  It is rendered the same way as <code class="docutils literal notranslate"><span class="pre">``foo``</span></code>, but carries
-additional meaning.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">`foo`</span></code> to reference a definition in the schema.  This generates
+a link to the definition.  In the event that such a cross-reference is
+ambiguous, you can use <a class="reference internal" href="qapi-domain.html#qapi-domain-cross-references"><span class="std std-ref">QAPI cross-reference roles</span></a> to disambiguate.</p>
+<p>Use &#64;foo to reference a member description within the current
+definition.  This is an rST extension.  It is currently rendered the
+same way as <code class="docutils literal notranslate"><span class="pre">``foo``</span></code>, but carries additional meaning.</p>
 <p>Example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
 <span class="c1"># Some text foo with **bold** and *emphasis*</span>
@@ -956,7 +974,7 @@ characters long.</p>
 <p>Separate sentences with two spaces.</p>
 </section>
 <section id="definition-documentation">
-<h4>Definition documentation<a class="headerlink" href="#definition-documentation" title="Permalink to this heading"></a></h4>
+<h4>Definition documentation<a class="headerlink" href="#definition-documentation" title="Link to this heading"></a></h4>
 <p>Definition documentation, if present, must immediately precede the
 definition it documents.</p>
 <p>When documentation is required (see <a class="reference internal" href="#pragma">pragma</a> ‘doc-required’), every
@@ -997,7 +1015,7 @@ like this:</p>
 <p>“Returns” and “Errors” sections are only valid for commands.  They
 document the success and the error response, respectively.</p>
 <p>“Errors” sections should be formatted as an rST list, each entry
-detailing a relevant error condition. For example:</p>
+detailing a relevant error condition.  For example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Errors:</span>
 <span class="c1">#     - If @device does not exist, DeviceNotFound</span>
 <span class="c1">#     - Any other error returns a GenericError.</span>
@@ -1008,28 +1026,26 @@ definition.</p>
 <p>“TODO” sections are not rendered (they are for developers, not users of
 QMP).  In other sections, the text is formatted, and rST markup can be
 used.</p>
-<p>QMP Examples can be added by using the <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">qmp-example::</span></code>
-directive. In its simplest form, this can be used to contain a single
-QMP code block which accepts standard JSON syntax with additional server
-directionality indicators (<code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;-</span></code>), and elisions (<code class="docutils literal notranslate"><span class="pre">...</span></code>).</p>
+<p>QMP Examples can be added by using the <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">qmp-example::</span></code> directive.
+In its simplest form, this can be used to contain a single QMP code
+block which accepts standard JSON syntax with additional server
+directionality indicators (<code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;-</span></code>), and elisions.  An
+elision is commonly <code class="docutils literal notranslate"><span class="pre">...</span></code>, but it can also be or a pair of <code class="docutils literal notranslate"><span class="pre">...</span></code>
+with text in between.</p>
 <p>Optionally, a plaintext title may be provided by using the <code class="docutils literal notranslate"><span class="pre">:title:</span></code>
-directive option. If the title is omitted, the example title will
+directive option.  If the title is omitted, the example title will
 default to “Example:”.</p>
 <p>A simple QMP example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># .. qmp-example::</span>
-<span class="c1">#    :title: Using query-block</span>
 <span class="c1">#</span>
-<span class="c1">#    -&gt; { &quot;execute&quot;: &quot;query-block&quot; }</span>
-<span class="c1">#    &lt;- { ... }</span>
+<span class="c1">#     -&gt; { &quot;execute&quot;: &quot;query-name&quot; }</span>
+<span class="c1">#     &lt;- { &quot;return&quot;: { &quot;name&quot;: &quot;Fred&quot; } }</span>
 </pre></div>
 </div>
-<p>More complex or multi-step examples where exposition is needed before or
-between QMP code blocks can be created by using the <code class="docutils literal notranslate"><span class="pre">:annotated:</span></code>
-directive option. When using this option, nested QMP code blocks must be
-entered explicitly with rST’s <code class="docutils literal notranslate"><span class="pre">::</span></code> syntax.</p>
-<p>Highlighting in non-QMP languages can be accomplished by using the
-<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">code-block::</span> <span class="pre">lang</span></code> directive, and non-highlighted text can be
-achieved by omitting the language argument.</p>
+<p>More complex or multi-step examples where exposition is needed before
+or between QMP code blocks can be created by using the <code class="docutils literal notranslate"><span class="pre">:annotated:</span></code>
+directive option.  When using this option, nested QMP code blocks must
+be entered explicitly with rST’s <code class="docutils literal notranslate"><span class="pre">::</span></code> syntax.</p>
 <p>For example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># .. qmp-example::</span>
 <span class="c1">#    :annotated:</span>
@@ -1038,12 +1054,21 @@ achieved by omitting the language argument.</p>
 <span class="c1">#    This is a more complex example that can use</span>
 <span class="c1">#    ``arbitrary rST syntax`` in its exposition::</span>
 <span class="c1">#</span>
-<span class="c1">#      -&gt; { &quot;execute&quot;: &quot;query-block&quot; }</span>
-<span class="c1">#      &lt;- { ... }</span>
+<span class="c1">#     -&gt; { &quot;execute&quot;: &quot;query-block&quot; }</span>
+<span class="c1">#     &lt;- { &quot;return&quot;: [</span>
+<span class="c1">#             {</span>
+<span class="c1">#               &quot;device&quot;: &quot;ide0-hd0&quot;,</span>
+<span class="c1">#               ...</span>
+<span class="c1">#             }</span>
+<span class="c1">#             ... more ...</span>
+<span class="c1">#          ] }</span>
 <span class="c1">#</span>
 <span class="c1">#    Above, lengthy output has been omitted for brevity.</span>
 </pre></div>
 </div>
+<p>Highlighting in non-QMP languages can be accomplished by using the
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">code-block::</span> <span class="pre">lang</span></code> directive, and non-highlighted text can be
+achieved by omitting the language argument.</p>
 <p>Examples of complete definition documentation:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">##</span>
 <span class="c1"># @BlockStats:</span>
@@ -1090,7 +1115,7 @@ achieved by omitting the language argument.</p>
 </div>
 </section>
 <section id="markup-pitfalls">
-<h4>Markup pitfalls<a class="headerlink" href="#markup-pitfalls" title="Permalink to this heading"></a></h4>
+<h4>Markup pitfalls<a class="headerlink" href="#markup-pitfalls" title="Link to this heading"></a></h4>
 <p>A blank line is required between list items and paragraphs.  Without
 it, the list may not be recognized, resulting in garbled output.  Good
 example:</p>
@@ -1147,7 +1172,7 @@ documentation comes out as intended!</p>
 </section>
 </section>
 <section id="client-json-protocol-introspection">
-<h2>Client JSON Protocol introspection<a class="headerlink" href="#client-json-protocol-introspection" title="Permalink to this heading"></a></h2>
+<h2>Client JSON Protocol introspection<a class="headerlink" href="#client-json-protocol-introspection" title="Link to this heading"></a></h2>
 <p>Clients of a Client JSON Protocol commonly need to figure out what
 exactly the server (QEMU) supports.</p>
 <p>For this purpose, QMP provides introspection via command
@@ -1334,7 +1359,7 @@ the names of built-in types.  Clients should examine member
 “json-type” instead of hard-coding names of built-in types.</p>
 </section>
 <section id="compatibility-considerations">
-<h2>Compatibility considerations<a class="headerlink" href="#compatibility-considerations" title="Permalink to this heading"></a></h2>
+<h2>Compatibility considerations<a class="headerlink" href="#compatibility-considerations" title="Link to this heading"></a></h2>
 <p>Maintaining backward compatibility at the Client JSON Protocol level
 while evolving the schema requires some care.  This section is about
 syntactic compatibility, which is necessary, but not sufficient, for
@@ -1381,7 +1406,7 @@ may be freely renamed.  Even certain refactorings are invisible, such
 as splitting members from one type into a common base type.</p>
 </section>
 <section id="code-generation">
-<h2>Code generation<a class="headerlink" href="#code-generation" title="Permalink to this heading"></a></h2>
+<h2>Code generation<a class="headerlink" href="#code-generation" title="Link to this heading"></a></h2>
 <p>The QAPI code generator qapi-gen.py generates code and documentation
 from the schema.  Together with the core QAPI libraries, this code
 provides everything required to take JSON commands read in by a Client
@@ -1415,7 +1440,7 @@ tests/qapi-schema/qapi-schema-tests.json that covers more examples of
 what the generator will accept, and compiles the resulting C code as
 part of ‘make check-unit’.</p>
 <section id="code-generated-for-qapi-types">
-<h3>Code generated for QAPI types<a class="headerlink" href="#code-generated-for-qapi-types" title="Permalink to this heading"></a></h3>
+<h3>Code generated for QAPI types<a class="headerlink" href="#code-generated-for-qapi-types" title="Link to this heading"></a></h3>
 <p>The following files are created:</p>
 <blockquote>
 <div><dl class="simple">
@@ -1517,7 +1542,7 @@ created:</p>
 </div></blockquote>
 </section>
 <section id="code-generated-for-visiting-qapi-types">
-<h3>Code generated for visiting QAPI types<a class="headerlink" href="#code-generated-for-visiting-qapi-types" title="Permalink to this heading"></a></h3>
+<h3>Code generated for visiting QAPI types<a class="headerlink" href="#code-generated-for-visiting-qapi-types" title="Link to this heading"></a></h3>
 <p>These are the visitor functions used to walk through and convert
 between a native QAPI C data structure and some other format (such as
 QObject); the generated functions are named visit_type_FOO() and
@@ -1662,7 +1687,7 @@ created:</p>
 </div></blockquote>
 </section>
 <section id="code-generated-for-commands">
-<h3>Code generated for commands<a class="headerlink" href="#code-generated-for-commands" title="Permalink to this heading"></a></h3>
+<h3>Code generated for commands<a class="headerlink" href="#code-generated-for-commands" title="Link to this heading"></a></h3>
 <p>These are the marshaling/dispatch functions for the commands defined
 in the schema.  The generated code provides qmp_marshal_COMMAND(), and
 declares qmp_COMMAND() that the user must implement.</p>
@@ -1776,7 +1801,7 @@ $ cat qapi-generated/example-qapi-init-commands.h
 #ifndef EXAMPLE_QAPI_INIT_COMMANDS_H
 #define EXAMPLE_QAPI_INIT_COMMANDS_H
 
-#include &quot;qapi/qmp/dispatch.h&quot;
+#include &quot;qapi/qmp-registry.h&quot;
 
 void example_qmp_init_marshal(QmpCommandList *cmds);
 
@@ -1801,7 +1826,7 @@ SUBDIR/$(prefix)qapi-commands-SUBMODULE.c
 </div>
 </section>
 <section id="code-generated-for-events">
-<h3>Code generated for events<a class="headerlink" href="#code-generated-for-events" title="Permalink to this heading"></a></h3>
+<h3>Code generated for events<a class="headerlink" href="#code-generated-for-events" title="Link to this heading"></a></h3>
 <p>This is the code related to events defined in the schema, providing
 qapi_event_send_EVENT().</p>
 <p>The following files are created:</p>
@@ -1887,7 +1912,7 @@ SUBDIR/$(prefix)qapi-events-SUBMODULE.c
 </div>
 </section>
 <section id="code-generated-for-introspection">
-<h3>Code generated for introspection<a class="headerlink" href="#code-generated-for-introspection" title="Permalink to this heading"></a></h3>
+<h3>Code generated for introspection<a class="headerlink" href="#code-generated-for-introspection" title="Link to this heading"></a></h3>
 <p>The following files are created:</p>
 <blockquote>
 <div><dl class="simple">
@@ -1904,7 +1929,7 @@ SUBDIR/$(prefix)qapi-events-SUBMODULE.c
 #ifndef EXAMPLE_QAPI_INTROSPECT_H
 #define EXAMPLE_QAPI_INTROSPECT_H
 
-#include &quot;qapi/qmp/qlit.h&quot;
+#include &quot;qobject/qlit.h&quot;
 
 extern const QLitObject example_qmp_schema_qlit;
 
@@ -2014,13 +2039,13 @@ const QLitObject example_qmp_schema_qlit = QLIT_QLIST(((QLitObject[]) {
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="docs.html" class="btn btn-neutral float-left" title="QEMU Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="control-flow-integrity.html" class="btn btn-neutral float-right" title="Control-Flow Integrity (CFI)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="qapi-domain.html" class="btn btn-neutral float-right" title="The Sphinx QAPI Domain" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -2031,7 +2056,7 @@ const QLitObject example_qmp_schema_qlit = QLIT_QLIST(((QLitObject[]) {
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

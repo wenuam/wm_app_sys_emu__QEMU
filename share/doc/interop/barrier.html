@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Barrier client protocol &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -98,12 +97,15 @@
 <li class="toctree-l2"><a class="reference internal" href="nbd.html">QEMU NBD protocol support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="parallels.html">Parallels Expandable Image File Format</a></li>
 <li class="toctree-l2"><a class="reference internal" href="prl-xml.html">Parallels Disk Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qcow2.html">Qcow2 Image File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qed_spec.html">QED Image File Format Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qmp-spec.html">QEMU Machine Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga.html">QEMU Guest Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga-ref.html">QEMU Guest Agent Protocol Reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html">QEMU QMP Reference Manual</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html">QEMU Storage Daemon QMP Reference Manual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vfio-user.html">vfio-user Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-user.html">Vhost-user Protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-user-gpu.html">Vhost-user-gpu Protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-vdpa.html">Vhost-vdpa Protocol</a></li>
@@ -113,6 +115,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -132,7 +135,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Management and Interoperability</a></li>
       <li class="breadcrumb-item active">Barrier client protocol</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/interop/barrier.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/interop/barrier.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -141,13 +144,13 @@
            <div itemprop="articleBody">
              
   <section id="barrier-client-protocol">
-<h1>Barrier client protocol<a class="headerlink" href="#barrier-client-protocol" title="Permalink to this heading"></a></h1>
+<h1>Barrier client protocol<a class="headerlink" href="#barrier-client-protocol" title="Link to this heading"></a></h1>
 <p>QEMU’s <code class="docutils literal notranslate"><span class="pre">input-barrier</span></code> device implements the client end of
 the KVM (Keyboard-Video-Mouse) software
 <a class="reference external" href="https://github.com/debauchee/barrier">Barrier</a>.</p>
 <p>This document briefly describes the protocol as we implement it.</p>
 <section id="message-format">
-<h2>Message format<a class="headerlink" href="#message-format" title="Permalink to this heading"></a></h2>
+<h2>Message format<a class="headerlink" href="#message-format" title="Link to this heading"></a></h2>
 <p>Message format between the server and client is in two parts:</p>
 <ol class="arabic simple">
 <li><p>the payload length, a 32bit integer in network endianness</p></li>
@@ -159,10 +162,10 @@ is the only command not encoded on 4 bytes (“Barrier”).
 The remaining part of the payload is decoded according to the command.</p>
 </section>
 <section id="protocol-description">
-<h2>Protocol Description<a class="headerlink" href="#protocol-description" title="Permalink to this heading"></a></h2>
+<h2>Protocol Description<a class="headerlink" href="#protocol-description" title="Link to this heading"></a></h2>
 <p>This comes from <code class="docutils literal notranslate"><span class="pre">barrier/src/lib/barrier/protocol_types.h</span></code>.</p>
 <section id="barriercmdhello-barrier">
-<h3>barrierCmdHello  “Barrier”<a class="headerlink" href="#barriercmdhello-barrier" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdHello  “Barrier”<a class="headerlink" href="#barriercmdhello-barrier" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -175,7 +178,7 @@ The remaining part of the payload is decoded according to the command.</p>
 </dl>
 </section>
 <section id="barriercmdhelloback-barrier">
-<h3>barrierCmdHelloBack  “Barrier”<a class="headerlink" href="#barriercmdhelloback-barrier" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdHelloBack  “Barrier”<a class="headerlink" href="#barriercmdhelloback-barrier" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>client -&gt;server</p>
 </dd>
@@ -189,7 +192,7 @@ The remaining part of the payload is decoded according to the command.</p>
 </dl>
 </section>
 <section id="barriercmddinfo-dinf">
-<h3>barrierCmdDInfo  “DINF”<a class="headerlink" href="#barriercmddinfo-dinf" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDInfo  “DINF”<a class="headerlink" href="#barriercmddinfo-dinf" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>client -&gt;server</p>
 </dd>
@@ -205,7 +208,7 @@ the new screen area.</p>
 </dl>
 </section>
 <section id="barriercmdcnoop-cnop">
-<h3>barrierCmdCNoop  “CNOP”<a class="headerlink" href="#barriercmdcnoop-cnop" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCNoop  “CNOP”<a class="headerlink" href="#barriercmdcnoop-cnop" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>client -&gt; server</p>
 </dd>
@@ -216,7 +219,7 @@ the new screen area.</p>
 </dl>
 </section>
 <section id="barriercmdcclose-cbye">
-<h3>barrierCmdCClose “CBYE”<a class="headerlink" href="#barriercmdcclose-cbye" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCClose “CBYE”<a class="headerlink" href="#barriercmdcclose-cbye" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -227,7 +230,7 @@ the new screen area.</p>
 </dl>
 </section>
 <section id="barriercmdcenter-cinn">
-<h3>barrierCmdCEnter “CINN”<a class="headerlink" href="#barriercmdcenter-cinn" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCEnter “CINN”<a class="headerlink" href="#barriercmdcenter-cinn" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -246,7 +249,7 @@ modifiers to reflect that state.</p>
 </dl>
 </section>
 <section id="barriercmdcleave-cout">
-<h3>barrierCmdCLeave “COUT”<a class="headerlink" href="#barriercmdcleave-cout" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCLeave “COUT”<a class="headerlink" href="#barriercmdcleave-cout" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -261,7 +264,7 @@ were grabbed or have changed since the last leave.</p>
 </dl>
 </section>
 <section id="barriercmdcclipboard-cclp">
-<h3>barrierCmdCClipboard “CCLP”<a class="headerlink" href="#barriercmdcclipboard-cclp" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCClipboard “CCLP”<a class="headerlink" href="#barriercmdcclipboard-cclp" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -276,7 +279,7 @@ the most recent barrierCmdCEnter.  the server always sends 0.</p>
 </dl>
 </section>
 <section id="barriercmdcscreensaver-csec">
-<h3>barrierCmdCScreenSaver   “CSEC”<a class="headerlink" href="#barriercmdcscreensaver-csec" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCScreenSaver   “CSEC”<a class="headerlink" href="#barriercmdcscreensaver-csec" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -288,7 +291,7 @@ the most recent barrierCmdCEnter.  the server always sends 0.</p>
 </dl>
 </section>
 <section id="barriercmdcresetoptions-crop">
-<h3>barrierCmdCResetOptions  “CROP”<a class="headerlink" href="#barriercmdcresetoptions-crop" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCResetOptions  “CROP”<a class="headerlink" href="#barriercmdcresetoptions-crop" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -300,7 +303,7 @@ defaults.</p>
 </dl>
 </section>
 <section id="barriercmdcinfoack-ciak">
-<h3>barrierCmdCInfoAck   “CIAK”<a class="headerlink" href="#barriercmdcinfoack-ciak" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCInfoAck   “CIAK”<a class="headerlink" href="#barriercmdcinfoack-ciak" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -313,7 +316,7 @@ barrierCmdDInfo, whether or not the server had sent a barrierCmdQInfo.</p>
 </dl>
 </section>
 <section id="barriercmdckeepalive-calv">
-<h3>barrierCmdCKeepAlive “CALV”<a class="headerlink" href="#barriercmdckeepalive-calv" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdCKeepAlive “CALV”<a class="headerlink" href="#barriercmdckeepalive-calv" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -330,7 +333,7 @@ appropriate interval is defined by an option.</p>
 </dl>
 </section>
 <section id="barriercmddkeydown-dkdn">
-<h3>barrierCmdDKeyDown   “DKDN”<a class="headerlink" href="#barriercmddkeydown-dkdn" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDKeyDown   “DKDN”<a class="headerlink" href="#barriercmddkeydown-dkdn" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -344,7 +347,7 @@ appropriate interval is defined by an option.</p>
 </dl>
 </section>
 <section id="barriercmddkeyrepeat-dkrp">
-<h3>barrierCmdDKeyRepeat “DKRP”<a class="headerlink" href="#barriercmddkeyrepeat-dkrp" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDKeyRepeat “DKRP”<a class="headerlink" href="#barriercmddkeyrepeat-dkrp" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -359,7 +362,7 @@ appropriate interval is defined by an option.</p>
 </dl>
 </section>
 <section id="barriercmddkeyup-dkup">
-<h3>barrierCmdDKeyUp “DKUP”<a class="headerlink" href="#barriercmddkeyup-dkup" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDKeyUp “DKUP”<a class="headerlink" href="#barriercmddkeyup-dkup" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -373,7 +376,7 @@ appropriate interval is defined by an option.</p>
 </dl>
 </section>
 <section id="barriercmddmousedown-dmdn">
-<h3>barrierCmdDMouseDown “DMDN”<a class="headerlink" href="#barriercmddmousedown-dmdn" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDMouseDown “DMDN”<a class="headerlink" href="#barriercmddmousedown-dmdn" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -385,7 +388,7 @@ appropriate interval is defined by an option.</p>
 </dl>
 </section>
 <section id="barriercmddmouseup-dmup">
-<h3>barrierCmdDMouseUp   “DMUP”<a class="headerlink" href="#barriercmddmouseup-dmup" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDMouseUp   “DMUP”<a class="headerlink" href="#barriercmddmouseup-dmup" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -397,7 +400,7 @@ appropriate interval is defined by an option.</p>
 </dl>
 </section>
 <section id="barriercmddmousemove-dmmv">
-<h3>barrierCmdDMouseMove “DMMV”<a class="headerlink" href="#barriercmddmousemove-dmmv" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDMouseMove “DMMV”<a class="headerlink" href="#barriercmddmousemove-dmmv" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -409,7 +412,7 @@ appropriate interval is defined by an option.</p>
 </dl>
 </section>
 <section id="barriercmddmouserelmove-dmrm">
-<h3>barrierCmdDMouseRelMove  “DMRM”<a class="headerlink" href="#barriercmddmouserelmove-dmrm" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDMouseRelMove  “DMRM”<a class="headerlink" href="#barriercmddmouserelmove-dmrm" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -421,7 +424,7 @@ appropriate interval is defined by an option.</p>
 </dl>
 </section>
 <section id="barriercmddmousewheel-dmwm">
-<h3>barrierCmdDMouseWheel “DMWM”<a class="headerlink" href="#barriercmddmousewheel-dmwm" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDMouseWheel “DMWM”<a class="headerlink" href="#barriercmddmousewheel-dmwm" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -436,7 +439,7 @@ user) or left.</p>
 </dl>
 </section>
 <section id="barriercmddclipboard-dclp">
-<h3>barrierCmdDClipboard “DCLP”<a class="headerlink" href="#barriercmddclipboard-dclp" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDClipboard “DCLP”<a class="headerlink" href="#barriercmddclipboard-dclp" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -451,7 +454,7 @@ the most recent barrierCmdCEnter.</p>
 </dl>
 </section>
 <section id="barriercmddsetoptions-dsop">
-<h3>barrierCmdDSetOptions “DSOP”<a class="headerlink" href="#barriercmddsetoptions-dsop" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDSetOptions “DSOP”<a class="headerlink" href="#barriercmddsetoptions-dsop" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -465,7 +468,7 @@ the most recent barrierCmdCEnter.</p>
 </dl>
 </section>
 <section id="barriercmddfiletransfer-dftr">
-<h3>barrierCmdDFileTransfer “DFTR”<a class="headerlink" href="#barriercmddfiletransfer-dftr" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDFileTransfer “DFTR”<a class="headerlink" href="#barriercmddfiletransfer-dftr" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -481,7 +484,7 @@ the most recent barrierCmdCEnter.</p>
 </dl>
 </section>
 <section id="barriercmdddraginfo-ddrg">
-<h3>barrierCmdDDragInfo  “DDRG”<a class="headerlink" href="#barriercmdddraginfo-ddrg" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdDDragInfo  “DDRG”<a class="headerlink" href="#barriercmdddraginfo-ddrg" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -494,7 +497,7 @@ the most recent barrierCmdCEnter.</p>
 </dl>
 </section>
 <section id="barriercmdqinfo-qinf">
-<h3>barrierCmdQInfo  “QINF”<a class="headerlink" href="#barriercmdqinfo-qinf" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdQInfo  “QINF”<a class="headerlink" href="#barriercmdqinfo-qinf" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -506,7 +509,7 @@ the most recent barrierCmdCEnter.</p>
 </dl>
 </section>
 <section id="barriercmdeincompatible-eicv">
-<h3>barrierCmdEIncompatible  “EICV”<a class="headerlink" href="#barriercmdeincompatible-eicv" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdEIncompatible  “EICV”<a class="headerlink" href="#barriercmdeincompatible-eicv" title="Link to this heading"></a></h3>
 <dl>
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -519,7 +522,7 @@ the most recent barrierCmdCEnter.</p>
 </dl>
 </section>
 <section id="barriercmdebusy-ebsy">
-<h3>barrierCmdEBusy  “EBSY”<a class="headerlink" href="#barriercmdebusy-ebsy" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdEBusy  “EBSY”<a class="headerlink" href="#barriercmdebusy-ebsy" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -530,7 +533,7 @@ the most recent barrierCmdCEnter.</p>
 </dl>
 </section>
 <section id="barriercmdeunknown-eunk">
-<h3>barrierCmdEUnknown   “EUNK”<a class="headerlink" href="#barriercmdeunknown-eunk" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdEUnknown   “EUNK”<a class="headerlink" href="#barriercmdeunknown-eunk" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -542,7 +545,7 @@ screen configuration map.</p>
 </dl>
 </section>
 <section id="barriercmdebad-ebad">
-<h3>barrierCmdEBad   “EBAD”<a class="headerlink" href="#barriercmdebad-ebad" title="Permalink to this heading"></a></h3>
+<h3>barrierCmdEBad   “EBAD”<a class="headerlink" href="#barriercmdebad-ebad" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>Direction:</dt><dd><p>server -&gt; client</p>
 </dd>
@@ -567,7 +570,7 @@ message.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -578,7 +581,7 @@ message.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

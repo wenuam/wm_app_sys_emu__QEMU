@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A-profile CPU architecture support &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -82,6 +81,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -98,7 +98,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -106,6 +108,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -127,7 +130,7 @@
           <li class="breadcrumb-item"><a href="../target-arm.html">Arm System emulator</a></li>
       <li class="breadcrumb-item active">A-profile CPU architecture support</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/arm/emulation.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/arm/emulation.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -136,7 +139,7 @@
            <div itemprop="articleBody">
              
   <section id="a-profile-cpu-architecture-support">
-<span id="arm-emulation"></span><h1>A-profile CPU architecture support<a class="headerlink" href="#a-profile-cpu-architecture-support" title="Permalink to this heading"></a></h1>
+<span id="arm-emulation"></span><h1>A-profile CPU architecture support<a class="headerlink" href="#a-profile-cpu-architecture-support" title="Link to this heading"></a></h1>
 <p>QEMU’s TCG emulation includes support for the Armv5, Armv6, Armv7,
 Armv8 and Armv9 versions of the A-profile architecture. It also has support for
 the following architecture extensions:</p>
@@ -154,6 +157,7 @@ the following architecture extensions:</p>
 <li><p>FEAT_AA64EL3 (Support for AArch64 at EL3)</p></li>
 <li><p>FEAT_AdvSIMD (Advanced SIMD Extension)</p></li>
 <li><p>FEAT_AES (AESD and AESE instructions)</p></li>
+<li><p>FEAT_AFP (Alternate floating-point behavior)</p></li>
 <li><p>FEAT_Armv9_Crypto (Armv9 Cryptographic Extension)</p></li>
 <li><p>FEAT_ASID16 (16 bit ASID)</p></li>
 <li><p>FEAT_BBM at level 2 (Translation table break-before-make levels)</p></li>
@@ -251,6 +255,7 @@ the following architecture extensions:</p>
 <li><p>FEAT_RDM (Advanced SIMD rounding double multiply accumulate instructions)</p></li>
 <li><p>FEAT_RME (Realm Management Extension) (NB: support status in QEMU is experimental)</p></li>
 <li><p>FEAT_RNG (Random number generator)</p></li>
+<li><p>FEAT_RPRES (Increased precision of FRECPE and FRSQRTE)</p></li>
 <li><p>FEAT_S2FWB (Stage 2 forced Write-Back)</p></li>
 <li><p>FEAT_SB (Speculation Barrier)</p></li>
 <li><p>FEAT_SEL2 (Secure EL2)</p></li>
@@ -261,16 +266,22 @@ the following architecture extensions:</p>
 <li><p>FEAT_SM3 (Advanced SIMD SM3 instructions)</p></li>
 <li><p>FEAT_SM4 (Advanced SIMD SM4 instructions)</p></li>
 <li><p>FEAT_SME (Scalable Matrix Extension)</p></li>
+<li><p>FEAT_SME2 (Scalable Matrix Extension version 2)</p></li>
+<li><p>FEAT_SME2p1 (Scalable Matrix Extension version 2.1)</p></li>
+<li><p>FEAT_SME_B16B16 (Non-widening BFloat16 arithmetic for SME2)</p></li>
 <li><p>FEAT_SME_FA64 (Full A64 instruction set in Streaming SVE mode)</p></li>
+<li><p>FEAT_SME_F16F16 (Non-widening half-precision FP16 arithmetic for SME2)</p></li>
 <li><p>FEAT_SME_F64F64 (Double-precision floating-point outer product instructions)</p></li>
 <li><p>FEAT_SME_I16I64 (16-bit to 64-bit integer widening outer product instructions)</p></li>
 <li><p>FEAT_SVE (Scalable Vector Extension)</p></li>
 <li><p>FEAT_SVE_AES (Scalable Vector AES instructions)</p></li>
+<li><p>FEAT_SVE_B16B16 (Non-widening BFloat16 arithmetic for SVE2)</p></li>
 <li><p>FEAT_SVE_BitPerm (Scalable Vector Bit Permutes instructions)</p></li>
 <li><p>FEAT_SVE_PMULL128 (Scalable Vector PMULL instructions)</p></li>
 <li><p>FEAT_SVE_SHA3 (Scalable Vector SHA3 instructions)</p></li>
 <li><p>FEAT_SVE_SM4 (Scalable Vector SM4 instructions)</p></li>
 <li><p>FEAT_SVE2 (Scalable Vector Extension version 2)</p></li>
+<li><p>FEAT_SVE2p1 (Scalable Vector Extension version 2.1)</p></li>
 <li><p>FEAT_SPECRES (Speculation restriction instructions)</p></li>
 <li><p>FEAT_SSBS (Speculative Store Bypass Safe)</p></li>
 <li><p>FEAT_SSBS2 (MRS and MSR instructions for SSBS version 2)</p></li>
@@ -288,6 +299,7 @@ the following architecture extensions:</p>
 <li><p>FEAT_VMID16 (16-bit VMID)</p></li>
 <li><p>FEAT_WFxT (WFE and WFI instructions with timeout)</p></li>
 <li><p>FEAT_XNX (Translation table stage 2 Unprivileged Execute-never)</p></li>
+<li><p>FEAT_XS (XS attribute)</p></li>
 </ul>
 <p>For information on the specifics of these extensions, please refer
 to the <a class="reference external" href="https://developer.arm.com/documentation/ddi0487/latest">Arm Architecture Reference Manual for A-profile architecture</a>.</p>
@@ -297,12 +309,12 @@ not in the list above then it is not supported, even if the real
 hardware should have it.) The <code class="docutils literal notranslate"><span class="pre">max</span></code> CPU enables all features.</p>
 </section>
 <section id="r-profile-cpu-architecture-support">
-<h1>R-profile CPU architecture support<a class="headerlink" href="#r-profile-cpu-architecture-support" title="Permalink to this heading"></a></h1>
+<h1>R-profile CPU architecture support<a class="headerlink" href="#r-profile-cpu-architecture-support" title="Link to this heading"></a></h1>
 <p>QEMU’s TCG emulation support for R-profile CPUs is currently limited.
 We emulate only the Cortex-R5 and Cortex-R5F CPUs.</p>
 </section>
 <section id="m-profile-cpu-architecture-support">
-<h1>M-profile CPU architecture support<a class="headerlink" href="#m-profile-cpu-architecture-support" title="Permalink to this heading"></a></h1>
+<h1>M-profile CPU architecture support<a class="headerlink" href="#m-profile-cpu-architecture-support" title="Link to this heading"></a></h1>
 <p>QEMU’s TCG emulation includes support for Armv6-M, Armv7-M, Armv8-M, and
 Armv8.1-M versions of the M-profile architucture.  It also has support
 for the following architecture extensions:</p>
@@ -338,7 +350,7 @@ M-profile.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -349,7 +361,7 @@ M-profile.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

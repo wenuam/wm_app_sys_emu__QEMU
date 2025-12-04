@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Testing QEMU &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -62,9 +61,10 @@
 <li class="toctree-l3"><a class="reference internal" href="main.html">Testing in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a></li>
 <li class="toctree-l3"><a class="reference internal" href="functional.html">Functional testing with Python</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html">Integration testing with Avocado</a></li>
 <li class="toctree-l3"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS testing using biosbits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html">CI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html">Continuous Integration (CI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#custom-ci-cd-variables">Custom CI/CD variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#jobs-on-custom-runners">Jobs on Custom Runners</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="blkdebug.html">Block I/O error injection using <code class="docutils literal notranslate"><span class="pre">blkdebug</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="blkverify.html">Block driver correctness testing with <code class="docutils literal notranslate"><span class="pre">blkverify</span></code></a></li>
@@ -73,8 +73,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -94,7 +96,7 @@
           <li class="breadcrumb-item"><a href="../index.html">Developer Information</a></li>
       <li class="breadcrumb-item active">Testing QEMU</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/testing/index.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/testing/index.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -103,7 +105,7 @@
            <div itemprop="articleBody">
              
   <section id="testing-qemu">
-<h1>Testing QEMU<a class="headerlink" href="#testing-qemu" title="Permalink to this heading"></a></h1>
+<h1>Testing QEMU<a class="headerlink" href="#testing-qemu" title="Link to this heading"></a></h1>
 <p>Details about how to test QEMU and how it is integrated into our CI
 testing infrastructure.</p>
 <div class="toctree-wrapper compound">
@@ -148,7 +150,7 @@ testing infrastructure.</p>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="main.html#vm-testing">VM testing</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="main.html#id1">Quickstart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="main.html#id6">Quickstart</a></li>
 <li class="toctree-l3"><a class="reference internal" href="main.html#qemu-binaries">QEMU binaries</a></li>
 <li class="toctree-l3"><a class="reference internal" href="main.html#make-jobs">Make jobs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="main.html#debugging">Debugging</a></li>
@@ -158,7 +160,6 @@ testing infrastructure.</p>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="main.html#image-fuzzer-testing">Image fuzzer testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="main.html#functional-tests-using-python">Functional tests using Python</a></li>
-<li class="toctree-l2"><a class="reference internal" href="main.html#integration-tests-using-the-avocado-framework">Integration tests using the Avocado Framework</a></li>
 <li class="toctree-l2"><a class="reference internal" href="main.html#testing-with-make-check-tcg">Testing with “make check-tcg”</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="main.html#running-subset-of-tests">Running subset of tests</a></li>
 <li class="toctree-l3"><a class="reference internal" href="main.html#running-individual-tests">Running individual tests</a></li>
@@ -171,6 +172,8 @@ testing infrastructure.</p>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="main.html#gcc-gcov-support">GCC gcov support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#flaky-tests">Flaky tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="main.html#references">References</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a><ul>
@@ -190,7 +193,8 @@ testing infrastructure.</p>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="functional.html">Functional testing with Python</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="functional.html#running-tests">Running tests</a></li>
-<li class="toctree-l2"><a class="reference internal" href="functional.html#overview">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="functional.html#logging">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="functional.html#introduction-to-writing-tests">Introduction to writing tests</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="functional.html#the-qemu-test-qemusystemtest-base-test-class">The <code class="docutils literal notranslate"><span class="pre">qemu_test.QemuSystemTest</span></code> base test class</a></li>
 </ul>
 </li>
@@ -210,41 +214,9 @@ testing infrastructure.</p>
 <li class="toctree-l3"><a class="reference internal" href="functional.html#qemu-test-allow-large-storage">QEMU_TEST_ALLOW_LARGE_STORAGE</a></li>
 <li class="toctree-l3"><a class="reference internal" href="functional.html#qemu-test-allow-untrusted-code">QEMU_TEST_ALLOW_UNTRUSTED_CODE</a></li>
 <li class="toctree-l3"><a class="reference internal" href="functional.html#qemu-test-flaky-tests">QEMU_TEST_FLAKY_TESTS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="functional.html#qemu-test-allow-slow">QEMU_TEST_ALLOW_SLOW</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="avocado.html">Integration testing with Avocado</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="avocado.html#running-tests">Running tests</a></li>
-<li class="toctree-l2"><a class="reference internal" href="avocado.html#manual-installation">Manual Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="avocado.html#overview">Overview</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#the-avocado-qemu-qemusystemtest-base-test-class">The <code class="docutils literal notranslate"><span class="pre">avocado_qemu.QemuSystemTest</span></code> base test class</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#the-avocado-qemu-linuxtest-base-test-class">The <code class="docutils literal notranslate"><span class="pre">avocado_qemu.LinuxTest</span></code> base test class</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="avocado.html#qemumachine">QEMUMachine</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#qemu-binary-selection">QEMU binary selection</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="avocado.html#attribute-reference">Attribute reference</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#test">Test</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#linuxtest">LinuxTest</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="avocado.html#parameter-reference">Parameter reference</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#id1">Test</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#id6">LinuxTest</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="avocado.html#skipping-tests">Skipping tests</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#avocado-allow-large-storage">AVOCADO_ALLOW_LARGE_STORAGE</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#speed">SPEED</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#avocado-allow-untrusted-code">AVOCADO_ALLOW_UNTRUSTED_CODE</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#avocado-timeout-expected">AVOCADO_TIMEOUT_EXPECTED</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html#qemu-test-flaky-tests">QEMU_TEST_FLAKY_TESTS</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="avocado.html#uninstalling-avocado">Uninstalling Avocado</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS testing using biosbits</a><ul>
@@ -252,32 +224,42 @@ testing infrastructure.</p>
 <li class="toctree-l2"><a class="reference internal" href="acpi-bits.html#description-of-the-test-framework">Description of the test framework</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="ci.html">CI</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="ci.html#definition-of-terms">Definition of terms</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#automated-tests">Automated tests</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#unit-testing">Unit testing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#functional-testing">Functional testing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#system-testing">System testing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#flaky-tests">Flaky tests</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#gating">Gating</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#continuous-integration-ci">Continuous Integration (CI)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#references">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ci.html">Continuous Integration (CI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ci.html#custom-ci-cd-variables">Custom CI/CD variables</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#set-variable-globally-in-the-user-s-ci-namespace">Set variable globally in the user’s CI namespace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#set-variable-manually-when-pushing-a-branch-or-tag-to-the-user-s-repository">Set variable manually when pushing a branch or tag to the user’s repository</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#setting-aliases-in-your-git-config">Setting aliases in your git config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#variable-naming-and-grouping">Variable naming and grouping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#maintainer-controlled-job-variables">Maintainer controlled job variables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#qemu-job-cirrus">QEMU_JOB_CIRRUS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#qemu-job-optional">QEMU_JOB_OPTIONAL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#qemu-job-only-forks">QEMU_JOB_ONLY_FORKS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#qemu-job-skipped">QEMU_JOB_SKIPPED</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#qemu-job-publish">QEMU_JOB_PUBLISH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#qemu-job-functional">QEMU_JOB_FUNCTIONAL</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="ci.html#custom-ci-cd-variables">Custom CI/CD variables</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#set-variable-globally-in-the-user-s-ci-namespace">Set variable globally in the user’s CI namespace</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#set-variable-manually-when-pushing-a-branch-or-tag-to-the-user-s-repository">Set variable manually when pushing a branch or tag to the user’s repository</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#setting-aliases-in-your-git-config">Setting aliases in your git config</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#variable-naming-and-grouping">Variable naming and grouping</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#maintainer-controlled-job-variables">Maintainer controlled job variables</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#contributor-controlled-runtime-variables">Contributor controlled runtime variables</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#other-misc-variables">Other misc variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#contributor-controlled-runtime-variables">Contributor controlled runtime variables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#qemu-ci">QEMU_CI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#qemu-ci-functional">QEMU_CI_FUNCTIONAL</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="ci.html#jobs-on-custom-runners">Jobs on Custom Runners</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ci.html#machine-setup-howto">Machine Setup Howto</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#other-misc-variables">Other misc variables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#aarch64-runner-available">AARCH64_RUNNER_AVAILABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#aarch32-runner-available">AARCH32_RUNNER_AVAILABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#s390x-runner-available">S390X_RUNNER_AVAILABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#ccache-disable">CCACHE_DISABLE</a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ci.html#jobs-on-custom-runners">Jobs on Custom Runners</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#machine-setup-howto">Machine Setup Howto</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#build-environment">Build environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#gitlab-runner-setup-and-registration">gitlab-runner setup and registration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html#references">References</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="fuzzing.html">Fuzzing</a><ul>
@@ -321,7 +303,7 @@ testing infrastructure.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -332,7 +314,7 @@ testing infrastructure.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

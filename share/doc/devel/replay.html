@@ -1,25 +1,28 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Execution Record/Replay &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Codebase" href="codebase.html" />
     <link rel="prev" title="QEMU TCG Plugins" href="tcg-plugins.html" /> 
 </head>
 
@@ -35,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,8 +76,10 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -98,7 +100,7 @@
           <li class="breadcrumb-item"><a href="index-tcg.html">TCG Emulation</a></li>
       <li class="breadcrumb-item active">Execution Record/Replay</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/replay.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/replay.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -107,9 +109,9 @@
            <div itemprop="articleBody">
              
   <section id="execution-record-replay">
-<h1>Execution Record/Replay<a class="headerlink" href="#execution-record-replay" title="Permalink to this heading"></a></h1>
+<h1>Execution Record/Replay<a class="headerlink" href="#execution-record-replay" title="Link to this heading"></a></h1>
 <section id="core-concepts">
-<h2>Core concepts<a class="headerlink" href="#core-concepts" title="Permalink to this heading"></a></h2>
+<h2>Core concepts<a class="headerlink" href="#core-concepts" title="Link to this heading"></a></h2>
 <p>Record/replay functions are used for the deterministic replay of qemu
 execution. Execution recording writes a non-deterministic events log, which
 can be later used for replaying the execution anywhere and for unlimited
@@ -147,7 +149,7 @@ every pair of consecutive events.</p>
 </ul>
 </div></blockquote>
 <section id="instruction-counting">
-<h3>Instruction counting<a class="headerlink" href="#instruction-counting" title="Permalink to this heading"></a></h3>
+<h3>Instruction counting<a class="headerlink" href="#instruction-counting" title="Link to this heading"></a></h3>
 <p>QEMU should work in icount mode to use record/replay feature. icount was
 designed to allow deterministic execution in absence of external inputs
 of the virtual machine. We also use icount to control the occurrence of the
@@ -156,7 +158,7 @@ is written to the log while recording the execution. In replay mode we
 can predict when to inject that event using the instruction counter.</p>
 </section>
 <section id="locking-and-thread-synchronisation">
-<h3>Locking and thread synchronisation<a class="headerlink" href="#locking-and-thread-synchronisation" title="Permalink to this heading"></a></h3>
+<h3>Locking and thread synchronisation<a class="headerlink" href="#locking-and-thread-synchronisation" title="Link to this heading"></a></h3>
 <p>Previously the synchronisation of the main thread and the vCPU thread
 was ensured by the holding of the BQL. However the trend has been to
 reduce the time the BQL was held across the system including under TCG
@@ -176,7 +178,7 @@ doing a more complicated unlock_iothread/replay_unlock/lock_iothread
 sequence.</p>
 </section>
 <section id="checkpoints">
-<h3>Checkpoints<a class="headerlink" href="#checkpoints" title="Permalink to this heading"></a></h3>
+<h3>Checkpoints<a class="headerlink" href="#checkpoints" title="Link to this heading"></a></h3>
 <p>Replaying the execution of virtual machine is bound by sources of
 non-determinism. These are inputs from clock and peripheral devices,
 and QEMU thread scheduling. Thread scheduling affect on processing events
@@ -210,13 +212,13 @@ since <code class="docutils literal notranslate"><span class="pre">icount_start_
 </section>
 </section>
 <section id="virtual-devices">
-<h2>Virtual devices<a class="headerlink" href="#virtual-devices" title="Permalink to this heading"></a></h2>
+<h2>Virtual devices<a class="headerlink" href="#virtual-devices" title="Link to this heading"></a></h2>
 <p>Record/replay mechanism, that could be enabled through icount mode, expects
 the virtual devices to satisfy the following requirement:
 everything that affects
 the guest state during execution in icount mode should be deterministic.</p>
 <section id="timers">
-<h3>Timers<a class="headerlink" href="#timers" title="Permalink to this heading"></a></h3>
+<h3>Timers<a class="headerlink" href="#timers" title="Link to this heading"></a></h3>
 <p>Timers are used to execute callbacks from different subsystems of QEMU
 at the specified moments of time. There are several kinds of timers:</p>
 <blockquote>
@@ -248,7 +250,7 @@ the virtual devices (e.g., slirp routing device) that lie outside the
 replayed guest.</p>
 </section>
 <section id="block-devices">
-<h3>Block devices<a class="headerlink" href="#block-devices" title="Permalink to this heading"></a></h3>
+<h3>Block devices<a class="headerlink" href="#block-devices" title="Link to this heading"></a></h3>
 <p>Block devices record/replay module (<code class="docutils literal notranslate"><span class="pre">blkreplay</span></code>) intercepts calls of
 bdrv coroutine functions at the top of block drivers stack.</p>
 <p>All block completion operations are added to the queue in the coroutines.
@@ -258,7 +260,7 @@ events read from the log. Therefore block devices requests are processed
 deterministically.</p>
 </section>
 <section id="bottom-halves">
-<h3>Bottom halves<a class="headerlink" href="#bottom-halves" title="Permalink to this heading"></a></h3>
+<h3>Bottom halves<a class="headerlink" href="#bottom-halves" title="Link to this heading"></a></h3>
 <p>Bottom half callbacks, that affect the guest state, should be invoked through
 <code class="docutils literal notranslate"><span class="pre">replay_bh_schedule_event</span></code> or <code class="docutils literal notranslate"><span class="pre">replay_bh_schedule_oneshot_event</span></code> functions.
 Their invocations are saved in record mode and synchronized with the existing
@@ -285,7 +287,7 @@ case bottom halves are not marked as “replayable” and do not saved
 into the log.</p>
 </section>
 <section id="saving-restoring-the-vm-state">
-<h3>Saving/restoring the VM state<a class="headerlink" href="#saving-restoring-the-vm-state" title="Permalink to this heading"></a></h3>
+<h3>Saving/restoring the VM state<a class="headerlink" href="#saving-restoring-the-vm-state" title="Link to this heading"></a></h3>
 <p>Record/replay relies on VM state save and restore being complete and
 deterministic.</p>
 <p>All fields in the device state structure (including virtual timers)
@@ -296,7 +298,7 @@ is not defined. It means that you should not call functions like
 the dependencies that may make restoring the VM state non-deterministic.</p>
 </section>
 <section id="stopping-the-vm">
-<h3>Stopping the VM<a class="headerlink" href="#stopping-the-vm" title="Permalink to this heading"></a></h3>
+<h3>Stopping the VM<a class="headerlink" href="#stopping-the-vm" title="Link to this heading"></a></h3>
 <p>Stopping the guest should not interfere with its state (with the exception
 of the network connections, that could be broken by the remote timeouts).
 VM can be stopped at any moment of replay by the user. Restarting the VM
@@ -304,7 +306,7 @@ after that stop should not break the replay by the unneeded guest state change.<
 </section>
 </section>
 <section id="replay-log-format">
-<h2>Replay log format<a class="headerlink" href="#replay-log-format" title="Permalink to this heading"></a></h2>
+<h2>Replay log format<a class="headerlink" href="#replay-log-format" title="Link to this heading"></a></h2>
 <p>Record/replay log consists of the header and the sequence of execution
 events. The header includes 4-byte replay version id and 8-byte reserved
 field. Version is updated every time replay log format changes to prevent
@@ -428,12 +430,13 @@ CPU, internal threads, and asynchronous input events.</p></li>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="tcg-plugins.html" class="btn btn-neutral float-left" title="QEMU TCG Plugins" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="codebase.html" class="btn btn-neutral float-right" title="Codebase" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -444,7 +447,7 @@ CPU, internal threads, and asynchronous input events.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

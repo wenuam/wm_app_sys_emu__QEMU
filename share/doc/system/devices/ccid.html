@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chip Card Interface Device (CCID) &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -59,7 +58,9 @@
 <li class="toctree-l4"><a class="reference internal" href="can.html">CAN Bus Emulation Support</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Chip Card Interface Device (CCID)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="cxl.html">Compute Express Link (CXL)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vfio-user.html">vfio-user</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ivshmem.html">Inter-VM Shared Memory device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ivshmem-flat.html">Inter-VM Shared Memory Flat Device</a></li>
 <li class="toctree-l4"><a class="reference internal" href="keyboard.html">Sparc32 keyboard</a></li>
 <li class="toctree-l4"><a class="reference internal" href="net.html">Network emulation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="nvme.html">NVMe Emulation</a></li>
@@ -100,7 +101,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -108,6 +111,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -128,7 +132,7 @@
           <li class="breadcrumb-item"><a href="../device-emulation.html">Device Emulation</a></li>
       <li class="breadcrumb-item active">Chip Card Interface Device (CCID)</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/devices/ccid.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/devices/ccid.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -137,9 +141,9 @@
            <div itemprop="articleBody">
              
   <section id="chip-card-interface-device-ccid">
-<h1>Chip Card Interface Device (CCID)<a class="headerlink" href="#chip-card-interface-device-ccid" title="Permalink to this heading"></a></h1>
+<h1>Chip Card Interface Device (CCID)<a class="headerlink" href="#chip-card-interface-device-ccid" title="Link to this heading"></a></h1>
 <section id="usb-ccid-device">
-<h2>USB CCID device<a class="headerlink" href="#usb-ccid-device" title="Permalink to this heading"></a></h2>
+<h2>USB CCID device<a class="headerlink" href="#usb-ccid-device" title="Link to this heading"></a></h2>
 <p>The USB CCID device is a USB device implementing the CCID specification, which
 lets one connect smart card readers that implement the same spec. For more
 information see the specification:</p>
@@ -161,7 +165,7 @@ the guest machine. It is also possible to have a completely virtual smart card
 reader and smart card (i.e. not backed by a physical device) using this device.</p>
 </section>
 <section id="building">
-<h2>Building<a class="headerlink" href="#building" title="Permalink to this heading"></a></h2>
+<h2>Building<a class="headerlink" href="#building" title="Link to this heading"></a></h2>
 <p>The cryptographic functions and access to the physical card is done via the
 libcacard library, whose development package must be installed prior to
 building QEMU:</p>
@@ -179,7 +183,7 @@ building QEMU:</p>
 </div>
 </section>
 <section id="using-ccid-card-emulated-with-hardware">
-<h2>Using ccid-card-emulated with hardware<a class="headerlink" href="#using-ccid-card-emulated-with-hardware" title="Permalink to this heading"></a></h2>
+<h2>Using ccid-card-emulated with hardware<a class="headerlink" href="#using-ccid-card-emulated-with-hardware" title="Link to this heading"></a></h2>
 <p>Assuming you have a working smartcard on the host with the current
 user, using libcacard, QEMU acts as another client using ccid-card-emulated:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qemu</span> <span class="o">-</span><span class="n">usb</span> <span class="o">-</span><span class="n">device</span> <span class="n">usb</span><span class="o">-</span><span class="n">ccid</span> <span class="o">-</span><span class="n">device</span> <span class="n">ccid</span><span class="o">-</span><span class="n">card</span><span class="o">-</span><span class="n">emulated</span>
@@ -187,7 +191,7 @@ user, using libcacard, QEMU acts as another client using ccid-card-emulated:</p>
 </div>
 </section>
 <section id="using-ccid-card-emulated-with-certificates-stored-in-files">
-<h2>Using ccid-card-emulated with certificates stored in files<a class="headerlink" href="#using-ccid-card-emulated-with-certificates-stored-in-files" title="Permalink to this heading"></a></h2>
+<h2>Using ccid-card-emulated with certificates stored in files<a class="headerlink" href="#using-ccid-card-emulated-with-certificates-stored-in-files" title="Link to this heading"></a></h2>
 <p>You must create the CA and card certificates. This is a one time process.
 We use NSS certificates:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mkdir fake-smartcard
@@ -235,7 +239,7 @@ NSS. Registration can be done from Firefox or the command line:</p>
 </div>
 </section>
 <section id="using-ccid-card-passthru-with-client-side-hardware">
-<h2>Using ccid-card-passthru with client side hardware<a class="headerlink" href="#using-ccid-card-passthru-with-client-side-hardware" title="Permalink to this heading"></a></h2>
+<h2>Using ccid-card-passthru with client side hardware<a class="headerlink" href="#using-ccid-card-passthru-with-client-side-hardware" title="Link to this heading"></a></h2>
 <p>On the host specify the ccid-card-passthru device with a suitable chardev:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qemu</span> <span class="o">-</span><span class="n">chardev</span> <span class="n">socket</span><span class="p">,</span><span class="n">server</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">host</span><span class="o">=</span><span class="mf">0.0.0.0</span><span class="p">,</span><span class="n">port</span><span class="o">=</span><span class="mi">2001</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">ccid</span><span class="p">,</span><span class="n">wait</span><span class="o">=</span><span class="n">off</span> \
      <span class="o">-</span><span class="n">usb</span> <span class="o">-</span><span class="n">device</span> <span class="n">usb</span><span class="o">-</span><span class="n">ccid</span> <span class="o">-</span><span class="n">device</span> <span class="n">ccid</span><span class="o">-</span><span class="n">card</span><span class="o">-</span><span class="n">passthru</span><span class="p">,</span><span class="n">chardev</span><span class="o">=</span><span class="n">ccid</span>
@@ -247,7 +251,7 @@ NSS. Registration can be done from Firefox or the command line:</p>
 </div>
 </section>
 <section id="using-ccid-card-passthru-with-client-side-certificates">
-<h2>Using ccid-card-passthru with client side certificates<a class="headerlink" href="#using-ccid-card-passthru-with-client-side-certificates" title="Permalink to this heading"></a></h2>
+<h2>Using ccid-card-passthru with client side certificates<a class="headerlink" href="#using-ccid-card-passthru-with-client-side-certificates" title="Link to this heading"></a></h2>
 <p>This case is not particularly useful, but you can use it to debug
 your setup.</p>
 <p>Follow instructions above, except run QEMU and vscclient as follows.</p>
@@ -260,7 +264,7 @@ directory as follows:</p>
 </div>
 </section>
 <section id="passthrough-protocol-scenario">
-<h2>Passthrough protocol scenario<a class="headerlink" href="#passthrough-protocol-scenario" title="Permalink to this heading"></a></h2>
+<h2>Passthrough protocol scenario<a class="headerlink" href="#passthrough-protocol-scenario" title="Link to this heading"></a></h2>
 <p>This is a typical interchange of messages when using the passthru card device.
 usb-ccid is a usb device. It defaults to an unattached usb device on startup.
 usb-ccid expects a chardev and expects the protocol defined in
@@ -301,7 +305,7 @@ originated or guest originated):</p>
 </div>
 </section>
 <section id="libcacard">
-<h2>libcacard<a class="headerlink" href="#libcacard" title="Permalink to this heading"></a></h2>
+<h2>libcacard<a class="headerlink" href="#libcacard" title="Link to this heading"></a></h2>
 <p>Both ccid-card-emulated and vscclient use libcacard as the card emulator.
 libcacard implements a completely virtual CAC (DoD standard for smart
 cards) compliant card and uses NSS to retrieve certificates and do
@@ -321,7 +325,7 @@ certificates stored in files.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -332,7 +336,7 @@ certificates stored in files.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

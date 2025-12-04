@@ -1,26 +1,28 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>‘virt’ Generic Virtual Platform (virt) &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="RX System emulator" href="../target-rx.html" />
+    <link rel="next" title="BOSC Xiangshan Kunminghu FPGA prototype platform (xiangshan-kunminghu)" href="xiangshan-kunminghu.html" />
     <link rel="prev" title="SiFive HiFive Unleashed (sifive_u)" href="sifive_u.html" /> 
 </head>
 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -97,7 +97,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -105,6 +107,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -126,7 +129,7 @@
           <li class="breadcrumb-item"><a href="../target-riscv.html">RISC-V System emulator</a></li>
       <li class="breadcrumb-item active">‘virt’ Generic Virtual Platform (<code class="docutils literal notranslate"><span class="pre">virt</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/riscv/virt.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/riscv/virt.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -135,14 +138,14 @@
            <div itemprop="articleBody">
              
   <section id="virt-generic-virtual-platform-virt">
-<h1>‘virt’ Generic Virtual Platform (<code class="docutils literal notranslate"><span class="pre">virt</span></code>)<a class="headerlink" href="#virt-generic-virtual-platform-virt" title="Permalink to this heading"></a></h1>
+<h1>‘virt’ Generic Virtual Platform (<code class="docutils literal notranslate"><span class="pre">virt</span></code>)<a class="headerlink" href="#virt-generic-virtual-platform-virt" title="Link to this heading"></a></h1>
 <p>The <code class="docutils literal notranslate"><span class="pre">virt</span></code> board is a platform which does not correspond to any real hardware;
 it is designed for use in virtual machines. It is the recommended board type
 if you simply want to run a guest such as Linux and do not care about
 reproducing the idiosyncrasies and limitations of a particular bit of
 real-world hardware.</p>
 <section id="supported-devices">
-<h2>Supported devices<a class="headerlink" href="#supported-devices" title="Permalink to this heading"></a></h2>
+<h2>Supported devices<a class="headerlink" href="#supported-devices" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine supports the following devices:</p>
 <ul class="simple">
 <li><p>Up to 512 generic RV32GC/RV64GC cores, with optional extensions</p></li>
@@ -161,7 +164,7 @@ machines with hypervisor extension can simply be used without explicitly
 declaring.</p>
 </section>
 <section id="hardware-configuration-information">
-<h2>Hardware configuration information<a class="headerlink" href="#hardware-configuration-information" title="Permalink to this heading"></a></h2>
+<h2>Hardware configuration information<a class="headerlink" href="#hardware-configuration-information" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine automatically generates a device tree blob (“dtb”)
 which it passes to the guest, if there is no <code class="docutils literal notranslate"><span class="pre">-dtb</span></code> option. This provides
 information about the addresses, interrupt lines and other configuration of
@@ -177,7 +180,7 @@ These DTBs should have the following requirements:</p>
 </ul>
 </section>
 <section id="boot-options">
-<h2>Boot options<a class="headerlink" href="#boot-options" title="Permalink to this heading"></a></h2>
+<h2>Boot options<a class="headerlink" href="#boot-options" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine can start using the standard -kernel functionality
 for loading a Linux kernel, a VxWorks kernel, an S-mode U-Boot bootloader
 with the default OpenSBI firmware image as the -bios. It also supports
@@ -185,7 +188,7 @@ the recommended RISC-V bootflow: U-Boot SPL (M-mode) loads OpenSBI fw_dynamic
 firmware and U-Boot proper (S-mode), using the standard -bios functionality.</p>
 </section>
 <section id="using-flash-devices">
-<h2>Using flash devices<a class="headerlink" href="#using-flash-devices" title="Permalink to this heading"></a></h2>
+<h2>Using flash devices<a class="headerlink" href="#using-flash-devices" title="Link to this heading"></a></h2>
 <p>By default, the first flash device (pflash0) is expected to contain
 S-mode firmware code. It can be configured as read-only, with the
 second flash device (pflash1) available to store configuration data.</p>
@@ -210,17 +213,21 @@ the first flash device (pflash0) by additionally passing <code class="docutils l
 <p>Firmware images used for pflash must be exactly 32 MiB in size.</p>
 </section>
 <section id="riscv-iommu-support">
-<h2>riscv-iommu support<a class="headerlink" href="#riscv-iommu-support" title="Permalink to this heading"></a></h2>
+<h2>riscv-iommu support<a class="headerlink" href="#riscv-iommu-support" title="Link to this heading"></a></h2>
 <p>The board has support for the riscv-iommu-pci device by using the following
 command line:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-riscv64<span class="w"> </span>-M<span class="w"> </span>virt<span class="w"> </span>-device<span class="w"> </span>riscv-iommu-pci<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
+</pre></div>
+</div>
+<p>It also has support for the riscv-iommu-sys platform device:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-riscv64<span class="w"> </span>-M<span class="w"> </span>virt,iommu-sys<span class="o">=</span>on<span class="w"> </span><span class="o">(</span>...<span class="o">)</span>
 </pre></div>
 </div>
 <p>Refer to <a class="reference internal" href="../../specs/riscv-iommu.html#riscv-iommu"><span class="std std-ref">RISC-V IOMMU support for RISC-V machines</span></a> for more information on how the RISC-V IOMMU support
 works.</p>
 </section>
 <section id="machine-specific-options">
-<h2>Machine-specific options<a class="headerlink" href="#machine-specific-options" title="Permalink to this heading"></a></h2>
+<h2>Machine-specific options<a class="headerlink" href="#machine-specific-options" title="Link to this heading"></a></h2>
 <p>The following machine-specific options are supported:</p>
 <ul>
 <li><p>aclint=[on|off]</p>
@@ -240,16 +247,25 @@ interrupts whereas the “aia=aplic-imsic” selects APLIC and IMSIC (incoming
 message signaled interrupt controller) to handle both wired interrupts and
 MSIs. When not specified, this option is assumed to be “none” which selects
 SiFive PLIC to handle wired interrupts.</p>
+<p>This option also interacts with ‘-accel kvm’.  When using “aia=aplic-imsic”
+with KVM, it is possible to set the use of the kernel irqchip in split mode
+by using “-accel kvm,kernel-irqchip=split”.  In this case the <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine
+will emulate the APLIC controller instead of using the APLIC controller from
+the irqchip.  See <a class="reference internal" href="../../specs/riscv-aia.html#riscv-aia"><span class="std std-ref">RISC-V AIA support for RISC-V machines</span></a> for more details on all available AIA
+modes.</p>
 </li>
 <li><p>aia-guests=nnn</p>
 <p>The number of per-HART VS-level AIA IMSIC pages to be emulated for a guest
 having AIA IMSIC (i.e. “aia=aplic-imsic” selected). When not specified,
 the default number of per-HART VS-level AIA IMSIC pages is 0.</p>
 </li>
+<li><p>iommu-sys=[on|off]</p>
+<p>Enables the riscv-iommu-sys platform device. Defaults to ‘off’.</p>
+</li>
 </ul>
 </section>
 <section id="running-linux-kernel">
-<h2>Running Linux kernel<a class="headerlink" href="#running-linux-kernel" title="Permalink to this heading"></a></h2>
+<h2>Running Linux kernel<a class="headerlink" href="#running-linux-kernel" title="Link to this heading"></a></h2>
 <p>Linux mainline v5.12 release is tested at the time of writing. To build a
 Linux mainline kernel that can be booted by the <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine in
 64-bit mode, simply configure the kernel using the defconfig configuration:</p>
@@ -283,7 +299,7 @@ line above to boot the 32-bit Linux kernel. A rootfs image containing 32-bit
 applications shall be used in order for kernel to boot to user space.</p>
 </section>
 <section id="running-u-boot">
-<h2>Running U-Boot<a class="headerlink" href="#running-u-boot" title="Permalink to this heading"></a></h2>
+<h2>Running U-Boot<a class="headerlink" href="#running-u-boot" title="Link to this heading"></a></h2>
 <p>U-Boot mainline v2021.04 release is tested at the time of writing. To build an
 S-mode U-Boot bootloader that can be booted by the <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine, use
 the qemu-riscv64_smode_defconfig with similar commands as described above for Linux:</p>
@@ -317,7 +333,7 @@ riscv32_spl_defconfig builds, and replace <code class="docutils literal notransl
 <code class="docutils literal notranslate"><span class="pre">qemu-system-riscv32</span></code> in the command lines above to boot the 32-bit U-Boot.</p>
 </section>
 <section id="enabling-tpm">
-<h2>Enabling TPM<a class="headerlink" href="#enabling-tpm" title="Permalink to this heading"></a></h2>
+<h2>Enabling TPM<a class="headerlink" href="#enabling-tpm" title="Link to this heading"></a></h2>
 <p>A TPM device can be connected to the virt board by following the steps below.</p>
 <p>First launch the TPM emulator:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>swtpm<span class="w"> </span>socket<span class="w"> </span>--tpm2<span class="w"> </span>-t<span class="w"> </span>-d<span class="w"> </span>--tpmstate<span class="w"> </span><span class="nv">dir</span><span class="o">=</span>/tmp/tpm<span class="w"> </span><span class="se">\</span>
@@ -342,13 +358,13 @@ tree and should be accessible from the guest software.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="sifive_u.html" class="btn btn-neutral float-left" title="SiFive HiFive Unleashed (sifive_u)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../target-rx.html" class="btn btn-neutral float-right" title="RX System emulator" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="xiangshan-kunminghu.html" class="btn btn-neutral float-right" title="BOSC Xiangshan Kunminghu FPGA prototype platform (xiangshan-kunminghu)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -359,7 +375,7 @@ tree and should be accessible from the guest software.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU Disk Network Block Device Server &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -71,6 +70,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -90,7 +90,7 @@
           <li class="breadcrumb-item"><a href="index.html">Tools</a></li>
       <li class="breadcrumb-item active">QEMU Disk Network Block Device Server</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/tools/qemu-nbd.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/tools/qemu-nbd.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -99,15 +99,15 @@
            <div itemprop="articleBody">
              
   <section id="qemu-disk-network-block-device-server">
-<h1>QEMU Disk Network Block Device Server<a class="headerlink" href="#qemu-disk-network-block-device-server" title="Permalink to this heading"></a></h1>
+<span id="qemu-nbd"></span><h1>QEMU Disk Network Block Device Server<a class="headerlink" href="#qemu-disk-network-block-device-server" title="Link to this heading"></a></h1>
 <section id="synopsis">
-<h2>Synopsis<a class="headerlink" href="#synopsis" title="Permalink to this heading"></a></h2>
+<h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h2>
 <p><strong>qemu-nbd</strong> [<em>OPTION</em>]… <em>filename</em></p>
 <p><strong>qemu-nbd</strong> -L [<em>OPTION</em>]…</p>
 <p><strong>qemu-nbd</strong> -d <em>dev</em></p>
 </section>
 <section id="description">
-<h2>Description<a class="headerlink" href="#description" title="Permalink to this heading"></a></h2>
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading"></a></h2>
 <p>Export a QEMU disk image using the NBD protocol.</p>
 <p>Other uses:</p>
 <ul class="simple">
@@ -116,13 +116,13 @@
 </ul>
 </section>
 <section id="options">
-<h2>Options<a class="headerlink" href="#options" title="Permalink to this heading"></a></h2>
+<h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
 <p><em>filename</em> is a disk image filename, or a set of block
 driver options if <a class="reference internal" href="#cmdoption-qemu-nbd-image-opts"><code class="xref std std-option docutils literal notranslate"><span class="pre">--image-opts</span></code></a> is specified.</p>
 <p><em>dev</em> is an NBD device.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-object">
-<span class="sig-name descname"><span class="pre">--object</span></span><span class="sig-prename descclassname"> <span class="pre">type,id=ID,...</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-object" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--object</span></span><span class="sig-prename descclassname"> <span class="pre">type,id=ID,...</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-object" title="Link to this definition"></a></dt>
 <dd><p>Define a new instance of the <em>type</em> object class identified by <em>ID</em>.
 See the <em class="manpage">qemu(1)</em> manual page for full details of the properties
 supported. The common object types that it makes sense to define are the
@@ -133,33 +133,33 @@ credentials for the <code class="docutils literal notranslate"><span class="pre"
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-p">
-<span id="cmdoption-qemu-nbd-port"></span><span class="sig-name descname"><span class="pre">-p</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--port</span></span><span class="sig-prename descclassname"><span class="pre">=PORT</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-p" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-port"></span><span class="sig-name descname"><span class="pre">-p</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--port</span></span><span class="sig-prename descclassname"><span class="pre">=PORT</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-p" title="Link to this definition"></a></dt>
 <dd><p>TCP port to listen on as a server, or connect to as a client
 (default <code class="docutils literal notranslate"><span class="pre">10809</span></code>).</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-o">
-<span id="cmdoption-qemu-nbd-offset"></span><span class="sig-name descname"><span class="pre">-o</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--offset</span></span><span class="sig-prename descclassname"><span class="pre">=OFFSET</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-o" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-offset"></span><span class="sig-name descname"><span class="pre">-o</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--offset</span></span><span class="sig-prename descclassname"><span class="pre">=OFFSET</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-o" title="Link to this definition"></a></dt>
 <dd><p>The offset into the image.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-b">
-<span id="cmdoption-qemu-nbd-bind"></span><span class="sig-name descname"><span class="pre">-b</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--bind</span></span><span class="sig-prename descclassname"><span class="pre">=IFACE</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-b" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-bind"></span><span class="sig-name descname"><span class="pre">-b</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--bind</span></span><span class="sig-prename descclassname"><span class="pre">=IFACE</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-b" title="Link to this definition"></a></dt>
 <dd><p>The interface to bind to as a server, or connect to as a client
 (default <code class="docutils literal notranslate"><span class="pre">0.0.0.0</span></code>).</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-k">
-<span id="cmdoption-qemu-nbd-socket"></span><span class="sig-name descname"><span class="pre">-k</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--socket</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-k" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-socket"></span><span class="sig-name descname"><span class="pre">-k</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--socket</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-k" title="Link to this definition"></a></dt>
 <dd><p>Use a unix socket with path <em>PATH</em>.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-image-opts">
-<span class="sig-name descname"><span class="pre">--image-opts</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-image-opts" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--image-opts</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-image-opts" title="Link to this definition"></a></dt>
 <dd><p>Treat <em>filename</em> as a set of image options, instead of a plain
 filename. If this flag is specified, the <code class="docutils literal notranslate"><span class="pre">-f</span></code> flag should
 not be used, instead the <code class="xref std std-option docutils literal notranslate"><span class="pre">format=</span></code> option should be set.</p>
@@ -167,20 +167,20 @@ not be used, instead the <code class="xref std std-option docutils literal notra
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-f">
-<span id="cmdoption-qemu-nbd-format"></span><span class="sig-name descname"><span class="pre">-f</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--format</span></span><span class="sig-prename descclassname"><span class="pre">=FMT</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-f" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-format"></span><span class="sig-name descname"><span class="pre">-f</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--format</span></span><span class="sig-prename descclassname"><span class="pre">=FMT</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-f" title="Link to this definition"></a></dt>
 <dd><p>Force the use of the block driver for format <em>FMT</em> instead of
 auto-detecting.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-r">
-<span id="cmdoption-qemu-nbd-read-only"></span><span class="sig-name descname"><span class="pre">-r</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--read-only</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-r" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-read-only"></span><span class="sig-name descname"><span class="pre">-r</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--read-only</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-r" title="Link to this definition"></a></dt>
 <dd><p>Export the disk as read-only.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-A">
-<span id="cmdoption-qemu-nbd-a"></span><span id="cmdoption-qemu-nbd-allocation-depth"></span><span class="sig-name descname"><span class="pre">-A</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--allocation-depth</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-A" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-allocation-depth"></span><span class="sig-name descname"><span class="pre">-A</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--allocation-depth</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-A" title="Link to this definition"></a></dt>
 <dd><p>Expose allocation depth information via the
 <code class="docutils literal notranslate"><span class="pre">qemu:allocation-depth</span></code> metadata context accessible through
 NBD_OPT_SET_META_CONTEXT.</p>
@@ -188,7 +188,7 @@ NBD_OPT_SET_META_CONTEXT.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-B">
-<span id="cmdoption-qemu-nbd-bitmap"></span><span class="sig-name descname"><span class="pre">-B</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--bitmap</span></span><span class="sig-prename descclassname"><span class="pre">=NAME</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-B" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-bitmap"></span><span class="sig-name descname"><span class="pre">-B</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--bitmap</span></span><span class="sig-prename descclassname"><span class="pre">=NAME</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-B" title="Link to this definition"></a></dt>
 <dd><p>If <em>filename</em> has a qcow2 persistent bitmap <em>NAME</em>, expose
 that bitmap via the <code class="docutils literal notranslate"><span class="pre">qemu:dirty-bitmap:NAME</span></code> metadata context
 accessible through NBD_OPT_SET_META_CONTEXT.</p>
@@ -196,7 +196,7 @@ accessible through NBD_OPT_SET_META_CONTEXT.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-s">
-<span id="cmdoption-qemu-nbd-snapshot"></span><span class="sig-name descname"><span class="pre">-s</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--snapshot</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-s" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-snapshot"></span><span class="sig-name descname"><span class="pre">-s</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--snapshot</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-s" title="Link to this definition"></a></dt>
 <dd><p>Use <em>filename</em> as an external snapshot, create a temporary
 file with <code class="docutils literal notranslate"><span class="pre">backing_file=</span></code><em>filename</em>, redirect the write to
 the temporary one.</p>
@@ -204,7 +204,7 @@ the temporary one.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-l">
-<span id="cmdoption-qemu-nbd-load-snapshot"></span><span class="sig-name descname"><span class="pre">-l</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--load-snapshot</span></span><span class="sig-prename descclassname"><span class="pre">=SNAPSHOT_PARAM</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-l" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-load-snapshot"></span><span class="sig-name descname"><span class="pre">-l</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--load-snapshot</span></span><span class="sig-prename descclassname"><span class="pre">=SNAPSHOT_PARAM</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-l" title="Link to this definition"></a></dt>
 <dd><p>Load an internal snapshot inside <em>filename</em> and export it
 as an read-only device, SNAPSHOT_PARAM format is
 <code class="docutils literal notranslate"><span class="pre">snapshot.id=[ID],snapshot.name=[NAME]</span></code> or <code class="docutils literal notranslate"><span class="pre">[ID_OR_NAME]</span></code></p>
@@ -212,7 +212,7 @@ as an read-only device, SNAPSHOT_PARAM format is
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-cache">
-<span class="sig-name descname"><span class="pre">--cache</span></span><span class="sig-prename descclassname"><span class="pre">=CACHE</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-cache" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--cache</span></span><span class="sig-prename descclassname"><span class="pre">=CACHE</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-cache" title="Link to this definition"></a></dt>
 <dd><p>The cache mode to be used with the file. Valid values are:
 <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">writeback</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">writethrough</span></code>,
 <code class="docutils literal notranslate"><span class="pre">directsync</span></code> and <code class="docutils literal notranslate"><span class="pre">unsafe</span></code>. See the documentation of
@@ -221,20 +221,20 @@ the emulator’s <code class="docutils literal notranslate"><span class="pre">-d
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-n">
-<span id="cmdoption-qemu-nbd-nocache"></span><span class="sig-name descname"><span class="pre">-n</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--nocache</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-n" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-nocache"></span><span class="sig-name descname"><span class="pre">-n</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--nocache</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-n" title="Link to this definition"></a></dt>
 <dd><p>Equivalent to <a class="reference internal" href="#cmdoption-qemu-nbd-cache"><code class="xref std std-option docutils literal notranslate"><span class="pre">--cache=none</span></code></a>.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-aio">
-<span class="sig-name descname"><span class="pre">--aio</span></span><span class="sig-prename descclassname"><span class="pre">=AIO</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-aio" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--aio</span></span><span class="sig-prename descclassname"><span class="pre">=AIO</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-aio" title="Link to this definition"></a></dt>
 <dd><p>Set the asynchronous I/O mode between <code class="docutils literal notranslate"><span class="pre">threads</span></code> (the default),
 <code class="docutils literal notranslate"><span class="pre">native</span></code> (Linux only), and <code class="docutils literal notranslate"><span class="pre">io_uring</span></code> (Linux 5.1+).</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-discard">
-<span class="sig-name descname"><span class="pre">--discard</span></span><span class="sig-prename descclassname"><span class="pre">=DISCARD</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-discard" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--discard</span></span><span class="sig-prename descclassname"><span class="pre">=DISCARD</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-discard" title="Link to this definition"></a></dt>
 <dd><p>Control whether <code class="docutils literal notranslate"><span class="pre">discard</span></code> (also known as <code class="docutils literal notranslate"><span class="pre">trim</span></code> or <code class="docutils literal notranslate"><span class="pre">unmap</span></code>)
 requests are ignored or passed to the filesystem. <em>DISCARD</em> is one of
 <code class="docutils literal notranslate"><span class="pre">ignore</span></code> (or <code class="docutils literal notranslate"><span class="pre">off</span></code>), <code class="docutils literal notranslate"><span class="pre">unmap</span></code> (or <code class="docutils literal notranslate"><span class="pre">on</span></code>).  The default is
@@ -243,7 +243,7 @@ requests are ignored or passed to the filesystem. <em>DISCARD</em> is one of
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-detect-zeroes">
-<span class="sig-name descname"><span class="pre">--detect-zeroes</span></span><span class="sig-prename descclassname"><span class="pre">=DETECT_ZEROES</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-detect-zeroes" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--detect-zeroes</span></span><span class="sig-prename descclassname"><span class="pre">=DETECT_ZEROES</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-detect-zeroes" title="Link to this definition"></a></dt>
 <dd><p>Control the automatic conversion of plain zero writes by the OS to
 driver-specific optimized zero write commands.  <em>DETECT_ZEROES</em> is one of
 <code class="docutils literal notranslate"><span class="pre">off</span></code>, <code class="docutils literal notranslate"><span class="pre">on</span></code>, or <code class="docutils literal notranslate"><span class="pre">unmap</span></code>.  <code class="docutils literal notranslate"><span class="pre">unmap</span></code>
@@ -253,45 +253,52 @@ converts a zero write to an unmap operation and can only be used if
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-c">
-<span id="cmdoption-qemu-nbd-connect"></span><span class="sig-name descname"><span class="pre">-c</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--connect</span></span><span class="sig-prename descclassname"><span class="pre">=DEV</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-c" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-connect"></span><span class="sig-name descname"><span class="pre">-c</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--connect</span></span><span class="sig-prename descclassname"><span class="pre">=DEV</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-c" title="Link to this definition"></a></dt>
 <dd><p>Connect <em>filename</em> to NBD device <em>DEV</em> (Linux only).</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-d">
-<span id="cmdoption-qemu-nbd-disconnect"></span><span class="sig-name descname"><span class="pre">-d</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--disconnect</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-d" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-disconnect"></span><span class="sig-name descname"><span class="pre">-d</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--disconnect</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-d" title="Link to this definition"></a></dt>
 <dd><p>Disconnect the device <em>DEV</em> (Linux only).</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-e">
-<span id="cmdoption-qemu-nbd-shared"></span><span class="sig-name descname"><span class="pre">-e</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--shared</span></span><span class="sig-prename descclassname"><span class="pre">=NUM</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-e" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-shared"></span><span class="sig-name descname"><span class="pre">-e</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--shared</span></span><span class="sig-prename descclassname"><span class="pre">=NUM</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-e" title="Link to this definition"></a></dt>
 <dd><p>Allow up to <em>NUM</em> clients to share the device (default
 <code class="docutils literal notranslate"><span class="pre">1</span></code>), 0 for unlimited.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-t">
-<span id="cmdoption-qemu-nbd-persistent"></span><span class="sig-name descname"><span class="pre">-t</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--persistent</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-t" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-persistent"></span><span class="sig-name descname"><span class="pre">-t</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--persistent</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-t" title="Link to this definition"></a></dt>
 <dd><p>Don’t exit on the last connection.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-x">
-<span id="cmdoption-qemu-nbd-export-name"></span><span class="sig-name descname"><span class="pre">-x</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--export-name</span></span><span class="sig-prename descclassname"><span class="pre">=NAME</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-x" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-export-name"></span><span class="sig-name descname"><span class="pre">-x</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--export-name</span></span><span class="sig-prename descclassname"><span class="pre">=NAME</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-x" title="Link to this definition"></a></dt>
 <dd><p>Set the NBD volume export name (default of a zero-length string).</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-D">
-<span id="cmdoption-qemu-nbd-description"></span><span class="sig-name descname"><span class="pre">-D</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--description</span></span><span class="sig-prename descclassname"><span class="pre">=DESCRIPTION</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-D" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-description"></span><span class="sig-name descname"><span class="pre">-D</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--description</span></span><span class="sig-prename descclassname"><span class="pre">=DESCRIPTION</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-D" title="Link to this definition"></a></dt>
 <dd><p>Set the NBD volume export description, as a human-readable
 string.</p>
 </dd></dl>
 
 <dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-qemu-nbd-handshake-limit">
+<span class="sig-name descname"><span class="pre">--handshake-limit</span></span><span class="sig-prename descclassname"><span class="pre">=N</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-handshake-limit" title="Link to this definition"></a></dt>
+<dd><p>Set the timeout for a client to successfully complete its handshake
+to N seconds (default 10), or 0 for no limit.</p>
+</dd></dl>
+
+<dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-L">
-<span id="cmdoption-qemu-nbd-list"></span><span class="sig-name descname"><span class="pre">-L</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--list</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-L" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-list"></span><span class="sig-name descname"><span class="pre">-L</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--list</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-L" title="Link to this definition"></a></dt>
 <dd><p>Connect as a client and list all details about the exports exposed by
 a remote NBD server.  This enables list mode, and is incompatible
 with options that change behavior related to a specific export (such as
@@ -300,7 +307,7 @@ with options that change behavior related to a specific export (such as
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-tls-creds">
-<span class="sig-name descname"><span class="pre">--tls-creds</span></span><span class="sig-prename descclassname"><span class="pre">=ID</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-tls-creds" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--tls-creds</span></span><span class="sig-prename descclassname"><span class="pre">=ID</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-tls-creds" title="Link to this definition"></a></dt>
 <dd><p>Enable mandatory TLS encryption for the server by setting the ID
 of the TLS credentials object previously created with the
 <a class="reference internal" href="#cmdoption-qemu-nbd-object"><code class="xref std std-option docutils literal notranslate"><span class="pre">--object</span></code></a> option; or provide the credentials needed for
@@ -309,7 +316,7 @@ connecting as a client in list mode.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-tls-hostname">
-<span class="sig-name descname"><span class="pre">--tls-hostname</span></span><span class="sig-prename descclassname"><span class="pre">=hostname</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-tls-hostname" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--tls-hostname</span></span><span class="sig-prename descclassname"><span class="pre">=hostname</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-tls-hostname" title="Link to this definition"></a></dt>
 <dd><p>When validating an x509 certificate received over a TLS connection,
 the hostname that the NBD client used to connect will be checked
 against information in the server provided certificate. Sometimes
@@ -324,19 +331,19 @@ when acting as a NBD client with the <a class="reference internal" href="#cmdopt
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-fork">
-<span class="sig-name descname"><span class="pre">--fork</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-fork" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--fork</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-fork" title="Link to this definition"></a></dt>
 <dd><p>Fork off the server process and exit the parent once the server is running.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-pid-file">
-<span class="sig-name descname"><span class="pre">--pid-file</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-pid-file" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--pid-file</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-pid-file" title="Link to this definition"></a></dt>
 <dd><p>Store the server’s process ID in the given file.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-tls-authz">
-<span class="sig-name descname"><span class="pre">--tls-authz</span></span><span class="sig-prename descclassname"><span class="pre">=ID</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-tls-authz" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--tls-authz</span></span><span class="sig-prename descclassname"><span class="pre">=ID</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-tls-authz" title="Link to this definition"></a></dt>
 <dd><p>Specify the ID of a qauthz object previously created with the
 <a class="reference internal" href="#cmdoption-qemu-nbd-object"><code class="xref std std-option docutils literal notranslate"><span class="pre">--object</span></code></a> option. This will be used to authorize connecting users
 against their x509 distinguished name.</p>
@@ -344,7 +351,7 @@ against their x509 distinguished name.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-v">
-<span id="cmdoption-qemu-nbd-verbose"></span><span class="sig-name descname"><span class="pre">-v</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--verbose</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-v" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-verbose"></span><span class="sig-name descname"><span class="pre">-v</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--verbose</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-v" title="Link to this definition"></a></dt>
 <dd><p>Display extra debugging information. This option also keeps the original
 <em>STDERR</em> stream open if the <code class="docutils literal notranslate"><span class="pre">qemu-nbd</span></code> process is daemonized due to
 other options like <a class="reference internal" href="#cmdoption-qemu-nbd-fork"><code class="xref std std-option docutils literal notranslate"><span class="pre">--fork</span></code></a> or <a class="reference internal" href="#cmdoption-qemu-nbd-c"><code class="xref std std-option docutils literal notranslate"><span class="pre">-c</span></code></a>.</p>
@@ -352,19 +359,19 @@ other options like <a class="reference internal" href="#cmdoption-qemu-nbd-fork"
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-h">
-<span id="cmdoption-qemu-nbd-help"></span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--help</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-h" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-help"></span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--help</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-h" title="Link to this definition"></a></dt>
 <dd><p>Display this help and exit.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-V">
-<span id="cmdoption-qemu-nbd-version"></span><span class="sig-name descname"><span class="pre">-V</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--version</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-V" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-version"></span><span class="sig-name descname"><span class="pre">-V</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--version</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-nbd-V" title="Link to this definition"></a></dt>
 <dd><p>Display version information and exit.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-nbd-T">
-<span id="cmdoption-qemu-nbd-trace"></span><span class="sig-name descname"><span class="pre">-T</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--trace</span></span><span class="sig-prename descclassname"> <span class="pre">[[enable=]PATTERN][,events=FILE][,file=FILE]</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-T" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-nbd-trace"></span><span class="sig-name descname"><span class="pre">-T</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--trace</span></span><span class="sig-prename descclassname"> <span class="pre">[[enable=]PATTERN][,events=FILE][,file=FILE]</span></span><a class="headerlink" href="#cmdoption-qemu-nbd-T" title="Link to this definition"></a></dt>
 <dd><p>Specify tracing options.</p>
 <p><code class="docutils literal notranslate"><span class="pre">[enable=]PATTERN</span></code></p>
 <blockquote>
@@ -393,7 +400,7 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
 
 </section>
 <section id="examples">
-<h2>Examples<a class="headerlink" href="#examples" title="Permalink to this heading"></a></h2>
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
 <p>Start a server listening on port 10809 that exposes only the
 guest-visible contents of a qcow2 file, with no TLS encryption, and
 with the default export name (an empty string). The command is
@@ -443,7 +450,7 @@ serving on port 10809, and authenticating via PSK:</p>
 </div>
 </section>
 <section id="see-also">
-<h2>See also<a class="headerlink" href="#see-also" title="Permalink to this heading"></a></h2>
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <p><em class="manpage">qemu(1)</em>, <em class="manpage">qemu-img(1)</em></p>
 </section>
 </section>
@@ -459,7 +466,7 @@ serving on port 10809, and authenticating via PSK:</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -470,7 +477,7 @@ serving on port 10809, and authenticating via PSK:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

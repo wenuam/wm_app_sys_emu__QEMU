@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Xilinx Versal Virt (xlnx-versal-virt) &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -82,6 +81,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -98,7 +98,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -106,6 +108,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -127,7 +130,7 @@
           <li class="breadcrumb-item"><a href="../target-arm.html">Arm System emulator</a></li>
       <li class="breadcrumb-item active">Xilinx Versal Virt (<code class="docutils literal notranslate"><span class="pre">xlnx-versal-virt</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/arm/xlnx-versal-virt.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/arm/xlnx-versal-virt.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -136,7 +139,7 @@
            <div itemprop="articleBody">
              
   <section id="xilinx-versal-virt-xlnx-versal-virt">
-<h1>Xilinx Versal Virt (<code class="docutils literal notranslate"><span class="pre">xlnx-versal-virt</span></code>)<a class="headerlink" href="#xilinx-versal-virt-xlnx-versal-virt" title="Permalink to this heading"></a></h1>
+<h1>Xilinx Versal Virt (<code class="docutils literal notranslate"><span class="pre">xlnx-versal-virt</span></code>)<a class="headerlink" href="#xilinx-versal-virt-xlnx-versal-virt" title="Link to this heading"></a></h1>
 <p>Xilinx Versal is a family of heterogeneous multi-core SoCs
 (System on Chip) that combine traditional hardened CPUs and I/O
 peripherals in a Processing System (PS) with runtime programmable
@@ -178,7 +181,7 @@ edit it to include suitable entries describing the Versal DDR memory ranges.</p>
 address <code class="docutils literal notranslate"><span class="pre">0xa0000000</span></code> and have IRQs from 111 and upwards.</p></li>
 </ul>
 <section id="running">
-<h2>Running<a class="headerlink" href="#running" title="Permalink to this heading"></a></h2>
+<h2>Running<a class="headerlink" href="#running" title="Link to this heading"></a></h2>
 <p>If the user provides an Operating System to be loaded, we expect users
 to use the <code class="docutils literal notranslate"><span class="pre">-kernel</span></code> command line option.</p>
 <p>Users can load firmware or boot-loaders with the <code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">loader</span></code> options.</p>
@@ -285,9 +288,11 @@ fdt<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/c
 booti<span class="w"> </span><span class="m">30000000</span><span class="w"> </span>-<span class="w"> </span><span class="m">20000000</span>
 </pre></div>
 </div>
+<p>It’s possible to change the OSPI flash model emulated by using the machine model
+option <code class="docutils literal notranslate"><span class="pre">ospi-flash</span></code>.</p>
 </section>
 <section id="bbram-file-backend">
-<h2>BBRAM File Backend<a class="headerlink" href="#bbram-file-backend" title="Permalink to this heading"></a></h2>
+<h2>BBRAM File Backend<a class="headerlink" href="#bbram-file-backend" title="Link to this heading"></a></h2>
 <p>BBRAM can have an optional file backend, which must be a seekable
 binary file with a size of 36 bytes or larger. A file with all
 binary 0s is a ‘blank’.</p>
@@ -301,7 +306,7 @@ binary 0s is a ‘blank’.</p>
 </div>
 </section>
 <section id="efuse-file-backend">
-<h2>eFUSE File Backend<a class="headerlink" href="#efuse-file-backend" title="Permalink to this heading"></a></h2>
+<h2>eFUSE File Backend<a class="headerlink" href="#efuse-file-backend" title="Link to this heading"></a></h2>
 <p>eFUSE can have an optional file backend, which must be a seekable
 binary file with a size of 3072 bytes or larger. A file with all
 binary 0s is a ‘blank’.</p>
@@ -326,7 +331,7 @@ on this Xilinx Versal Virt board.</p>
 </div>
 </section>
 <section id="using-canfds-for-versal-virt">
-<h2>Using CANFDs for Versal Virt<a class="headerlink" href="#using-canfds-for-versal-virt" title="Permalink to this heading"></a></h2>
+<h2>Using CANFDs for Versal Virt<a class="headerlink" href="#using-canfds-for-versal-virt" title="Link to this heading"></a></h2>
 <p>Versal CANFD controller is developed based on SocketCAN and QEMU CAN bus
 implementation. Bus connection and socketCAN connection for each CAN module
 can be set through command lines.</p>
@@ -361,7 +366,7 @@ Linux: docs/system/devices/can.rst</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -372,7 +377,7 @@ Linux: docs/system/devices/can.rst</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dirty Bitmaps and Incremental Backup &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -101,12 +100,15 @@
 <li class="toctree-l2"><a class="reference internal" href="nbd.html">QEMU NBD protocol support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="parallels.html">Parallels Expandable Image File Format</a></li>
 <li class="toctree-l2"><a class="reference internal" href="prl-xml.html">Parallels Disk Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qcow2.html">Qcow2 Image File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qed_spec.html">QED Image File Format Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qmp-spec.html">QEMU Machine Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga.html">QEMU Guest Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga-ref.html">QEMU Guest Agent Protocol Reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html">QEMU QMP Reference Manual</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html">QEMU Storage Daemon QMP Reference Manual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vfio-user.html">vfio-user Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-user.html">Vhost-user Protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-user-gpu.html">Vhost-user-gpu Protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-vdpa.html">Vhost-vdpa Protocol</a></li>
@@ -116,6 +118,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -135,7 +138,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Management and Interoperability</a></li>
       <li class="breadcrumb-item active">Dirty Bitmaps and Incremental Backup</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/interop/bitmaps.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/interop/bitmaps.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -144,7 +147,7 @@
            <div itemprop="articleBody">
              
   <section id="dirty-bitmaps-and-incremental-backup">
-<h1><a class="toc-backref" href="#id3" role="doc-backlink">Dirty Bitmaps and Incremental Backup</a><a class="headerlink" href="#dirty-bitmaps-and-incremental-backup" title="Permalink to this heading"></a></h1>
+<h1><a class="toc-backref" href="#id3" role="doc-backlink">Dirty Bitmaps and Incremental Backup</a><a class="headerlink" href="#dirty-bitmaps-and-incremental-backup" title="Link to this heading"></a></h1>
 <p>Dirty Bitmaps are in-memory objects that track writes to block devices. They
 can be used in conjunction with various block job operations to perform
 incremental or differential backup regimens.</p>
@@ -204,7 +207,7 @@ administer QEMU directly via QMP.</p>
 </ul>
 </nav>
 <section id="overview">
-<h2><a class="toc-backref" href="#id4" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <p>Bitmaps are bit vectors where each ‘1’ bit in the vector indicates a modified
 (“dirty”) segment of the corresponding block device. The size of the segment
 that is tracked is the granularity of the bitmap. If the granularity of a
@@ -239,7 +242,7 @@ whereas bitmaps that are not are called “transient”.</p>
 arbitrary image format) or persistent bitmaps (qcow2) via live migration.</p>
 </section>
 <section id="supported-image-formats">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Supported Image Formats</a><a class="headerlink" href="#supported-image-formats" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Supported Image Formats</a><a class="headerlink" href="#supported-image-formats" title="Link to this heading"></a></h2>
 <p>QEMU supports all documented features below on the qcow2 image format.</p>
 <p>However, qcow2 is only strictly necessary for the persistence feature, which
 writes bitmap data to disk upon close. If persistence is not required for a
@@ -254,7 +257,7 @@ bitmaps are available only on qcow2 images.</p>
 </div>
 </section>
 <section id="dirty-bitmap-names">
-<h2><a class="toc-backref" href="#id6" role="doc-backlink">Dirty Bitmap Names</a><a class="headerlink" href="#dirty-bitmap-names" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Dirty Bitmap Names</a><a class="headerlink" href="#dirty-bitmap-names" title="Link to this heading"></a></h2>
 <p>Bitmap objects need a method to reference them in the API. All API-created and
 managed bitmaps have a human-readable name chosen by the user at creation
 time.</p>
@@ -267,7 +270,7 @@ their (node, name) pair.</p></li>
 length limited. (QMP protocol may restrict messages to less than 64MiB.)</p></li>
 <li><p>Persistent storage formats may impose their own requirements on bitmap names
 and namespaces. Presently, only qcow2 supports persistent bitmaps. See
-docs/interop/qcow2.txt for more details on restrictions. Notably:</p>
+<a class="reference internal" href="qcow2.html"><span class="doc">Qcow2 Image File Format</span></a> for more details on restrictions. Notably:</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>qcow2 bitmap names are limited to between 1 and 1023 bytes long.</p></li>
@@ -281,7 +284,7 @@ never persistent, nor ever migrated.</p></li>
 </ul>
 </section>
 <section id="bitmap-status">
-<h2><a class="toc-backref" href="#id7" role="doc-backlink">Bitmap Status</a><a class="headerlink" href="#bitmap-status" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Bitmap Status</a><a class="headerlink" href="#bitmap-status" title="Link to this heading"></a></h2>
 <p>Dirty Bitmap objects can be queried with the QMP command <a class="reference external" href="qemu-qmp-ref.html#index-query_002dblock">query-block</a>, and are visible via the
 <a class="reference external" href="qemu-qmp-ref.html#index-BlockDirtyInfo">BlockDirtyInfo</a> QAPI structure.</p>
 <p>This struct shows the name, granularity, and dirty byte count for each bitmap.
@@ -328,13 +331,13 @@ used. The difference between <code class="docutils literal notranslate"><span cl
 detail and should not be relevant to external users.</p>
 </section>
 <section id="basic-qmp-usage">
-<h2><a class="toc-backref" href="#id8" role="doc-backlink">Basic QMP Usage</a><a class="headerlink" href="#basic-qmp-usage" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Basic QMP Usage</a><a class="headerlink" href="#basic-qmp-usage" title="Link to this heading"></a></h2>
 <p>The primary interface to manipulating bitmap objects is via the QMP
 interface. If you are not familiar, see the <a class="reference internal" href="qmp-spec.html"><span class="doc">QEMU Machine Protocol Specification</span></a> for the
 protocol, and <a class="reference internal" href="qemu-qmp-ref.html"><span class="doc">QEMU QMP Reference Manual</span></a> for a full reference of all QMP
 commands.</p>
 <section id="supported-commands">
-<h3><a class="toc-backref" href="#id9" role="doc-backlink">Supported Commands</a><a class="headerlink" href="#supported-commands" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Supported Commands</a><a class="headerlink" href="#supported-commands" title="Link to this heading"></a></h3>
 <p>There are six primary bitmap-management API commands:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">block-dirty-bitmap-add</span></code></p></li>
@@ -350,7 +353,7 @@ commands.</p>
 </ul>
 </section>
 <section id="creation-block-dirty-bitmap-add">
-<h3><a class="toc-backref" href="#id10" role="doc-backlink">Creation: block-dirty-bitmap-add</a><a class="headerlink" href="#creation-block-dirty-bitmap-add" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Creation: block-dirty-bitmap-add</a><a class="headerlink" href="#creation-block-dirty-bitmap-add" title="Link to this heading"></a></h3>
 <p><a class="reference external" href="qemu-qmp-ref.html#index-block_002ddirty_002dbitmap_002dadd">block-dirty-bitmap-add</a>:</p>
 <p>Creates a new bitmap that tracks writes to the specified node. granularity,
 persistence, and recording state can be adjusted at creation time.</p>
@@ -393,7 +396,7 @@ changes in 32KiB segments:</p>
 </div>
 </section>
 <section id="deletion-block-dirty-bitmap-remove">
-<h3><a class="toc-backref" href="#id11" role="doc-backlink">Deletion: block-dirty-bitmap-remove</a><a class="headerlink" href="#deletion-block-dirty-bitmap-remove" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Deletion: block-dirty-bitmap-remove</a><a class="headerlink" href="#deletion-block-dirty-bitmap-remove" title="Link to this heading"></a></h3>
 <p><a class="reference external" href="qemu-qmp-ref.html#index-block_002ddirty_002dbitmap_002dremove">block-dirty-bitmap-remove</a>:</p>
 <p>Deletes a bitmap. Bitmaps that are <code class="docutils literal notranslate"><span class="pre">+busy</span></code> cannot be removed.</p>
 <ul class="simple">
@@ -420,7 +423,7 @@ must specify the node/drive name here, too.</p></li>
 </div>
 </section>
 <section id="resetting-block-dirty-bitmap-clear">
-<h3><a class="toc-backref" href="#id12" role="doc-backlink">Resetting: block-dirty-bitmap-clear</a><a class="headerlink" href="#resetting-block-dirty-bitmap-clear" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Resetting: block-dirty-bitmap-clear</a><a class="headerlink" href="#resetting-block-dirty-bitmap-clear" title="Link to this heading"></a></h3>
 <p><a class="reference external" href="qemu-qmp-ref.html#index-block_002ddirty_002dbitmap_002dclear">block-dirty-bitmap-clear</a>:</p>
 <p>Clears all dirty bits from a bitmap. <code class="docutils literal notranslate"><span class="pre">+busy</span></code> bitmaps cannot be cleared.</p>
 <ul class="simple">
@@ -443,7 +446,7 @@ nothing has changed.</p></li>
 </div>
 </section>
 <section id="enabling-block-dirty-bitmap-enable">
-<h3><a class="toc-backref" href="#id13" role="doc-backlink">Enabling: block-dirty-bitmap-enable</a><a class="headerlink" href="#enabling-block-dirty-bitmap-enable" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Enabling: block-dirty-bitmap-enable</a><a class="headerlink" href="#enabling-block-dirty-bitmap-enable" title="Link to this heading"></a></h3>
 <p><a class="reference external" href="qemu-qmp-ref.html#index-block_002ddirty_002dbitmap_002denable">block-dirty-bitmap-enable</a>:</p>
 <p>“Enables” a bitmap, setting the <code class="docutils literal notranslate"><span class="pre">recording</span></code> bit to true, causing writes to
 begin being recorded. <code class="docutils literal notranslate"><span class="pre">+busy</span></code> bitmaps cannot be enabled.</p>
@@ -468,7 +471,7 @@ load.</p></li>
 </div>
 </section>
 <section id="enabling-block-dirty-bitmap-disable">
-<h3><a class="toc-backref" href="#id14" role="doc-backlink">Enabling: block-dirty-bitmap-disable</a><a class="headerlink" href="#enabling-block-dirty-bitmap-disable" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Enabling: block-dirty-bitmap-disable</a><a class="headerlink" href="#enabling-block-dirty-bitmap-disable" title="Link to this heading"></a></h3>
 <p><a class="reference external" href="qemu-qmp-ref.html#index-block_002ddirty_002dbitmap_002ddisable">block-dirty-bitmap-disable</a>:</p>
 <p>“Disables” a bitmap, setting the <code class="docutils literal notranslate"><span class="pre">recording</span></code> bit to false, causing further
 writes to begin being ignored. <code class="docutils literal notranslate"><span class="pre">+busy</span></code> bitmaps cannot be disabled.</p>
@@ -502,7 +505,7 @@ load.</p></li>
 </div>
 </section>
 <section id="merging-copying-block-dirty-bitmap-merge">
-<h3><a class="toc-backref" href="#id15" role="doc-backlink">Merging, Copying: block-dirty-bitmap-merge</a><a class="headerlink" href="#merging-copying-block-dirty-bitmap-merge" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">Merging, Copying: block-dirty-bitmap-merge</a><a class="headerlink" href="#merging-copying-block-dirty-bitmap-merge" title="Link to this heading"></a></h3>
 <p><a class="reference external" href="qemu-qmp-ref.html#index-block_002ddirty_002dbitmap_002dmerge">block-dirty-bitmap-merge</a>:</p>
 <p>Merges one or more bitmaps into a target bitmap. For any segment that is dirty
 in any one source bitmap, the target bitmap will mark that segment dirty.</p>
@@ -541,7 +544,7 @@ a copy.</p>
 </div>
 </section>
 <section id="querying-query-block">
-<h3><a class="toc-backref" href="#id16" role="doc-backlink">Querying: query-block</a><a class="headerlink" href="#querying-query-block" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Querying: query-block</a><a class="headerlink" href="#querying-query-block" title="Link to this heading"></a></h3>
 <p><a class="reference external" href="qemu-qmp-ref.html#index-query_002dblock">query-block</a>:</p>
 <p>Not strictly a bitmaps command, but will return information about any bitmaps
 attached to nodes serving as the root for guest devices.</p>
@@ -580,7 +583,7 @@ device <code class="docutils literal notranslate"><span class="pre">drive0</span
 </section>
 </section>
 <section id="bitmap-persistence">
-<h2><a class="toc-backref" href="#id17" role="doc-backlink">Bitmap Persistence</a><a class="headerlink" href="#bitmap-persistence" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">Bitmap Persistence</a><a class="headerlink" href="#bitmap-persistence" title="Link to this heading"></a></h2>
 <p>As outlined in <a class="reference internal" href="#supported-image-formats">Supported Image Formats</a>, QEMU can persist bitmaps to qcow2
 files. Demonstrated in <a class="reference internal" href="#creation-block-dirty-bitmap-add">Creation: block-dirty-bitmap-add</a>, passing
 <code class="docutils literal notranslate"><span class="pre">persistent:</span> <span class="pre">true</span></code> to <code class="docutils literal notranslate"><span class="pre">block-dirty-bitmap-add</span></code> will persist that bitmap to
@@ -597,14 +600,14 @@ been made from this bitmap, but no further backups will be able to be issued
 for this chain.</p>
 </section>
 <section id="transactions">
-<h2><a class="toc-backref" href="#id18" role="doc-backlink">Transactions</a><a class="headerlink" href="#transactions" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">Transactions</a><a class="headerlink" href="#transactions" title="Link to this heading"></a></h2>
 <p>Transactions are a QMP feature that allows you to submit multiple QMP commands
 at once, being guaranteed that they will all succeed or fail atomically,
 together. The interaction of bitmaps and transactions are demonstrated below.</p>
 <p>See <a class="reference external" href="qemu-qmp.ref.html#index-transaction">transaction</a> in the QMP reference
 for more details.</p>
 <section id="justification">
-<h3><a class="toc-backref" href="#id19" role="doc-backlink">Justification</a><a class="headerlink" href="#justification" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">Justification</a><a class="headerlink" href="#justification" title="Link to this heading"></a></h3>
 <p>Bitmaps can generally be modified at any time, but certain operations often
 only make sense when paired directly with other commands. When a VM is paused,
 it’s easy to ensure that no guest writes occur between individual QMP
@@ -647,7 +650,7 @@ direction, to ensure that no segments are omitted.</p>
 </div>
 </section>
 <section id="supported-bitmap-transactions">
-<h3><a class="toc-backref" href="#id20" role="doc-backlink">Supported Bitmap Transactions</a><a class="headerlink" href="#supported-bitmap-transactions" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">Supported Bitmap Transactions</a><a class="headerlink" href="#supported-bitmap-transactions" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">block-dirty-bitmap-add</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">block-dirty-bitmap-clear</span></code></p></li>
@@ -660,7 +663,7 @@ but see the sections below for concrete examples.</p>
 </section>
 </section>
 <section id="incremental-backups-push-model">
-<h2><a class="toc-backref" href="#id21" role="doc-backlink">Incremental Backups - Push Model</a><a class="headerlink" href="#incremental-backups-push-model" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">Incremental Backups - Push Model</a><a class="headerlink" href="#incremental-backups-push-model" title="Link to this heading"></a></h2>
 <p>Incremental backups are simply partial disk images that can be combined with
 other partial disk images on top of a base image to reconstruct a full backup
 from the point in time at which the incremental backup was issued.</p>
@@ -670,7 +673,7 @@ full and incremental backups.</p>
 <p>The command is a background job, which has its own QMP API for querying and
 management documented in <a class="reference external" href="qemu-qmp-ref.html#Background-jobs">Background jobs</a>.</p>
 <section id="example-new-incremental-backup-anchor-point">
-<h3><a class="toc-backref" href="#id22" role="doc-backlink">Example: New Incremental Backup Anchor Point</a><a class="headerlink" href="#example-new-incremental-backup-anchor-point" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id22" role="doc-backlink">Example: New Incremental Backup Anchor Point</a><a class="headerlink" href="#example-new-incremental-backup-anchor-point" title="Link to this heading"></a></h3>
 <p>As outlined in the Transactions - <a class="reference internal" href="#justification">Justification</a> section, perhaps we want to
 create a new incremental backup chain attached to a drive.</p>
 <p>This example creates a new, full backup of “drive0” and accompanies it with a
@@ -720,10 +723,10 @@ accordingly.</p>
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;JOB_STATUS_CHANGE&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -735,7 +738,7 @@ accordingly.</p>
 <span class="w">   </span><span class="p">}</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;concluded&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span>
@@ -744,7 +747,7 @@ accordingly.</p>
 <span class="w">   </span><span class="p">}</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;null&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span>
@@ -765,7 +768,7 @@ except where necessary to illustrate workflow differences.</p>
 </div>
 </section>
 <section id="example-resetting-an-incremental-backup-anchor-point">
-<h3><a class="toc-backref" href="#id23" role="doc-backlink">Example: Resetting an Incremental Backup Anchor Point</a><a class="headerlink" href="#example-resetting-an-incremental-backup-anchor-point" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id23" role="doc-backlink">Example: Resetting an Incremental Backup Anchor Point</a><a class="headerlink" href="#example-resetting-an-incremental-backup-anchor-point" title="Link to this heading"></a></h3>
 <p>If we want to start a new backup chain with an existing bitmap, we can also
 use a transaction to reset the bitmap while making a new full backup:</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="gp">-&gt; </span><span class="p">{</span>
@@ -793,10 +796,10 @@ use a transaction to reset the bitmap while making a new full backup:</p>
 
 <span class="gp">&lt;- </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;return&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -807,7 +810,7 @@ use a transaction to reset the bitmap while making a new full backup:</p>
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_COMPLETED&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 </pre></div>
 </div>
 <p>The result of this example is identical to the first, but we clear an existing
@@ -821,7 +824,7 @@ remember which bitmaps are associated with which backups.</p>
 </div>
 </section>
 <section id="example-first-incremental-backup">
-<h3><a class="toc-backref" href="#id24" role="doc-backlink">Example: First Incremental Backup</a><a class="headerlink" href="#example-first-incremental-backup" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">Example: First Incremental Backup</a><a class="headerlink" href="#example-first-incremental-backup" title="Link to this heading"></a></h3>
 <ol class="arabic">
 <li><p>Create a full backup and sync it to a dirty bitmap using any method:</p>
 <ul class="simple">
@@ -877,10 +880,10 @@ full backup as a backing image.</p>
 
 <span class="gp">&lt;- </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;return&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -891,7 +894,7 @@ full backup as a backing image.</p>
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_COMPLETED&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 </pre></div>
 </div>
 </li>
@@ -911,7 +914,7 @@ that the next incremental backup can copy them out.</p>
 </div>
 </section>
 <section id="example-second-incremental-backup">
-<h3><a class="toc-backref" href="#id25" role="doc-backlink">Example: Second Incremental Backup</a><a class="headerlink" href="#example-second-incremental-backup" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id25" role="doc-backlink">Example: Second Incremental Backup</a><a class="headerlink" href="#example-second-incremental-backup" title="Link to this heading"></a></h3>
 <ol class="arabic">
 <li><p>Create a new destination image for the incremental backup that points to
 the previous one, e.g.: <code class="docutils literal notranslate"><span class="pre">drive0.inc1.qcow2</span></code></p>
@@ -951,10 +954,10 @@ have changed the target image below.</p>
 
 <span class="gp">&lt;- </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;return&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -965,7 +968,7 @@ have changed the target image below.</p>
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_COMPLETED&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 </pre></div>
 </div>
 </li>
@@ -993,7 +996,7 @@ made later in the chain. For instance, drive0.inc0.qcow2 remains a perfectly
 valid backup of the disk as it was when that backup was issued.</p>
 </section>
 <section id="example-incremental-push-backups-without-backing-files">
-<h3><a class="toc-backref" href="#id26" role="doc-backlink">Example: Incremental Push Backups without Backing Files</a><a class="headerlink" href="#example-incremental-push-backups-without-backing-files" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">Example: Incremental Push Backups without Backing Files</a><a class="headerlink" href="#example-incremental-push-backups-without-backing-files" title="Link to this heading"></a></h3>
 <p>Backup images are best kept off-site, so we often will not have the preceding
 backups in a chain available to link against. This is not a problem at backup
 time; we simply do not set the backing image when creating the destination
@@ -1044,10 +1047,10 @@ image, there is no difference from the last two examples.</p>
 
 <span class="gp">&lt;- </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;return&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -1058,7 +1061,7 @@ image, there is no difference from the last two examples.</p>
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_COMPLETED&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 </pre></div>
 </div>
 </li>
@@ -1076,7 +1079,7 @@ chain by hand as an ephemeral property at runtime, but that is beyond the
 scope of this document.</p>
 </section>
 <section id="example-multi-drive-incremental-backup">
-<h3><a class="toc-backref" href="#id27" role="doc-backlink">Example: Multi-drive Incremental Backup</a><a class="headerlink" href="#example-multi-drive-incremental-backup" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id27" role="doc-backlink">Example: Multi-drive Incremental Backup</a><a class="headerlink" href="#example-multi-drive-incremental-backup" title="Link to this heading"></a></h3>
 <p>Assume we have a VM with two drives, “drive0” and “drive1” and we wish to back
 both of them up such that the two backups represent the same crash-consistent
 point in time.</p>
@@ -1159,10 +1162,10 @@ $<span class="w"> </span>qemu-img<span class="w"> </span>create<span class="w"> 
 
 <span class="gp">&lt;- </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;return&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -1173,10 +1176,10 @@ $<span class="w"> </span>qemu-img<span class="w"> </span>create<span class="w"> 
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_COMPLETED&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive1&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -1187,7 +1190,7 @@ $<span class="w"> </span>qemu-img<span class="w"> </span>create<span class="w"> 
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_COMPLETED&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 </pre></div>
 </div>
 </li>
@@ -1260,10 +1263,10 @@ $<span class="w"> </span>qemu-img<span class="w"> </span>create<span class="w"> 
 
 <span class="gp">&lt;- </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;return&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -1274,10 +1277,10 @@ $<span class="w"> </span>qemu-img<span class="w"> </span>create<span class="w"> 
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_COMPLETED&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive1&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -1288,7 +1291,7 @@ $<span class="w"> </span>qemu-img<span class="w"> </span>create<span class="w"> 
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_COMPLETED&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 </pre></div>
 </div>
 </li>
@@ -1296,7 +1299,7 @@ $<span class="w"> </span>qemu-img<span class="w"> </span>create<span class="w"> 
 </section>
 </section>
 <section id="push-backup-errors-recovery">
-<h2><a class="toc-backref" href="#id28" role="doc-backlink">Push Backup Errors &amp; Recovery</a><a class="headerlink" href="#push-backup-errors-recovery" title="Permalink to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id28" role="doc-backlink">Push Backup Errors &amp; Recovery</a><a class="headerlink" href="#push-backup-errors-recovery" title="Link to this heading"></a></h2>
 <p>In the event of an error that occurs after a push backup job is successfully
 launched, either by an individual QMP command or a QMP transaction, the user
 will receive a <code class="docutils literal notranslate"><span class="pre">BLOCK_JOB_COMPLETE</span></code> event with a failure message,
@@ -1314,7 +1317,7 @@ instead of being moved forward to the start of this now-failed backup.</p>
 on the destination), the incremental backup command can be retried with the
 same bitmap.</p>
 <section id="example-individual-failures">
-<h3><a class="toc-backref" href="#id29" role="doc-backlink">Example: Individual Failures</a><a class="headerlink" href="#example-individual-failures" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id29" role="doc-backlink">Example: Individual Failures</a><a class="headerlink" href="#example-individual-failures" title="Link to this heading"></a></h3>
 <p>Incremental Push Backup jobs that fail individually behave simply as
 described above. This example demonstrates the single-job failure case:</p>
 <ol class="arabic">
@@ -1358,7 +1361,7 @@ described above. This example demonstrates the single-job failure case:</p>
 </li>
 <li><p>Receive a pair of events indicating failure:</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;report&quot;</span><span class="p">,</span>
@@ -1368,7 +1371,7 @@ described above. This example demonstrates the single-job failure case:</p>
 <span class="w">   </span><span class="p">}</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;speed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;offset&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
@@ -1436,7 +1439,7 @@ freeing up space on the backup volume:</p>
 </li>
 <li><p>Receive confirmation that the job completed successfully:</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -1452,7 +1455,7 @@ freeing up space on the backup volume:</p>
 </ol>
 </section>
 <section id="example-partial-transactional-failures">
-<h3><a class="toc-backref" href="#id30" role="doc-backlink">Example: Partial Transactional Failures</a><a class="headerlink" href="#example-partial-transactional-failures" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">Example: Partial Transactional Failures</a><a class="headerlink" href="#example-partial-transactional-failures" title="Link to this heading"></a></h3>
 <p>QMP commands like <a class="reference external" href="qemu-qmp-ref.html#index-blockdev_002dbackup">blockdev-backup</a>
 conceptually only start a job, and so transactions containing these commands
 may succeed even if the job it created later fails. This might have surprising
@@ -1507,7 +1510,7 @@ launched:</p>
 </li>
 <li><p>Receive notice that the first job has completed:</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -1522,7 +1525,7 @@ launched:</p>
 </li>
 <li><p>Receive notice that the second job has failed:</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive1&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;report&quot;</span><span class="p">,</span>
@@ -1531,10 +1534,10 @@ launched:</p>
 <span class="w">     </span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;BLOCK_JOB_ERROR&quot;</span>
 <span class="w">   </span><span class="p">}</span>
 
-<span class="gp">...</span>
+<span class="cm">...</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;speed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;offset&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
@@ -1570,7 +1573,7 @@ will be backup chains that resemble the following:</p>
 </div>
 </section>
 <section id="example-grouped-completion-mode">
-<h3><a class="toc-backref" href="#id31" role="doc-backlink">Example: Grouped Completion Mode</a><a class="headerlink" href="#example-grouped-completion-mode" title="Permalink to this heading"></a></h3>
+<h3><a class="toc-backref" href="#id31" role="doc-backlink">Example: Grouped Completion Mode</a><a class="headerlink" href="#example-grouped-completion-mode" title="Link to this heading"></a></h3>
 <p>While jobs launched by transactions normally complete or fail individually,
 it’s possible to instruct them to complete or fail together as a group. QMP
 transactions take an optional properties structure that can affect the
@@ -1625,7 +1628,7 @@ applied:</p>
 </li>
 <li><p>Receive notification that the backup job for <code class="docutils literal notranslate"><span class="pre">drive1</span></code> has failed:</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive1&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;action&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;report&quot;</span><span class="p">,</span>
@@ -1635,7 +1638,7 @@ applied:</p>
 <span class="w">   </span><span class="p">}</span>
 
 <span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;speed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;offset&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
@@ -1651,7 +1654,7 @@ applied:</p>
 </li>
 <li><p>Receive notification that the job for <code class="docutils literal notranslate"><span class="pre">drive0</span></code> has been cancelled:</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="gp">&lt;- </span><span class="p">{</span>
-<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="gp">...</span><span class="p">},</span>
+<span class="w">     </span><span class="nt">&quot;timestamp&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="cm">...</span><span class="p">},</span>
 <span class="w">     </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">       </span><span class="nt">&quot;device&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;drive0&quot;</span><span class="p">,</span>
 <span class="w">       </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
@@ -1709,7 +1712,7 @@ THE POSSIBILITY OF SUCH DAMAGE.
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1720,7 +1723,7 @@ THE POSSIBILITY OF SUCH DAMAGE.
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

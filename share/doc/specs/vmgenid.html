@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Virtual Machine Generation ID Device &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -95,9 +94,12 @@
 <li class="toctree-l2"><a class="reference internal" href="rapl-msr.html">RAPL MSR support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rocker.html">Rocker Network Switch Register Programming Guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="riscv-iommu.html">RISC-V IOMMU support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv-aia.html">RISC-V AIA support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aspeed-intc.html">ASPEED Interrupt Controller</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -117,7 +119,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Guest Hardware Specifications</a></li>
       <li class="breadcrumb-item active">Virtual Machine Generation ID Device</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/specs/vmgenid.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/specs/vmgenid.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -126,7 +128,7 @@
            <div itemprop="articleBody">
              
   <section id="virtual-machine-generation-id-device">
-<h1>Virtual Machine Generation ID Device<a class="headerlink" href="#virtual-machine-generation-id-device" title="Permalink to this heading"></a></h1>
+<h1>Virtual Machine Generation ID Device<a class="headerlink" href="#virtual-machine-generation-id-device" title="Link to this heading"></a></h1>
 <p>The VM generation ID (<code class="docutils literal notranslate"><span class="pre">vmgenid</span></code>) device is an emulated device which
 exposes a 128-bit, cryptographically random, integer value identifier,
 referred to as a Globally Unique Identifier, or GUID.</p>
@@ -137,7 +139,7 @@ guest operating system notices the change, and is then able to react as
 appropriate by marking its copies of distributed databases as dirty,
 re-initializing its random number generator etc.</p>
 <section id="requirements">
-<h2>Requirements<a class="headerlink" href="#requirements" title="Permalink to this heading"></a></h2>
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
 <p>These requirements are extracted from the “How to implement virtual machine
 generation ID support in a virtualization platform” section of
 <a class="reference external" href="http://go.microsoft.com/fwlink/?LinkId=260709">the Microsoft Virtual Machine Generation ID specification</a> dated August 1, 2012.</p>
@@ -160,7 +162,7 @@ in the VMGenId device’s scope that is unique to the hypervisor vendor.</p></li
 </ul>
 </section>
 <section id="qemu-implementation">
-<h2>QEMU Implementation<a class="headerlink" href="#qemu-implementation" title="Permalink to this heading"></a></h2>
+<h2>QEMU Implementation<a class="headerlink" href="#qemu-implementation" title="Link to this heading"></a></h2>
 <p>The above-mentioned specification does not dictate which ACPI descriptor table
 will contain the VM Generation ID device.  Other implementations (Hyper-V and
 Xen) put it in the main descriptor table (Differentiated System Description
@@ -245,7 +247,7 @@ put it in its own Secondary System Description Table, or SSDT.</p>
 </div>
 </section>
 <section id="design-details">
-<h2>Design Details:<a class="headerlink" href="#design-details" title="Permalink to this heading"></a></h2>
+<h2>Design Details:<a class="headerlink" href="#design-details" title="Link to this heading"></a></h2>
 <p>Requirements R1a through R1e dictate that the memory holding the
 VM Generation ID must be allocated and owned by the guest firmware,
 in this case BIOS or UEFI.  However, to be useful, QEMU must be able to
@@ -284,14 +286,14 @@ ACPI notification.  The exact handler to use is not specified, so the vmgenid
 device uses the first unused one:  <code class="docutils literal notranslate"><span class="pre">\_GPE._E05</span></code>.</p>
 </section>
 <section id="endian-ness-considerations">
-<h2>Endian-ness Considerations:<a class="headerlink" href="#endian-ness-considerations" title="Permalink to this heading"></a></h2>
+<h2>Endian-ness Considerations:<a class="headerlink" href="#endian-ness-considerations" title="Link to this heading"></a></h2>
 <p>Although not specified in Microsoft’s document, it is assumed that the
 device is expected to use little-endian format.</p>
 <p>All GUID passed in via command line or monitor are treated as big-endian.
 GUID values displayed via monitor are shown in big-endian format.</p>
 </section>
 <section id="guid-storage-format">
-<h2>GUID Storage Format:<a class="headerlink" href="#guid-storage-format" title="Permalink to this heading"></a></h2>
+<h2>GUID Storage Format:<a class="headerlink" href="#guid-storage-format" title="Link to this heading"></a></h2>
 <p>In order to implement an OVMF “SDT Header Probe Suppressor”, the contents of
 the vmgenid_guid fw_cfg blob are not simply a 128-bit GUID.  There is also
 significant padding in order to align and fill a memory page, as shown in the
@@ -316,7 +318,7 @@ following diagram:</p>
 </div>
 </section>
 <section id="device-usage">
-<h2>Device Usage:<a class="headerlink" href="#device-usage" title="Permalink to this heading"></a></h2>
+<h2>Device Usage:<a class="headerlink" href="#device-usage" title="Link to this heading"></a></h2>
 <p>The device has one property, which may be only be set using the command line:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">guid</span></code></dt><dd><p>sets the value of the GUID.  A special value <code class="docutils literal notranslate"><span class="pre">auto</span></code> instructs
@@ -350,7 +352,7 @@ running, and adding this capability would greatly increase the complexity.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -361,7 +363,7 @@ running, and adding this capability would greatly increase the complexity.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

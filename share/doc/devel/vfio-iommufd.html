@@ -1,27 +1,29 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IOMMUFD BACKEND usage with VFIO &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="How to write monitor commands" href="writing-monitor-commands.html" />
-    <link rel="prev" title="Tracing" href="tracing.html" /> 
+    <link rel="prev" title="UEFI variables" href="uefi-vars.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -73,6 +72,7 @@
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">IOMMUFD BACKEND usage with VFIO</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#example-configuration">Example configuration</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#supported-platform">Supported platform</a></li>
@@ -86,8 +86,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -108,7 +110,7 @@
           <li class="breadcrumb-item"><a href="index-internals.html">Internal Subsystem Information</a></li>
       <li class="breadcrumb-item active">IOMMUFD BACKEND usage with VFIO</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/vfio-iommufd.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/vfio-iommufd.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -117,7 +119,7 @@
            <div itemprop="articleBody">
              
   <section id="iommufd-backend-usage-with-vfio">
-<h1>IOMMUFD BACKEND usage with VFIO<a class="headerlink" href="#iommufd-backend-usage-with-vfio" title="Permalink to this heading"></a></h1>
+<h1>IOMMUFD BACKEND usage with VFIO<a class="headerlink" href="#iommufd-backend-usage-with-vfio" title="Link to this heading"></a></h1>
 <p>(Same meaning for backend/container/BE)</p>
 <p>With the introduction of iommufd, the Linux kernel provides a generic
 interface for user space drivers to propagate their DMA mappings to kernel
@@ -193,13 +195,13 @@ ioas_copy)  |                 |                    | map/unmap
 </li>
 </ul>
 <section id="example-configuration">
-<h2>Example configuration<a class="headerlink" href="#example-configuration" title="Permalink to this heading"></a></h2>
+<h2>Example configuration<a class="headerlink" href="#example-configuration" title="Link to this heading"></a></h2>
 <section id="step-1-configure-the-host-device">
-<h3>Step 1: configure the host device<a class="headerlink" href="#step-1-configure-the-host-device" title="Permalink to this heading"></a></h3>
+<h3>Step 1: configure the host device<a class="headerlink" href="#step-1-configure-the-host-device" title="Link to this heading"></a></h3>
 <p>It’s exactly same as the VFIO device with legacy VFIO container.</p>
 </section>
 <section id="step-2-configure-qemu">
-<h3>Step 2: configure QEMU<a class="headerlink" href="#step-2-configure-qemu" title="Permalink to this heading"></a></h3>
+<h3>Step 2: configure QEMU<a class="headerlink" href="#step-2-configure-qemu" title="Link to this heading"></a></h3>
 <p>Interactions with the <code class="docutils literal notranslate"><span class="pre">/dev/iommu</span></code> are abstracted by a new iommufd
 object (compiled in with the <code class="docutils literal notranslate"><span class="pre">CONFIG_IOMMUFD</span></code> option).</p>
 <p>Any QEMU device (e.g. VFIO device) wishing to use <code class="docutils literal notranslate"><span class="pre">/dev/iommu</span></code> must
@@ -227,13 +229,13 @@ container:</p>
 </section>
 </section>
 <section id="supported-platform">
-<h2>Supported platform<a class="headerlink" href="#supported-platform" title="Permalink to this heading"></a></h2>
+<h2>Supported platform<a class="headerlink" href="#supported-platform" title="Link to this heading"></a></h2>
 <p>Supports x86, ARM and s390x currently.</p>
 </section>
 <section id="caveats">
-<h2>Caveats<a class="headerlink" href="#caveats" title="Permalink to this heading"></a></h2>
+<h2>Caveats<a class="headerlink" href="#caveats" title="Link to this heading"></a></h2>
 <section id="dirty-page-sync">
-<h3>Dirty page sync<a class="headerlink" href="#dirty-page-sync" title="Permalink to this heading"></a></h3>
+<h3>Dirty page sync<a class="headerlink" href="#dirty-page-sync" title="Link to this heading"></a></h3>
 <p>Dirty page sync with iommufd backend is unsupported yet, live migration is
 disabled by default. But it can be force enabled like below, low efficient
 though.</p>
@@ -243,7 +245,7 @@ though.</p>
 </div>
 </section>
 <section id="p2p-dma">
-<h3>P2P DMA<a class="headerlink" href="#p2p-dma" title="Permalink to this heading"></a></h3>
+<h3>P2P DMA<a class="headerlink" href="#p2p-dma" title="Link to this heading"></a></h3>
 <p>PCI p2p DMA is unsupported as IOMMUFD doesn’t support mapping hardware PCI
 BAR region yet. Below warning shows for assigned PCI device, it’s not a bug.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>qemu-system-x86_64: warning: IOMMU_IOAS_MAP failed: Bad address, PCI BAR?
@@ -252,7 +254,7 @@ qemu-system-x86_64: vfio_container_dma_map(0x560cb6cb1620, 0xe000000021000, 0x30
 </div>
 </section>
 <section id="fd-passing-with-mdev">
-<h3>FD passing with mdev<a class="headerlink" href="#fd-passing-with-mdev" title="Permalink to this heading"></a></h3>
+<h3>FD passing with mdev<a class="headerlink" href="#fd-passing-with-mdev" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">vfio-pci</span></code> device checks sysfsdev property to decide if backend is a mdev.
 If FD passing is used, there is no way to know that and the mdev is treated
 like a real PCI device. There is an error as below if user wants to enable
@@ -270,14 +272,14 @@ devices are always mdev and RAM discarding is force enabled.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="tracing.html" class="btn btn-neutral float-left" title="Tracing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="uefi-vars.html" class="btn btn-neutral float-left" title="UEFI variables" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="writing-monitor-commands.html" class="btn btn-neutral float-right" title="How to write monitor commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -288,7 +290,7 @@ devices are always mdev and RAM discarding is force enabled.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

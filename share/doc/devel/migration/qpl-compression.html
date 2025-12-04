@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QPL Compression &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -79,6 +78,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
@@ -87,8 +87,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -111,7 +113,7 @@
           <li class="breadcrumb-item"><a href="features.html">Migration features</a></li>
       <li class="breadcrumb-item active">QPL Compression</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/migration/qpl-compression.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/migration/qpl-compression.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -120,7 +122,7 @@
            <div itemprop="articleBody">
              
   <section id="qpl-compression">
-<h1>QPL Compression<a class="headerlink" href="#qpl-compression" title="Permalink to this heading"></a></h1>
+<h1>QPL Compression<a class="headerlink" href="#qpl-compression" title="Link to this heading"></a></h1>
 <p>The Intel Query Processing Library (Intel <code class="docutils literal notranslate"><span class="pre">QPL</span></code>) is an open-source library to
 provide compression and decompression features and it is based on deflate
 compression algorithm (RFC 1951).</p>
@@ -130,7 +132,7 @@ from Intel 4th Gen Intel Xeon Scalable processors, codenamed Sapphire Rapids
 processor(<code class="docutils literal notranslate"><span class="pre">SPR</span></code>).</p>
 <p>For more <code class="docutils literal notranslate"><span class="pre">QPL</span></code> introduction, please refer to <a class="reference external" href="https://intel.github.io/qpl/documentation/introduction_docs/introduction.html">QPL Introduction</a></p>
 <section id="qpl-compression-framework">
-<h2>QPL Compression Framework<a class="headerlink" href="#qpl-compression-framework" title="Permalink to this heading"></a></h2>
+<h2>QPL Compression Framework<a class="headerlink" href="#qpl-compression-framework" title="Link to this heading"></a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">+----------------+</span>       <span class="o">+------------------+</span>
 <span class="o">|</span> <span class="n">MultiFD</span> <span class="n">Thread</span> <span class="o">|</span>       <span class="o">|</span><span class="n">accel</span><span class="o">-</span><span class="n">config</span> <span class="n">tool</span> <span class="o">|</span>
 <span class="o">+-------+--------+</span>       <span class="o">+--------+---------+</span>
@@ -155,7 +157,7 @@ processor(<code class="docutils literal notranslate"><span class="pre">SPR</span
 </pre></div>
 </div>
 <section id="qpl-build-and-installation">
-<h3>QPL Build And Installation<a class="headerlink" href="#qpl-build-and-installation" title="Permalink to this heading"></a></h3>
+<h3>QPL Build And Installation<a class="headerlink" href="#qpl-build-and-installation" title="Link to this heading"></a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">$git</span><span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/intel/qpl.git<span class="w"> </span>qpl
 <span class="nv">$mkdir</span><span class="w"> </span>qpl/build
 <span class="nv">$cd</span><span class="w"> </span>qpl/build
@@ -166,7 +168,7 @@ processor(<code class="docutils literal notranslate"><span class="pre">SPR</span
 <p>For more details about <code class="docutils literal notranslate"><span class="pre">QPL</span></code> installation, please refer to <a class="reference external" href="https://intel.github.io/qpl/documentation/get_started_docs/installation.html">QPL Installation</a></p>
 </section>
 <section id="iaa-device-management">
-<h3>IAA Device Management<a class="headerlink" href="#iaa-device-management" title="Permalink to this heading"></a></h3>
+<h3>IAA Device Management<a class="headerlink" href="#iaa-device-management" title="Link to this heading"></a></h3>
 <p>The number of <code class="docutils literal notranslate"><span class="pre">IAA</span></code> devices will vary depending on the Xeon product model.
 On a <code class="docutils literal notranslate"><span class="pre">SPR</span></code> server, there can be a maximum of 8 <code class="docutils literal notranslate"><span class="pre">IAA</span></code> devices, with up to
 4 devices per socket.</p>
@@ -185,7 +187,7 @@ f6:02.0<span class="w"> </span>System<span class="w"> </span>peripheral:<span cl
 </pre></div>
 </div>
 <section id="iaa-device-configuration-and-enabling">
-<h4>IAA Device Configuration And Enabling<a class="headerlink" href="#iaa-device-configuration-and-enabling" title="Permalink to this heading"></a></h4>
+<h4>IAA Device Configuration And Enabling<a class="headerlink" href="#iaa-device-configuration-and-enabling" title="Link to this heading"></a></h4>
 <p>The <code class="docutils literal notranslate"><span class="pre">accel-config</span></code> tool is used to enable <code class="docutils literal notranslate"><span class="pre">IAA</span></code> devices and configure
 <code class="docutils literal notranslate"><span class="pre">IAA</span></code> hardware resources(work queues and engines). One <code class="docutils literal notranslate"><span class="pre">IAA</span></code> device
 has 8 work queues and 8 processing engines, multiple engines can be assigned
@@ -225,7 +227,7 @@ shared mode</p>
 <p>For more detailed configuration, please refer to <a class="reference external" href="https://github.com/intel/idxd-config/tree/stable/Documentation/accfg">IAA Configuration Samples</a></p>
 </section>
 <section id="iaa-unit-test">
-<h4>IAA Unit Test<a class="headerlink" href="#iaa-unit-test" title="Permalink to this heading"></a></h4>
+<h4>IAA Unit Test<a class="headerlink" href="#iaa-unit-test" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p>Enabling <code class="docutils literal notranslate"><span class="pre">IAA</span></code> devices for Xeon platform, please refer to <a class="reference external" href="https://www.intel.com/content/www/us/en/content-details/780887/intel-in-memory-analytics-accelerator-intel-iaa.html">IAA User Guide</a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">IAA</span></code> device driver is Intel Data Accelerator Driver (idxd), it is
@@ -245,7 +247,7 @@ for <code class="docutils literal notranslate"><span class="pre">SVM</span></cod
 </div>
 </section>
 <section id="iaa-resources-allocation-for-migration">
-<h4>IAA Resources Allocation For Migration<a class="headerlink" href="#iaa-resources-allocation-for-migration" title="Permalink to this heading"></a></h4>
+<h4>IAA Resources Allocation For Migration<a class="headerlink" href="#iaa-resources-allocation-for-migration" title="Link to this heading"></a></h4>
 <p>There is no <code class="docutils literal notranslate"><span class="pre">IAA</span></code> resource configuration parameters for migration and
 <code class="docutils literal notranslate"><span class="pre">accel-config</span></code> tool configuration cannot directly specify the <code class="docutils literal notranslate"><span class="pre">IAA</span></code>
 resources used for migration.</p>
@@ -263,7 +265,7 @@ so that QEMU can use IAA with specified user permissions.</p>
 </section>
 </section>
 <section id="shared-virtual-memory-svm-introduction">
-<h2>Shared Virtual Memory(SVM) Introduction<a class="headerlink" href="#shared-virtual-memory-svm-introduction" title="Permalink to this heading"></a></h2>
+<h2>Shared Virtual Memory(SVM) Introduction<a class="headerlink" href="#shared-virtual-memory-svm-introduction" title="Link to this heading"></a></h2>
 <p>An ability for an accelerator I/O device to operate in the same virtual
 memory space of applications on host processors. It also implies the
 ability to operate from pageable memory, avoiding functional requirements
@@ -275,7 +277,7 @@ directly access data using the virtual address of the process.</p>
 <a class="reference external" href="https://docs.kernel.org/next/x86/sva.html">Shared Virtual Addressing (SVA) with ENQCMD</a></p>
 </section>
 <section id="how-to-use-qpl-compression-in-migration">
-<h2>How To Use QPL Compression In Migration<a class="headerlink" href="#how-to-use-qpl-compression-in-migration" title="Permalink to this heading"></a></h2>
+<h2>How To Use QPL Compression In Migration<a class="headerlink" href="#how-to-use-qpl-compression-in-migration" title="Link to this heading"></a></h2>
 <p>1 - Installation of <code class="docutils literal notranslate"><span class="pre">QPL</span></code> library and <code class="docutils literal notranslate"><span class="pre">accel-config</span></code> library if using IAA</p>
 <p>2 - Configure and enable <code class="docutils literal notranslate"><span class="pre">IAA</span></code> devices and work queues via <code class="docutils literal notranslate"><span class="pre">accel-config</span></code></p>
 <p>3 - Build <code class="docutils literal notranslate"><span class="pre">QEMU</span></code> with <code class="docutils literal notranslate"><span class="pre">--enable-qpl</span></code> parameter</p>
@@ -290,7 +292,7 @@ only supports one compression level.</p>
 </div></blockquote>
 </section>
 <section id="the-difference-between-qpl-and-zlib">
-<h2>The Difference Between QPL And ZLIB<a class="headerlink" href="#the-difference-between-qpl-and-zlib" title="Permalink to this heading"></a></h2>
+<h2>The Difference Between QPL And ZLIB<a class="headerlink" href="#the-difference-between-qpl-and-zlib" title="Link to this heading"></a></h2>
 <p>Although both <code class="docutils literal notranslate"><span class="pre">QPL</span></code> and <code class="docutils literal notranslate"><span class="pre">ZLIB</span></code> are based on the deflate compression
 algorithm, and <code class="docutils literal notranslate"><span class="pre">QPL</span></code> can support the header and tail of <code class="docutils literal notranslate"><span class="pre">ZLIB</span></code>, <code class="docutils literal notranslate"><span class="pre">QPL</span></code>
 is still not fully compatible with the <code class="docutils literal notranslate"><span class="pre">ZLIB</span></code> compression in the migration.</p>
@@ -305,7 +307,7 @@ and vice versa.</p>
 <p>The introduction for <code class="docutils literal notranslate"><span class="pre">Z_SYNC_FLUSH</span></code>, please refer to <a class="reference external" href="https://www.zlib.net/manual.html">Zlib Manual</a></p>
 </section>
 <section id="the-best-practices">
-<h2>The Best Practices<a class="headerlink" href="#the-best-practices" title="Permalink to this heading"></a></h2>
+<h2>The Best Practices<a class="headerlink" href="#the-best-practices" title="Link to this heading"></a></h2>
 <p>When user enables the IAA device for <code class="docutils literal notranslate"><span class="pre">QPL</span></code> compression, it is recommended
 to add <code class="docutils literal notranslate"><span class="pre">-mem-prealloc</span></code> parameter to the destination boot parameters. This
 parameter can avoid the occurrence of I/O page fault and reduce the overhead
@@ -344,7 +346,7 @@ inv_devtlb<span class="w">           </span><span class="m">0</span><span class=
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -355,7 +357,7 @@ inv_devtlb<span class="w">           </span><span class="m">0</span><span class=
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

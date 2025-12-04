@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Network emulation &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -59,7 +58,9 @@
 <li class="toctree-l4"><a class="reference internal" href="can.html">CAN Bus Emulation Support</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ccid.html">Chip Card Interface Device (CCID)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="cxl.html">Compute Express Link (CXL)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vfio-user.html">vfio-user</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ivshmem.html">Inter-VM Shared Memory device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ivshmem-flat.html">Inter-VM Shared Memory Flat Device</a></li>
 <li class="toctree-l4"><a class="reference internal" href="keyboard.html">Sparc32 keyboard</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Network emulation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="nvme.html">NVMe Emulation</a></li>
@@ -100,7 +101,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -108,6 +111,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -128,7 +132,7 @@
           <li class="breadcrumb-item"><a href="../device-emulation.html">Device Emulation</a></li>
       <li class="breadcrumb-item active">Network emulation</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/devices/net.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/devices/net.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -137,7 +141,7 @@
            <div itemprop="articleBody">
              
   <section id="network-emulation">
-<span id="id1"></span><h1>Network emulation<a class="headerlink" href="#network-emulation" title="Permalink to this heading"></a></h1>
+<span id="id1"></span><h1>Network emulation<a class="headerlink" href="#network-emulation" title="Link to this heading"></a></h1>
 <p>QEMU can simulate several network cards (e.g. PCI or ISA cards on the PC
 target) and can connect them to a network backend on the host or an
 emulated hub. The various host network backends can either be used to
@@ -146,22 +150,26 @@ devices or the non-privileged user mode network stack), or to other
 guest instances running in another QEMU process (e.g. by using the
 socket host network backend).</p>
 <section id="using-tap-network-interfaces">
-<h2>Using TAP network interfaces<a class="headerlink" href="#using-tap-network-interfaces" title="Permalink to this heading"></a></h2>
+<h2>Using TAP network interfaces<a class="headerlink" href="#using-tap-network-interfaces" title="Link to this heading"></a></h2>
 <p>This is the standard way to connect QEMU to a real network. QEMU adds a
 virtual network device on your host (called <code class="docutils literal notranslate"><span class="pre">tapN</span></code>), and you can then
 configure it as if it was a real ethernet card.</p>
 <section id="linux-host">
-<h3>Linux host<a class="headerlink" href="#linux-host" title="Permalink to this heading"></a></h3>
-<p>As an example, you can download the <code class="docutils literal notranslate"><span class="pre">linux-test-xxx.tar.gz</span></code> archive
-and copy the script <code class="docutils literal notranslate"><span class="pre">qemu-ifup</span></code> in <code class="docutils literal notranslate"><span class="pre">/etc</span></code> and configure properly
-<code class="docutils literal notranslate"><span class="pre">sudo</span></code> so that the command <code class="docutils literal notranslate"><span class="pre">ifconfig</span></code> contained in <code class="docutils literal notranslate"><span class="pre">qemu-ifup</span></code> can
-be executed as root. You must verify that your host kernel supports the
-TAP network interfaces: the device <code class="docutils literal notranslate"><span class="pre">/dev/net/tun</span></code> must be present.</p>
+<h3>Linux host<a class="headerlink" href="#linux-host" title="Link to this heading"></a></h3>
+<p>A distribution will generally provide specific helper scripts when it
+packages QEMU. By default these are found at <code class="docutils literal notranslate"><span class="pre">/etc/qemu-ifup</span></code> and
+<code class="docutils literal notranslate"><span class="pre">/etc/qemu-ifdown</span></code> and are called appropriately when QEMU wants to
+change the network state.</p>
+<p>If QEMU is being run as a non-privileged user you may need properly
+configure <code class="docutils literal notranslate"><span class="pre">sudo</span></code> so that network commands in the scripts can be
+executed as root.</p>
+<p>You must verify that your host kernel supports the TAP network
+interfaces: the device <code class="docutils literal notranslate"><span class="pre">/dev/net/tun</span></code> must be present.</p>
 <p>See <a class="reference internal" href="../invocation.html#sec-005finvocation"><span class="std std-ref">Invocation</span></a> to have examples of command
 lines using the TAP network interfaces.</p>
 </section>
 <section id="windows-host">
-<h3>Windows host<a class="headerlink" href="#windows-host" title="Permalink to this heading"></a></h3>
+<h3>Windows host<a class="headerlink" href="#windows-host" title="Link to this heading"></a></h3>
 <p>There is a virtual ethernet driver for Windows 2000/XP systems, called
 TAP-Win32. But it is not included in standard QEMU for Windows, so you
 will need to get it separately. It is part of OpenVPN package, so
@@ -169,7 +177,7 @@ download OpenVPN from : <a class="reference external" href="https://openvpn.net/
 </section>
 </section>
 <section id="using-the-user-mode-network-stack">
-<h2>Using the user mode network stack<a class="headerlink" href="#using-the-user-mode-network-stack" title="Permalink to this heading"></a></h2>
+<h2>Using the user mode network stack<a class="headerlink" href="#using-the-user-mode-network-stack" title="Link to this heading"></a></h2>
 <p>By using the option <code class="docutils literal notranslate"><span class="pre">-net</span> <span class="pre">user</span></code> (default configuration if no <code class="docutils literal notranslate"><span class="pre">-net</span></code>
 option is specified), QEMU uses a completely user mode network stack
 (you don’t need root privilege to use the virtual network). The virtual
@@ -203,8 +211,118 @@ those sockets. To allow ping for GID 100 (usually users group):</p>
 connections can be redirected from the host to the guest. It allows for
 example to redirect X11, telnet or SSH connections.</p>
 </section>
+<section id="using-passt-as-the-user-mode-network-stack">
+<h2>Using passt as the user mode network stack<a class="headerlink" href="#using-passt-as-the-user-mode-network-stack" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://passt.top/">passt</a> can be used as a simple replacement for SLIRP (<code class="docutils literal notranslate"><span class="pre">-net</span> <span class="pre">user</span></code>).
+passt doesn’t require any capability or privilege. passt has
+better performance than <code class="docutils literal notranslate"><span class="pre">-net</span> <span class="pre">user</span></code>, full IPv6 support and better security
+as it’s a daemon that is not executed in QEMU context.</p>
+<p><a class="reference external" href="https://passt.top/">passt</a> can be used in the same way as the user backend (using <code class="docutils literal notranslate"><span class="pre">-net</span> <span class="pre">passt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">passt</span></code> or <code class="docutils literal notranslate"><span class="pre">-nic</span> <span class="pre">passt</span></code>) or it can be launched manually and
+connected to QEMU either by using a socket (<code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">stream</span></code>) or by using
+the vhost-user interface (<code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">vhost-user</span></code>).</p>
+<p>Using <code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">stream</span></code> or <code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">vhost-user</span></code> will allow the user to
+enable functionalities not available through the passt backend interface
+(like migration).</p>
+<p>See <a class="reference external" href="https://passt.top/builds/latest/web/passt.1.html">passt(1)</a> for more details on passt.</p>
+<section id="to-use-the-passt-backend-interface">
+<h3>To use the passt backend interface<a class="headerlink" href="#to-use-the-passt-backend-interface" title="Link to this heading"></a></h3>
+<p>There is no need to start the daemon as QEMU will do it for you.</p>
+<p>By default, passt will be started in the socket-based mode.</p>
+<pre class="literal-block">qemu-system-x86_64 [...OPTIONS...] -nic passt
+
+(qemu) info network
+e1000e.0: index=0,type=nic,model=e1000e,macaddr=52:54:00:12:34:56
+ #net071: index=0,type=passt,stream,connected to pid 24846</pre>
+<pre class="literal-block">qemu-system-x86_64 [...OPTIONS...] -net nic -net passt,tcp-ports=10001,udp-ports=10001
+
+(qemu) info network
+hub 0
+ hub0port1: #net136: index=0,type=passt,stream,connected to pid 25204
+ hub0port0: e1000e.0: index=0,type=nic,model=e1000e,macaddr=52:54:00:12:34:56</pre>
+<pre class="literal-block">qemu-system-x86_64 [...OPTIONS...] -netdev passt,id=netdev0 -device virtio-net,mac=9a:2b:2c:2d:2e:2f,id=virtio0,netdev=netdev0
+
+(qemu) info network
+virtio0: index=0,type=nic,model=virtio-net-pci,macaddr=9a:2b:2c:2d:2e:2f
+ netdev0: index=0,type=passt,stream,connected to pid 25428</pre>
+<p>To use the vhost-based interface, add the <code class="docutils literal notranslate"><span class="pre">vhost-user=on</span></code> parameter and
+select the virtio-net device:</p>
+<pre class="literal-block">qemu-system-x86_64 [...OPTIONS...] -nic passt,model=virtio,vhost-user=on
+
+(qemu) info network
+virtio-net-pci.0: index=0,type=nic,model=virtio-net-pci,macaddr=52:54:00:12:34:56
+ #net006: index=0,type=passt,vhost-user,connected to pid 25731</pre>
+</section>
+<section id="to-use-socket-based-passt-interface">
+<h3>To use socket based passt interface:<a class="headerlink" href="#to-use-socket-based-passt-interface" title="Link to this heading"></a></h3>
+<p>Start passt as a daemon:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">passt</span> <span class="o">--</span><span class="n">socket</span> <span class="o">~/</span><span class="n">passt</span><span class="o">.</span><span class="n">socket</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">--socket</span></code> is not provided, passt will print the path of the UNIX domain socket QEMU can connect to (<code class="docutils literal notranslate"><span class="pre">/tmp/passt_1.socket</span></code>, <code class="docutils literal notranslate"><span class="pre">/tmp/passt_2.socket</span></code>,
+…). Then you can connect your QEMU instance to passt:</p>
+<pre class="literal-block">qemu-system-x86_64 [...OPTIONS...] -device virtio-net-pci,netdev=netdev0 -netdev stream,id=netdev0,server=off,addr.type=unix,addr.path=~/passt.socket</pre>
+<p>Where <code class="docutils literal notranslate"><span class="pre">~/passt.socket</span></code> is the UNIX socket created by passt to
+communicate with QEMU.</p>
+</section>
+<section id="to-use-vhost-based-interface">
+<h3>To use vhost-based interface:<a class="headerlink" href="#to-use-vhost-based-interface" title="Link to this heading"></a></h3>
+<p>Start passt with <code class="docutils literal notranslate"><span class="pre">--vhost-user</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">passt</span> <span class="o">--</span><span class="n">vhost</span><span class="o">-</span><span class="n">user</span> <span class="o">--</span><span class="n">socket</span> <span class="o">~/</span><span class="n">passt</span><span class="o">.</span><span class="n">socket</span>
+</pre></div>
+</div>
+<p>Then to connect QEMU:</p>
+<pre class="literal-block">qemu-system-x86_64 [...OPTIONS...] -m $RAMSIZE -chardev socket,id=chr0,path=~/passt.socket -netdev vhost-user,id=netdev0,chardev=chr0 -device virtio-net,netdev=netdev0 -object memory-backend-memfd,id=memfd0,share=on,size=$RAMSIZE -numa node,memdev=memfd0</pre>
+<p>Where <code class="docutils literal notranslate"><span class="pre">$RAMSIZE</span></code> is the memory size of your VM <code class="docutils literal notranslate"><span class="pre">-m</span></code> and <code class="docutils literal notranslate"><span class="pre">-object</span> <span class="pre">memory-backend-memfd,size=</span></code> must match.</p>
+</section>
+<section id="migration-of-passt">
+<h3>Migration of passt:<a class="headerlink" href="#migration-of-passt" title="Link to this heading"></a></h3>
+<p>When passt is connected to QEMU using the vhost-user interface it can
+be migrated with QEMU and the network connections are not interrupted.</p>
+<p>As passt runs with no privileges, it relies on passt-repair to save and
+load the TCP connections state, using the TCP_REPAIR socket option.
+The passt-repair helper needs to have the CAP_NET_ADMIN capability, or run as root. If passt-repair is not available, TCP connections will not be preserved.</p>
+<section id="example-of-migration-of-a-guest-on-the-same-host">
+<h4>Example of migration of a guest on the same host<a class="headerlink" href="#example-of-migration-of-a-guest-on-the-same-host" title="Link to this heading"></a></h4>
+<p>Before being able to run passt-repair, the CAP_NET_ADMIN capability must be set
+on the file, run as root:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">setcap</span> <span class="n">cap_net_admin</span><span class="o">+</span><span class="n">eip</span> <span class="o">./</span><span class="n">passt</span><span class="o">-</span><span class="n">repair</span>
+</pre></div>
+</div>
+<p>Start passt for the source side:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">passt</span> <span class="o">--</span><span class="n">vhost</span><span class="o">-</span><span class="n">user</span> <span class="o">--</span><span class="n">socket</span> <span class="o">~/</span><span class="n">passt_src</span><span class="o">.</span><span class="n">socket</span> <span class="o">--</span><span class="n">repair</span><span class="o">-</span><span class="n">path</span> <span class="o">~/</span><span class="n">passt</span><span class="o">-</span><span class="n">repair_src</span><span class="o">.</span><span class="n">socket</span>
+</pre></div>
+</div>
+<p>Where <code class="docutils literal notranslate"><span class="pre">~/passt-repair_src.socket</span></code> is the UNIX socket created by passt to
+communicate with passt-repair. The default value is the <code class="docutils literal notranslate"><span class="pre">--socket</span></code> path
+appended with <code class="docutils literal notranslate"><span class="pre">.repair</span></code>.</p>
+<p>Start passt-repair:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">passt</span><span class="o">-</span><span class="n">repair</span> <span class="o">~/</span><span class="n">passt</span><span class="o">-</span><span class="n">repair_src</span><span class="o">.</span><span class="n">socket</span>
+</pre></div>
+</div>
+<p>Start source side QEMU with a monitor to be able to send the migrate command:</p>
+<pre class="literal-block">qemu-system-x86_64 [...OPTIONS...] [...VHOST USER OPTIONS...] -monitor stdio</pre>
+<p>Start passt for the destination side:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">passt</span> <span class="o">--</span><span class="n">vhost</span><span class="o">-</span><span class="n">user</span> <span class="o">--</span><span class="n">socket</span> <span class="o">~/</span><span class="n">passt_dst</span><span class="o">.</span><span class="n">socket</span> <span class="o">--</span><span class="n">repair</span><span class="o">-</span><span class="n">path</span> <span class="o">~/</span><span class="n">passt</span><span class="o">-</span><span class="n">repair_dst</span><span class="o">.</span><span class="n">socket</span>
+</pre></div>
+</div>
+<p>Start passt-repair:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">passt</span><span class="o">-</span><span class="n">repair</span> <span class="o">~/</span><span class="n">passt</span><span class="o">-</span><span class="n">repair_dst</span><span class="o">.</span><span class="n">socket</span>
+</pre></div>
+</div>
+<p>Start QEMU with the <code class="docutils literal notranslate"><span class="pre">-incoming</span></code> parameter:</p>
+<pre class="literal-block">qemu-system-x86_64 [...OPTIONS...] [...VHOST USER OPTIONS...] -incoming <a class="reference external" href="tcp:localhost:4444">tcp:localhost:4444</a></pre>
+<p>Then in the source guest monitor the migration can be started:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">qemu</span><span class="p">)</span> <span class="n">migrate</span> <span class="n">tcp</span><span class="p">:</span><span class="n">localhost</span><span class="p">:</span><span class="mi">4444</span>
+</pre></div>
+</div>
+<p>A separate passt-repair instance must be started for every migration. In the case of a failed migration, passt-repair also needs to be restarted before trying
+again.</p>
+</section>
+</section>
+</section>
 <section id="hubs">
-<h2>Hubs<a class="headerlink" href="#hubs" title="Permalink to this heading"></a></h2>
+<h2>Hubs<a class="headerlink" href="#hubs" title="Link to this heading"></a></h2>
 <p>QEMU can simulate several hubs. A hub can be thought of as a virtual
 connection between several network devices. These devices can be for
 example QEMU virtual ethernet cards or virtual Host ethernet devices
@@ -216,7 +334,7 @@ default hub) unless you specify a netdev with <code class="docutils literal notr
 here.</p>
 </section>
 <section id="connecting-emulated-networks-between-qemu-instances">
-<h2>Connecting emulated networks between QEMU instances<a class="headerlink" href="#connecting-emulated-networks-between-qemu-instances" title="Permalink to this heading"></a></h2>
+<h2>Connecting emulated networks between QEMU instances<a class="headerlink" href="#connecting-emulated-networks-between-qemu-instances" title="Link to this heading"></a></h2>
 <p>Using the <code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">socket</span></code> (or <code class="docutils literal notranslate"><span class="pre">-nic</span> <span class="pre">socket</span></code> or <code class="docutils literal notranslate"><span class="pre">-net</span> <span class="pre">socket</span></code>)
 option, it is possible to create emulated networks that span several
 QEMU instances. See the description of the <code class="docutils literal notranslate"><span class="pre">-netdev</span> <span class="pre">socket</span></code> option in
@@ -236,7 +354,7 @@ example.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -247,7 +365,7 @@ example.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

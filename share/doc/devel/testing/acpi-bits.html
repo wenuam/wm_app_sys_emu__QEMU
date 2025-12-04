@@ -1,27 +1,29 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ACPI/SMBIOS testing using biosbits &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="CI" href="ci.html" />
-    <link rel="prev" title="Integration testing with Avocado" href="avocado.html" /> 
+    <link rel="next" title="Continuous Integration (CI)" href="ci.html" />
+    <link rel="prev" title="Functional testing with Python" href="functional.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -62,13 +61,14 @@
 <li class="toctree-l3"><a class="reference internal" href="main.html">Testing in QEMU</a></li>
 <li class="toctree-l3"><a class="reference internal" href="qtest.html">QTest Device Emulation Testing Framework</a></li>
 <li class="toctree-l3"><a class="reference internal" href="functional.html">Functional testing with Python</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html">Integration testing with Avocado</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">ACPI/SMBIOS testing using biosbits</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#introduction">Introduction</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#description-of-the-test-framework">Description of the test framework</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html">CI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html">Continuous Integration (CI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#custom-ci-cd-variables">Custom CI/CD variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#jobs-on-custom-runners">Jobs on Custom Runners</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="blkdebug.html">Block I/O error injection using <code class="docutils literal notranslate"><span class="pre">blkdebug</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="blkverify.html">Block driver correctness testing with <code class="docutils literal notranslate"><span class="pre">blkverify</span></code></a></li>
@@ -77,8 +77,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -99,7 +101,7 @@
           <li class="breadcrumb-item"><a href="index.html">Testing QEMU</a></li>
       <li class="breadcrumb-item active">ACPI/SMBIOS testing using biosbits</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/testing/acpi-bits.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/testing/acpi-bits.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -108,9 +110,9 @@
            <div itemprop="articleBody">
              
   <section id="acpi-smbios-testing-using-biosbits">
-<h1>ACPI/SMBIOS testing using biosbits<a class="headerlink" href="#acpi-smbios-testing-using-biosbits" title="Permalink to this heading"></a></h1>
+<h1>ACPI/SMBIOS testing using biosbits<a class="headerlink" href="#acpi-smbios-testing-using-biosbits" title="Link to this heading"></a></h1>
 <section id="introduction">
-<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h2>
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <p>Biosbits is a software written by Josh Triplett that can be downloaded
 from <a class="reference external" href="https://biosbits.org/">https://biosbits.org/</a>. The github codebase can be found
 <a class="reference external" href="https://github.com/biosbits/bits/tree/master">here</a>. It is a software that
@@ -147,7 +149,7 @@ fork of bios bits repository. For more information, please see <a class="referen
 author’s FOSDEM presentation</a> on this bios-bits based test framework.</p>
 </section>
 <section id="description-of-the-test-framework">
-<h2>Description of the test framework<a class="headerlink" href="#description-of-the-test-framework" title="Permalink to this heading"></a></h2>
+<h2>Description of the test framework<a class="headerlink" href="#description-of-the-test-framework" title="Link to this heading"></a></h2>
 <p>Under the directory <code class="docutils literal notranslate"><span class="pre">tests/functional/</span></code>, <code class="docutils literal notranslate"><span class="pre">test_acpi_bits.py</span></code> is a QEMU
 functional test that drives all this.</p>
 <p>A brief description of the various test files follows.</p>
@@ -255,14 +257,14 @@ tests.</p></li>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="avocado.html" class="btn btn-neutral float-left" title="Integration testing with Avocado" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ci.html" class="btn btn-neutral float-right" title="CI" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="functional.html" class="btn btn-neutral float-left" title="Functional testing with Python" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ci.html" class="btn btn-neutral float-right" title="Continuous Integration (CI)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -273,7 +275,7 @@ tests.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

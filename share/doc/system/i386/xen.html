@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Xen HVM guest support &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -97,7 +97,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -105,6 +107,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -126,7 +129,7 @@
           <li class="breadcrumb-item"><a href="../target-i386.html">x86 System emulator</a></li>
       <li class="breadcrumb-item active">Xen HVM guest support</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/i386/xen.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/i386/xen.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -135,16 +138,16 @@
            <div itemprop="articleBody">
              
   <section id="xen-hvm-guest-support">
-<h1>Xen HVM guest support<a class="headerlink" href="#xen-hvm-guest-support" title="Permalink to this heading"></a></h1>
+<h1>Xen HVM guest support<a class="headerlink" href="#xen-hvm-guest-support" title="Link to this heading"></a></h1>
 <section id="description">
-<h2>Description<a class="headerlink" href="#description" title="Permalink to this heading"></a></h2>
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading"></a></h2>
 <p>KVM has support for hosting Xen guests, intercepting Xen hypercalls and event
 channel (Xen PV interrupt) delivery. This allows guests which expect to be
 run under Xen to be hosted in QEMU under Linux/KVM instead.</p>
 <p>Using the split irqchip is mandatory for Xen support.</p>
 </section>
 <section id="setup">
-<h2>Setup<a class="headerlink" href="#setup" title="Permalink to this heading"></a></h2>
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h2>
 <p>Xen mode is enabled by setting the <code class="docutils literal notranslate"><span class="pre">xen-version</span></code> property of the KVM
 accelerator, for example for Xen 4.17:</p>
 <pre class="literal-block">qemu-system-x86_64 --accel kvm,xen-version=0x40011,kernel-irqchip=split</pre>
@@ -157,7 +160,7 @@ advertised to a Xen guest. If Hyper-V is also enabled, the Xen identification
 moves to leaves 0x40000100..0x4000010A.</p>
 </section>
 <section id="properties">
-<h2>Properties<a class="headerlink" href="#properties" title="Permalink to this heading"></a></h2>
+<h2>Properties<a class="headerlink" href="#properties" title="Link to this heading"></a></h2>
 <p>The following properties exist on the KVM accelerator object:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">xen-version</span></code></dt><dd><p>This property contains the Xen version in <code class="docutils literal notranslate"><span class="pre">XENVER_version</span></code> form, with the
@@ -186,7 +189,7 @@ high throughput, it may be desirable to increase this value.</p>
 </dl>
 </section>
 <section id="xen-paravirtual-devices">
-<h2>Xen paravirtual devices<a class="headerlink" href="#xen-paravirtual-devices" title="Permalink to this heading"></a></h2>
+<h2>Xen paravirtual devices<a class="headerlink" href="#xen-paravirtual-devices" title="Link to this heading"></a></h2>
 <p>The Xen PCI platform device is enabled automatically for a Xen guest. This
 allows a guest to unplug all emulated devices, in order to use paravirtual
 block and network drivers instead.</p>
@@ -214,7 +217,7 @@ kernel, which then unplugs the IDE and continues with the Xen PV block device.</
 umplugging them by adding ‘<code class="docutils literal notranslate"><span class="pre">xen_emul_unplug=never</span></code>’ on their command line.</p>
 </section>
 <section id="booting-xen-pv-guests">
-<h2>Booting Xen PV guests<a class="headerlink" href="#booting-xen-pv-guests" title="Permalink to this heading"></a></h2>
+<h2>Booting Xen PV guests<a class="headerlink" href="#booting-xen-pv-guests" title="Link to this heading"></a></h2>
 <p>Booting PV guest kernels is possible by using the Xen PV shim (a version of Xen
 itself, designed to run inside a Xen HVM guest and provide memory management
 services for one guest alone).</p>
@@ -237,7 +240,7 @@ module. For more complicated alternatives, see the command line
 <code class="docutils literal notranslate"><span class="pre">-initrd</span></code> option.</p>
 </section>
 <section id="host-os-requirements">
-<h2>Host OS requirements<a class="headerlink" href="#host-os-requirements" title="Permalink to this heading"></a></h2>
+<h2>Host OS requirements<a class="headerlink" href="#host-os-requirements" title="Link to this heading"></a></h2>
 <p>The minimal Xen support in the KVM accelerator requires the host to be running
 Linux v5.12 or newer. Later versions add optimisations: Linux v5.17 added
 acceleration of interrupt delivery via the Xen PIRQ mechanism, and Linux v5.19
@@ -256,7 +259,7 @@ accelerated Xen PV timers and inter-processor interrupts (IPIs).</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -267,7 +270,7 @@ accelerated Xen PV timers and inter-processor interrupts (IPIs).</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

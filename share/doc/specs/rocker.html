@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rocker Network Switch Register Programming Guide &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -134,9 +133,12 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="riscv-iommu.html">RISC-V IOMMU support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="riscv-aia.html">RISC-V AIA support for RISC-V machines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aspeed-intc.html">ASPEED Interrupt Controller</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -156,7 +158,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Guest Hardware Specifications</a></li>
       <li class="breadcrumb-item active">Rocker Network Switch Register Programming Guide</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/specs/rocker.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/specs/rocker.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -165,17 +167,17 @@
            <div itemprop="articleBody">
              
   <section id="rocker-network-switch-register-programming-guide">
-<h1>Rocker Network Switch Register Programming Guide<a class="headerlink" href="#rocker-network-switch-register-programming-guide" title="Permalink to this heading"></a></h1>
+<h1>Rocker Network Switch Register Programming Guide<a class="headerlink" href="#rocker-network-switch-register-programming-guide" title="Link to this heading"></a></h1>
 <section id="introduction">
-<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h2>
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <section id="overview">
-<h3>Overview<a class="headerlink" href="#overview" title="Permalink to this heading"></a></h3>
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
 <p>This document describes the hardware/software interface for the Rocker switch
 device.  The intended audience is authors of OS drivers and device emulation
 software.</p>
 </section>
 <section id="notations-and-conventions">
-<h3>Notations and Conventions<a class="headerlink" href="#notations-and-conventions" title="Permalink to this heading"></a></h3>
+<h3>Notations and Conventions<a class="headerlink" href="#notations-and-conventions" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>In register descriptions, [n:m] indicates a range from bit n to bit m,
 inclusive.</p></li>
@@ -191,9 +193,9 @@ on read</p></li>
 </section>
 </section>
 <section id="pci-configuration-registers">
-<h2>PCI Configuration Registers<a class="headerlink" href="#pci-configuration-registers" title="Permalink to this heading"></a></h2>
+<h2>PCI Configuration Registers<a class="headerlink" href="#pci-configuration-registers" title="Link to this heading"></a></h2>
 <section id="pci-configuration-space">
-<h3>PCI Configuration Space<a class="headerlink" href="#pci-configuration-space" title="Permalink to this heading"></a></h3>
+<h3>PCI Configuration Space<a class="headerlink" href="#pci-configuration-space" title="Link to this heading"></a></h3>
 <p>Each switch instance registers as a PCI device with PCI configuration space:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">offset</span>  <span class="n">width</span>   <span class="n">description</span>             <span class="n">value</span>
 <span class="o">---------------------------------------------</span>
@@ -226,7 +228,7 @@ on read</p></li>
 </section>
 </section>
 <section id="memory-mapped-register-space">
-<h2>Memory-Mapped Register Space<a class="headerlink" href="#memory-mapped-register-space" title="Permalink to this heading"></a></h2>
+<h2>Memory-Mapped Register Space<a class="headerlink" href="#memory-mapped-register-space" title="Link to this heading"></a></h2>
 <p>There are two memory-mapped BARs.  BAR0 maps device register space and is
 0x2000 in size.  BAR1 maps MSI-X vector and PBA tables and is also 0x2000 in
 size, allowing for 256 MSI-X vectors.</p>
@@ -257,9 +259,9 @@ Reads to reserved registers read back as 0.</p>
 </div>
 </section>
 <section id="interrupts-dma-and-endianness">
-<h2>Interrupts, DMA, and Endianness<a class="headerlink" href="#interrupts-dma-and-endianness" title="Permalink to this heading"></a></h2>
+<h2>Interrupts, DMA, and Endianness<a class="headerlink" href="#interrupts-dma-and-endianness" title="Link to this heading"></a></h2>
 <section id="pci-interrupts">
-<h3>PCI Interrupts<a class="headerlink" href="#pci-interrupts" title="Permalink to this heading"></a></h3>
+<h3>PCI Interrupts<a class="headerlink" href="#pci-interrupts" title="Link to this heading"></a></h3>
 <p>The device supports only MSI-X interrupts.  BAR1 memory-mapped region contains
 the MSI-X vector and PBA tables, with support for up to 256 MSI-X vectors.</p>
 <p>The vector assignment is:</p>
@@ -292,7 +294,7 @@ the MSI-X vector and PBA tables, with support for up to 256 MSI-X vectors.</p>
 are enabled or any commands are issued on the command ring.</p>
 </section>
 <section id="dma-operations">
-<h3>DMA Operations<a class="headerlink" href="#dma-operations" title="Permalink to this heading"></a></h3>
+<h3>DMA Operations<a class="headerlink" href="#dma-operations" title="Link to this heading"></a></h3>
 <p>DMA operations are used for packet DMA to/from the CPU, command and event
 processing.  Command processing includes statistical counters and table dumps,
 table insertion/deletion, and more.  Event processing provides an async
@@ -411,7 +413,7 @@ align           |   type    | len | pad |    TLV#1 hdr          |
 </div>
 <p>TLVs can be nested within the NEST TLV type.</p>
 <section id="interrupt-credits">
-<h4>Interrupt credits<a class="headerlink" href="#interrupt-credits" title="Permalink to this heading"></a></h4>
+<h4>Interrupt credits<a class="headerlink" href="#interrupt-credits" title="Link to this heading"></a></h4>
 <p>MSI-X vectors used for descriptor ring completions use a credit mechanism for
 efficient device, PCIe bus, OS and driver operations.  Each descriptor ring has
 a credit count which represents the number of outstanding descriptors to be
@@ -432,7 +434,7 @@ outstanding work is available.</p>
 </section>
 </section>
 <section id="endianness">
-<h3>Endianness<a class="headerlink" href="#endianness" title="Permalink to this heading"></a></h3>
+<h3>Endianness<a class="headerlink" href="#endianness" title="Link to this heading"></a></h3>
 <p>Device registers are hard-coded to little-endian (LE).  The driver should
 convert to/from host endianness to LE for device register accesses.</p>
 <p>Descriptors are LE.  Descriptor buffer TLVs will have LE type and length
@@ -446,7 +448,7 @@ network packet data.  All non-network-packet TLV multi-byte values will be LE.</
 </section>
 </section>
 <section id="test-registers">
-<h2>Test Registers<a class="headerlink" href="#test-registers" title="Permalink to this heading"></a></h2>
+<h2>Test Registers<a class="headerlink" href="#test-registers" title="Link to this heading"></a></h2>
 <p>Rocker has several test registers to support troubleshooting register access,
 interrupt generation, and DMA operations:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_REG</span><span class="p">,</span> <span class="n">offset</span> <span class="mh">0x0010</span><span class="p">,</span> <span class="mi">32</span><span class="o">-</span><span class="n">bit</span> <span class="p">(</span><span class="n">R</span><span class="o">/</span><span class="n">W</span><span class="p">)</span>
@@ -477,9 +479,9 @@ issue exists.  In particular, buffers that start on odd-8-byte boundary and/or
 span multiple PAGE sizes should be tested.</p>
 </section>
 <section id="ports">
-<h2>Ports<a class="headerlink" href="#ports" title="Permalink to this heading"></a></h2>
+<h2>Ports<a class="headerlink" href="#ports" title="Link to this heading"></a></h2>
 <section id="physical-and-logical-ports">
-<h3>Physical and Logical Ports<a class="headerlink" href="#physical-and-logical-ports" title="Permalink to this heading"></a></h3>
+<h3>Physical and Logical Ports<a class="headerlink" href="#physical-and-logical-ports" title="Link to this heading"></a></h3>
 <p>The switch supports up to 62 physical (front-panel) ports.  Register
 PORT_PHYS_COUNT returns the actual number of physical ports available:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PORT_PHYS_COUNT</span><span class="p">,</span> <span class="n">offset</span> <span class="mh">0x0304</span><span class="p">,</span> <span class="mi">32</span><span class="o">-</span><span class="n">bit</span><span class="p">,</span> <span class="p">(</span><span class="n">R</span><span class="p">)</span>
@@ -504,14 +506,14 @@ To summarize the port assignments:</p>
 </div>
 </section>
 <section id="physical-port-mode">
-<h3>Physical Port Mode<a class="headerlink" href="#physical-port-mode" title="Permalink to this heading"></a></h3>
+<h3>Physical Port Mode<a class="headerlink" href="#physical-port-mode" title="Link to this heading"></a></h3>
 <p>Switch front-panel ports operate in a mode.  Currently, the only mode is
 OF-DPA.  OF-DPA[1] mode is based on OpenFlow Data Plane Abstraction (OF-DPA)
 Abstract Switch Specification, Version 1.0, from Broadcom Corporation.  To
 set/get the mode for front-panel ports, see port settings, below.</p>
 </section>
 <section id="port-settings">
-<h3>Port Settings<a class="headerlink" href="#port-settings" title="Permalink to this heading"></a></h3>
+<h3>Port Settings<a class="headerlink" href="#port-settings" title="Link to this heading"></a></h3>
 <p>Link status for all front-panel ports is available via PORT_PHYS_LINK_STATUS:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PORT_PHYS_LINK_STATUS</span><span class="p">,</span> <span class="n">offset</span> <span class="mh">0x0310</span><span class="p">,</span> <span class="mi">64</span><span class="o">-</span><span class="n">bit</span><span class="p">,</span> <span class="p">(</span><span class="n">R</span><span class="p">)</span>
 
@@ -557,7 +559,7 @@ set/get the mode for front-panel ports, see port settings, below.</p>
 </div>
 </section>
 <section id="port-enable">
-<h3>Port Enable<a class="headerlink" href="#port-enable" title="Permalink to this heading"></a></h3>
+<h3>Port Enable<a class="headerlink" href="#port-enable" title="Link to this heading"></a></h3>
 <p>Front-panel ports are initially disabled, which means port ingress and egress
 packets will be dropped.  To enable or disable a port, use PORT_PHYS_ENABLE:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PORT_PHYS_ENABLE</span><span class="p">:</span> <span class="n">offset</span> <span class="mh">0x0318</span><span class="p">,</span> <span class="mi">64</span><span class="o">-</span><span class="n">bit</span><span class="p">,</span> <span class="p">(</span><span class="n">R</span><span class="o">/</span><span class="n">W</span><span class="p">)</span>
@@ -570,10 +572,10 @@ packets will be dropped.  To enable or disable a port, use PORT_PHYS_ENABLE:</p>
 </section>
 </section>
 <section id="switch-control">
-<h2>Switch Control<a class="headerlink" href="#switch-control" title="Permalink to this heading"></a></h2>
+<h2>Switch Control<a class="headerlink" href="#switch-control" title="Link to this heading"></a></h2>
 <p>This section covers switch-wide register settings.</p>
 <section id="control">
-<h3>Control<a class="headerlink" href="#control" title="Permalink to this heading"></a></h3>
+<h3>Control<a class="headerlink" href="#control" title="Link to this heading"></a></h3>
 <p>This register is used for low level control of the switch:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CONTROL</span><span class="p">:</span> <span class="n">offset</span> <span class="mh">0x0300</span><span class="p">,</span> <span class="mi">32</span><span class="o">-</span><span class="n">bit</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span><span class="p">)</span>
 
@@ -585,7 +587,7 @@ packets will be dropped.  To enable or disable a port, use PORT_PHYS_ENABLE:</p>
 </div>
 </section>
 <section id="switch-id">
-<h3>Switch ID<a class="headerlink" href="#switch-id" title="Permalink to this heading"></a></h3>
+<h3>Switch ID<a class="headerlink" href="#switch-id" title="Link to this heading"></a></h3>
 <p>The switch has a SWITCH_ID to be used by software to uniquely identify the
 switch:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SWITCH_ID</span><span class="p">:</span> <span class="n">offset</span> <span class="mh">0x0320</span><span class="p">,</span> <span class="mi">64</span><span class="o">-</span><span class="n">bit</span><span class="p">,</span> <span class="p">(</span><span class="n">R</span><span class="p">)</span>
@@ -596,7 +598,7 @@ switch:</p>
 </section>
 </section>
 <section id="events">
-<h2>Events<a class="headerlink" href="#events" title="Permalink to this heading"></a></h2>
+<h2>Events<a class="headerlink" href="#events" title="Link to this heading"></a></h2>
 <p>Non-I/O asynchronous events from the device are notified to the host using the
 event ring.  The TLV structure for events is:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span>           <span class="n">width</span>   <span class="n">description</span>
@@ -608,7 +610,7 @@ event ring.  The TLV structure for events is:</p>
 </pre></div>
 </div>
 <section id="link-changed-event">
-<h3>Link Changed Event<a class="headerlink" href="#link-changed-event" title="Permalink to this heading"></a></h3>
+<h3>Link Changed Event<a class="headerlink" href="#link-changed-event" title="Link to this heading"></a></h3>
 <p>When link status changes on a physical port, this event is generated:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">field</span>           <span class="n">width</span>   <span class="n">description</span>
 <span class="o">---------------------------------------------------</span>
@@ -621,7 +623,7 @@ event ring.  The TLV structure for events is:</p>
 </div>
 </section>
 <section id="mac-vlan-seen-event">
-<h3>MAC VLAN Seen Event<a class="headerlink" href="#mac-vlan-seen-event" title="Permalink to this heading"></a></h3>
+<h3>MAC VLAN Seen Event<a class="headerlink" href="#mac-vlan-seen-event" title="Link to this heading"></a></h3>
 <p>When a packet ingresses on a port and the source MAC/VLAN isn’t known to the
 device, the device will generate this event.  In response to the event, the
 driver should install to the device the MAC/VLAN on the port into the bridge
@@ -638,12 +640,12 @@ no longer be generated.</p>
 </section>
 </section>
 <section id="cpu-packet-processing">
-<h2>CPU Packet Processing<a class="headerlink" href="#cpu-packet-processing" title="Permalink to this heading"></a></h2>
+<h2>CPU Packet Processing<a class="headerlink" href="#cpu-packet-processing" title="Link to this heading"></a></h2>
 <p>Ingress packets directed to the host CPU for further processing are delivered
 in the DMA RX ring.  Likewise, host CPU originating packets destined to egress
 on switch ports are scheduled by software using the DMA TX ring.</p>
 <section id="tx-packet-processing">
-<h3>Tx Packet Processing<a class="headerlink" href="#tx-packet-processing" title="Permalink to this heading"></a></h3>
+<h3>Tx Packet Processing<a class="headerlink" href="#tx-packet-processing" title="Link to this heading"></a></h3>
 <p>Software schedules packets for egress on switch ports using the DMA TX ring.  A
 TX descriptor buffer describes the packet location and size in host DMA-able
 memory, the destination port, and any hardware-offload functions (such as L3
@@ -727,7 +729,7 @@ head+–+         |       +––––––––+         |       |    |
 </div>
 </section>
 <section id="rx-packet-processing">
-<h3>Rx Packet Processing<a class="headerlink" href="#rx-packet-processing" title="Permalink to this heading"></a></h3>
+<h3>Rx Packet Processing<a class="headerlink" href="#rx-packet-processing" title="Link to this heading"></a></h3>
 <p>For packets ingressing on switch ports that are not forwarded by the switch but
 rather directed to the host CPU for further processing are delivered in the DMA
 RX ring.  Rx descriptor buffers are allocated by software and placed on the
@@ -775,7 +777,7 @@ so the host CPU should not also forward the packet.</p>
 </section>
 </section>
 <section id="of-dpa-mode">
-<h2>OF-DPA Mode<a class="headerlink" href="#of-dpa-mode" title="Permalink to this heading"></a></h2>
+<h2>OF-DPA Mode<a class="headerlink" href="#of-dpa-mode" title="Link to this heading"></a></h2>
 <p>OF-DPA mode allows the switch to offload flow packet processing functions to
 hardware.  An OpenFlow controller would communicate with an OpenFlow agent
 installed on the switch.  The OpenFlow agent would (directly or indirectly)
@@ -804,7 +806,7 @@ hardware with flow functionality, as defined in OF-DPA.  The block diagram is:</
 <p>To participate in flow functions, ports must be configure for OF-DPA mode
 during switch initialization.</p>
 <section id="of-dpa-flow-table-interface">
-<h3>OF-DPA Flow Table Interface<a class="headerlink" href="#of-dpa-flow-table-interface" title="Permalink to this heading"></a></h3>
+<h3>OF-DPA Flow Table Interface<a class="headerlink" href="#of-dpa-flow-table-interface" title="Link to this heading"></a></h3>
 <p>There are commands to add, modify, delete, and get stats of flow table entries.
 The commands are issued using the DMA CMD descriptor ring.  The following
 commands are defined:</p>
@@ -1035,7 +1037,7 @@ the following TLVs:</p>
 </div>
 </section>
 <section id="group-table-interface">
-<h3>Group Table Interface<a class="headerlink" href="#group-table-interface" title="Permalink to this heading"></a></h3>
+<h3>Group Table Interface<a class="headerlink" href="#group-table-interface" title="Link to this heading"></a></h3>
 <p>There are commands to add, modify, delete, and get stats of group table
 entries.  The commands are issued using the DMA CMD descriptor ring.  The
 following commands are defined:</p>
@@ -1118,7 +1120,7 @@ the following TLVs:</p>
 </section>
 </section>
 <section id="references">
-<h2>References<a class="headerlink" href="#references" title="Permalink to this heading"></a></h2>
+<h2>References<a class="headerlink" href="#references" title="Link to this heading"></a></h2>
 <p>[1] OpenFlow Data Plane Abstraction (OF-DPA) Abstract Switch Specification,
 Version 1.0, from Broadcom Corporation, February 21, 2014.</p>
 </section>
@@ -1135,7 +1137,7 @@ Version 1.0, from Broadcom Corporation, February 21, 2014.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1146,7 +1148,7 @@ Version 1.0, from Broadcom Corporation, February 21, 2014.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

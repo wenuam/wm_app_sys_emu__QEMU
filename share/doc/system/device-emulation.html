@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Device Emulation &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -65,7 +64,9 @@
 <li class="toctree-l4"><a class="reference internal" href="devices/can.html">CAN Bus Emulation Support</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/ccid.html">Chip Card Interface Device (CCID)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/cxl.html">Compute Express Link (CXL)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="devices/vfio-user.html">vfio-user</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/ivshmem.html">Inter-VM Shared Memory device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="devices/ivshmem-flat.html">Inter-VM Shared Memory Flat Device</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/keyboard.html">Sparc32 keyboard</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/net.html">Network emulation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="devices/nvme.html">NVMe Emulation</a></li>
@@ -106,7 +107,9 @@
 <li class="toctree-l2"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -114,6 +117,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -133,7 +137,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation</a></li>
       <li class="breadcrumb-item active">Device Emulation</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/device-emulation.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/device-emulation.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -142,16 +146,16 @@
            <div itemprop="articleBody">
              
   <section id="device-emulation">
-<span id="id1"></span><h1>Device Emulation<a class="headerlink" href="#device-emulation" title="Permalink to this heading"></a></h1>
+<span id="id1"></span><h1>Device Emulation<a class="headerlink" href="#device-emulation" title="Link to this heading"></a></h1>
 <p>QEMU supports the emulation of a large number of devices from
 peripherals such network cards and USB devices to integrated systems
 on a chip (SoCs). Configuration of these is often a source of
 confusion so it helps to have an understanding of some of the terms
 used to describes devices within QEMU.</p>
 <section id="common-terms">
-<h2>Common Terms<a class="headerlink" href="#common-terms" title="Permalink to this heading"></a></h2>
+<h2>Common Terms<a class="headerlink" href="#common-terms" title="Link to this heading"></a></h2>
 <section id="device-front-end">
-<h3>Device Front End<a class="headerlink" href="#device-front-end" title="Permalink to this heading"></a></h3>
+<h3>Device Front End<a class="headerlink" href="#device-front-end" title="Link to this heading"></a></h3>
 <p>A device front end is how a device is presented to the guest. The type
 of device presented should match the hardware that the guest operating
 system is expecting to see. All devices can be specified with the
@@ -163,7 +167,7 @@ configuration options available for that device.</p>
 host’s resources are used in the emulation.</p>
 </section>
 <section id="device-buses">
-<h3>Device Buses<a class="headerlink" href="#device-buses" title="Permalink to this heading"></a></h3>
+<h3>Device Buses<a class="headerlink" href="#device-buses" title="Link to this heading"></a></h3>
 <p>Most devices will exist on a BUS of some sort. Depending on the
 machine model you choose (<code class="docutils literal notranslate"><span class="pre">-M</span> <span class="pre">foo</span></code>) a number of buses will have been
 automatically created. In most cases the BUS a device is attached to
@@ -184,7 +188,7 @@ the first foo bus (foo.0) at address 1. The foo device which provides
 that bus is itself is attached to the first PCI bus (pci.0).</p>
 </section>
 <section id="device-back-end">
-<h3>Device Back End<a class="headerlink" href="#device-back-end" title="Permalink to this heading"></a></h3>
+<h3>Device Back End<a class="headerlink" href="#device-back-end" title="Link to this heading"></a></h3>
 <p>The back end describes how the data from the emulated device will be
 processed by QEMU. The configuration of the back end is usually
 specific to the class of device being emulated. For example serial
@@ -199,7 +203,7 @@ there are cases where features will not be reported to the guest if
 the back end is unable to support it.</p>
 </section>
 <section id="device-pass-through">
-<h3>Device Pass Through<a class="headerlink" href="#device-pass-through" title="Permalink to this heading"></a></h3>
+<h3>Device Pass Through<a class="headerlink" href="#device-pass-through" title="Link to this heading"></a></h3>
 <p>Device pass through is where the device is actually given access to
 the underlying hardware. This can be as simple as exposing a single
 USB device on the host system to the guest or dedicating a video card
@@ -207,13 +211,15 @@ in a PCI slot to the exclusive use of the guest.</p>
 </section>
 </section>
 <section id="emulated-devices">
-<h2>Emulated Devices<a class="headerlink" href="#emulated-devices" title="Permalink to this heading"></a></h2>
+<h2>Emulated Devices<a class="headerlink" href="#emulated-devices" title="Link to this heading"></a></h2>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="devices/can.html">CAN Bus Emulation Support</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/ccid.html">Chip Card Interface Device (CCID)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/cxl.html">Compute Express Link (CXL)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devices/vfio-user.html">vfio-user</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/ivshmem.html">Inter-VM Shared Memory device</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devices/ivshmem-flat.html">Inter-VM Shared Memory Flat Device</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/keyboard.html">Sparc32 keyboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/net.html">Network emulation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="devices/nvme.html">NVMe Emulation</a></li>
@@ -243,7 +249,7 @@ in a PCI slot to the exclusive use of the guest.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -254,7 +260,7 @@ in a PCI slot to the exclusive use of the guest.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

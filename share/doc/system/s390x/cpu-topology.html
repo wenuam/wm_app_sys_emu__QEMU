@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CPU topology on s390x &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a></li>
@@ -96,7 +96,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -104,6 +106,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -125,7 +128,7 @@
           <li class="breadcrumb-item"><a href="../target-s390x.html">s390x System emulator</a></li>
       <li class="breadcrumb-item active">CPU topology on s390x</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/s390x/cpu-topology.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/s390x/cpu-topology.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -134,7 +137,7 @@
            <div itemprop="articleBody">
              
   <section id="cpu-topology-on-s390x">
-<span id="cpu-topology-s390x"></span><h1>CPU topology on s390x<a class="headerlink" href="#cpu-topology-on-s390x" title="Permalink to this heading"></a></h1>
+<span id="cpu-topology-s390x"></span><h1>CPU topology on s390x<a class="headerlink" href="#cpu-topology-on-s390x" title="Link to this heading"></a></h1>
 <p>Since QEMU 8.2, CPU topology on s390x provides up to 3 levels of
 topology containers: drawers, books and sockets. They define a
 tree-shaped hierarchy.</p>
@@ -152,7 +155,7 @@ how to enable it and explains the new CPU attributes.
 For information on how to modify the S390 CPU topology and how to
 monitor polarization changes, see <code class="docutils literal notranslate"><span class="pre">docs/devel/s390-cpu-topology.rst</span></code>.</p>
 <section id="prerequisites">
-<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink to this heading"></a></h2>
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <p>To use the CPU topology, you currently need to choose the KVM accelerator.
 See <a class="reference internal" href="../introduction.html#accelerators"><span class="std std-ref">Virtualisation Accelerators</span></a> for more details about accelerators and how to select them.</p>
 <p>The s390x host needs to use a Linux kernel v6.0 or newer (which provides the so-called
@@ -160,7 +163,7 @@ See <a class="reference internal" href="../introduction.html#accelerators"><span
 CPU topology facility via the so-called STFLE bit 11 to the VM).</p>
 </section>
 <section id="enabling-cpu-topology">
-<h2>Enabling CPU topology<a class="headerlink" href="#enabling-cpu-topology" title="Permalink to this heading"></a></h2>
+<h2>Enabling CPU topology<a class="headerlink" href="#enabling-cpu-topology" title="Link to this heading"></a></h2>
 <p>Currently, CPU topology is enabled by default only in the “host” CPU model.</p>
 <p>Enabling CPU topology in another CPU model is done by setting the CPU flag
 <code class="docutils literal notranslate"><span class="pre">ctop</span></code> to <code class="docutils literal notranslate"><span class="pre">on</span></code> as in:</p>
@@ -171,7 +174,7 @@ CPU topology facility via the so-called STFLE bit 11 to the VM).</p>
 old and new QEMU without adding new flags.</p>
 </section>
 <section id="default-topology-usage">
-<h2>Default topology usage<a class="headerlink" href="#default-topology-usage" title="Permalink to this heading"></a></h2>
+<h2>Default topology usage<a class="headerlink" href="#default-topology-usage" title="Link to this heading"></a></h2>
 <p>The CPU topology can be specified on the QEMU command line
 with the <code class="docutils literal notranslate"><span class="pre">-smp</span></code> or the <code class="docutils literal notranslate"><span class="pre">-device</span></code> QEMU command arguments.</p>
 <p>Note also that since 7.2 threads are no longer supported in the topology
@@ -217,7 +220,7 @@ on the <code class="docutils literal notranslate"><span class="pre">-smp</span><
 <li><p>entitlement: <code class="docutils literal notranslate"><span class="pre">medium</span></code></p></li>
 </ul>
 <section id="hot-plug">
-<h3>Hot plug<a class="headerlink" href="#hot-plug" title="Permalink to this heading"></a></h3>
+<h3>Hot plug<a class="headerlink" href="#hot-plug" title="Link to this heading"></a></h3>
 <p>New CPUs can be plugged using the device_add hmp command as in:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>qemu<span class="o">)</span><span class="w"> </span>device_add<span class="w"> </span>gen16b-s390x-cpu,core-id<span class="o">=</span><span class="m">9</span>
 </pre></div>
@@ -229,7 +232,7 @@ on the <code class="docutils literal notranslate"><span class="pre">-smp</span><
 </div>
 </section>
 <section id="examples">
-<h3>Examples<a class="headerlink" href="#examples" title="Permalink to this heading"></a></h3>
+<h3>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h3>
 <p>In the following machine we define 8 sockets with 4 cores each.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-s390x<span class="w"> </span>-accel<span class="w"> </span>kvm<span class="w"> </span>-m<span class="w"> </span>2G<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-cpu<span class="w"> </span>gen16b,ctop<span class="o">=</span>on<span class="w"> </span><span class="se">\</span>
@@ -258,9 +261,9 @@ be placed in socket 2, with core-id 9</p></li>
 </section>
 </section>
 <section id="polarization-entitlement-and-dedication">
-<h2>Polarization, entitlement and dedication<a class="headerlink" href="#polarization-entitlement-and-dedication" title="Permalink to this heading"></a></h2>
+<h2>Polarization, entitlement and dedication<a class="headerlink" href="#polarization-entitlement-and-dedication" title="Link to this heading"></a></h2>
 <section id="polarization">
-<h3>Polarization<a class="headerlink" href="#polarization" title="Permalink to this heading"></a></h3>
+<h3>Polarization<a class="headerlink" href="#polarization" title="Link to this heading"></a></h3>
 <p>The polarization affects how the CPUs of a shared host are utilized/distributed
 among guests.
 The guest determines the polarization by using the PTF instruction.</p>
@@ -277,7 +280,7 @@ to optimize kernel thread scheduling.</p>
 horizontal polarization.</p>
 </section>
 <section id="entitlement">
-<h3>Entitlement<a class="headerlink" href="#entitlement" title="Permalink to this heading"></a></h3>
+<h3>Entitlement<a class="headerlink" href="#entitlement" title="Link to this heading"></a></h3>
 <p>The vertical polarization specifies that the guest’s vCPU can get
 different real CPU provisioning:</p>
 <ul class="simple">
@@ -298,7 +301,7 @@ while the entitlement indicates the sharing or exclusivity of use.</p>
 </section>
 </section>
 <section id="defining-the-topology-on-the-command-line">
-<h2>Defining the topology on the command line<a class="headerlink" href="#defining-the-topology-on-the-command-line" title="Permalink to this heading"></a></h2>
+<h2>Defining the topology on the command line<a class="headerlink" href="#defining-the-topology-on-the-command-line" title="Link to this heading"></a></h2>
 <p>The topology can entirely be defined using -device cpu statements,
 with the exception of CPU 0 which must be defined with the -smp
 argument.</p>
@@ -338,7 +341,7 @@ successfully enables vertical polarization by using the PTF instruction.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -349,7 +352,7 @@ successfully enables vertical polarization by using the PTF instruction.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

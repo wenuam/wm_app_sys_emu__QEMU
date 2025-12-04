@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU-IMG" "1" "Dec 20, 2024" "9.2.0" "QEMU"
+.TH "QEMU-IMG" "1" "Aug 26, 2025" "10.1.0" "QEMU"
 .SH NAME
 qemu-img \- QEMU disk image utility
 .SH SYNOPSIS
@@ -145,7 +145,7 @@ The following commands are supported:
 .UNINDENT
 .INDENT 0.0
 .TP
-.B snapshot [\-\-object OBJECTDEF] [\-\-image\-opts] [\-U] [\-q] [\-l | \-a SNAPSHOT | \-c SNAPSHOT | \-d SNAPSHOT] FILENAME
+.B snapshot [\-\-object OBJECTDEF] [\-f FMT | \-\-image\-opts] [\-U] [\-q] [\-l | \-a SNAPSHOT | \-c SNAPSHOT | \-d SNAPSHOT] FILENAME
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -389,7 +389,7 @@ Deletes a snapshot
 .INDENT 0.0
 .TP
 .B \-l
-Lists all snapshots in the given image
+Lists all snapshots in the given image (default action)
 .UNINDENT
 .sp
 Command description:
@@ -570,7 +570,7 @@ Error on reading data
 .UNINDENT
 .INDENT 0.0
 .TP
-.B convert [\-\-object OBJECTDEF] [\-\-image\-opts] [\-\-target\-image\-opts] [\-\-target\-is\-zero] [\-\-bitmaps [\-\-skip\-broken\-bitmaps]] [\-U] [\-C] [\-c] [\-p] [\-q] [\-n] [\-f FMT] [\-t CACHE] [\-T SRC_CACHE] [\-O OUTPUT_FMT] [\-B BACKING_FILE [\-F BACKING_FMT]] [\-o OPTIONS] [\-l SNAPSHOT_PARAM] [\-S SPARSE_SIZE] [\-r RATE_LIMIT] [\-m NUM_COROUTINES] [\-W] FILENAME [FILENAME2 [...]] OUTPUT_FILENAME
+.B convert [\-\-object OBJECTDEF] [\-\-image\-opts] [\-\-target\-image\-opts] [\-\-target\-is\-zero] [\-\-bitmaps [\-\-skip\-broken\-bitmaps]] [\-U] [\-C] [\-c] [\-p] [\-q] [\-n] [\-f FMT] [\-t CACHE] [\-T SRC_CACHE] [\-O OUTPUT_FMT] [\-b BACKING_FILE [\-F BACKING_FMT]] [\-o OPTIONS] [\-l SNAPSHOT_PARAM] [\-S SPARSE_SIZE] [\-r RATE_LIMIT] [\-m NUM_COROUTINES] [\-W] FILENAME [FILENAME2 [...]] OUTPUT_FILENAME
 Convert the disk image \fIFILENAME\fP or a snapshot \fISNAPSHOT_PARAM\fP
 to disk image \fIOUTPUT_FILENAME\fP using format \fIOUTPUT_FMT\fP\&. It can
 be optionally compressed (\fB\-c\fP option) or use any format specific
@@ -619,10 +619,10 @@ consistent bitmaps.
 .UNINDENT
 .INDENT 0.0
 .TP
-.B create [\-\-object OBJECTDEF] [\-q] [\-f FMT] [\-b BACKING_FILE [\-F BACKING_FMT]] [\-u] [\-o OPTIONS] FILENAME [SIZE]
-Create the new disk image \fIFILENAME\fP of size \fISIZE\fP and format
-\fIFMT\fP\&. Depending on the file format, you can add one or more \fIOPTIONS\fP
-that enable additional features of this format.
+.B create [\-f FMT] [\-o FMT_OPTS] [\-b BACKING_FILE [\-B BACKING_FMT]] [\-u] [\-q] [\-\-object OBJDEF] FILE [SIZE]
+Create the new disk image \fIFILE\fP of size \fISIZE\fP and format
+\fIFMT\fP\&. Depending on the file format, you can add one or more \fIFMT_OPTS\fP
+options that enable additional features of this format.
 .sp
 If the option \fIBACKING_FILE\fP is specified, then the image will record
 only the differences from \fIBACKING_FILE\fP\&. No size needs to be specified in
@@ -630,7 +630,7 @@ this case. \fIBACKING_FILE\fP will never be modified unless you use the
 \fBcommit\fP monitor command (or \fBqemu\-img commit\fP).
 .sp
 If a relative path name is given, the backing file is looked up relative to
-the directory containing \fIFILENAME\fP\&.
+the directory containing \fIFILE\fP\&.
 .sp
 Note that a given backing file will be opened to check that it is valid. Use
 the \fB\-u\fP option to enable unsafe backing file mode, which means that the
@@ -669,11 +669,9 @@ For instance, if you have an image chain like:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 base.qcow2 <\- snap1.qcow2 <\- snap2.qcow2
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -681,11 +679,9 @@ To enumerate information about each disk image in the above chain, starting from
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-img info \-\-backing\-chain snap2.qcow2
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -755,13 +751,11 @@ numbers.  For example the first line of:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 Offset          Length          Mapped to       File
 0               0x20000         0x50000         /tmp/overlay.qcow2
 0x100000        0x10000         0x95380000      /tmp/backing.qcow2
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -824,13 +818,11 @@ The following fields are reported:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 required size: 524288
 fully allocated size: 1074069504
 bitmaps size: 0
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -850,12 +842,12 @@ to copy.
 .UNINDENT
 .INDENT 0.0
 .TP
-.B snapshot [\-\-object OBJECTDEF] [\-\-image\-opts] [\-U] [\-q] [\-l | \-a SNAPSHOT | \-c SNAPSHOT | \-d SNAPSHOT] FILENAME
+.B snapshot [\-\-object OBJECTDEF] [\-f FMT | \-\-image\-opts] [\-U] [\-q] [\-l | \-a SNAPSHOT | \-c SNAPSHOT | \-d SNAPSHOT] FILENAME
 List, apply, create or delete snapshots in image \fIFILENAME\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
-.B rebase [\-\-object OBJECTDEF] [\-\-image\-opts] [\-U] [\-q] [\-f FMT] [\-t CACHE] [\-T SRC_CACHE] [\-p] [\-u] [\-c] \-b BACKING_FILE [\-F BACKING_FMT] FILENAME
+.B rebase [\-\-object OBJECTDEF] [\-\-image\-opts] [\-U] [\-q] [\-f FMT] [\-t CACHE] [\-T SRC_CACHE] [\-p] [\-u] [\-c] \-b BACKING_FILE [\-B BACKING_FMT] FILENAME
 Changes the backing file of an image. Only the formats \fBqcow2\fP and
 \fBqed\fP support changing the backing file.
 .sp
@@ -915,12 +907,10 @@ image called \fBdiff.qcow2\fP that contains just the differences, do:
 .INDENT 7.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 qemu\-img create \-f qcow2 \-b modified.img diff.qcow2
 qemu\-img rebase \-b base.img diff.qcow2
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1150,6 +1140,6 @@ images to either raw or qcow2 in order to achieve good performance.
 .SH AUTHOR
 Fabrice Bellard
 .SH COPYRIGHT
-2024, The QEMU Project Developers
+2025, The QEMU Project Developers
 .\" Generated by docutils manpage writer.
 .

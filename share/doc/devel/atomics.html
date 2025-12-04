@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atomic operations in QEMU &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -80,6 +79,7 @@
 <li class="toctree-l3"><a class="reference internal" href="s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
@@ -88,8 +88,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -110,7 +112,7 @@
           <li class="breadcrumb-item"><a href="index-internals.html">Internal Subsystem Information</a></li>
       <li class="breadcrumb-item active">Atomic operations in QEMU</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/atomics.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/atomics.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -119,7 +121,7 @@
            <div itemprop="articleBody">
              
   <section id="atomic-operations-in-qemu">
-<span id="atomics-ref"></span><h1>Atomic operations in QEMU<a class="headerlink" href="#atomic-operations-in-qemu" title="Permalink to this heading"></a></h1>
+<span id="atomics-ref"></span><h1>Atomic operations in QEMU<a class="headerlink" href="#atomic-operations-in-qemu" title="Link to this heading"></a></h1>
 <p>CPUs perform independent memory operations effectively in random order.
 but this can be a problem for CPU-CPU interaction (including interactions
 between QEMU and the guest).  Multi-threaded programs use various tools
@@ -151,7 +153,7 @@ primitives (such as RCU, <code class="docutils literal notranslate"><span class=
 atomic operations and memory barriers should be limited to inter-thread
 checking of flags and documented thoroughly.</p>
 <section id="compiler-memory-barrier">
-<h2>Compiler memory barrier<a class="headerlink" href="#compiler-memory-barrier" title="Permalink to this heading"></a></h2>
+<h2>Compiler memory barrier<a class="headerlink" href="#compiler-memory-barrier" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">barrier()</span></code> prevents the compiler from moving the memory accesses on
 either side of it to the other side.  The compiler barrier has no direct
 effect on the CPU, which may then reorder things however it wishes.</p>
@@ -164,7 +166,7 @@ compiler barriers.</p>
 by signal handlers.</p>
 </section>
 <section id="sequentially-consistent-atomic-access">
-<h2>Sequentially consistent atomic access<a class="headerlink" href="#sequentially-consistent-atomic-access" title="Permalink to this heading"></a></h2>
+<h2>Sequentially consistent atomic access<a class="headerlink" href="#sequentially-consistent-atomic-access" title="Link to this heading"></a></h2>
 <p>Most of the operations in the <code class="docutils literal notranslate"><span class="pre">qemu/atomic.h</span></code> header ensure <em>sequential
 consistency</em>, where “the result of any execution is the same as if the
 operations of all the processors were executed in some sequential order,
@@ -211,7 +213,7 @@ smaller.</p>
 </div>
 </section>
 <section id="weak-atomic-access-and-manual-memory-barriers">
-<h2>Weak atomic access and manual memory barriers<a class="headerlink" href="#weak-atomic-access-and-manual-memory-barriers" title="Permalink to this heading"></a></h2>
+<h2>Weak atomic access and manual memory barriers<a class="headerlink" href="#weak-atomic-access-and-manual-memory-barriers" title="Link to this heading"></a></h2>
 <p>Compared to sequentially consistent atomic access, programming with
 weaker consistency models can be considerably more complicated.
 The only guarantees that you can rely upon in this case are:</p>
@@ -303,7 +305,7 @@ dependency and a full read barrier or better is required.</p>
 </li>
 </ul>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="alpha" role="note">
+<aside class="footnote brackets" id="alpha" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
 <p>The DEC Alpha is an exception, because <code class="docutils literal notranslate"><span class="pre">smp_read_barrier_depends()</span></code>
 needs a processor barrier.  On strongly-ordered architectures such
@@ -443,11 +445,11 @@ as well) <code class="docutils literal notranslate"><span class="pre">smp_wmb()<
 </table>
 </div></blockquote>
 <section id="acquire-release-pairing-and-the-synchronizes-with-relation">
-<span id="acqrel"></span><h3>Acquire/release pairing and the <em>synchronizes-with</em> relation<a class="headerlink" href="#acquire-release-pairing-and-the-synchronizes-with-relation" title="Permalink to this heading"></a></h3>
+<span id="acqrel"></span><h3>Acquire/release pairing and the <em>synchronizes-with</em> relation<a class="headerlink" href="#acquire-release-pairing-and-the-synchronizes-with-relation" title="Link to this heading"></a></h3>
 <p>Atomic operations other than <code class="docutils literal notranslate"><span class="pre">qatomic_set()</span></code> and <code class="docutils literal notranslate"><span class="pre">qatomic_read()</span></code> have
 either <em>acquire</em> or <em>release</em> semantics<a class="footnote-reference brackets" href="#rmw" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.  This has two effects:</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="rmw" role="note">
+<aside class="footnote brackets" id="rmw" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
 <p>Read-modify-write operations can have both—acquire applies to the
 read part, and release to the write.</p>
@@ -610,7 +612,7 @@ cannot be a data race:</p>
 </section>
 </section>
 <section id="comparison-with-linux-kernel-primitives">
-<h2>Comparison with Linux kernel primitives<a class="headerlink" href="#comparison-with-linux-kernel-primitives" title="Permalink to this heading"></a></h2>
+<h2>Comparison with Linux kernel primitives<a class="headerlink" href="#comparison-with-linux-kernel-primitives" title="Link to this heading"></a></h2>
 <p>Here is a list of differences between Linux kernel atomic operations
 and memory barriers, and the equivalents in QEMU:</p>
 <ul>
@@ -733,7 +735,7 @@ to write it like this:</p>
 </ul>
 </section>
 <section id="sources">
-<h2>Sources<a class="headerlink" href="#sources" title="Permalink to this heading"></a></h2>
+<h2>Sources<a class="headerlink" href="#sources" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Documentation/memory-barriers.txt</span></code> from the Linux kernel</p></li>
 </ul>
@@ -751,7 +753,7 @@ to write it like this:</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -762,7 +764,7 @@ to write it like this:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Security &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -95,7 +94,9 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -103,6 +104,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -122,7 +124,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation</a></li>
       <li class="breadcrumb-item active">Security</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/security.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/security.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -131,20 +133,20 @@
            <div itemprop="articleBody">
              
   <section id="security">
-<h1>Security<a class="headerlink" href="#security" title="Permalink to this heading"></a></h1>
+<h1>Security<a class="headerlink" href="#security" title="Link to this heading"></a></h1>
 <section id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Permalink to this heading"></a></h2>
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <p>This chapter explains the security requirements that QEMU is designed to meet
 and principles for securely deploying QEMU.</p>
 </section>
 <section id="security-requirements">
-<h2>Security Requirements<a class="headerlink" href="#security-requirements" title="Permalink to this heading"></a></h2>
+<h2>Security Requirements<a class="headerlink" href="#security-requirements" title="Link to this heading"></a></h2>
 <p>QEMU supports many different use cases, some of which have stricter security
 requirements than others.  The community has agreed on the overall security
 requirements that users may depend on.  These requirements define what is
 considered supported from a security perspective.</p>
 <section id="virtualization-use-case">
-<h3>Virtualization Use Case<a class="headerlink" href="#virtualization-use-case" title="Permalink to this heading"></a></h3>
+<h3>Virtualization Use Case<a class="headerlink" href="#virtualization-use-case" title="Link to this heading"></a></h3>
 <p>The virtualization use case covers cloud and virtual private server (VPS)
 hosting, as well as traditional data center and desktop virtualization.  These
 use cases rely on hardware virtualization extensions to execute guest code
@@ -162,7 +164,7 @@ malicious:</p>
 real-world use cases and treated as security bugs if this is the case.</p>
 </section>
 <section id="non-virtualization-use-case">
-<h3>Non-virtualization Use Case<a class="headerlink" href="#non-virtualization-use-case" title="Permalink to this heading"></a></h3>
+<h3>Non-virtualization Use Case<a class="headerlink" href="#non-virtualization-use-case" title="Link to this heading"></a></h3>
 <p>The non-virtualization use case covers emulation using the Tiny Code Generator
 (TCG).  In principle the TCG and device emulation code used in conjunction with
 the non-virtualization use case should meet the same security requirements as
@@ -175,11 +177,11 @@ QEMU to provide guest isolation or any security guarantees.</p>
 </section>
 </section>
 <section id="architecture">
-<h2>Architecture<a class="headerlink" href="#architecture" title="Permalink to this heading"></a></h2>
+<h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
 <p>This section describes the design principles that ensure the security
 requirements are met.</p>
 <section id="guest-isolation">
-<h3>Guest Isolation<a class="headerlink" href="#guest-isolation" title="Permalink to this heading"></a></h3>
+<h3>Guest Isolation<a class="headerlink" href="#guest-isolation" title="Link to this heading"></a></h3>
 <p>Guest isolation is the confinement of guest code to the virtual machine.  When
 guest code gains control of execution on the host this is called escaping the
 virtual machine.  Isolation also includes resource limits such as throttling of
@@ -196,7 +198,7 @@ Disk image files and network traffic must be protected from other guests unless
 explicitly shared between them by the user.</p>
 </section>
 <section id="principle-of-least-privilege">
-<h3>Principle of Least Privilege<a class="headerlink" href="#principle-of-least-privilege" title="Permalink to this heading"></a></h3>
+<h3>Principle of Least Privilege<a class="headerlink" href="#principle-of-least-privilege" title="Link to this heading"></a></h3>
 <p>The principle of least privilege states that each component only has access to
 the privileges necessary for its function.  In the case of QEMU this means that
 each process only has access to resources belonging to the guest.</p>
@@ -216,7 +218,7 @@ Should this not be possible for technical reasons, the security risk must be
 clearly documented so users are aware of the trade-off of enabling the feature.</p>
 </section>
 <section id="isolation-mechanisms">
-<h3>Isolation mechanisms<a class="headerlink" href="#isolation-mechanisms" title="Permalink to this heading"></a></h3>
+<h3>Isolation mechanisms<a class="headerlink" href="#isolation-mechanisms" title="Link to this heading"></a></h3>
 <p>Several isolation mechanisms are available to realize this architecture of
 guest isolation and the principle of least privilege.  With the exception of
 Linux seccomp, these mechanisms are all deployed by management tools that
@@ -247,11 +249,11 @@ attack surface.</p></li>
 </section>
 </section>
 <section id="sensitive-configurations">
-<h2>Sensitive configurations<a class="headerlink" href="#sensitive-configurations" title="Permalink to this heading"></a></h2>
+<h2>Sensitive configurations<a class="headerlink" href="#sensitive-configurations" title="Link to this heading"></a></h2>
 <p>There are aspects of QEMU that can have security implications which users &amp;
 management applications must be aware of.</p>
 <section id="monitor-console-qmp-and-hmp">
-<h3>Monitor console (QMP and HMP)<a class="headerlink" href="#monitor-console-qmp-and-hmp" title="Permalink to this heading"></a></h3>
+<h3>Monitor console (QMP and HMP)<a class="headerlink" href="#monitor-console-qmp-and-hmp" title="Link to this heading"></a></h3>
 <p>The monitor console (whether used with QMP or HMP) provides an interface
 to dynamically control many aspects of QEMU’s runtime operation. Many of the
 commands exposed will instruct QEMU to access content on the host file system
@@ -290,7 +292,7 @@ application or user.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -301,7 +303,7 @@ application or user.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

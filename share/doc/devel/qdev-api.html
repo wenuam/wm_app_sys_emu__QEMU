@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU Device (qdev) API Reference &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -78,8 +77,10 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -100,7 +101,7 @@
           <li class="breadcrumb-item"><a href="index-api.html">Internal QEMU APIs</a></li>
       <li class="breadcrumb-item active">QEMU Device (qdev) API Reference</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/qdev-api.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/qdev-api.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -109,14 +110,14 @@
            <div itemprop="articleBody">
              
   <section id="qemu-device-qdev-api-reference">
-<span id="qdev-api"></span><h1>QEMU Device (qdev) API Reference<a class="headerlink" href="#qemu-device-qdev-api-reference" title="Permalink to this heading"></a></h1>
+<span id="qdev-api"></span><h1>QEMU Device (qdev) API Reference<a class="headerlink" href="#qemu-device-qdev-api-reference" title="Link to this heading"></a></h1>
 <p><strong>The QEMU Device API</strong></p>
 <p>All modern devices should represented as a derived QOM class of
 TYPE_DEVICE. The device API introduces the additional methods of
 <strong>realize</strong> and <strong>unrealize</strong> to represent additional stages in a device
 objects life cycle.</p>
 <section id="realization">
-<h2>Realization<a class="headerlink" href="#realization" title="Permalink to this heading"></a></h2>
+<h2>Realization<a class="headerlink" href="#realization" title="Link to this heading"></a></h2>
 <p>Devices are constructed in two stages:</p>
 <ol class="arabic simple">
 <li><p>object instantiation via object_initialize() and</p></li>
@@ -149,7 +150,7 @@ implementation of the respective parent types.</p>
 </div>
 </section>
 <section id="hiding-a-device">
-<h2>Hiding a device<a class="headerlink" href="#hiding-a-device" title="Permalink to this heading"></a></h2>
+<h2>Hiding a device<a class="headerlink" href="#hiding-a-device" title="Link to this heading"></a></h2>
 <p>To hide a device, a DeviceListener function hide_device() needs to
 be registered. It can be used to defer adding a device and
 therefore hide it from the guest. The handler registering to this
@@ -162,7 +163,7 @@ adding the device. The guest will not see a “hidden” device until
 it was marked visible and qdev_device_add called again.</p>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.DeviceClass">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DeviceClass</span></span></span><a class="headerlink" href="#c.DeviceClass" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DeviceClass</span></span></span><a class="headerlink" href="#c.DeviceClass" title="Link to this definition"></a><br /></dt>
 <dd><p>The base class for all devices.</p>
 </dd></dl>
 
@@ -172,6 +173,7 @@ it was marked visible and qdev_device_add called again.</p>
   <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">fw_name</span><span class="p">;</span>
   <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">desc</span><span class="p">;</span>
   <span class="n">const</span> <span class="n">Property</span> <span class="o">*</span><span class="n">props_</span><span class="p">;</span>
+  <span class="n">uint16_t</span> <span class="n">props_count_</span><span class="p">;</span>
   <span class="nb">bool</span> <span class="n">user_creatable</span><span class="p">;</span>
   <span class="nb">bool</span> <span class="n">hotpluggable</span><span class="p">;</span>
   <span class="n">DeviceReset</span> <span class="n">legacy_reset</span><span class="p">;</span>
@@ -195,6 +197,9 @@ it was marked visible and qdev_device_add called again.</p>
 assigned by using device_class_set_props(). The underscore
 ensures a compile-time error if someone attempts to assign
 dc-&gt;props directly.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">props_count_</span></code></dt><dd><p>number of elements in <strong>props_</strong>; should only be
+assigned by using device_class_set_props().</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">user_creatable</span></code></dt><dd><p>Can user instantiate with -device / device_add?</p>
 <p>All devices should support instantiation with device_add, and
@@ -233,7 +238,7 @@ private: to qdev / bus.</p>
 </dl>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.DeviceState">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DeviceState</span></span></span><a class="headerlink" href="#c.DeviceState" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DeviceState</span></span></span><a class="headerlink" href="#c.DeviceState" title="Link to this definition"></a><br /></dt>
 <dd><p>common device state, accessed with qdev helpers</p>
 </dd></dl>
 
@@ -244,7 +249,6 @@ private: to qdev / bus.</p>
   <span class="nb">bool</span> <span class="n">realized</span><span class="p">;</span>
   <span class="nb">bool</span> <span class="n">pending_deleted_event</span><span class="p">;</span>
   <span class="n">int64_t</span> <span class="n">pending_deleted_expires_ms</span><span class="p">;</span>
-  <span class="n">QDict</span> <span class="o">*</span><span class="n">opts</span><span class="p">;</span>
   <span class="nb">int</span> <span class="n">hotplugged</span><span class="p">;</span>
   <span class="nb">bool</span> <span class="n">allow_unplug_during_migration</span><span class="p">;</span>
   <span class="n">BusState</span> <span class="o">*</span><span class="n">parent_bus</span><span class="p">;</span>
@@ -271,8 +275,6 @@ private: to qdev / bus.</p>
 <dt><code class="docutils literal notranslate"><span class="pre">pending_deleted_event</span></code></dt><dd><p>track pending deletion events during unplug</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">pending_deleted_expires_ms</span></code></dt><dd><p>optional timeout for deletion events</p>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">opts</span></code></dt><dd><p>QDict of options for the device</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">hotplugged</span></code></dt><dd><p>was device added after PHASE_MACHINE_READY?</p>
 </dd>
@@ -306,7 +308,7 @@ needed for migration</p>
 so that it can be embedded in individual device state structures.</p>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.BusState">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BusState</span></span></span><a class="headerlink" href="#c.BusState" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BusState</span></span></span><a class="headerlink" href="#c.BusState" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Definition</strong></p>
@@ -350,7 +352,7 @@ to access it, and writers must hold the big qemu lock</p>
 </dl>
 <dl class="c type">
 <dt class="sig sig-object c" id="c.GlobalProperty">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GlobalProperty</span></span></span><a class="headerlink" href="#c.GlobalProperty" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GlobalProperty</span></span></span><a class="headerlink" href="#c.GlobalProperty" title="Link to this definition"></a><br /></dt>
 <dd><p>a global property type</p>
 </dd></dl>
 
@@ -358,7 +360,7 @@ to access it, and writers must hold the big qemu lock</p>
 <p>An error is fatal for non-hotplugged devices, when the global is applied.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_new">
-<a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_new</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_new" title="Permalink to this definition"></a><br /></dt>
+<a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_new</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_new" title="Link to this definition"></a><br /></dt>
 <dd><p>Create a device on the heap</p>
 </dd></dl>
 
@@ -375,7 +377,7 @@ The device still needs to be realized.</p>
 <p>a derived DeviceState object with a reference count of 1.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_try_new">
-<a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_try_new</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_try_new" title="Permalink to this definition"></a><br /></dt>
+<a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_try_new</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_try_new" title="Link to this definition"></a><br /></dt>
 <dd><p>Try to create a device on the heap</p>
 </dd></dl>
 
@@ -392,7 +394,7 @@ does not exist, rather than asserting.</p>
 NULL if type <strong>name</strong> does not exist.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_is_realized">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_is_realized</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_is_realized" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_is_realized</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_is_realized" title="Link to this definition"></a><br /></dt>
 <dd><p>check if device is realized</p>
 </dd></dl>
 
@@ -407,7 +409,7 @@ NULL if type <strong>name</strong> does not exist.</p>
 <p>true if the device has been fully constructed, false otherwise.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_realize">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_realize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_realize" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_realize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_realize" title="Link to this definition"></a><br /></dt>
 <dd><p>Realize <strong>dev</strong>.</p>
 </dd></dl>
 
@@ -432,7 +434,7 @@ qdev_realize_and_unref() instead.</p>
 <p>true on success, else false setting <strong>errp</strong> with error</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_realize_and_unref">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_realize_and_unref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_realize_and_unref" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_realize_and_unref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_realize_and_unref" title="Link to this definition"></a><br /></dt>
 <dd><p>Realize <strong>dev</strong> and drop a reference</p>
 </dd></dl>
 
@@ -466,7 +468,7 @@ would be incorrect. For that use case you want qdev_realize().</p>
 <p>true on success, else false setting <strong>errp</strong> with error</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_unrealize">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_unrealize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_unrealize" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_unrealize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_unrealize" title="Link to this definition"></a><br /></dt>
 <dd><p>Unrealize a device</p>
 </dd></dl>
 
@@ -493,7 +495,7 @@ the unplugging process); all other devices are expected to last for
 the life of the simulation and should not be unrealized and freed.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_get_hotplug_handler">
-<span class="n"><span class="pre">HotplugHandler</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_hotplug_handler</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_hotplug_handler" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">HotplugHandler</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_hotplug_handler</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_hotplug_handler" title="Link to this definition"></a><br /></dt>
 <dd><p>Get handler responsible for device wiring</p>
 </dd></dl>
 
@@ -510,7 +512,7 @@ machine handler overrides it.</p>
 or NULL if there aren’t any.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_add_unplug_blocker">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_add_unplug_blocker</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">reason</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_add_unplug_blocker" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_add_unplug_blocker</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">reason</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_add_unplug_blocker" title="Link to this definition"></a><br /></dt>
 <dd><p>Add an unplug blocker to a device</p>
 </dd></dl>
 
@@ -523,7 +525,7 @@ or NULL if there aren’t any.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_del_unplug_blocker">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_del_unplug_blocker</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">reason</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_del_unplug_blocker" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_del_unplug_blocker</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">reason</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_del_unplug_blocker" title="Link to this definition"></a><br /></dt>
 <dd><p>Remove an unplug blocker from a device</p>
 </dd></dl>
 
@@ -537,7 +539,7 @@ Used as a handle to lookup the blocker for deletion.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_unplug_blocked">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_unplug_blocked</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_unplug_blocked" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_unplug_blocked</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_unplug_blocked" title="Link to this definition"></a><br /></dt>
 <dd><p>Confirm if a device is blocked from unplug</p>
 </dd></dl>
 
@@ -553,7 +555,7 @@ Used as a handle to lookup the blocker for deletion.</p>
 false otherwise</p>
 <dl class="c type">
 <dt class="sig sig-object c" id="c.GpioPolarity">
-<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GpioPolarity</span></span></span><a class="headerlink" href="#c.GpioPolarity" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">type</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">GpioPolarity</span></span></span><a class="headerlink" href="#c.GpioPolarity" title="Link to this definition"></a><br /></dt>
 <dd><p>Polarity of a GPIO line</p>
 </dd></dl>
 
@@ -566,7 +568,7 @@ whereas in active-low logic (<code class="docutils literal notranslate"><span cl
 is active when the voltage on the pin is low (or grounded).</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_get_gpio_in">
-<span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_gpio_in</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_gpio_in" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_gpio_in</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_gpio_in" title="Link to this definition"></a><br /></dt>
 <dd><p>Get one of a device’s anonymous input GPIO lines</p>
 </dd></dl>
 
@@ -592,7 +594,7 @@ connect another device’s output GPIO line to this input.</p>
 <p>qemu_irq corresponding to anonymous input GPIO line</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_get_gpio_in_named">
-<span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_gpio_in_named</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_gpio_in_named" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_gpio_in_named</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_gpio_in_named" title="Link to this definition"></a><br /></dt>
 <dd><p>Get one of a device’s named input GPIO lines</p>
 </dd></dl>
 
@@ -618,7 +620,7 @@ array); this function will assert() if passed an invalid name or index.</p>
 <p>qemu_irq corresponding to named input GPIO line</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_connect_gpio_out">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_connect_gpio_out</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="n"><span class="pre">pin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_connect_gpio_out" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_connect_gpio_out</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="n"><span class="pre">pin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_connect_gpio_out" title="Link to this definition"></a><br /></dt>
 <dd><p>Connect one of a device’s anonymous output GPIO lines</p>
 </dd></dl>
 
@@ -653,7 +655,7 @@ gate with multiple inputs and one output.</p>
 <p>For named output GPIO lines, use qdev_connect_gpio_out_named().</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_connect_gpio_out_named">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_connect_gpio_out_named</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="n"><span class="pre">input_pin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_connect_gpio_out_named" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_connect_gpio_out_named</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="n"><span class="pre">input_pin</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_connect_gpio_out_named" title="Link to this definition"></a><br /></dt>
 <dd><p>Connect one of a device’s named output GPIO lines</p>
 </dd></dl>
 
@@ -685,7 +687,7 @@ same qemu_irq; see qdev_connect_gpio_out() for details.</p>
 <p>For anonymous output GPIO lines, use qdev_connect_gpio_out().</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_get_gpio_out_connector">
-<span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_gpio_out_connector</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_gpio_out_connector" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_gpio_out_connector</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_gpio_out_connector" title="Link to this definition"></a><br /></dt>
 <dd><p>Get the qemu_irq connected to an output GPIO</p>
 </dd></dl>
 
@@ -711,7 +713,7 @@ by the platform-bus subsystem.</p>
 <p>qemu_irq associated with GPIO or NULL if un-wired.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_intercept_gpio_out">
-<span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_intercept_gpio_out</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="n"><span class="pre">icpt</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_intercept_gpio_out" title="Permalink to this definition"></a><br /></dt>
+<span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_intercept_gpio_out</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="n"><span class="pre">icpt</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_intercept_gpio_out" title="Link to this definition"></a><br /></dt>
 <dd><p>Intercept an existing GPIO connection</p>
 </dd></dl>
 
@@ -741,7 +743,7 @@ by a second call to qdev_intercept_gpio_out() if desired.</p>
 <p>old disconnected qemu_irq if one existed</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_init_gpio_in">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_in</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq_handler</span></span><span class="w"> </span><span class="n"><span class="pre">handler</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_in" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_in</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq_handler</span></span><span class="w"> </span><span class="n"><span class="pre">handler</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_in" title="Link to this definition"></a><br /></dt>
 <dd><p>create an array of anonymous input GPIO lines</p>
 </dd></dl>
 
@@ -766,7 +768,7 @@ Note that input GPIO lines can serve as ‘sinks’ for IRQ lines.</p>
 hold of an input GPIO line to manipulate it.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_init_gpio_out">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_out</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pins</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_out" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_out</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pins</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_out" title="Link to this definition"></a><br /></dt>
 <dd><p>create an array of anonymous output GPIO lines</p>
 </dd></dl>
 
@@ -799,7 +801,7 @@ will be automatically released when <strong>dev</strong> calls its instance_fina
 handler.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_init_gpio_out_named">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_out_named</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pins</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_out_named" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_out_named</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">pins</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_out_named" title="Link to this definition"></a><br /></dt>
 <dd><p>create an array of named output GPIO lines</p>
 </dd></dl>
 
@@ -820,7 +822,7 @@ with a name. Code using the device can then connect these GPIO lines
 using qdev_connect_gpio_out_named().</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_init_gpio_in_named_with_opaque">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_in_named_with_opaque</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq_handler</span></span><span class="w"> </span><span class="n"><span class="pre">handler</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opaque</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_in_named_with_opaque" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_in_named_with_opaque</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq_handler</span></span><span class="w"> </span><span class="n"><span class="pre">handler</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opaque</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_in_named_with_opaque" title="Link to this definition"></a><br /></dt>
 <dd><p>create an array of input GPIO lines</p>
 </dd></dl>
 
@@ -839,7 +841,7 @@ using qdev_connect_gpio_out_named().</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_init_gpio_in_named">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_in_named</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq_handler</span></span><span class="w"> </span><span class="n"><span class="pre">handler</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_in_named" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_init_gpio_in_named</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <span class="n"><span class="pre">qemu_irq_handler</span></span><span class="w"> </span><span class="n"><span class="pre">handler</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_init_gpio_in_named" title="Link to this definition"></a><br /></dt>
 <dd><p>create an array of input GPIO lines</p>
 </dd></dl>
 
@@ -859,7 +861,7 @@ using qdev_connect_gpio_out_named().</p>
 passed to the handler is <strong>dev</strong> (which is the most commonly desired behaviour).</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_pass_gpios">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_pass_gpios</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">container</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_pass_gpios" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_pass_gpios</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span>, <a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">container</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_pass_gpios" title="Link to this definition"></a><br /></dt>
 <dd><p>create GPIO lines on container which pass through to device</p>
 </dd></dl>
 
@@ -885,7 +887,7 @@ with this function.</p>
 behaves exactly like any other.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.device_cold_reset">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_cold_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_cold_reset" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_cold_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_cold_reset" title="Link to this definition"></a><br /></dt>
 <dd><p>perform a recursive cold reset on a device</p>
 </dd></dl>
 
@@ -899,7 +901,7 @@ behaves exactly like any other.</p>
 interface. It triggers a RESET_TYPE_COLD.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.bus_cold_reset">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bus_cold_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.bus_cold_reset" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bus_cold_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.bus_cold_reset" title="Link to this definition"></a><br /></dt>
 <dd><p>perform a recursive cold reset on a bus</p>
 </dd></dl>
 
@@ -913,7 +915,7 @@ interface. It triggers a RESET_TYPE_COLD.</p>
 interface. It triggers a RESET_TYPE_COLD.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.device_is_in_reset">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_is_in_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_is_in_reset" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_is_in_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_is_in_reset" title="Link to this definition"></a><br /></dt>
 <dd><p>check device reset state</p>
 </dd></dl>
 
@@ -926,7 +928,7 @@ interface. It triggers a RESET_TYPE_COLD.</p>
 <p>true if the device <strong>dev</strong> is currently being reset.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.bus_is_in_reset">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bus_is_in_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.bus_is_in_reset" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">bus_is_in_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.bus_is_in_reset" title="Link to this definition"></a><br /></dt>
 <dd><p>check bus reset state</p>
 </dd></dl>
 
@@ -937,9 +939,33 @@ interface. It triggers a RESET_TYPE_COLD.</p>
 </dl>
 <p><strong>Return</strong></p>
 <p>true if the bus <strong>bus</strong> is currently being reset.</p>
-<dl class="c function">
+<dl class="c macro">
 <dt class="sig sig-object c" id="c.device_class_set_props">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_class_set_props</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceClass" title="DeviceClass"><span class="n"><span class="pre">DeviceClass</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dc</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Property</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">props</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_class_set_props" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">device_class_set_props</span></span></span><a class="headerlink" href="#c.device_class_set_props" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">device_class_set_props</span> <span class="pre">(dc,</span> <span class="pre">props)</span></code></p>
+<blockquote>
+<div><p>add a set of properties to an device</p>
+</div></blockquote>
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">dc</span></code></dt><dd><p>the parent DeviceClass all devices inherit</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">props</span></code></dt><dd><p>an array of properties</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>This will add a set of properties to the object. It will fault if
+you attempt to add an existing property defined by a parent class.
+To modify an inherited property you need to use????</p>
+<p>Validate that <strong>props</strong> has at least one Property.
+Validate that <strong>props</strong> is an array, not a pointer, via ARRAY_SIZE.
+Validate that the array does not have a legacy terminator at compile-time;
+requires -O2 and the array to be const.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.device_class_set_props_n">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_class_set_props_n</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceClass" title="DeviceClass"><span class="n"><span class="pre">DeviceClass</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dc</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Property</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">props</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_class_set_props_n" title="Link to this definition"></a><br /></dt>
 <dd><p>add a set of properties to an device</p>
 </dd></dl>
 
@@ -947,7 +973,9 @@ interface. It triggers a RESET_TYPE_COLD.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">DeviceClass</span> <span class="pre">*dc</span></code></dt><dd><p>the parent DeviceClass all devices inherit</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">Property</span> <span class="pre">*props</span></code></dt><dd><p>an array of properties, terminate by DEFINE_PROP_END_OF_LIST()</p>
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">Property</span> <span class="pre">*props</span></code></dt><dd><p>an array of properties</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">size_t</span> <span class="pre">n</span></code></dt><dd><p>ARRAY_SIZE(<strong>props</strong>)</p>
 </dd>
 </dl>
 <p><strong>Description</strong></p>
@@ -956,7 +984,7 @@ you attempt to add an existing property defined by a parent class.
 To modify an inherited property you need to use????</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.device_class_set_parent_realize">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_class_set_parent_realize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceClass" title="DeviceClass"><span class="n"><span class="pre">DeviceClass</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dc</span></span>, <span class="n"><span class="pre">DeviceRealize</span></span><span class="w"> </span><span class="n"><span class="pre">dev_realize</span></span>, <span class="n"><span class="pre">DeviceRealize</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">parent_realize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_class_set_parent_realize" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_class_set_parent_realize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceClass" title="DeviceClass"><span class="n"><span class="pre">DeviceClass</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dc</span></span>, <span class="n"><span class="pre">DeviceRealize</span></span><span class="w"> </span><span class="n"><span class="pre">dev_realize</span></span>, <span class="n"><span class="pre">DeviceRealize</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">parent_realize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_class_set_parent_realize" title="Link to this definition"></a><br /></dt>
 <dd><p>set up for chaining realize fns</p>
 </dd></dl>
 
@@ -977,7 +1005,7 @@ instance structure) so you can eventually call
 dc-&gt;parent_realize(dev, errp)</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.device_class_set_legacy_reset">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_class_set_legacy_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceClass" title="DeviceClass"><span class="n"><span class="pre">DeviceClass</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dc</span></span>, <span class="n"><span class="pre">DeviceReset</span></span><span class="w"> </span><span class="n"><span class="pre">dev_reset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_class_set_legacy_reset" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_class_set_legacy_reset</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceClass" title="DeviceClass"><span class="n"><span class="pre">DeviceClass</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dc</span></span>, <span class="n"><span class="pre">DeviceReset</span></span><span class="w"> </span><span class="n"><span class="pre">dev_reset</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_class_set_legacy_reset" title="Link to this definition"></a><br /></dt>
 <dd><p>set the DeviceClass::reset method</p>
 </dd></dl>
 
@@ -996,7 +1024,7 @@ In addition, devices which need to chain to their parent class’s
 reset methods or which need to be subclassed must use Resettable.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.device_class_set_parent_unrealize">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_class_set_parent_unrealize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceClass" title="DeviceClass"><span class="n"><span class="pre">DeviceClass</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dc</span></span>, <span class="n"><span class="pre">DeviceUnrealize</span></span><span class="w"> </span><span class="n"><span class="pre">dev_unrealize</span></span>, <span class="n"><span class="pre">DeviceUnrealize</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">parent_unrealize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_class_set_parent_unrealize" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">device_class_set_parent_unrealize</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceClass" title="DeviceClass"><span class="n"><span class="pre">DeviceClass</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dc</span></span>, <span class="n"><span class="pre">DeviceUnrealize</span></span><span class="w"> </span><span class="n"><span class="pre">dev_unrealize</span></span>, <span class="n"><span class="pre">DeviceUnrealize</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">parent_unrealize</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.device_class_set_parent_unrealize" title="Link to this definition"></a><br /></dt>
 <dd><p>set up for chaining unrealize fns</p>
 </dd></dl>
 
@@ -1016,8 +1044,40 @@ unrealize phase. This requires storing the function call somewhere
 (usually in the instance structure) so you can eventually call
 dc-&gt;parent_unrealize(dev);</p>
 <dl class="c function">
+<dt class="sig sig-object c" id="c.qdev_create_fake_machine">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_create_fake_machine</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_create_fake_machine" title="Link to this definition"></a><br /></dt>
+<dd><p>Create a fake machine container.</p>
+</dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">void</span></code></dt><dd><p>no arguments</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function is a kludge for user emulation (USER_ONLY)
+because when thread (TYPE_CPU) are realized, qdev_realize()
+access a machine container.</p>
+</div>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.machine_get_container">
+<a class="reference internal" href="qom-api.html#c.Object" title="Object"><span class="n"><span class="pre">Object</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">machine_get_container</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.machine_get_container" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Parameters</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">char</span> <span class="pre">*name</span></code></dt><dd><p>The name of container to lookup</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>Get a container of the machine (QOM path “/machine/NAME”).</p>
+<p><strong>Return</strong></p>
+<p>the machine container object.</p>
+<dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_get_human_name">
-<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_human_name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_human_name" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qdev_get_human_name</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.DeviceState" title="DeviceState"><span class="n"><span class="pre">DeviceState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">dev</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_get_human_name" title="Link to this definition"></a><br /></dt>
 <dd><p>Return a human-readable name for a device</p>
 </dd></dl>
 
@@ -1037,7 +1097,7 @@ dc-&gt;parent_unrealize(dev);</p>
 else the object canonical path.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qbus_mark_full">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qbus_mark_full</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qbus_mark_full" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qbus_mark_full</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.BusState" title="BusState"><span class="n"><span class="pre">BusState</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">bus</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qbus_mark_full" title="Link to this definition"></a><br /></dt>
 <dd><p>Mark this bus as full, so no more devices can be attached</p>
 </dd></dl>
 
@@ -1062,7 +1122,7 @@ created devices will appear on the expansion-port bus where
 guest software expects them.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qdev_should_hide_device">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_should_hide_device</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QDict</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">from_json</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_should_hide_device" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qdev_should_hide_device</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">QDict</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">from_json</span></span>, <span class="n"><span class="pre">Error</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">errp</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qdev_should_hide_device" title="Link to this definition"></a><br /></dt>
 <dd><p>check if device should be hidden</p>
 </dd></dl>
 
@@ -1093,7 +1153,7 @@ guest software expects them.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1104,7 +1164,7 @@ guest software expects them.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>User Space Accelerator Development Kit (UADK) Compression &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -79,6 +78,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../s390-cpu-topology.html">QAPI interface for S390 CPU topology</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
@@ -87,8 +87,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -111,7 +113,7 @@
           <li class="breadcrumb-item"><a href="features.html">Migration features</a></li>
       <li class="breadcrumb-item active">User Space Accelerator Development Kit (UADK) Compression</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/migration/uadk-compression.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/migration/uadk-compression.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -120,7 +122,7 @@
            <div itemprop="articleBody">
              
   <section id="user-space-accelerator-development-kit-uadk-compression">
-<h1>User Space Accelerator Development Kit (UADK) Compression<a class="headerlink" href="#user-space-accelerator-development-kit-uadk-compression" title="Permalink to this heading"></a></h1>
+<h1>User Space Accelerator Development Kit (UADK) Compression<a class="headerlink" href="#user-space-accelerator-development-kit-uadk-compression" title="Link to this heading"></a></h1>
 <p>UADK is a general-purpose user space accelerator framework that uses shared
 virtual addressing (SVA) to provide a unified programming interface for
 hardware acceleration of cryptographic and compression algorithms.</p>
@@ -133,7 +135,7 @@ algorithms using hardware accelerators instead of CPUs, freeing up CPU
 computing power and improving computing performance.</p>
 <p><a class="reference external" href="https://github.com/Linaro/uadk/tree/master/docs">https://github.com/Linaro/uadk/tree/master/docs</a></p>
 <section id="uadk-framework">
-<h2>UADK Framework<a class="headerlink" href="#uadk-framework" title="Permalink to this heading"></a></h2>
+<h2>UADK Framework<a class="headerlink" href="#uadk-framework" title="Link to this heading"></a></h2>
 <p>UADK consists of UACCE, vendors’ drivers, and an algorithm layer. UADK requires
 the hardware accelerator to support SVA, and the operating system to support
 IOMMU and SVA. Hardware accelerators from different vendors are registered as
@@ -174,9 +176,9 @@ operations on the character devices.</p>
 </pre></div>
 </div>
 <section id="uadk-installation">
-<h3>UADK Installation<a class="headerlink" href="#uadk-installation" title="Permalink to this heading"></a></h3>
+<h3>UADK Installation<a class="headerlink" href="#uadk-installation" title="Link to this heading"></a></h3>
 <section id="build-uadk">
-<h4>Build UADK<a class="headerlink" href="#build-uadk" title="Permalink to this heading"></a></h4>
+<h4>Build UADK<a class="headerlink" href="#build-uadk" title="Link to this heading"></a></h4>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Linaro/uadk.git
 <span class="nb">cd</span><span class="w"> </span>uadk
 mkdir<span class="w"> </span>build
@@ -190,7 +192,7 @@ make<span class="w"> </span>install
 If get error:”cannot find -lnuma”, please install the libnuma-dev</p>
 </section>
 <section id="run-pkg-config-libwd-to-ensure-env-is-setup-correctly">
-<h4>Run pkg-config libwd to ensure env is setup correctly<a class="headerlink" href="#run-pkg-config-libwd-to-ensure-env-is-setup-correctly" title="Permalink to this heading"></a></h4>
+<h4>Run pkg-config libwd to ensure env is setup correctly<a class="headerlink" href="#run-pkg-config-libwd-to-ensure-env-is-setup-correctly" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p>export PKG_CONFIG_PATH=$PWD/build/lib/pkgconfig</p></li>
 <li><p>pkg-config libwd –cflags –libs
@@ -201,12 +203,12 @@ Not required if UADK is installed to /usr/local/lib</p></li>
 </section>
 </section>
 <section id="uadk-host-kernel-requirements">
-<h3>UADK Host Kernel Requirements<a class="headerlink" href="#uadk-host-kernel-requirements" title="Permalink to this heading"></a></h3>
+<h3>UADK Host Kernel Requirements<a class="headerlink" href="#uadk-host-kernel-requirements" title="Link to this heading"></a></h3>
 <p>User needs to make sure that <code class="docutils literal notranslate"><span class="pre">UACCE</span></code> is already supported in Linux kernel.
 The kernel version should be at least v5.9 with SVA (Shared Virtual
 Addressing) enabled.</p>
 <section id="kernel-configuration">
-<h4>Kernel Configuration<a class="headerlink" href="#kernel-configuration" title="Permalink to this heading"></a></h4>
+<h4>Kernel Configuration<a class="headerlink" href="#kernel-configuration" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">UACCE</span></code> could be built as module or built-in.</p>
 <p>Here’s an example to enable UACCE with hardware accelerator in HiSilicon
 Kunpeng platform.</p>
@@ -224,7 +226,7 @@ Kunpeng platform.</p>
 </section>
 </section>
 <section id="accelerator-dev-node-permissions">
-<h3>Accelerator dev node permissions<a class="headerlink" href="#accelerator-dev-node-permissions" title="Permalink to this heading"></a></h3>
+<h3>Accelerator dev node permissions<a class="headerlink" href="#accelerator-dev-node-permissions" title="Link to this heading"></a></h3>
 <p>Hardware accelerators (eg: HiSilicon Kunpeng Zip accelerator) gets registered to
 UADK and char devices are created in dev directory. In order to access resources
 on hardware accelerator devices, write permission should be provided to user.</p>
@@ -233,7 +235,7 @@ on hardware accelerator devices, write permission should be provided to user.</p
 </div>
 </section>
 <section id="how-to-use-uadk-compression-in-qemu-migration">
-<h3>How To Use UADK Compression In QEMU Migration<a class="headerlink" href="#how-to-use-uadk-compression-in-qemu-migration" title="Permalink to this heading"></a></h3>
+<h3>How To Use UADK Compression In QEMU Migration<a class="headerlink" href="#how-to-use-uadk-compression-in-qemu-migration" title="Link to this heading"></a></h3>
 <ul>
 <li><p>Make sure UADK is installed as above</p></li>
 <li><p>Build <code class="docutils literal notranslate"><span class="pre">QEMU</span></code> with <code class="docutils literal notranslate"><span class="pre">--enable-uadk</span></code> parameter</p>
@@ -266,7 +268,7 @@ both source and destination during migration.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -277,7 +279,7 @@ both source and destination during migration.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

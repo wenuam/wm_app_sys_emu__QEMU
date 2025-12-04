@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QAPI interface for S390 CPU topology &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -79,6 +78,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="s390-dasd-ipl.html">Booting from real channel-attached devices on s390x</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tracing.html">Tracing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
@@ -87,8 +87,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -109,7 +111,7 @@
           <li class="breadcrumb-item"><a href="index-internals.html">Internal Subsystem Information</a></li>
       <li class="breadcrumb-item active">QAPI interface for S390 CPU topology</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/s390-cpu-topology.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/s390-cpu-topology.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -118,7 +120,7 @@
            <div itemprop="articleBody">
              
   <section id="qapi-interface-for-s390-cpu-topology">
-<h1>QAPI interface for S390 CPU topology<a class="headerlink" href="#qapi-interface-for-s390-cpu-topology" title="Permalink to this heading"></a></h1>
+<h1>QAPI interface for S390 CPU topology<a class="headerlink" href="#qapi-interface-for-s390-cpu-topology" title="Link to this heading"></a></h1>
 <p>The following sections will explain the QAPI interface for S390 CPU topology
 with the help of exemplary output.
 For this, let’s assume that QEMU has been started with the following
@@ -135,7 +137,7 @@ have default values:</p>
 </pre></div>
 </div>
 <section id="additions-to-query-cpus-fast">
-<h2>Additions to query-cpus-fast<a class="headerlink" href="#additions-to-query-cpus-fast" title="Permalink to this heading"></a></h2>
+<h2>Additions to query-cpus-fast<a class="headerlink" href="#additions-to-query-cpus-fast" title="Link to this heading"></a></h2>
 <p>The command query-cpus-fast allows querying the topology tree and
 modifiers for all configured vCPUs.</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;query-cpus-fast&quot;</span><span class="w"> </span><span class="p">}</span>
@@ -207,7 +209,7 @@ modifiers for all configured vCPUs.</p>
 </div>
 </section>
 <section id="qapi-command-set-cpu-topology">
-<h2>QAPI command: set-cpu-topology<a class="headerlink" href="#qapi-command-set-cpu-topology" title="Permalink to this heading"></a></h2>
+<h2>QAPI command: set-cpu-topology<a class="headerlink" href="#qapi-command-set-cpu-topology" title="Link to this heading"></a></h2>
 <p>The command set-cpu-topology allows modifying the topology tree
 or the topology modifiers of a vCPU in the configuration.</p>
 <div class="highlight-QMP notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;set-cpu-topology&quot;</span><span class="p">,</span>
@@ -227,7 +229,7 @@ or the topology modifiers of a vCPU in the configuration.</p>
 unspecified parameter keeps its previous value.</p>
 </section>
 <section id="qapi-event-cpu-polarization-change">
-<h2>QAPI event CPU_POLARIZATION_CHANGE<a class="headerlink" href="#qapi-event-cpu-polarization-change" title="Permalink to this heading"></a></h2>
+<h2>QAPI event CPU_POLARIZATION_CHANGE<a class="headerlink" href="#qapi-event-cpu-polarization-change" title="Link to this heading"></a></h2>
 <p>When a guest requests a modification of the polarization,
 QEMU sends a CPU_POLARIZATION_CHANGE event.</p>
 <p>When requesting the change, the guest only specifies horizontal or
@@ -260,7 +262,7 @@ Perform Topology Function PTF(0) to request an horizontal polarization:</p>
 </div>
 </section>
 <section id="qapi-query-command-query-s390x-cpu-polarization">
-<h2>QAPI query command: query-s390x-cpu-polarization<a class="headerlink" href="#qapi-query-command-query-s390x-cpu-polarization" title="Permalink to this heading"></a></h2>
+<h2>QAPI query command: query-s390x-cpu-polarization<a class="headerlink" href="#qapi-query-command-query-s390x-cpu-polarization" title="Link to this heading"></a></h2>
 <p>The query command query-s390x-cpu-polarization returns the current
 CPU polarization of the machine.
 In this case the guest previously issued a PTF(1) to request vertical polarization:</p>
@@ -286,7 +288,7 @@ In this case the guest previously issued a PTF(1) to request vertical polarizati
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -297,7 +299,7 @@ In this case the guest previously issued a PTF(1) to request vertical polarizati
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

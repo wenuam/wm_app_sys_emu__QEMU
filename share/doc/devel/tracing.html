@@ -1,26 +1,28 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tracing &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="IOMMUFD BACKEND usage with VFIO" href="vfio-iommufd.html" />
+    <link rel="next" title="UEFI variables" href="uefi-vars.html" />
     <link rel="prev" title="Booting from real channel-attached devices on s390x" href="s390-dasd-ipl.html" /> 
 </head>
 
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -81,6 +80,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#trace-event-properties">Trace event properties</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="uefi-vars.html">UEFI variables</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vfio-iommufd.html">IOMMUFD BACKEND usage with VFIO</a></li>
 <li class="toctree-l3"><a class="reference internal" href="writing-monitor-commands.html">How to write monitor commands</a></li>
 <li class="toctree-l3"><a class="reference internal" href="virtio-backends.html">Writing VirtIO backends for QEMU</a></li>
@@ -89,8 +89,10 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -111,7 +113,7 @@
           <li class="breadcrumb-item"><a href="index-internals.html">Internal Subsystem Information</a></li>
       <li class="breadcrumb-item active">Tracing</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/tracing.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/tracing.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -120,14 +122,14 @@
            <div itemprop="articleBody">
              
   <section id="tracing">
-<span id="id1"></span><h1>Tracing<a class="headerlink" href="#tracing" title="Permalink to this heading"></a></h1>
+<span id="id1"></span><h1>Tracing<a class="headerlink" href="#tracing" title="Link to this heading"></a></h1>
 <section id="introduction">
-<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading"></a></h2>
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <p>This document describes the tracing infrastructure in QEMU and how to use it
 for debugging, profiling, and observing execution.</p>
 </section>
 <section id="quickstart">
-<h2>Quickstart<a class="headerlink" href="#quickstart" title="Permalink to this heading"></a></h2>
+<h2>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h2>
 <p>Enable tracing of <code class="docutils literal notranslate"><span class="pre">memory_region_ops_read</span></code> and <code class="docutils literal notranslate"><span class="pre">memory_region_ops_write</span></code>
 events:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ qemu --trace &quot;memory_region_ops_*&quot; ...
@@ -151,9 +153,9 @@ $ qemu --trace events=/tmp/events ...
 </div>
 </section>
 <section id="trace-events">
-<h2>Trace events<a class="headerlink" href="#trace-events" title="Permalink to this heading"></a></h2>
+<h2>Trace events<a class="headerlink" href="#trace-events" title="Link to this heading"></a></h2>
 <section id="sub-directory-setup">
-<h3>Sub-directory setup<a class="headerlink" href="#sub-directory-setup" title="Permalink to this heading"></a></h3>
+<h3>Sub-directory setup<a class="headerlink" href="#sub-directory-setup" title="Link to this heading"></a></h3>
 <p>Each directory in the source tree can declare a set of trace events in a local
 “trace-events” file. All directories which contain “trace-events” files must be
 listed in the “trace_events_subdirs” variable in the top level meson.build
@@ -187,7 +189,7 @@ any sub-directory path prefix. eg io/channel-buffer.c would do:</p>
 <p>The “io/trace.h” file must be created manually with an #include of the
 corresponding “trace/trace-&lt;subdir&gt;.h” file that will be generated in the
 builddir:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ echo &#39;#include &quot;trace/trace-io.h&quot;&#39; &gt;io/trace.h
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ (echo &#39;/* SPDX-License-Identifier: GPL-2.0-or-later */&#39; ; echo &#39;#include &quot;trace/trace-io.h&quot;&#39;)  &gt;io/trace.h
 </pre></div>
 </div>
 <p>While it is possible to include a trace.h file from outside a source file’s own
@@ -200,7 +202,7 @@ to avoid ambiguity between a trace.h in the current directory, vs the top level
 directory.</p>
 </section>
 <section id="using-trace-events">
-<h3>Using trace events<a class="headerlink" href="#using-trace-events" title="Permalink to this heading"></a></h3>
+<h3>Using trace events<a class="headerlink" href="#using-trace-events" title="Link to this heading"></a></h3>
 <p>Trace events are invoked directly from source code like this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#include &quot;trace.h&quot;  /* needed for trace event prototype */</span>
 
@@ -220,7 +222,7 @@ directory.</p>
 </div>
 </section>
 <section id="declaring-trace-events">
-<h3>Declaring trace events<a class="headerlink" href="#declaring-trace-events" title="Permalink to this heading"></a></h3>
+<h3>Declaring trace events<a class="headerlink" href="#declaring-trace-events" title="Link to this heading"></a></h3>
 <p>The “tracetool” script produces the trace.h header file which is included by
 every source file that uses trace events.  Since many source files include
 trace.h, it uses a minimum of types and other header files included to keep the
@@ -257,7 +259,7 @@ finally a format string for pretty-printing. For example:</p>
 </div>
 </section>
 <section id="hints-for-adding-new-trace-events">
-<h3>Hints for adding new trace events<a class="headerlink" href="#hints-for-adding-new-trace-events" title="Permalink to this heading"></a></h3>
+<h3>Hints for adding new trace events<a class="headerlink" href="#hints-for-adding-new-trace-events" title="Link to this heading"></a></h3>
 <ol class="arabic simple">
 <li><p>Trace state changes in the code.  Interesting points in the code usually
 involve a state change like starting, stopping, allocating, freeing.  State
@@ -276,7 +278,7 @@ in one function, append a unique distinguisher at the end of the name.</p></li>
 </section>
 </section>
 <section id="generic-interface-and-monitor-commands">
-<h2>Generic interface and monitor commands<a class="headerlink" href="#generic-interface-and-monitor-commands" title="Permalink to this heading"></a></h2>
+<h2>Generic interface and monitor commands<a class="headerlink" href="#generic-interface-and-monitor-commands" title="Link to this heading"></a></h2>
 <p>You can programmatically query and control the state of trace events through a
 backend-agnostic interface provided by the header “trace/control.h”.</p>
 <p>Note that some of the backends do not provide an implementation for some parts
@@ -305,7 +307,7 @@ the following monitor command:</p>
 </div>
 </section>
 <section id="trace-backends">
-<h2>Trace backends<a class="headerlink" href="#trace-backends" title="Permalink to this heading"></a></h2>
+<h2>Trace backends<a class="headerlink" href="#trace-backends" title="Link to this heading"></a></h2>
 <p>The “tracetool” script automates tedious trace event code generation and also
 keeps the trace event declarations independent of the trace backend.  The trace
 events are not tightly coupled to a specific trace backend, such as LTTng or
@@ -321,7 +323,7 @@ If multiple backends are enabled, the trace is sent to them all.</p>
 “log” backend.</p>
 <p>The following subsections describe the supported trace backends.</p>
 <section id="nop">
-<h3>Nop<a class="headerlink" href="#nop" title="Permalink to this heading"></a></h3>
+<h3>Nop<a class="headerlink" href="#nop" title="Link to this heading"></a></h3>
 <p>The “nop” backend generates empty trace event functions so that the compiler
 can optimize out trace events completely.  This imposes no performance
 penalty.</p>
@@ -329,7 +331,7 @@ penalty.</p>
 property will be generated with the “nop” backend.</p>
 </section>
 <section id="log">
-<h3>Log<a class="headerlink" href="#log" title="Permalink to this heading"></a></h3>
+<h3>Log<a class="headerlink" href="#log" title="Link to this heading"></a></h3>
 <p>The “log” backend sends trace events directly to standard error.  This
 effectively turns trace events into debug printfs.</p>
 <p>This is the simplest backend and can be used together with existing code that
@@ -338,21 +340,21 @@ uses DPRINTF().</p>
 the tid/timestamp prefix for each trace event.</p>
 </section>
 <section id="simpletrace">
-<h3>Simpletrace<a class="headerlink" href="#simpletrace" title="Permalink to this heading"></a></h3>
+<h3>Simpletrace<a class="headerlink" href="#simpletrace" title="Link to this heading"></a></h3>
 <p>The “simple” backend writes binary trace logs to a file from a thread, making
 it lower overhead than the “log” backend. A Python API is available for writing
 offline trace file analysis scripts. It may not be as powerful as
 platform-specific or third-party trace backends but it is portable and has no
 special library dependencies.</p>
 <section id="monitor-commands">
-<h4>Monitor commands<a class="headerlink" href="#monitor-commands" title="Permalink to this heading"></a></h4>
+<h4>Monitor commands<a class="headerlink" href="#monitor-commands" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">trace-file</span> <span class="pre">on|off|flush|set</span> <span class="pre">&lt;path&gt;</span></code>
 Enable/disable/flush the trace file or set the trace file name.</p></li>
 </ul>
 </section>
 <section id="analyzing-trace-files">
-<h4>Analyzing trace files<a class="headerlink" href="#analyzing-trace-files" title="Permalink to this heading"></a></h4>
+<h4>Analyzing trace files<a class="headerlink" href="#analyzing-trace-files" title="Link to this heading"></a></h4>
 <p>The “simple” backend produces binary trace files that can be formatted with the
 simpletrace.py script.  The script takes the “trace-events-all” file and the
 binary trace:</p>
@@ -365,7 +367,7 @@ consistent.</p>
 </section>
 </section>
 <section id="ftrace">
-<h3>Ftrace<a class="headerlink" href="#ftrace" title="Permalink to this heading"></a></h3>
+<h3>Ftrace<a class="headerlink" href="#ftrace" title="Link to this heading"></a></h3>
 <p>The “ftrace” backend writes trace data to ftrace marker. This effectively
 sends trace events to ftrace ring buffer, and you can compare qemu trace
 data and kernel(especially kvm.ko when using KVM) trace data.</p>
@@ -380,7 +382,7 @@ data and kernel(especially kvm.ko when using KVM) trace data.</p>
 <p>Restriction: “ftrace” backend is restricted to Linux only.</p>
 </section>
 <section id="syslog">
-<h3>Syslog<a class="headerlink" href="#syslog" title="Permalink to this heading"></a></h3>
+<h3>Syslog<a class="headerlink" href="#syslog" title="Link to this heading"></a></h3>
 <p>The “syslog” backend sends trace events using the POSIX syslog API. The log
 is opened specifying the LOG_DAEMON facility and LOG_PID option (so events
 are tagged with the pid of the particular QEMU process that generated
@@ -392,7 +394,7 @@ them). All events are logged at LOG_INFO level.</p>
 <p>Restriction: “syslog” backend is restricted to POSIX compliant OS.</p>
 </section>
 <section id="lttng-userspace-tracer">
-<h3>LTTng Userspace Tracer<a class="headerlink" href="#lttng-userspace-tracer" title="Permalink to this heading"></a></h3>
+<h3>LTTng Userspace Tracer<a class="headerlink" href="#lttng-userspace-tracer" title="Link to this heading"></a></h3>
 <p>The “ust” backend uses the LTTng Userspace Tracer library.  There are no
 monitor commands built into QEMU, instead UST utilities should be used to list,
 enable/disable, and dump traces.</p>
@@ -433,7 +435,7 @@ enable all tracepoint events. Start and stop tracing as needed:</p>
 </div>
 </section>
 <section id="systemtap">
-<h3>SystemTap<a class="headerlink" href="#systemtap" title="Permalink to this heading"></a></h3>
+<h3>SystemTap<a class="headerlink" href="#systemtap" title="Link to this heading"></a></h3>
 <p>The “dtrace” backend uses DTrace sdt probes but has only been tested with
 SystemTap.  When SystemTap support is detected a .stp file with wrapper probes
 is generated to make use in scripts more convenient.  This step can also be
@@ -453,11 +455,11 @@ Consult its manual page for guidance on its usage.</p>
 </section>
 </section>
 <section id="trace-event-properties">
-<h2>Trace event properties<a class="headerlink" href="#trace-event-properties" title="Permalink to this heading"></a></h2>
+<h2>Trace event properties<a class="headerlink" href="#trace-event-properties" title="Link to this heading"></a></h2>
 <p>Each event in the “trace-events-all” file can be prefixed with a space-separated
 list of zero or more of the following event properties.</p>
 <section id="disable">
-<h3>“disable”<a class="headerlink" href="#disable" title="Permalink to this heading"></a></h3>
+<h3>“disable”<a class="headerlink" href="#disable" title="Link to this heading"></a></h3>
 <p>If a specific trace event is going to be invoked a huge number of times, this
 might have a noticeable performance impact even when the event is
 programmatically disabled.</p>
@@ -500,13 +502,13 @@ disabled, this check will have no performance impact.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="s390-dasd-ipl.html" class="btn btn-neutral float-left" title="Booting from real channel-attached devices on s390x" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="vfio-iommufd.html" class="btn btn-neutral float-right" title="IOMMUFD BACKEND usage with VFIO" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="uefi-vars.html" class="btn btn-neutral float-right" title="UEFI variables" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -517,7 +519,7 @@ disabled, this check will have no performance impact.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

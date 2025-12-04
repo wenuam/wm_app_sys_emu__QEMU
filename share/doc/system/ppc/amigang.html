@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AmigaNG boards (amigaone, pegasos2, sam460ex) &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../target-ppc.html">PowerPC System emulator</a><ul class="current">
@@ -95,7 +95,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -103,6 +105,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -124,7 +127,7 @@
           <li class="breadcrumb-item"><a href="../target-ppc.html">PowerPC System emulator</a></li>
       <li class="breadcrumb-item active">AmigaNG boards (<code class="docutils literal notranslate"><span class="pre">amigaone</span></code>, <code class="docutils literal notranslate"><span class="pre">pegasos2</span></code>, <code class="docutils literal notranslate"><span class="pre">sam460ex</span></code>)</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/system/ppc/amigang.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/system/ppc/amigang.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -133,17 +136,17 @@
            <div itemprop="articleBody">
              
   <section id="amigang-boards-amigaone-pegasos2-sam460ex">
-<h1>AmigaNG boards (<code class="docutils literal notranslate"><span class="pre">amigaone</span></code>, <code class="docutils literal notranslate"><span class="pre">pegasos2</span></code>, <code class="docutils literal notranslate"><span class="pre">sam460ex</span></code>)<a class="headerlink" href="#amigang-boards-amigaone-pegasos2-sam460ex" title="Permalink to this heading"></a></h1>
+<h1>AmigaNG boards (<code class="docutils literal notranslate"><span class="pre">amigaone</span></code>, <code class="docutils literal notranslate"><span class="pre">pegasos2</span></code>, <code class="docutils literal notranslate"><span class="pre">sam460ex</span></code>)<a class="headerlink" href="#amigang-boards-amigaone-pegasos2-sam460ex" title="Link to this heading"></a></h1>
 <p>These PowerPC machines emulate boards that are primarily used for
 running Amiga like OSes (AmigaOS 4, MorphOS and AROS) but these can
 also run Linux which is what this section documents.</p>
 <section id="eyetech-amigaone-mai-logic-teron-amigaone">
-<h2>Eyetech AmigaOne/Mai Logic Teron (<code class="docutils literal notranslate"><span class="pre">amigaone</span></code>)<a class="headerlink" href="#eyetech-amigaone-mai-logic-teron-amigaone" title="Permalink to this heading"></a></h2>
+<h2>Eyetech AmigaOne/Mai Logic Teron (<code class="docutils literal notranslate"><span class="pre">amigaone</span></code>)<a class="headerlink" href="#eyetech-amigaone-mai-logic-teron-amigaone" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">amigaone</span></code> machine emulates an AmigaOne XE mainboard by Eyetech
 which is a rebranded Mai Logic Teron board with modified U-Boot
 firmware to support AmigaOS 4.</p>
 <section id="emulated-devices">
-<h3>Emulated devices<a class="headerlink" href="#emulated-devices" title="Permalink to this heading"></a></h3>
+<h3>Emulated devices<a class="headerlink" href="#emulated-devices" title="Link to this heading"></a></h3>
 <blockquote>
 <div><ul class="simple">
 <li><p>PowerPC 7457 CPU (can also use <code class="docutils literal notranslate"><span class="pre">-cpu</span> <span class="pre">g3,</span> <span class="pre">750cxe,</span> <span class="pre">750fx</span></code> or <code class="docutils literal notranslate"><span class="pre">750gx</span></code>)</p></li>
@@ -151,11 +154,12 @@ firmware to support AmigaOS 4.</p>
 <li><p>VIA VT82C686B south bridge</p></li>
 <li><p>PCI VGA compatible card (guests may need other card instead)</p></li>
 <li><p>PS/2 keyboard and mouse</p></li>
+<li><p>4 KiB NVRAM (use <code class="docutils literal notranslate"><span class="pre">-drive</span> <span class="pre">if=mtd,format=raw,file=nvram.bin</span></code> to keep contents persistent)</p></li>
 </ul>
 </div></blockquote>
 </section>
 <section id="firmware">
-<h3>Firmware<a class="headerlink" href="#firmware" title="Permalink to this heading"></a></h3>
+<h3>Firmware<a class="headerlink" href="#firmware" title="Link to this heading"></a></h3>
 <p>A firmware binary is necessary for the boot process. It is a modified
 U-Boot under GPL but its source is lost so it cannot be included in
 QEMU. A binary is available at
@@ -170,7 +174,7 @@ vgabios so <code class="docutils literal notranslate"><span class="pre">VGABIOS-
 downloaded from <a class="reference external" href="http://www.nongnu.org/vgabios">http://www.nongnu.org/vgabios</a>.</p>
 </section>
 <section id="running-linux">
-<h3>Running Linux<a class="headerlink" href="#running-linux" title="Permalink to this heading"></a></h3>
+<h3>Running Linux<a class="headerlink" href="#running-linux" title="Link to this heading"></a></h3>
 <p>There are some Linux images under the following link that work on the
 <code class="docutils literal notranslate"><span class="pre">amigaone</span></code> machine:
 <a class="reference external" href="https://sourceforge.net/projects/amigaone-linux/files/debian-installer/">https://sourceforge.net/projects/amigaone-linux/files/debian-installer/</a>.
@@ -180,23 +184,23 @@ To boot the system run:</p>
 <span class="w">                  </span>-device<span class="w"> </span>ati-vga,model<span class="o">=</span>rv100,romfile<span class="o">=</span>VGABIOS-lgpl-latest.bin
 </pre></div>
 </div>
-<p>From the firmware menu that appears select <code class="docutils literal notranslate"><span class="pre">Boot</span> <span class="pre">sequence</span></code> →
-<code class="docutils literal notranslate"><span class="pre">Amiga</span> <span class="pre">Multiboot</span> <span class="pre">Options</span></code> and set <code class="docutils literal notranslate"><span class="pre">Boot</span> <span class="pre">device</span> <span class="pre">1</span></code> to
-<code class="docutils literal notranslate"><span class="pre">Onboard</span> <span class="pre">VIA</span> <span class="pre">IDE</span> <span class="pre">CDROM</span></code>. Then hit escape until the main screen appears again,
-hit escape once more and from the exit menu that appears select either
-<code class="docutils literal notranslate"><span class="pre">Save</span> <span class="pre">settings</span> <span class="pre">and</span> <span class="pre">exit</span></code> or <code class="docutils literal notranslate"><span class="pre">Use</span> <span class="pre">settings</span> <span class="pre">for</span> <span class="pre">this</span> <span class="pre">session</span> <span class="pre">only</span></code>. It may
-take a long time loading the kernel into memory but eventually it boots and the
-installer becomes visible. The <code class="docutils literal notranslate"><span class="pre">ati-vga</span></code> RV100 emulation is not
-complete yet so only frame buffer works, DRM and 3D is not available.</p>
+<p>If a firmware menu appears, select <code class="docutils literal notranslate"><span class="pre">Boot</span> <span class="pre">sequence</span></code> → <code class="docutils literal notranslate"><span class="pre">Amiga</span> <span class="pre">Multiboot</span> <span class="pre">Options</span></code>
+and set <code class="docutils literal notranslate"><span class="pre">Boot</span> <span class="pre">device</span> <span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">Onboard</span> <span class="pre">VIA</span> <span class="pre">IDE</span> <span class="pre">CDROM</span></code>. Then hit escape until
+the main screen appears again, hit escape once more and from the exit menu that
+appears select either <code class="docutils literal notranslate"><span class="pre">Save</span> <span class="pre">settings</span> <span class="pre">and</span> <span class="pre">exit</span></code> or <code class="docutils literal notranslate"><span class="pre">Use</span> <span class="pre">settings</span> <span class="pre">for</span> <span class="pre">this</span>
+<span class="pre">session</span> <span class="pre">only</span></code>. It may take a long time loading the kernel into memory but
+eventually it boots and the installer becomes visible. The <code class="docutils literal notranslate"><span class="pre">ati-vga</span></code> RV100
+emulation is not complete yet so only frame buffer works, DRM and 3D is not
+available.</p>
 </section>
 </section>
 <section id="genesi-bplan-pegasos-ii-pegasos2">
-<h2>Genesi/bPlan Pegasos II (<code class="docutils literal notranslate"><span class="pre">pegasos2</span></code>)<a class="headerlink" href="#genesi-bplan-pegasos-ii-pegasos2" title="Permalink to this heading"></a></h2>
+<h2>Genesi/bPlan Pegasos II (<code class="docutils literal notranslate"><span class="pre">pegasos2</span></code>)<a class="headerlink" href="#genesi-bplan-pegasos-ii-pegasos2" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">pegasos2</span></code> machine emulates the Pegasos II sold by Genesi and
 designed by bPlan. Its schematics are available at
 <a class="reference external" href="https://www.powerdeveloper.org/platforms/pegasos/schematics">https://www.powerdeveloper.org/platforms/pegasos/schematics</a>.</p>
 <section id="id1">
-<h3>Emulated devices<a class="headerlink" href="#id1" title="Permalink to this heading"></a></h3>
+<h3>Emulated devices<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <blockquote>
 <div><ul class="simple">
 <li><p>PowerPC 7457 CPU (can also use <code class="docutils literal notranslate"><span class="pre">-cpu</span> <span class="pre">g3</span></code> or <code class="docutils literal notranslate"><span class="pre">750cxe</span></code>)</p></li>
@@ -208,7 +212,7 @@ designed by bPlan. Its schematics are available at
 </div></blockquote>
 </section>
 <section id="id2">
-<h3>Firmware<a class="headerlink" href="#id2" title="Permalink to this heading"></a></h3>
+<h3>Firmware<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <p>The Pegasos II board has an Open Firmware compliant ROM based on
 SmartFirmware with some changes that are not open-sourced therefore
 the ROM binary cannot be included in QEMU. An updater was available
@@ -219,7 +223,7 @@ The ROM image can be extracted from it with the following command:</p>
 </div>
 </section>
 <section id="id3">
-<h3>Running Linux<a class="headerlink" href="#id3" title="Permalink to this heading"></a></h3>
+<h3>Running Linux<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <p>The PowerPC version of Debian 8.11 supported Pegasos II. The BIOS
 emulator in the firmware binary is unable to run QEMU‘s standard
 vgabios so it needs to be disabled. To boot the system run:</p>
@@ -242,18 +246,18 @@ image, then run:</p>
 </section>
 </section>
 <section id="acube-sam460ex-sam460ex">
-<h2>aCube Sam460ex (<code class="docutils literal notranslate"><span class="pre">sam460ex</span></code>)<a class="headerlink" href="#acube-sam460ex-sam460ex" title="Permalink to this heading"></a></h2>
+<h2>aCube Sam460ex (<code class="docutils literal notranslate"><span class="pre">sam460ex</span></code>)<a class="headerlink" href="#acube-sam460ex-sam460ex" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">sam460ex</span></code> machine emulates the Sam460ex board by aCube which is
 based on the AMCC PowerPC 460EX SoC (that despite its name has a
 PPC440 CPU core).</p>
 <section id="id4">
-<h3>Firmware<a class="headerlink" href="#id4" title="Permalink to this heading"></a></h3>
+<h3>Firmware<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <p>The board has a firmware based on an older U-Boot version with
 modifications to support booting AmigaOS 4. The firmware ROM is
 included with QEMU.</p>
 </section>
 <section id="id5">
-<h3>Emulated devices<a class="headerlink" href="#id5" title="Permalink to this heading"></a></h3>
+<h3>Emulated devices<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
 <blockquote>
 <div><ul class="simple">
 <li><p>PowerPC 460EX SoC</p></li>
@@ -265,7 +269,7 @@ included with QEMU.</p>
 </div></blockquote>
 </section>
 <section id="id6">
-<h3>Running Linux<a class="headerlink" href="#id6" title="Permalink to this heading"></a></h3>
+<h3>Running Linux<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <p>The only Linux distro that supported Sam460ex out of box was CruxPPC
 2.x. It can be booted by running:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>qemu-system-ppc<span class="w"> </span>-machine<span class="w"> </span>sam460ex<span class="w"> </span>-serial<span class="w"> </span>stdio<span class="w"> </span><span class="se">\</span>
@@ -292,7 +296,7 @@ but those are untested.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -303,7 +307,7 @@ but those are untested.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

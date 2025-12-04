@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU UI subsystem &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -77,8 +76,10 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -99,7 +100,7 @@
           <li class="breadcrumb-item"><a href="index-api.html">Internal QEMU APIs</a></li>
       <li class="breadcrumb-item active">QEMU UI subsystem</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/ui.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/ui.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -108,9 +109,9 @@
            <div itemprop="articleBody">
              
   <section id="qemu-ui-subsystem">
-<h1>QEMU UI subsystem<a class="headerlink" href="#qemu-ui-subsystem" title="Permalink to this heading"></a></h1>
+<h1>QEMU UI subsystem<a class="headerlink" href="#qemu-ui-subsystem" title="Link to this heading"></a></h1>
 <section id="qemu-clipboard">
-<h2>QEMU Clipboard<a class="headerlink" href="#qemu-clipboard" title="Permalink to this heading"></a></h2>
+<h2>QEMU Clipboard<a class="headerlink" href="#qemu-clipboard" title="Link to this heading"></a></h2>
 <p><strong>Introduction</strong></p>
 <p>The header <code class="docutils literal notranslate"><span class="pre">ui/clipboard.h</span></code> declares the qemu clipboard interface.</p>
 <p>All qemu elements which want use the clipboard can register as
@@ -122,7 +123,7 @@ and get notifications for clipboard updates.</p>
 is supported for now.</p>
 <dl class="c enum">
 <dt class="sig sig-object c" id="c.QemuClipboardType">
-<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardType</span></span></span><a class="headerlink" href="#c.QemuClipboardType" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardType</span></span></span><a class="headerlink" href="#c.QemuClipboardType" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Constants</strong></p>
@@ -134,7 +135,7 @@ is supported for now.</p>
 </dl>
 <dl class="c enum">
 <dt class="sig sig-object c" id="c.QemuClipboardSelection">
-<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardSelection</span></span></span><a class="headerlink" href="#c.QemuClipboardSelection" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardSelection</span></span></span><a class="headerlink" href="#c.QemuClipboardSelection" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Constants</strong></p>
@@ -150,7 +151,7 @@ is supported for now.</p>
 </dl>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.QemuClipboardPeer">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardPeer</span></span></span><a class="headerlink" href="#c.QemuClipboardPeer" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardPeer</span></span></span><a class="headerlink" href="#c.QemuClipboardPeer" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Definition</strong></p>
@@ -174,7 +175,7 @@ is supported for now.</p>
 <p>Clipboard peer description.</p>
 <dl class="c enum">
 <dt class="sig sig-object c" id="c.QemuClipboardNotifyType">
-<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardNotifyType</span></span></span><a class="headerlink" href="#c.QemuClipboardNotifyType" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardNotifyType</span></span></span><a class="headerlink" href="#c.QemuClipboardNotifyType" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Constants</strong></p>
@@ -188,7 +189,7 @@ is supported for now.</p>
 <p>Clipboard notify type.</p>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.QemuClipboardNotify">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardNotify</span></span></span><a class="headerlink" href="#c.QemuClipboardNotify" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardNotify</span></span></span><a class="headerlink" href="#c.QemuClipboardNotify" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Definition</strong></p>
@@ -212,23 +213,45 @@ is supported for now.</p>
 <p><strong>Description</strong></p>
 <p>Clipboard notify data.</p>
 <dl class="c struct">
+<dt class="sig sig-object c" id="c.QemuClipboardContent">
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardContent</span></span></span><a class="headerlink" href="#c.QemuClipboardContent" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<p><strong>Definition</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">struct</span> <span class="n">QemuClipboardContent</span> <span class="p">{</span>
+  <span class="nb">bool</span> <span class="n">available</span><span class="p">;</span>
+  <span class="nb">bool</span> <span class="n">requested</span><span class="p">;</span>
+  <span class="n">uint32_t</span> <span class="n">size</span><span class="p">;</span>
+  <span class="n">void</span> <span class="o">*</span><span class="n">data</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>Members</strong></p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">available</span></code></dt><dd><p>whether the data is available</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">requested</span></code></dt><dd><p>whether the data was requested</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">size</span></code></dt><dd><p>the size of the <strong>data</strong></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">data</span></code></dt><dd><p>the clipboard data</p>
+</dd>
+</dl>
+<p><strong>Description</strong></p>
+<p>Clipboard content.</p>
+<dl class="c struct">
 <dt class="sig sig-object c" id="c.QemuClipboardInfo">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardInfo</span></span></span><a class="headerlink" href="#c.QemuClipboardInfo" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QemuClipboardInfo</span></span></span><a class="headerlink" href="#c.QemuClipboardInfo" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Definition</strong></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">struct</span> <span class="n">QemuClipboardInfo</span> <span class="p">{</span>
   <span class="n">uint32_t</span> <span class="n">refcount</span><span class="p">;</span>
   <span class="n">QemuClipboardPeer</span> <span class="o">*</span><span class="n">owner</span><span class="p">;</span>
-  <span class="n">QemuClipboardSelection</span> <span class="n">selection</span><span class="p">;</span>
+  <span class="nb">int</span> <span class="n">selection</span><span class="p">;</span>
   <span class="nb">bool</span> <span class="n">has_serial</span><span class="p">;</span>
   <span class="n">uint32_t</span> <span class="n">serial</span><span class="p">;</span>
-  <span class="n">struct</span> <span class="p">{</span>
-    <span class="nb">bool</span> <span class="n">available</span><span class="p">;</span>
-    <span class="nb">bool</span> <span class="n">requested</span><span class="p">;</span>
-    <span class="n">size_t</span> <span class="n">size</span><span class="p">;</span>
-    <span class="n">void</span> <span class="o">*</span><span class="n">data</span><span class="p">;</span>
-  <span class="p">}</span> <span class="n">types</span><span class="p">[</span><span class="n">QEMU_CLIPBOARD_TYPE__COUNT</span><span class="p">];</span>
+  <span class="n">QemuClipboardContent</span> <span class="n">types</span><span class="p">[</span><span class="n">QEMU_CLIPBOARD_TYPE__COUNT</span><span class="p">];</span>
 <span class="p">};</span>
 </pre></div>
 </div>
@@ -251,7 +274,7 @@ is supported for now.</p>
 <p>Clipboard content data and metadata.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_peer_register">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_peer_register</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_peer_register" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_peer_register</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_peer_register" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -265,7 +288,7 @@ is supported for now.</p>
 interaction with the qemu clipboard.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_peer_unregister">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_peer_unregister</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_peer_unregister" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_peer_unregister</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_peer_unregister" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -277,7 +300,7 @@ interaction with the qemu clipboard.</p>
 <p>Unregister clipboard peer.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_peer_owns">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_peer_owns</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span>, <a class="reference internal" href="#c.QemuClipboardSelection" title="QemuClipboardSelection"><span class="n"><span class="pre">QemuClipboardSelection</span></span></a><span class="w"> </span><span class="n"><span class="pre">selection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_peer_owns" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_peer_owns</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span>, <a class="reference internal" href="#c.QemuClipboardSelection" title="QemuClipboardSelection"><span class="n"><span class="pre">QemuClipboardSelection</span></span></a><span class="w"> </span><span class="n"><span class="pre">selection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_peer_owns" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -291,7 +314,7 @@ interaction with the qemu clipboard.</p>
 <p>Return TRUE if the peer owns the clipboard.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_peer_release">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_peer_release</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span>, <a class="reference internal" href="#c.QemuClipboardSelection" title="QemuClipboardSelection"><span class="n"><span class="pre">QemuClipboardSelection</span></span></a><span class="w"> </span><span class="n"><span class="pre">selection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_peer_release" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_peer_release</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span>, <a class="reference internal" href="#c.QemuClipboardSelection" title="QemuClipboardSelection"><span class="n"><span class="pre">QemuClipboardSelection</span></span></a><span class="w"> </span><span class="n"><span class="pre">selection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_peer_release" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -305,7 +328,7 @@ interaction with the qemu clipboard.</p>
 <p>If the peer owns the clipboard, release it.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_info">
-<a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_info</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardSelection" title="QemuClipboardSelection"><span class="n"><span class="pre">QemuClipboardSelection</span></span></a><span class="w"> </span><span class="n"><span class="pre">selection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_info" title="Permalink to this definition"></a><br /></dt>
+<a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_info</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardSelection" title="QemuClipboardSelection"><span class="n"><span class="pre">QemuClipboardSelection</span></span></a><span class="w"> </span><span class="n"><span class="pre">selection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_info" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -317,7 +340,7 @@ interaction with the qemu clipboard.</p>
 <p>Return the current clipboard data &amp; owner information.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_check_serial">
-<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_check_serial</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">client</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_check_serial" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_check_serial</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">client</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_check_serial" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -331,7 +354,7 @@ interaction with the qemu clipboard.</p>
 <p>Return TRUE if the <strong>info</strong> has a higher serial than the current clipboard.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_info_new">
-<a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_info_new</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">owner</span></span>, <a class="reference internal" href="#c.QemuClipboardSelection" title="QemuClipboardSelection"><span class="n"><span class="pre">QemuClipboardSelection</span></span></a><span class="w"> </span><span class="n"><span class="pre">selection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_info_new" title="Permalink to this definition"></a><br /></dt>
+<a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_info_new</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">owner</span></span>, <a class="reference internal" href="#c.QemuClipboardSelection" title="QemuClipboardSelection"><span class="n"><span class="pre">QemuClipboardSelection</span></span></a><span class="w"> </span><span class="n"><span class="pre">selection</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_info_new" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -349,7 +372,7 @@ returned with a reference already taken (i.e. reference count is
 one).</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_info_ref">
-<a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_info_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_info_ref" title="Permalink to this definition"></a><br /></dt>
+<a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_info_ref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_info_ref" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -361,7 +384,7 @@ one).</p>
 <p>Increase <strong>info</strong> reference count.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_info_unref">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_info_unref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_info_unref" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_info_unref</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_info_unref" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -374,7 +397,7 @@ one).</p>
 free the <strong>info</strong> struct itself and all clipboard data.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_update">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_update</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_update" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_update</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_update" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -390,7 +413,7 @@ clipboard data updates in response to qemu_clipboard_request()
 calls.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_reset_serial">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_reset_serial</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_reset_serial" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_reset_serial</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_reset_serial" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -402,7 +425,7 @@ calls.</p>
 <p>Reset the clipboard serial.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_request">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_request</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span>, <a class="reference internal" href="#c.QemuClipboardType" title="QemuClipboardType"><span class="n"><span class="pre">QemuClipboardType</span></span></a><span class="w"> </span><span class="n"><span class="pre">type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_request" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_request</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span>, <a class="reference internal" href="#c.QemuClipboardType" title="QemuClipboardType"><span class="n"><span class="pre">QemuClipboardType</span></span></a><span class="w"> </span><span class="n"><span class="pre">type</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_request" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -418,7 +441,7 @@ advertises the available data types and provides the actual data
 only on request.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qemu_clipboard_set_data">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_set_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span>, <a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span>, <a class="reference internal" href="#c.QemuClipboardType" title="QemuClipboardType"><span class="n"><span class="pre">QemuClipboardType</span></span></a><span class="w"> </span><span class="n"><span class="pre">type</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">size</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">data</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">update</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_set_data" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qemu_clipboard_set_data</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QemuClipboardPeer" title="QemuClipboardPeer"><span class="n"><span class="pre">QemuClipboardPeer</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peer</span></span>, <a class="reference internal" href="#c.QemuClipboardInfo" title="QemuClipboardInfo"><span class="n"><span class="pre">QemuClipboardInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span>, <a class="reference internal" href="#c.QemuClipboardType" title="QemuClipboardType"><span class="n"><span class="pre">QemuClipboardType</span></span></a><span class="w"> </span><span class="n"><span class="pre">type</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">size</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">data</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n"><span class="pre">update</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qemu_clipboard_set_data" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -453,7 +476,7 @@ a copy of the content data and store that.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -464,7 +487,7 @@ a copy of the content data and store that.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

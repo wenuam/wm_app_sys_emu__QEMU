@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Parallels Expandable Image File Format &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -71,12 +70,15 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="prl-xml.html">Parallels Disk Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qcow2.html">Qcow2 Image File Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qed_spec.html">QED Image File Format Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="pr-helper.html">Persistent reservation helper protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qmp-spec.html">QEMU Machine Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga.html">QEMU Guest Agent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-ga-ref.html">QEMU Guest Agent Protocol Reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-qmp-ref.html">QEMU QMP Reference Manual</a></li>
 <li class="toctree-l2"><a class="reference internal" href="qemu-storage-daemon-qmp-ref.html">QEMU Storage Daemon QMP Reference Manual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vfio-user.html">vfio-user Protocol Specification</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-user.html">Vhost-user Protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-user-gpu.html">Vhost-user-gpu Protocol</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vhost-vdpa.html">Vhost-vdpa Protocol</a></li>
@@ -86,6 +88,7 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -105,7 +108,7 @@
           <li class="breadcrumb-item"><a href="index.html">System Emulation Management and Interoperability</a></li>
       <li class="breadcrumb-item active">Parallels Expandable Image File Format</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/interop/parallels.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/interop/parallels.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -114,7 +117,7 @@
            <div itemprop="articleBody">
              
   <section id="parallels-expandable-image-file-format">
-<h1>Parallels Expandable Image File Format<a class="headerlink" href="#parallels-expandable-image-file-format" title="Permalink to this heading"></a></h1>
+<h1>Parallels Expandable Image File Format<a class="headerlink" href="#parallels-expandable-image-file-format" title="Link to this heading"></a></h1>
 <p>A Parallels expandable image file consists of three consecutive parts:</p>
 <ul class="simple">
 <li><p>header</p></li>
@@ -124,7 +127,7 @@
 <p>All numbers in a Parallels expandable image are stored in little-endian byte
 order.</p>
 <section id="definitions">
-<h2>Definitions<a class="headerlink" href="#definitions" title="Permalink to this heading"></a></h2>
+<h2>Definitions<a class="headerlink" href="#definitions" title="Link to this heading"></a></h2>
 <dl class="simple">
 <dt>Sector</dt><dd><p>A 512-byte data chunk.</p>
 </dd>
@@ -138,7 +141,7 @@ guest-to-host I/O data address translation.</p>
 </dl>
 </section>
 <section id="header">
-<h2>Header<a class="headerlink" href="#header" title="Permalink to this heading"></a></h2>
+<h2>Header<a class="headerlink" href="#header" title="Link to this heading"></a></h2>
 <p>The header is placed at the start of an image and contains the following
 fields:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Bytes</span><span class="p">:</span>
@@ -212,7 +215,7 @@ fields:</p>
 </div>
 </section>
 <section id="bat">
-<h2>BAT<a class="headerlink" href="#bat" title="Permalink to this heading"></a></h2>
+<h2>BAT<a class="headerlink" href="#bat" title="Link to this heading"></a></h2>
 <p>BAT is placed immediately after the image header. In the file, BAT is a
 contiguous array of 32-bit unsigned little-endian integers with
 <code class="docutils literal notranslate"><span class="pre">(bat_entries</span> <span class="pre">*</span> <span class="pre">4)</span></code> bytes size.</p>
@@ -232,7 +235,7 @@ cluster size</p></li>
 </ul>
 </section>
 <section id="data-area">
-<h2>Data Area<a class="headerlink" href="#data-area" title="Permalink to this heading"></a></h2>
+<h2>Data Area<a class="headerlink" href="#data-area" title="Link to this heading"></a></h2>
 <p>The data area is an area from the data offset (provided by <code class="docutils literal notranslate"><span class="pre">header.data_off</span></code>
 or calculated as specified above) to the end of the file. It represents a
 contiguous array of clusters. Most of them are allocated by the BAT, some may
@@ -241,7 +244,7 @@ allocated by extensions. All clusters allocated by <code class="docutils literal
 should meet the same requirements as clusters specified by BAT entries.</p>
 </section>
 <section id="format-extension">
-<h2>Format Extension<a class="headerlink" href="#format-extension" title="Permalink to this heading"></a></h2>
+<h2>Format Extension<a class="headerlink" href="#format-extension" title="Link to this heading"></a></h2>
 <p>The Format Extension is an area 1 cluster in size that provides additional
 format features. This cluster is addressed by the ext_off field in the header.
 The format of the Format Extension area is the following:</p>
@@ -291,7 +294,7 @@ next extension starts.</p>
 <p>The last extension must be “End of features” with all the fields set to 0.</p>
 </section>
 <section id="dirty-bitmaps-feature">
-<h2>Dirty bitmaps feature<a class="headerlink" href="#dirty-bitmaps-feature" title="Permalink to this heading"></a></h2>
+<h2>Dirty bitmaps feature<a class="headerlink" href="#dirty-bitmaps-feature" title="Link to this heading"></a></h2>
 <p>This feature provides a way of storing dirty bitmaps in the image. The fields
 of its data area are:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="mi">0</span> <span class="o">-</span>  <span class="mi">7</span><span class="p">:</span>    <span class="n">size</span>
@@ -343,7 +346,7 @@ offset in bytes into the image file can be obtained as follows:</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -354,7 +357,7 @@ offset in bytes into the image file can be obtained as follows:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

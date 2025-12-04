@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU virtual RAPL MSR helper &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -69,6 +68,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -88,7 +88,7 @@
           <li class="breadcrumb-item"><a href="index.html">Tools</a></li>
       <li class="breadcrumb-item active">QEMU virtual RAPL MSR helper</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/tools/qemu-vmsr-helper.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/tools/qemu-vmsr-helper.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -97,13 +97,13 @@
            <div itemprop="articleBody">
              
   <section id="qemu-virtual-rapl-msr-helper">
-<h1>QEMU virtual RAPL MSR helper<a class="headerlink" href="#qemu-virtual-rapl-msr-helper" title="Permalink to this heading"></a></h1>
+<h1>QEMU virtual RAPL MSR helper<a class="headerlink" href="#qemu-virtual-rapl-msr-helper" title="Link to this heading"></a></h1>
 <section id="synopsis">
-<h2>Synopsis<a class="headerlink" href="#synopsis" title="Permalink to this heading"></a></h2>
+<h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h2>
 <p><strong>qemu-vmsr-helper</strong> [<em>OPTION</em>]</p>
 </section>
 <section id="description">
-<h2>Description<a class="headerlink" href="#description" title="Permalink to this heading"></a></h2>
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading"></a></h2>
 <p>Implements the virtual RAPL MSR helper for QEMU.</p>
 <p>Accessing the RAPL (Running Average Power Limit) MSR enables the RAPL powercap
 driver to advertise and monitor the power consumption or accumulated energy
@@ -129,28 +129,28 @@ Unix stream socket, like this:</p>
 </div>
 </section>
 <section id="options">
-<h2>Options<a class="headerlink" href="#options" title="Permalink to this heading"></a></h2>
+<h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-d">
-<span id="cmdoption-qemu-vmsr-helper-daemon"></span><span class="sig-name descname"><span class="pre">-d</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--daemon</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-d" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-daemon"></span><span class="sig-name descname"><span class="pre">-d</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--daemon</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-d" title="Link to this definition"></a></dt>
 <dd><p>run in the background (and create a PID file)</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-q">
-<span id="cmdoption-qemu-vmsr-helper-quiet"></span><span class="sig-name descname"><span class="pre">-q</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--quiet</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-q" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-quiet"></span><span class="sig-name descname"><span class="pre">-q</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--quiet</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-q" title="Link to this definition"></a></dt>
 <dd><p>decrease verbosity</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-v">
-<span id="cmdoption-qemu-vmsr-helper-verbose"></span><span class="sig-name descname"><span class="pre">-v</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--verbose</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-v" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-verbose"></span><span class="sig-name descname"><span class="pre">-v</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--verbose</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-v" title="Link to this definition"></a></dt>
 <dd><p>increase verbosity</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-f">
-<span id="cmdoption-qemu-vmsr-helper-pidfile"></span><span class="sig-name descname"><span class="pre">-f</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--pidfile</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-f" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-pidfile"></span><span class="sig-name descname"><span class="pre">-f</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--pidfile</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-f" title="Link to this definition"></a></dt>
 <dd><p>PID file when running as a daemon. By default the PID file
 is created in the system runtime state directory, for example
 <code class="file docutils literal notranslate"><span class="pre">/var/run/qemu-vmsr-helper.pid</span></code>.</p>
@@ -158,7 +158,7 @@ is created in the system runtime state directory, for example
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-k">
-<span id="cmdoption-qemu-vmsr-helper-socket"></span><span class="sig-name descname"><span class="pre">-k</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--socket</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-k" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-socket"></span><span class="sig-name descname"><span class="pre">-k</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--socket</span></span><span class="sig-prename descclassname"><span class="pre">=PATH</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-k" title="Link to this definition"></a></dt>
 <dd><p>path to the socket. By default the socket is created in
 the system runtime state directory, for example
 <code class="file docutils literal notranslate"><span class="pre">/var/run/qemu-vmsr-helper.sock</span></code>.</p>
@@ -166,7 +166,7 @@ the system runtime state directory, for example
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-T">
-<span id="cmdoption-qemu-vmsr-helper-t"></span><span id="cmdoption-qemu-vmsr-helper-trace"></span><span class="sig-name descname"><span class="pre">-T</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--trace</span></span><span class="sig-prename descclassname"> <span class="pre">[[enable=]PATTERN][,events=FILE][,file=FILE]</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-T" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-trace"></span><span class="sig-name descname"><span class="pre">-T</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--trace</span></span><span class="sig-prename descclassname"> <span class="pre">[[enable=]PATTERN][,events=FILE][,file=FILE]</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-T" title="Link to this definition"></a></dt>
 <dd><p>Specify tracing options.</p>
 <p><code class="docutils literal notranslate"><span class="pre">[enable=]PATTERN</span></code></p>
 <blockquote>
@@ -195,25 +195,25 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-u">
-<span id="cmdoption-qemu-vmsr-helper-user"></span><span class="sig-name descname"><span class="pre">-u</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--user</span></span><span class="sig-prename descclassname"><span class="pre">=USER</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-u" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-user"></span><span class="sig-name descname"><span class="pre">-u</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--user</span></span><span class="sig-prename descclassname"><span class="pre">=USER</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-u" title="Link to this definition"></a></dt>
 <dd><p>user to drop privileges to</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-g">
-<span id="cmdoption-qemu-vmsr-helper-group"></span><span class="sig-name descname"><span class="pre">-g</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--group</span></span><span class="sig-prename descclassname"><span class="pre">=GROUP</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-g" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-group"></span><span class="sig-name descname"><span class="pre">-g</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--group</span></span><span class="sig-prename descclassname"><span class="pre">=GROUP</span></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-g" title="Link to this definition"></a></dt>
 <dd><p>group to drop privileges to</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-h">
-<span id="cmdoption-qemu-vmsr-helper-help"></span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--help</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-h" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-help"></span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--help</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-h" title="Link to this definition"></a></dt>
 <dd><p>Display a help message and exit.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-vmsr-helper-V">
-<span id="cmdoption-qemu-vmsr-helper-version"></span><span class="sig-name descname"><span class="pre">-V</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--version</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-V" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-vmsr-helper-version"></span><span class="sig-name descname"><span class="pre">-V</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--version</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-vmsr-helper-V" title="Link to this definition"></a></dt>
 <dd><p>Display version information and exit.</p>
 </dd></dl>
 
@@ -231,7 +231,7 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -242,7 +242,7 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

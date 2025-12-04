@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU Storage Daemon &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -71,6 +70,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../specs/index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -90,7 +90,7 @@
           <li class="breadcrumb-item"><a href="index.html">Tools</a></li>
       <li class="breadcrumb-item active">QEMU Storage Daemon</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/tools/qemu-storage-daemon.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/tools/qemu-storage-daemon.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -99,13 +99,13 @@
            <div itemprop="articleBody">
              
   <section id="qemu-storage-daemon">
-<h1>QEMU Storage Daemon<a class="headerlink" href="#qemu-storage-daemon" title="Permalink to this heading"></a></h1>
+<span id="storage-daemon"></span><h1>QEMU Storage Daemon<a class="headerlink" href="#qemu-storage-daemon" title="Link to this heading"></a></h1>
 <section id="synopsis">
-<h2>Synopsis<a class="headerlink" href="#synopsis" title="Permalink to this heading"></a></h2>
+<h2>Synopsis<a class="headerlink" href="#synopsis" title="Link to this heading"></a></h2>
 <p><strong>qemu-storage-daemon</strong> [options]</p>
 </section>
 <section id="description">
-<h2>Description<a class="headerlink" href="#description" title="Permalink to this heading"></a></h2>
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">qemu-storage-daemon</span></code> provides disk image functionality from QEMU,
 <code class="docutils literal notranslate"><span class="pre">qemu-img</span></code>, and <code class="docutils literal notranslate"><span class="pre">qemu-nbd</span></code> in a long-running process controlled via QMP
 commands without running a virtual machine.
@@ -134,23 +134,23 @@ image that is being modified by another process may encounter inconsistent
 state.</p>
 </section>
 <section id="options">
-<h2>Options<a class="headerlink" href="#options" title="Permalink to this heading"></a></h2>
+<h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
 <p>Standard options:</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-h">
-<span id="cmdoption-qemu-storage-daemon-help"></span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--help</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-h" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-storage-daemon-help"></span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--help</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-h" title="Link to this definition"></a></dt>
 <dd><p>Display help and exit</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-V">
-<span id="cmdoption-qemu-storage-daemon-v"></span><span id="cmdoption-qemu-storage-daemon-version"></span><span class="sig-name descname"><span class="pre">-V</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--version</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-V" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-storage-daemon-version"></span><span class="sig-name descname"><span class="pre">-V</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--version</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-V" title="Link to this definition"></a></dt>
 <dd><p>Display version information and exit</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-T">
-<span id="cmdoption-qemu-storage-daemon-t"></span><span id="cmdoption-qemu-storage-daemon-trace"></span><span class="sig-name descname"><span class="pre">-T</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--trace</span></span><span class="sig-prename descclassname"> <span class="pre">[[enable=]PATTERN][,events=FILE][,file=FILE]</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-T" title="Permalink to this definition"></a></dt>
+<span id="cmdoption-qemu-storage-daemon-trace"></span><span class="sig-name descname"><span class="pre">-T</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">--trace</span></span><span class="sig-prename descclassname"> <span class="pre">[[enable=]PATTERN][,events=FILE][,file=FILE]</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-T" title="Link to this definition"></a></dt>
 <dd><p>Specify tracing options.</p>
 <p><code class="docutils literal notranslate"><span class="pre">[enable=]PATTERN</span></code></p>
 <blockquote>
@@ -179,7 +179,7 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-blockdev">
-<span class="sig-name descname"><span class="pre">--blockdev</span></span><span class="sig-prename descclassname"> <span class="pre">BLOCKDEVDEF</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-blockdev" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--blockdev</span></span><span class="sig-prename descclassname"> <span class="pre">BLOCKDEVDEF</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-blockdev" title="Link to this definition"></a></dt>
 <dd><p>is a block node definition. See the <em class="manpage">qemu(1)</em> manual page for a
 description of block node properties and the <em class="manpage">qemu-block-drivers(7)</em>
 manual page for a description of driver-specific parameters.</p>
@@ -187,7 +187,7 @@ manual page for a description of driver-specific parameters.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-chardev">
-<span class="sig-name descname"><span class="pre">--chardev</span></span><span class="sig-prename descclassname"> <span class="pre">CHARDEVDEF</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-chardev" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--chardev</span></span><span class="sig-prename descclassname"> <span class="pre">CHARDEVDEF</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-chardev" title="Link to this definition"></a></dt>
 <dd><p>is a character device definition. See the <em class="manpage">qemu(1)</em> manual page for
 a description of character device properties. A common character device
 definition configures a UNIX domain socket:</p>
@@ -198,7 +198,7 @@ definition configures a UNIX domain socket:</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-export">
-<span class="sig-name descname"><span class="pre">--export</span></span><span class="sig-prename descclassname"> <span class="pre">[type=]nbd,id=&lt;id&gt;,node-name=&lt;node-name&gt;[,name=&lt;export-name&gt;][,writable=on|off][,bitmap=&lt;name&gt;]</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-export" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--export</span></span><span class="sig-prename descclassname"> <span class="pre">[type=]nbd,id=&lt;id&gt;,node-name=&lt;node-name&gt;[,name=&lt;export-name&gt;][,writable=on|off][,bitmap=&lt;name&gt;]</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-export" title="Link to this definition"></a></dt>
 <dt class="sig sig-object std">
 <span class="sig-name descname"><span class="pre">--export</span></span><span class="sig-prename descclassname"> <span class="pre">[type=]vhost-user-blk,id=&lt;id&gt;,node-name=&lt;node-name&gt;,addr.type=unix,addr.path=&lt;socket-path&gt;[,writable=on|off][,logical-block-size=&lt;block-size&gt;][,num-queues=&lt;num-queues&gt;]</span></span></dt>
 <dt class="sig sig-object std">
@@ -257,7 +257,7 @@ virtio_vdpa.ko or attaching them to guests with vhost_vdpa.ko, see
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-monitor">
-<span class="sig-name descname"><span class="pre">--monitor</span></span><span class="sig-prename descclassname"> <span class="pre">MONITORDEF</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-monitor" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--monitor</span></span><span class="sig-prename descclassname"> <span class="pre">MONITORDEF</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-monitor" title="Link to this definition"></a></dt>
 <dd><p>is a QMP monitor definition. See the <em class="manpage">qemu(1)</em> manual page for
 a description of QMP monitor properties. A common QMP monitor definition
 configures a monitor on character device <code class="docutils literal notranslate"><span class="pre">char1</span></code>:</p>
@@ -268,7 +268,7 @@ configures a monitor on character device <code class="docutils literal notransla
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-nbd-server">
-<span class="sig-name descname"><span class="pre">--nbd-server</span></span><span class="sig-prename descclassname"> <span class="pre">addr.type=inet,addr.host=&lt;host&gt;,addr.port=&lt;port&gt;[,tls-creds=&lt;id&gt;][,tls-authz=&lt;id&gt;][,max-connections=&lt;n&gt;]</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-nbd-server" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--nbd-server</span></span><span class="sig-prename descclassname"> <span class="pre">addr.type=inet,addr.host=&lt;host&gt;,addr.port=&lt;port&gt;[,tls-creds=&lt;id&gt;][,tls-authz=&lt;id&gt;][,max-connections=&lt;n&gt;]</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-nbd-server" title="Link to this definition"></a></dt>
 <dt class="sig sig-object std">
 <span class="sig-name descname"><span class="pre">--nbd-server</span></span><span class="sig-prename descclassname"> <span class="pre">addr.type=unix,addr.path=&lt;path&gt;[,tls-creds=&lt;id&gt;][,tls-authz=&lt;id&gt;][,max-connections=&lt;n&gt;]</span></span></dt>
 <dt class="sig sig-object std">
@@ -286,7 +286,7 @@ authz-* secrets (see below).</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-object">
-<span class="sig-name descname"><span class="pre">--object</span></span><span class="sig-prename descclassname"> <span class="pre">help</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-object" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--object</span></span><span class="sig-prename descclassname"> <span class="pre">help</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-object" title="Link to this definition"></a></dt>
 <dt class="sig sig-object std">
 <span class="sig-name descname"><span class="pre">--object</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;type&gt;,help</span></span></dt>
 <dt class="sig sig-object std">
@@ -298,7 +298,7 @@ manual page for a description of the object properties.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-pidfile">
-<span class="sig-name descname"><span class="pre">--pidfile</span></span><span class="sig-prename descclassname"> <span class="pre">PATH</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-pidfile" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--pidfile</span></span><span class="sig-prename descclassname"> <span class="pre">PATH</span></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-pidfile" title="Link to this definition"></a></dt>
 <dd><p>is the path to a file where the daemon writes its pid. This allows scripts to
 stop the daemon by sending a signal:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ kill -SIGTERM $(&lt;path/to/qsd.pid)
@@ -313,7 +313,7 @@ when the pid file is written and clients may begin connecting.</p>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-qemu-storage-daemon-daemonize">
-<span class="sig-name descname"><span class="pre">--daemonize</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-daemonize" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">--daemonize</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-qemu-storage-daemon-daemonize" title="Link to this definition"></a></dt>
 <dd><p>Daemonize the process. The parent process will exit once startup is complete
 (i.e., after the pid file has been or would have been written) or failure
 occurs. Its exit code reflects whether the child has started up successfully
@@ -322,7 +322,7 @@ or failed to do so.</p>
 
 </section>
 <section id="examples">
-<h2>Examples<a class="headerlink" href="#examples" title="Permalink to this heading"></a></h2>
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
 <p>Launch the daemon with QMP monitor socket <code class="docutils literal notranslate"><span class="pre">qmp.sock</span></code> so clients can execute
 QMP commands:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ qemu-storage-daemon \
@@ -390,7 +390,7 @@ file will then appear as a raw image:</p>
 </div>
 </section>
 <section id="see-also">
-<h2>See also<a class="headerlink" href="#see-also" title="Permalink to this heading"></a></h2>
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
 <p><em class="manpage">qemu(1)</em>, <em class="manpage">qemu-block-drivers(7)</em>, <em class="manpage">qemu-storage-daemon-qmp-ref(7)</em></p>
 </section>
 </section>
@@ -406,7 +406,7 @@ file will then appear as a raw image:</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -417,7 +417,7 @@ file will then appear as a raw image:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

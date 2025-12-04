@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Qtest Driver Framework &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/underscore.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
-        <script src="../../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
+      <script src="../../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/custom.js?v=2ab9f71d"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -67,9 +66,10 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="functional.html">Functional testing with Python</a></li>
-<li class="toctree-l3"><a class="reference internal" href="avocado.html">Integration testing with Avocado</a></li>
 <li class="toctree-l3"><a class="reference internal" href="acpi-bits.html">ACPI/SMBIOS testing using biosbits</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ci.html">CI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html">Continuous Integration (CI)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#custom-ci-cd-variables">Custom CI/CD variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ci.html#jobs-on-custom-runners">Jobs on Custom Runners</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="blkdebug.html">Block I/O error injection using <code class="docutils literal notranslate"><span class="pre">blkdebug</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="blkverify.html">Block driver correctness testing with <code class="docutils literal notranslate"><span class="pre">blkverify</span></code></a></li>
@@ -78,8 +78,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../index-api.html">Internal QEMU APIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -101,7 +103,7 @@
           <li class="breadcrumb-item"><a href="qtest.html">QTest Device Emulation Testing Framework</a></li>
       <li class="breadcrumb-item active">Qtest Driver Framework</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/testing/qgraph.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/testing/qgraph.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -110,7 +112,7 @@
            <div itemprop="articleBody">
              
   <section id="qtest-driver-framework">
-<span id="qgraph"></span><h1>Qtest Driver Framework<a class="headerlink" href="#qtest-driver-framework" title="Permalink to this heading"></a></h1>
+<span id="qgraph"></span><h1>Qtest Driver Framework<a class="headerlink" href="#qtest-driver-framework" title="Link to this heading"></a></h1>
 <p>In order to test a specific driver, plain libqos tests need to
 take care of booting QEMU with the right machine and devices.
 This makes each test “hardcoded” for a specific configuration, reducing
@@ -134,12 +136,12 @@ so the sdhci-test should only care of linking its qgraph node with
 that interface. In this way, if the command line of a sdhci driver
 is changed, only the respective qgraph driver node has to be adjusted.</p>
 <section id="qgraph-concepts">
-<h2>QGraph concepts<a class="headerlink" href="#qgraph-concepts" title="Permalink to this heading"></a></h2>
+<h2>QGraph concepts<a class="headerlink" href="#qgraph-concepts" title="Link to this heading"></a></h2>
 <p>The graph is composed by nodes that represent machines, drivers, tests
 and edges that define the relationships between them (<code class="docutils literal notranslate"><span class="pre">CONSUMES</span></code>, <code class="docutils literal notranslate"><span class="pre">PRODUCES</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">CONTAINS</span></code>).</p>
 <section id="nodes">
-<h3>Nodes<a class="headerlink" href="#nodes" title="Permalink to this heading"></a></h3>
+<h3>Nodes<a class="headerlink" href="#nodes" title="Link to this heading"></a></h3>
 <p>A node can be of four types:</p>
 <ul class="simple">
 <li><p><strong>QNODE_MACHINE</strong>:   for example <code class="docutils literal notranslate"><span class="pre">arm/raspi2b</span></code></p></li>
@@ -166,7 +168,7 @@ drivers name, otherwise they won’t be discovered</p></li>
 </ul>
 </section>
 <section id="edges">
-<h3>Edges<a class="headerlink" href="#edges" title="Permalink to this heading"></a></h3>
+<h3>Edges<a class="headerlink" href="#edges" title="Link to this heading"></a></h3>
 <p>An edge relation between two nodes (drivers or machines) <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">Y</span></code> can be:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">CONSUMES</span> <span class="pre">Y</span></code>: <code class="docutils literal notranslate"><span class="pre">Y</span></code> can be plugged into <code class="docutils literal notranslate"><span class="pre">X</span></code></p></li>
@@ -175,7 +177,7 @@ drivers name, otherwise they won’t be discovered</p></li>
 </ul>
 </section>
 <section id="execution-steps">
-<h3>Execution steps<a class="headerlink" href="#execution-steps" title="Permalink to this heading"></a></h3>
+<h3>Execution steps<a class="headerlink" href="#execution-steps" title="Link to this heading"></a></h3>
 <p>The basic framework steps are the following:</p>
 <ul class="simple">
 <li><p>All nodes and edges are created in their respective
@@ -194,7 +196,7 @@ allocated accordingly and the final interface is passed to the test</p></li>
 available and only test that are reached by them will be executed.</p>
 </section>
 <section id="command-line">
-<h3>Command line<a class="headerlink" href="#command-line" title="Permalink to this heading"></a></h3>
+<h3>Command line<a class="headerlink" href="#command-line" title="Link to this heading"></a></h3>
 <p>Command line is built by using node names and optional arguments
 passed by the user when building the edges.</p>
 <p>There are three types of command line arguments:</p>
@@ -246,7 +248,7 @@ devices to be added in QEMU.</p>
 <code class="docutils literal notranslate"><span class="pre">-drive</span> <span class="pre">id=drv0,if=none,file=null-co://,</span> <span class="pre">-device</span> <span class="pre">virtio-scsi-device,id=vs0</span> <span class="pre">-device</span> <span class="pre">scsi-hd,bus=vs0.0,drive=drv0</span></code></p>
 </section>
 <section id="troubleshooting-unavailable-tests">
-<h3>Troubleshooting unavailable tests<a class="headerlink" href="#troubleshooting-unavailable-tests" title="Permalink to this heading"></a></h3>
+<h3>Troubleshooting unavailable tests<a class="headerlink" href="#troubleshooting-unavailable-tests" title="Link to this heading"></a></h3>
 <p>If there is no path from an available machine to a test then that test will be
 unavailable and won’t execute. This can happen if a test or driver did not set
 up its qgraph node correctly. It can also happen if the necessary machine type
@@ -302,7 +304,7 @@ machine type or device.</p>
 </section>
 </section>
 <section id="creating-a-new-driver-and-its-interface">
-<h2>Creating a new driver and its interface<a class="headerlink" href="#creating-a-new-driver-and-its-interface" title="Permalink to this heading"></a></h2>
+<h2>Creating a new driver and its interface<a class="headerlink" href="#creating-a-new-driver-and-its-interface" title="Link to this heading"></a></h2>
 <p>Here we continue the <code class="docutils literal notranslate"><span class="pre">sdhci</span></code> use case, with the following scenario:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">sdhci-test</span></code> aims to test the <code class="docutils literal notranslate"><span class="pre">read[q,w],</span> <span class="pre">writeq</span></code> functions
@@ -638,7 +640,7 @@ libqos_init(qsdhci_register_nodes);
 </div>
 </section>
 <section id="adding-a-new-test">
-<h2>Adding a new test<a class="headerlink" href="#adding-a-new-test" title="Permalink to this heading"></a></h2>
+<h2>Adding a new test<a class="headerlink" href="#adding-a-new-test" title="Link to this heading"></a></h2>
 <p>Given the above setup, adding a new test is very simple.
 <code class="docutils literal notranslate"><span class="pre">sdhci-test</span></code>, taken from <code class="docutils literal notranslate"><span class="pre">tests/qtest/sdhci-test.c</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">static</span> <span class="n">void</span> <span class="n">check_capab_sdma</span><span class="p">(</span><span class="n">QSDHCI</span> <span class="o">*</span><span class="n">s</span><span class="p">,</span> <span class="nb">bool</span> <span class="n">supported</span><span class="p">)</span>
@@ -711,10 +713,10 @@ a valid test path will be:
 <p>Additional examples are also in <code class="docutils literal notranslate"><span class="pre">test-qgraph.c</span></code></p>
 </section>
 <section id="qgraph-api-reference">
-<h2>Qgraph API reference<a class="headerlink" href="#qgraph-api-reference" title="Permalink to this heading"></a></h2>
+<h2>Qgraph API reference<a class="headerlink" href="#qgraph-api-reference" title="Link to this heading"></a></h2>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.QOSGraphEdgeOptions">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QOSGraphEdgeOptions</span></span></span><a class="headerlink" href="#c.QOSGraphEdgeOptions" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QOSGraphEdgeOptions</span></span></span><a class="headerlink" href="#c.QOSGraphEdgeOptions" title="Link to this definition"></a><br /></dt>
 <dd><p>Edge options to be passed to the contains/consumes *_args function.</p>
 </dd></dl>
 
@@ -759,7 +761,7 @@ devices with same node name</p>
 </dl>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.QOSGraphTestOptions">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QOSGraphTestOptions</span></span></span><a class="headerlink" href="#c.QOSGraphTestOptions" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QOSGraphTestOptions</span></span></span><a class="headerlink" href="#c.QOSGraphTestOptions" title="Link to this definition"></a><br /></dt>
 <dd><p>Test options to be passed to the test functions.</p>
 </dd></dl>
 
@@ -791,7 +793,7 @@ and modify the argument to the test function.</p>
 </dl>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.QOSGraphObject">
-<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QOSGraphObject</span></span></span><a class="headerlink" href="#c.QOSGraphObject" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">QOSGraphObject</span></span></span><a class="headerlink" href="#c.QOSGraphObject" title="Link to this definition"></a><br /></dt>
 <dd><p>Each driver, test or machine of this framework will have a QOSGraphObject as first field.</p>
 </dd></dl>
 
@@ -841,7 +843,7 @@ children</p>
 in different stages of the framework:</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_graph_init">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_graph_init</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_graph_init" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_graph_init</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_graph_init" title="Link to this definition"></a><br /></dt>
 <dd><p>initialize the framework, creates two hash tables: one for the nodes and another for the edges.</p>
 </dd></dl>
 
@@ -852,7 +854,7 @@ in different stages of the framework:</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_graph_destroy">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_graph_destroy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_graph_destroy" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_graph_destroy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_graph_destroy" title="Link to this definition"></a><br /></dt>
 <dd><p>deallocates all the hash tables, freeing all nodes and edges.</p>
 </dd></dl>
 
@@ -863,7 +865,7 @@ in different stages of the framework:</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_node_destroy">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_destroy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_destroy" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_destroy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_destroy" title="Link to this definition"></a><br /></dt>
 <dd><p>removes and frees a node from the nodes hash table.</p>
 </dd></dl>
 
@@ -874,7 +876,7 @@ in different stages of the framework:</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_edge_destroy">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_edge_destroy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_edge_destroy" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_edge_destroy</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">key</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_edge_destroy" title="Link to this definition"></a><br /></dt>
 <dd><p>removes and frees an edge from the edges hash table.</p>
 </dd></dl>
 
@@ -885,7 +887,7 @@ in different stages of the framework:</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_add_test">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_add_test</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">interface</span></span>, <span class="n"><span class="pre">QOSTestFunc</span></span><span class="w"> </span><span class="n"><span class="pre">test_func</span></span>, <a class="reference internal" href="#c.QOSGraphTestOptions" title="QOSGraphTestOptions"><span class="n"><span class="pre">QOSGraphTestOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_add_test" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_add_test</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">interface</span></span>, <span class="n"><span class="pre">QOSTestFunc</span></span><span class="w"> </span><span class="n"><span class="pre">test_func</span></span>, <a class="reference internal" href="#c.QOSGraphTestOptions" title="QOSGraphTestOptions"><span class="n"><span class="pre">QOSGraphTestOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_add_test" title="Link to this definition"></a><br /></dt>
 <dd><p>adds a test node <strong>name</strong> to the nodes hash table.</p>
 </dd></dl>
 
@@ -909,7 +911,7 @@ add an optional <strong>opts</strong> (see <code class="docutils literal notrans
 to <strong>test_func</strong></p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_node_create_machine">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_create_machine</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">QOSCreateMachineFunc</span></span><span class="w"> </span><span class="n"><span class="pre">function</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_create_machine" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_create_machine</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">QOSCreateMachineFunc</span></span><span class="w"> </span><span class="n"><span class="pre">function</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_create_machine" title="Link to this definition"></a><br /></dt>
 <dd><p>creates the machine <strong>name</strong> and adds it to the node hash table.</p>
 </dd></dl>
 
@@ -925,7 +927,7 @@ to <strong>test_func</strong></p>
 as constructor</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_node_create_machine_args">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_create_machine_args</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">QOSCreateMachineFunc</span></span><span class="w"> </span><span class="n"><span class="pre">function</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_create_machine_args" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_create_machine_args</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">QOSCreateMachineFunc</span></span><span class="w"> </span><span class="n"><span class="pre">function</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_create_machine_args" title="Link to this definition"></a><br /></dt>
 <dd><p>same as qos_node_create_machine, but with the possibility to add an optional “, <strong>opts</strong>” after -M machine command line.</p>
 </dd></dl>
 
@@ -940,7 +942,7 @@ as constructor</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_node_create_driver">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_create_driver</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">QOSCreateDriverFunc</span></span><span class="w"> </span><span class="n"><span class="pre">function</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_create_driver" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_create_driver</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="n"><span class="pre">QOSCreateDriverFunc</span></span><span class="w"> </span><span class="n"><span class="pre">function</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_create_driver" title="Link to this definition"></a><br /></dt>
 <dd><p>creates the driver <strong>name</strong> and adds it to the node hash table.</p>
 </dd></dl>
 
@@ -956,7 +958,7 @@ as constructor</p>
 as constructor</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_node_create_driver_named">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_create_driver_named</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qemu_name</span></span>, <span class="n"><span class="pre">QOSCreateDriverFunc</span></span><span class="w"> </span><span class="n"><span class="pre">function</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_create_driver_named" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_create_driver_named</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qemu_name</span></span>, <span class="n"><span class="pre">QOSCreateDriverFunc</span></span><span class="w"> </span><span class="n"><span class="pre">function</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_create_driver_named" title="Link to this definition"></a><br /></dt>
 <dd><p>behaves as qos_node_create_driver() with the extension of allowing to specify a different node name vs. associated QEMU device name.</p>
 </dd></dl>
 
@@ -976,7 +978,7 @@ several instances of the same QEMU device. You are free to choose a custom
 node name, however the chosen node name must always be unique.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_node_contains">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_contains</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">container</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">contained</span></span>, <a class="reference internal" href="#c.QOSGraphEdgeOptions" title="QOSGraphEdgeOptions"><span class="n"><span class="pre">QOSGraphEdgeOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span>, <span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_contains" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_contains</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">container</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">contained</span></span>, <a class="reference internal" href="#c.QOSGraphEdgeOptions" title="QOSGraphEdgeOptions"><span class="n"><span class="pre">QOSGraphEdgeOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span>, <span class="p"><span class="pre">...</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_contains" title="Link to this definition"></a><br /></dt>
 <dd><p>creates one or more edges of type QEDGE_CONTAINS and adds them to the edge list mapped to <strong>container</strong> in the edge hash table.</p>
 </dd></dl>
 
@@ -1015,7 +1017,7 @@ should implement a case for “emmc” and “sdcard”.</p>
 to <strong>contained</strong> constructor to properly initialize it.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_node_produces">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_produces</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">producer</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">interface</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_produces" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_produces</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">producer</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">interface</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_produces" title="Link to this definition"></a><br /></dt>
 <dd><p>creates an edge of type QEDGE_PRODUCES and adds it to the edge list mapped to <strong>producer</strong> in the edge hash table.</p>
 </dd></dl>
 
@@ -1030,7 +1032,7 @@ to <strong>contained</strong> constructor to properly initialize it.</p>
 <p>This edge will have <strong>producer</strong> as source and <strong>interface</strong> as destination.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_node_consumes">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_consumes</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">consumer</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">interface</span></span>, <a class="reference internal" href="#c.QOSGraphEdgeOptions" title="QOSGraphEdgeOptions"><span class="n"><span class="pre">QOSGraphEdgeOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_consumes" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_node_consumes</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">consumer</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">interface</span></span>, <a class="reference internal" href="#c.QOSGraphEdgeOptions" title="QOSGraphEdgeOptions"><span class="n"><span class="pre">QOSGraphEdgeOptions</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">opts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_node_consumes" title="Link to this definition"></a><br /></dt>
 <dd><p>creates an edge of type QEDGE_CONSUMED_BY and adds it to the edge list mapped to <strong>interface</strong> in the edge hash table.</p>
 </dd></dl>
 
@@ -1049,7 +1051,7 @@ It also has the possibility to add an optional <strong>opts</strong>
 (see <code class="docutils literal notranslate"><span class="pre">QOSGraphEdgeOptions</span></code>)</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_invalidate_command_line">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_invalidate_command_line</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_invalidate_command_line" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_invalidate_command_line</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_invalidate_command_line" title="Link to this definition"></a><br /></dt>
 <dd><p>invalidates current command line, so that qgraph framework cannot try to cache the current command line and forces QEMU to restart.</p>
 </dd></dl>
 
@@ -1060,7 +1062,7 @@ It also has the possibility to add an optional <strong>opts</strong>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_get_current_command_line">
-<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qos_get_current_command_line</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_get_current_command_line" title="Permalink to this definition"></a><br /></dt>
+<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qos_get_current_command_line</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_get_current_command_line" title="Link to this definition"></a><br /></dt>
 <dd><p>return the command line required by the machine and driver objects. This is the same string that was passed to the test’s “before” callback, if any.</p>
 </dd></dl>
 
@@ -1071,7 +1073,7 @@ It also has the possibility to add an optional <strong>opts</strong>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_allocate_objects">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qos_allocate_objects</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qts</span></span>, <span class="n"><span class="pre">QGuestAllocator</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">p_alloc</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_allocate_objects" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qos_allocate_objects</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qts</span></span>, <span class="n"><span class="pre">QGuestAllocator</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">p_alloc</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_allocate_objects" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><strong>Parameters</strong></p>
@@ -1088,7 +1090,7 @@ path, but relative to the QTestState <strong>qts</strong>.</p>
 the test function, but relative to <strong>qts</strong>.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_object_destroy">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_object_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">obj</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_object_destroy" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_object_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">obj</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_object_destroy" title="Link to this definition"></a><br /></dt>
 <dd><p>calls the destructor for <strong>obj</strong></p>
 </dd></dl>
 
@@ -1099,7 +1101,7 @@ the test function, but relative to <strong>qts</strong>.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_object_queue_destroy">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_object_queue_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">obj</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_object_queue_destroy" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_object_queue_destroy</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">obj</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_object_queue_destroy" title="Link to this definition"></a><br /></dt>
 <dd><p>queue the destructor for <strong>obj</strong> so that it is called at the end of the test</p>
 </dd></dl>
 
@@ -1110,7 +1112,7 @@ the test function, but relative to <strong>qts</strong>.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_object_start_hw">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_object_start_hw</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">obj</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_object_start_hw" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_object_start_hw</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">obj</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_object_start_hw" title="Link to this definition"></a><br /></dt>
 <dd><p>calls the start_hw function for <strong>obj</strong></p>
 </dd></dl>
 
@@ -1121,7 +1123,7 @@ the test function, but relative to <strong>qts</strong>.</p>
 </dl>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_machine_new">
-<a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qos_machine_new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QOSGraphNode</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">node</span></span>, <span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_machine_new" title="Permalink to this definition"></a><br /></dt>
+<a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qos_machine_new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QOSGraphNode</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">node</span></span>, <span class="n"><span class="pre">QTestState</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">qts</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_machine_new" title="Link to this definition"></a><br /></dt>
 <dd><p>instantiate a new machine node</p>
 </dd></dl>
 
@@ -1136,7 +1138,7 @@ the test function, but relative to <strong>qts</strong>.</p>
 <p>Returns a machine object.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_driver_new">
-<a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qos_driver_new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QOSGraphNode</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">node</span></span>, <a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">parent</span></span>, <span class="n"><span class="pre">QGuestAllocator</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">alloc</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_driver_new" title="Permalink to this definition"></a><br /></dt>
+<a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qos_driver_new</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">QOSGraphNode</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">node</span></span>, <a class="reference internal" href="#c.QOSGraphObject" title="QOSGraphObject"><span class="n"><span class="pre">QOSGraphObject</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">parent</span></span>, <span class="n"><span class="pre">QGuestAllocator</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">alloc</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">arg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_driver_new" title="Link to this definition"></a><br /></dt>
 <dd><p>instantiate a new driver node</p>
 </dd></dl>
 
@@ -1155,7 +1157,7 @@ the test function, but relative to <strong>qts</strong>.</p>
 <p>Calls the constructor for the driver object.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.qos_dump_graph">
-<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_dump_graph</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_dump_graph" title="Permalink to this definition"></a><br /></dt>
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qos_dump_graph</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.qos_dump_graph" title="Link to this definition"></a><br /></dt>
 <dd><p>prints all currently existing nodes and edges to stdout. Just for debugging purposes.</p>
 </dd></dl>
 
@@ -1192,7 +1194,7 @@ a certain feature).</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -1203,7 +1205,7 @@ a certain feature).</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

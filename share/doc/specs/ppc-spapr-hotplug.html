@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>sPAPR Dynamic Reconfiguration &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -76,6 +75,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../system/targets.html">QEMU System Emulator Targets</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../system/target-arm.html">Arm System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../system/target-avr.html">AVR System emulator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system/target-loongarch.html">LoongArch System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../system/target-m68k.html">ColdFire System emulator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../system/target-mips.html">MIPS System emulator</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../system/target-ppc.html">PowerPC System emulator</a><ul class="current">
@@ -95,7 +95,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../system/security.html">Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../system/multi-process.html">Multi-process QEMU</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../system/confidential-guest-support.html">Confidential Guest Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../system/vm-templating.html">QEMU VM templating</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system/sriov.html">Compsable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -103,6 +105,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interop/index.html">System Emulation Management and Interoperability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="index.html">System Emulation Guest Hardware Specifications</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../devel/index.html">Developer Information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -125,7 +128,7 @@
           <li class="breadcrumb-item"><a href="../system/ppc/pseries.html">pSeries family boards (<code class="docutils literal notranslate"><span class="pre">pseries</span></code>)</a></li>
       <li class="breadcrumb-item active">sPAPR Dynamic Reconfiguration</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/specs/ppc-spapr-hotplug.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/specs/ppc-spapr-hotplug.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -134,7 +137,7 @@
            <div itemprop="articleBody">
              
   <section id="spapr-dynamic-reconfiguration">
-<h1>sPAPR Dynamic Reconfiguration<a class="headerlink" href="#spapr-dynamic-reconfiguration" title="Permalink to this heading"></a></h1>
+<h1>sPAPR Dynamic Reconfiguration<a class="headerlink" href="#spapr-dynamic-reconfiguration" title="Link to this heading"></a></h1>
 <p>sPAPR or pSeries guests make use of a facility called dynamic reconfiguration
 to handle hot plugging of dynamic “physical” resources like PCI cards, or
 “logical”/para-virtual resources like memory, CPUs, and “physical”
@@ -144,14 +147,14 @@ are documented extensively in section 13 of the Linux on Power Architecture
 Reference document (<a class="reference internal" href="../system/ppc/pseries.html#lopar" id="id1"><span>[LoPAR]</span></a>). This document provides a summary of that
 information as it applies to the implementation within QEMU.</p>
 <section id="dynamic-reconfiguration-connectors">
-<h2>Dynamic-reconfiguration Connectors<a class="headerlink" href="#dynamic-reconfiguration-connectors" title="Permalink to this heading"></a></h2>
+<h2>Dynamic-reconfiguration Connectors<a class="headerlink" href="#dynamic-reconfiguration-connectors" title="Link to this heading"></a></h2>
 <p>To manage hot plug/unplug of these resources, a firmware abstraction known as
 a Dynamic Resource Connector (DRC) is used to assign a particular dynamic
 resource to the guest, and provide an interface for the guest to manage
 configuration/removal of the resource associated with it.</p>
 </section>
 <section id="device-tree-description-of-drcs">
-<h2>Device tree description of DRCs<a class="headerlink" href="#device-tree-description-of-drcs" title="Permalink to this heading"></a></h2>
+<h2>Device tree description of DRCs<a class="headerlink" href="#device-tree-description-of-drcs" title="Link to this heading"></a></h2>
 <p>A set of four Open Firmware device tree array properties are used to describe
 the name/index/power-domain/type of each DRC allocated to a guest at
 boot time. There may be multiple sets of these arrays, rooted at different
@@ -164,7 +167,7 @@ for hot plugged resources described under <a class="reference internal" href="#g
 describes the DRC identified by the element in the corresponding position
 of <code class="docutils literal notranslate"><span class="pre">ibm,drc-indexes</span></code>:</p>
 <section id="ibm-drc-names">
-<h3><code class="docutils literal notranslate"><span class="pre">ibm,drc-names</span></code><a class="headerlink" href="#ibm-drc-names" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">ibm,drc-names</span></code><a class="headerlink" href="#ibm-drc-names" title="Link to this heading"></a></h3>
 <blockquote>
 <div><p>First 4-bytes: big-endian (BE) encoded integer denoting the number of entries.</p>
 <p>Each entry: a NULL-terminated <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> string encoded as a byte array.</p>
@@ -188,7 +191,7 @@ and in our case amounts to using <code class="docutils literal notranslate"><spa
 </div></blockquote>
 </section>
 <section id="ibm-drc-indexes">
-<h3><code class="docutils literal notranslate"><span class="pre">ibm,drc-indexes</span></code><a class="headerlink" href="#ibm-drc-indexes" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">ibm,drc-indexes</span></code><a class="headerlink" href="#ibm-drc-indexes" title="Link to this heading"></a></h3>
 <blockquote>
 <div><p>First 4-bytes: BE-encoded integer denoting the number of entries.</p>
 <p>Each 4-byte entry: BE-encoded <code class="docutils literal notranslate"><span class="pre">&lt;index&gt;</span></code> integer that is unique across all
@@ -213,7 +216,7 @@ across all resources of specified type.</p>
 </div></blockquote>
 </section>
 <section id="ibm-drc-power-domains">
-<h3><code class="docutils literal notranslate"><span class="pre">ibm,drc-power-domains</span></code><a class="headerlink" href="#ibm-drc-power-domains" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">ibm,drc-power-domains</span></code><a class="headerlink" href="#ibm-drc-power-domains" title="Link to this heading"></a></h3>
 <blockquote>
 <div><p>First 4-bytes: BE-encoded integer denoting the number of entries.</p>
 <p>Each 4-byte entry: 32-bit, BE-encoded <code class="docutils literal notranslate"><span class="pre">&lt;index&gt;</span></code> integer that specifies the
@@ -224,7 +227,7 @@ special value of <code class="docutils literal notranslate"><span class="pre">-1
 </div></blockquote>
 </section>
 <section id="ibm-drc-types">
-<h3><code class="docutils literal notranslate"><span class="pre">ibm,drc-types</span></code><a class="headerlink" href="#ibm-drc-types" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">ibm,drc-types</span></code><a class="headerlink" href="#ibm-drc-types" title="Link to this heading"></a></h3>
 <blockquote>
 <div><p>First 4-bytes: BE-encoded integer denoting the number of entries.</p>
 <p>Each entry: a NULL-terminated <code class="docutils literal notranslate"><span class="pre">&lt;type&gt;</span></code> string encoded as a byte array.
@@ -240,13 +243,13 @@ special value of <code class="docutils literal notranslate"><span class="pre">-1
 </section>
 </section>
 <section id="guest-host-interface-to-manage-dynamic-resources">
-<span id="guest-host-interface"></span><h2>Guest-&gt;Host interface to manage dynamic resources<a class="headerlink" href="#guest-host-interface-to-manage-dynamic-resources" title="Permalink to this heading"></a></h2>
+<span id="guest-host-interface"></span><h2>Guest-&gt;Host interface to manage dynamic resources<a class="headerlink" href="#guest-host-interface-to-manage-dynamic-resources" title="Link to this heading"></a></h2>
 <p>Each DRC is given a globally unique DRC index, and resources associated with a
 particular DRC are configured/managed by the guest via a number of RTAS calls
 which reference individual DRCs based on the DRC index. This can be considered
 the guest-&gt;host interface.</p>
 <section id="rtas-set-power-level">
-<h3><code class="docutils literal notranslate"><span class="pre">rtas-set-power-level</span></code><a class="headerlink" href="#rtas-set-power-level" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">rtas-set-power-level</span></code><a class="headerlink" href="#rtas-set-power-level" title="Link to this heading"></a></h3>
 <p>Set the power level for a specified power domain.</p>
 <blockquote>
 <div><p><code class="docutils literal notranslate"><span class="pre">arg[0]</span></code>: integer identifying power domain.</p>
@@ -256,7 +259,7 @@ the guest-&gt;host interface.</p>
 </div></blockquote>
 </section>
 <section id="rtas-get-power-level">
-<h3><code class="docutils literal notranslate"><span class="pre">rtas-get-power-level</span></code><a class="headerlink" href="#rtas-get-power-level" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">rtas-get-power-level</span></code><a class="headerlink" href="#rtas-get-power-level" title="Link to this heading"></a></h3>
 <p>Get the power level for a specified power domain.</p>
 <blockquote>
 <div><p><code class="docutils literal notranslate"><span class="pre">arg[0]</span></code>: integer identifying power domain.</p>
@@ -265,7 +268,7 @@ the guest-&gt;host interface.</p>
 </div></blockquote>
 </section>
 <section id="rtas-set-indicator">
-<h3><code class="docutils literal notranslate"><span class="pre">rtas-set-indicator</span></code><a class="headerlink" href="#rtas-set-indicator" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">rtas-set-indicator</span></code><a class="headerlink" href="#rtas-set-indicator" title="Link to this heading"></a></h3>
 <p>Set the state of an indicator or sensor.</p>
 <blockquote>
 <div><p><code class="docutils literal notranslate"><span class="pre">arg[0]</span></code>: integer identifying sensor/indicator type.</p>
@@ -313,7 +316,7 @@ not currently allocated to the guest OS. Unused in QEMU.</p>
 </ul>
 </section>
 <section id="rtas-get-sensor-state">
-<h3><code class="docutils literal notranslate"><span class="pre">rtas-get-sensor-state:</span></code><a class="headerlink" href="#rtas-get-sensor-state" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">rtas-get-sensor-state:</span></code><a class="headerlink" href="#rtas-get-sensor-state" title="Link to this heading"></a></h3>
 <p>Used to read an indicator or sensor value.</p>
 <blockquote>
 <div><p><code class="docutils literal notranslate"><span class="pre">arg[0]</span></code>: integer identifying sensor/indicator type.</p>
@@ -357,7 +360,7 @@ distinct however.</p>
 </div></blockquote>
 </section>
 <section id="rtas-ibm-configure-connector">
-<h3><code class="docutils literal notranslate"><span class="pre">rtas-ibm-configure-connector</span></code><a class="headerlink" href="#rtas-ibm-configure-connector" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">rtas-ibm-configure-connector</span></code><a class="headerlink" href="#rtas-ibm-configure-connector" title="Link to this heading"></a></h3>
 <p>Used to fetch an OpenFirmware device tree description of the resource associated
 with a particular DRC.</p>
 <blockquote>
@@ -404,7 +407,7 @@ Work area (<code class="docutils literal notranslate"><span class="pre">wa</span
 </section>
 </section>
 <section id="hot-plug-unplug-events">
-<h2>Hot plug/unplug events<a class="headerlink" href="#hot-plug-unplug-events" title="Permalink to this heading"></a></h2>
+<h2>Hot plug/unplug events<a class="headerlink" href="#hot-plug-unplug-events" title="Link to this heading"></a></h2>
 <p>For most DR operations, the hypervisor will issue host-&gt;guest add/remove events
 using the EPOW/check-exception notification framework, where the host issues a
 check-exception interrupt, then provides an RTAS event log via an
@@ -435,7 +438,7 @@ guest’s device tree using the standard format described in <a class="reference
 section B.5.12.2.</p>
 </section>
 <section id="hot-plug-unplug-event-structure">
-<span id="id6"></span><h2>Hot plug/unplug event structure<a class="headerlink" href="#hot-plug-unplug-event-structure" title="Permalink to this heading"></a></h2>
+<span id="id6"></span><h2>Hot plug/unplug event structure<a class="headerlink" href="#hot-plug-unplug-event-structure" title="Link to this heading"></a></h2>
 <p>The hot plug specific payload in QEMU is implemented as follows (with all values
 encoded in big-endian format):</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">rtas_event_log_v6_hp</span><span class="w"> </span><span class="p">{</span>
@@ -506,7 +509,7 @@ encoded in big-endian format):</p>
 </div>
 </section>
 <section id="ibm-lrdr-capacity">
-<h2><code class="docutils literal notranslate"><span class="pre">ibm,lrdr-capacity</span></code><a class="headerlink" href="#ibm-lrdr-capacity" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">ibm,lrdr-capacity</span></code><a class="headerlink" href="#ibm-lrdr-capacity" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">ibm,lrdr-capacity</span></code> is a property in the /rtas device tree node that
 identifies the dynamic reconfiguration capabilities of the guest. It consists
 of a triple consisting of <code class="docutils literal notranslate"><span class="pre">&lt;phys&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;size&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;maxcpus&gt;</span></code>.</p>
@@ -522,7 +525,7 @@ processors that the guest can have.</p>
 guest.</p>
 </section>
 <section id="ibm-dynamic-reconfiguration-memory">
-<h2><code class="docutils literal notranslate"><span class="pre">ibm,dynamic-reconfiguration-memory</span></code><a class="headerlink" href="#ibm-dynamic-reconfiguration-memory" title="Permalink to this heading"></a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">ibm,dynamic-reconfiguration-memory</span></code><a class="headerlink" href="#ibm-dynamic-reconfiguration-memory" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">ibm,dynamic-reconfiguration-memory</span></code> is a device tree node that represents
 dynamically reconfigurable logical memory blocks (LMB). This node is generated
 only when the guest advertises the support for it via
@@ -531,11 +534,11 @@ reconfigurable is represented by <code class="docutils literal notranslate"><spa
 that are of interest to the sPAPR memory hotplug implementation in QEMU are
 described here.</p>
 <section id="ibm-lmb-size">
-<h3><code class="docutils literal notranslate"><span class="pre">ibm,lmb-size</span></code><a class="headerlink" href="#ibm-lmb-size" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">ibm,lmb-size</span></code><a class="headerlink" href="#ibm-lmb-size" title="Link to this heading"></a></h3>
 <p>This 64-bit integer defines the size of each dynamically reconfigurable LMB.</p>
 </section>
 <section id="ibm-associativity-lookup-arrays">
-<h3><code class="docutils literal notranslate"><span class="pre">ibm,associativity-lookup-arrays</span></code><a class="headerlink" href="#ibm-associativity-lookup-arrays" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">ibm,associativity-lookup-arrays</span></code><a class="headerlink" href="#ibm-associativity-lookup-arrays" title="Link to this heading"></a></h3>
 <p>This property defines a lookup array in which the NUMA associativity
 information for each LMB can be found. It is a property encoded array
 that begins with an integer M, the number of associativity lists followed
@@ -548,7 +551,7 @@ associativity list to use for the LMB. This index value for each LMB is defined
 in <code class="docutils literal notranslate"><span class="pre">ibm,dynamic-memory</span></code> property.</p>
 </section>
 <section id="ibm-dynamic-memory">
-<h3><code class="docutils literal notranslate"><span class="pre">ibm,dynamic-memory</span></code><a class="headerlink" href="#ibm-dynamic-memory" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">ibm,dynamic-memory</span></code><a class="headerlink" href="#ibm-dynamic-memory" title="Link to this heading"></a></h3>
 <p>This property describes the dynamically reconfigurable memory. It is a
 property encoded array that has an integer N, the number of LMBs followed
 by N LMB list entries.</p>
@@ -567,7 +570,7 @@ the LMB is assigned to the partition as of boot time.</p></li>
 </ul>
 </section>
 <section id="ibm-dynamic-memory-v2">
-<h3><code class="docutils literal notranslate"><span class="pre">ibm,dynamic-memory-v2</span></code><a class="headerlink" href="#ibm-dynamic-memory-v2" title="Permalink to this heading"></a></h3>
+<h3><code class="docutils literal notranslate"><span class="pre">ibm,dynamic-memory-v2</span></code><a class="headerlink" href="#ibm-dynamic-memory-v2" title="Link to this heading"></a></h3>
 <p>This property describes the dynamically reconfigurable memory. This is
 an alternate and newer way to describe dynamically reconfigurable memory.
 It is a property encoded array that has an integer N (the number of
@@ -599,7 +602,7 @@ the LMBs in this set.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -610,7 +613,7 @@ the LMBs in this set.</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

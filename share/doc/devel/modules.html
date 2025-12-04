@@ -1,22 +1,24 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QEMU modules &mdash; QEMU  documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
-    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
-        <script src="../_static/custom.js"></script>
+    <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
+      <script src="../_static/jquery.js?v=8dae8fb0"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b5cce75"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/custom.js?v=2ab9f71d"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -36,9 +38,6 @@
             QEMU
               <img src="../_static/qemu_128x128.png" class="logo" alt="Logo"/>
           </a>
-              <div class="version">
-                9.2.0
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -74,8 +73,10 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="index-internals.html">Internal Subsystem Information</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index-tcg.html">TCG Emulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebase.html">Codebase</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 </ul>
 
         </div>
@@ -96,7 +97,7 @@
           <li class="breadcrumb-item"><a href="index-api.html">Internal QEMU APIs</a></li>
       <li class="breadcrumb-item active">QEMU modules</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://gitlab.com/qemu-project/qemu/blob/master/docs/devel/modules.rst" class="fa fa-gitlab"> Edit on GitLab</a>
+            <a href="https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/modules.rst">View page source</a>
       </li>
   </ul>
   <hr/>
@@ -105,7 +106,7 @@
            <div itemprop="articleBody">
              
   <section id="qemu-modules">
-<h1>QEMU modules<a class="headerlink" href="#qemu-modules" title="Permalink to this heading"></a></h1>
+<h1>QEMU modules<a class="headerlink" href="#qemu-modules" title="Link to this heading"></a></h1>
 <p><strong>module info annotation macros</strong></p>
 <p><code class="docutils literal notranslate"><span class="pre">scripts/modinfo-collect.py</span></code> will collect module info,
 using the preprocessor and -DQEMU_MODINFO.</p>
@@ -116,7 +117,7 @@ dependencies and QOM objects implemented by modules.</p>
 script results.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.module_obj">
-<span class="sig-name descname"><span class="n"><span class="pre">module_obj</span></span></span><a class="headerlink" href="#c.module_obj" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">module_obj</span></span></span><a class="headerlink" href="#c.module_obj" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><code class="docutils literal notranslate"><span class="pre">module_obj</span> <span class="pre">(name)</span></code></p>
@@ -129,7 +130,7 @@ script results.</p>
 <p>This module implements QOM type <strong>name</strong>.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.module_dep">
-<span class="sig-name descname"><span class="n"><span class="pre">module_dep</span></span></span><a class="headerlink" href="#c.module_dep" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">module_dep</span></span></span><a class="headerlink" href="#c.module_dep" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><code class="docutils literal notranslate"><span class="pre">module_dep</span> <span class="pre">(name)</span></code></p>
@@ -142,7 +143,7 @@ script results.</p>
 <p>This module depends on module <strong>name</strong>.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.module_arch">
-<span class="sig-name descname"><span class="n"><span class="pre">module_arch</span></span></span><a class="headerlink" href="#c.module_arch" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">module_arch</span></span></span><a class="headerlink" href="#c.module_arch" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><code class="docutils literal notranslate"><span class="pre">module_arch</span> <span class="pre">(name)</span></code></p>
@@ -159,7 +160,7 @@ restricted.  Use case example: the ccw bus is implemented by s390x
 only.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.module_opts">
-<span class="sig-name descname"><span class="n"><span class="pre">module_opts</span></span></span><a class="headerlink" href="#c.module_opts" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">module_opts</span></span></span><a class="headerlink" href="#c.module_opts" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><code class="docutils literal notranslate"><span class="pre">module_opts</span> <span class="pre">(name)</span></code></p>
@@ -172,7 +173,7 @@ only.</p>
 <p>This module registers QemuOpts <strong>name</strong>.</p>
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.module_kconfig">
-<span class="sig-name descname"><span class="n"><span class="pre">module_kconfig</span></span></span><a class="headerlink" href="#c.module_kconfig" title="Permalink to this definition"></a><br /></dt>
+<span class="sig-name descname"><span class="n"><span class="pre">module_kconfig</span></span></span><a class="headerlink" href="#c.module_kconfig" title="Link to this definition"></a><br /></dt>
 <dd></dd></dl>
 
 <p><code class="docutils literal notranslate"><span class="pre">module_kconfig</span> <span class="pre">(name)</span></code></p>
@@ -197,7 +198,7 @@ enabled in Kconfig.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, The QEMU Project Developers.</p>
+    <p>&#169; Copyright 2025, The QEMU Project Developers.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
@@ -208,7 +209,7 @@ enabled in Kconfig.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 9.2.0.</p>
+<p>This documentation is for QEMU version 10.1.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the
