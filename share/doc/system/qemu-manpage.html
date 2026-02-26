@@ -9,7 +9,7 @@
   <title>QEMU User Documentation &mdash; QEMU  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
-      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=b3ae9cc8" />
 
   
     <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
@@ -165,10 +165,10 @@ QEMU will support machine types from many previous versions.</p>
 <p>Supported machine properties are:</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">accel=accels1[:accels2[:...]]</span></code></dt><dd><p>This is used to enable an accelerator. Depending on the target
-architecture, kvm, xen, hvf, nvmm, whpx or tcg can be available.
-By default, tcg is used. If there is more than one accelerator
-specified, the next one is used if the previous one fails to
-initialize.</p>
+architecture, kvm, xen, hvf, nvmm, whpx, mshv or tcg can be
+available. By default, tcg is used. If there is more than one
+accelerator specified, the next one is used if the previous one
+fails to initialize.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">vmport=on|off|auto</span></code></dt><dd><p>Enables emulation of VMWare IO port, for vmmouse etc. auto says
 to select the value based on accel and i8042. For accel=xen or
@@ -285,8 +285,8 @@ cache is per <code class="docutils literal notranslate"><span class="pre">die</s
 selection)</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-accel</span> <span class="pre">name[,prop=value[,...]]</span></code></dt><dd><p>This is used to enable an accelerator. Depending on the target
-architecture, kvm, xen, hvf, nvmm, whpx or tcg can be available. By
-default, tcg is used. If there is more than one accelerator
+architecture, kvm, xen, hvf, nvmm, whpx, mshv or tcg can be available.
+By default, tcg is used. If there is more than one accelerator
 specified, the next one is used if the previous one fails to
 initialize.</p>
 <dl class="simple">
@@ -947,6 +947,34 @@ It supports below options:</p>
 virtio-iommu. If host, the granule matches the host page size.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">aw-bits=val</span></code> (val between 32 and 64, default depends on machine)</dt><dd><p>This decides the address width of the IOVA address space.</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">arm-smmuv3,primary-bus=id</span></code></dt><dd><p>This is only supported by <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">virt</span></code> (ARM).</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">primary-bus=id</span></code></dt><dd><p>Accepts either the default root complex (pcie.0) or a
+pxb-pcie based root complex.</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">amd-iommu[,option=...]</span></code></dt><dd><p>Enables emulation of an AMD-Vi I/O Memory Management Unit (IOMMU).
+Only available with <code class="docutils literal notranslate"><span class="pre">-machine</span> <span class="pre">q35</span></code>, it supports the following options:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">dma-remap=on|off</span></code> (default: off)</dt><dd><p>Support for DMA address translation and access permission checking for
+guests attaching passthrough devices to paging domains, using the AMD v1
+I/O Page Table format. This enables <code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">vfio-pci,...</span></code> to work
+correctly with a guest using the DMA remapping feature of the vIOMMU.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">intremap=on|off</span></code> (default: auto)</dt><dd><p>Generic x86 IOMMU functionality implemented by <code class="docutils literal notranslate"><span class="pre">amd-iommu</span></code> device.
+Enables interrupt remapping feature in guests, which is also required to
+enable x2apic support.
+Currently only available with <code class="docutils literal notranslate"><span class="pre">kernel-irqchip=off|split</span></code>, it is
+automatically enabled when either of those modes is in use, and disabled
+with <code class="docutils literal notranslate"><span class="pre">kernel-irqchip=on</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">xtsup=on|off</span></code> (default: off)</dt><dd><p>Interrupt remapping table supports x2apic mode, enabling the use of
+128-bit IRTE format with 32-bit destination field by the guest. Required
+to support routing interrupts to vCPUs with APIC IDs larger than 0xff.</p>
 </dd>
 </dl>
 </dd>
@@ -2239,7 +2267,7 @@ NT/2000).</p>
 <p>Then <code class="docutils literal notranslate"><span class="pre">dir</span></code> can be accessed in <code class="docutils literal notranslate"><span class="pre">\\smbserver\qemu</span></code>.</p>
 <p>Note that a SAMBA server must be installed on the host OS.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">hostfwd=[tcp|udp]:[hostaddr]:hostport-[guestaddr]:guestport</span></code></dt><dd><p>Redirect incoming TCP or UDP connections to the host port
+<dt><code class="docutils literal notranslate"><span class="pre">hostfwd=[tcp|udp|unix]:[[hostaddr]:hostport|hostpath]-[guestaddr]:guestport</span></code></dt><dd><p>Redirect incoming TCP, UDP or UNIX connections to the host port
 hostport to the guest IP address guestaddr on guest port
 guestport. If guestaddr is not specified, its value is x.x.x.15
 (default first address given by the built-in DHCP server). By
@@ -2259,6 +2287,10 @@ qemu-system-x86_64 -nic user,hostfwd=tcp::5555-:23
 telnet localhost 5555</pre>
 <p>Then when you use on the host <code class="docutils literal notranslate"><span class="pre">telnet</span> <span class="pre">localhost</span> <span class="pre">5555</span></code>, you
 connect to the guest telnet server.</p>
+<p>To redirect host unix socket /tmp/vm to guest tcp socket 23 use
+following:</p>
+<pre class="literal-block"># on the host
+qemu-system-x86_64 -nic user,hostfwd=unix:/tmp/vm-:23</pre>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">guestfwd=[tcp]:server:port-dev</span></code>; <code class="docutils literal notranslate"><span class="pre">guestfwd=[tcp]:server:port-cmd:command</span></code></dt><dd><p>Forward guest TCP connections to the IP address server on port
 port to the character device dev or to a program executed by
@@ -3577,8 +3609,6 @@ takes precedence.</p>
 </dd>
 </dl>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-old-param</span></code></dt><dd><p>Old param mode (ARM only).</p>
-</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">-sandbox</span> <span class="pre">arg[,obsolete=string][,elevateprivileges=string][,spawn=string][,resourcecontrol=string]</span></code></dt><dd><p>Enable Seccomp mode 2 system call filter. ‘on’ will enable syscall
 filtering and ‘off’ will disable it. The default is ‘off’.</p>
 <dl class="simple">
@@ -3634,7 +3664,7 @@ the <code class="docutils literal notranslate"><span class="pre">simple</span></
 </dd>
 </dl>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">[async-teardown=on|off][,chroot=dir][user=username|uid:gid]</span></code></dt><dd><p>Set QEMU process lifecycle options.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">-run-with</span> <span class="pre">[async-teardown=on|off][,chroot=dir][,exit-with-parent=on|off][,user=username|uid:gid]</span></code></dt><dd><p>Set QEMU process lifecycle options.</p>
 <p><code class="docutils literal notranslate"><span class="pre">async-teardown=on</span></code> enables asynchronous teardown. A new process called
 “cleanup/&lt;QEMU_PID&gt;” will be created at startup sharing the address
 space with the main QEMU process, using clone. It will wait for the
@@ -3648,6 +3678,11 @@ terminated completely.</p>
 <p><code class="docutils literal notranslate"><span class="pre">chroot=dir</span></code> can be used for doing a chroot to the specified directory
 immediately before starting the guest execution. This is especially useful
 in combination with <code class="docutils literal notranslate"><span class="pre">user=...</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">exit-with-parent=on</span></code> causes QEMU to exit if the parent process of
+QEMU exits.  This can be used when QEMU runs a captive appliance,
+where the lifetime of the appliance is scoped to the parent process.
+In case the parent process crashes, QEMU is still cleaned up.
+This only works on Linux, FreeBSD and macOS platforms.</p>
 <p><code class="docutils literal notranslate"><span class="pre">user=username</span></code> or <code class="docutils literal notranslate"><span class="pre">user=uid:gid</span></code> can be used to drop root privileges
 before starting guest execution. QEMU will use the <code class="docutils literal notranslate"><span class="pre">setuid</span></code> and <code class="docutils literal notranslate"><span class="pre">setgid</span></code>
 system calls to switch to the specified identity.  Note that the
@@ -4362,7 +4397,7 @@ while <code class="docutils literal notranslate"><span class="pre">-display</spa
 <tr class="row-even"><td><p><kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Alt</kbd>+<kbd class="kbd docutils literal notranslate">-</kbd></kbd></p></td>
 <td><p>Shrink the screen</p></td>
 </tr>
-<tr class="row-odd"><td><p><kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Alt</kbd>+<kbd class="kbd docutils literal notranslate">u</kbd></kbd></p></td>
+<tr class="row-odd"><td><p><kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Alt</kbd>+<kbd class="kbd docutils literal notranslate">0</kbd></kbd></p></td>
 <td><p>Restore the screen’s un-scaled dimensions</p></td>
 </tr>
 <tr class="row-even"><td><p><kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Ctrl</kbd>+<kbd class="kbd docutils literal notranslate">Alt</kbd>+<kbd class="kbd docutils literal notranslate">n</kbd></kbd></p></td>
@@ -4595,7 +4630,7 @@ user mode emulator invocation.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 10.1.0.</p>
+<p>This documentation is for QEMU version 10.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

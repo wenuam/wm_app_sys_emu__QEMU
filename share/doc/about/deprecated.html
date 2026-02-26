@@ -9,7 +9,7 @@
   <title>Deprecated features &mdash; QEMU  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
-      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=b3ae9cc8" />
 
   
     <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
@@ -56,12 +56,6 @@
 <li class="toctree-l4"><a class="reference internal" href="#short-form-boolean-options-since-6-0">Short-form boolean options (since 6.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#delay-option-for-socket-character-devices-since-6-0"><code class="docutils literal notranslate"><span class="pre">delay</span></code> option for socket character devices (since 6.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#plugin-argument-passing-through-arg-string-since-6-1">Plugin argument passing through <code class="docutils literal notranslate"><span class="pre">arg=&lt;string&gt;</span></code> (since 6.1)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#smp-unsupported-parameter-1-smp-configurations-since-9-0"><code class="docutils literal notranslate"><span class="pre">-smp</span></code> (Unsupported “parameter=1” SMP configurations) (since 9.0)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#old-param-option-for-booting-arm-kernels-via-param-struct-since-10-0"><code class="docutils literal notranslate"><span class="pre">-old-param</span></code> option for booting Arm kernels via param_struct (since 10.0)</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="#user-mode-emulator-command-line-arguments">User-mode emulator command line arguments</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#p-since-9-0"><code class="docutils literal notranslate"><span class="pre">-p</span></code> (since 9.0)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#qemu-machine-protocol-qmp-commands">QEMU Machine Protocol (QMP) commands</a><ul>
@@ -83,29 +77,35 @@
 <li class="toctree-l4"><a class="reference internal" href="#migrate-argument-detach-since-10-1"><code class="docutils literal notranslate"><span class="pre">migrate</span></code> argument <code class="docutils literal notranslate"><span class="pre">detach</span></code> (since 10.1)</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#human-machine-protocol-hmp-commands">Human Machine Protocol (HMP) commands</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wavcapture-since-10-2"><code class="docutils literal notranslate"><span class="pre">wavcapture</span></code> (since 10.2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stopcapture-since-10-2"><code class="docutils literal notranslate"><span class="pre">stopcapture</span></code> (since 10.2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#info-argument-capture-since-10-2"><code class="docutils literal notranslate"><span class="pre">info</span></code> argument <code class="docutils literal notranslate"><span class="pre">capture</span></code> (since 10.2)</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#host-architectures">Host Architectures</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#big-endian-mips-since-7-2-32-bit-little-endian-mips-since-9-2">Big endian MIPS since 7.2; 32-bit little endian MIPS since 9.2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mips-since-10-2">MIPS (since 10.2)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#system-emulation-on-32-bit-x86-hosts-since-8-0">System emulation on 32-bit x86 hosts (since 8.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#tcg-plugin-support-not-enabled-by-default-on-32-bit-hosts-since-9-2">TCG Plugin support not enabled by default on 32-bit hosts (since 9.2)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#tcg-plugin-support-not-enabled-by-default-with-tci-since-9-2">TCG Plugin support not enabled by default with TCI (since 9.2)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bit-host-operating-systems-since-10-0">32-bit host operating systems (since 10.0)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#linux-user-mode-cpus">linux-user mode CPUs</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#iwmmxt-emulation-and-the-pxa-cpus-since-10-0">iwMMXt emulation and the <code class="docutils literal notranslate"><span class="pre">pxa</span></code> CPUs (since 10.0)</a></li>
-</ul>
-</li>
 <li class="toctree-l3"><a class="reference internal" href="#system-emulator-cpus">System emulator CPUs</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#power5-and-power7-cpu-names-since-9-0"><code class="docutils literal notranslate"><span class="pre">power5+</span></code> and <code class="docutils literal notranslate"><span class="pre">power7+</span></code> CPU names (since 9.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sun-ultrasparc-iiii-and-sun-ultrasparc-iv-cpu-names-since-9-1"><code class="docutils literal notranslate"><span class="pre">Sun-UltraSparc-IIIi+</span></code> and <code class="docutils literal notranslate"><span class="pre">Sun-UltraSparc-IV+</span></code> CPU names (since 9.1)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ppc-405-cpus-since-10-0">PPC 405 CPUs (since 10.0)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#power8e-and-power8nvl-cpus-and-corresponding-pnv-chips-since-10-1">Power8E and Power8NVL CPUs and corresponding Pnv chips (since 10.1)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#system-emulator-machines">System emulator machines</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#versioned-machine-types-aarch64-arm-i386-m68k-ppc64-s390x-x86-64">Versioned machine types (aarch64, arm, i386, m68k, ppc64, s390x, x86_64)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#arm-virt-machine-dtb-kaslr-seed-property-since-7-1">Arm <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine <code class="docutils literal notranslate"><span class="pre">dtb-kaslr-seed</span></code> property (since 7.1)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#arm-ast2700a0-evb-machine-since-10-1">Arm <code class="docutils literal notranslate"><span class="pre">ast2700a0-evb</span></code> machine (since 10.1)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#mips-mipssim-machine-since-10-0">Mips <code class="docutils literal notranslate"><span class="pre">mipssim</span></code> machine (since 10.0)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#arm-sonorapass-bmc-machine-since-10-2">Arm <code class="docutils literal notranslate"><span class="pre">sonorapass-bmc</span></code> machine (since 10.2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#arm-qcom-dc-scm-v1-bmc-and-qcom-firework-bmc-machine-since-10-2">Arm <code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code> and <code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code> machine (since 10.2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#arm-fp5280g2-bmc-machine-since-10-2">Arm <code class="docutils literal notranslate"><span class="pre">fp5280g2-bmc</span></code> machine (since 10.2)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#arm-fby35-machine-since-10-2">Arm <code class="docutils literal notranslate"><span class="pre">fby35</span></code> machine (since 10.2)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#risc-v-default-machine-option-since-10-0">RISC-V default machine option (since 10.0)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#arm-highbank-and-midway-machines-since-10-1">Arm <code class="docutils literal notranslate"><span class="pre">highbank</span></code> and <code class="docutils literal notranslate"><span class="pre">midway</span></code> machines (since 10.1)</a></li>
 </ul>
@@ -116,20 +116,20 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#backend-options">Backend options</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#using-non-persistent-backing-file-with-pmem-on-since-6-1">Using non-persistent backing file with pmem=on (since 6.1)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-an-external-dh-diffie-hellman-parameters-file-since-10-2">Using an external DH (Diffie-Hellman) parameters file (since 10.2)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#device-options">Device options</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#emulated-device-options">Emulated device options</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#block-device-options">Block device options</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#character-device-options">Character device options</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#net-device-options">Net device options</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#vfio-device-options">VFIO device options</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#cpu-device-properties">CPU device properties</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#backwards-compatibility">Backwards compatibility</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#runnability-guarantee-of-cpu-models-since-4-1">Runnability guarantee of CPU models (since 4.1)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#risc-v-virt-board-riscv-delegate-dt-property-since-9-1">RISC-V “virt” board “riscv,delegate” DT property (since 9.1)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#x86-isapc-board-use-of-modern-x86-cpus-since-10-2">x86 “isapc” board use of modern x86 CPUs (since 10.2)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#migration">Migration</a><ul>
@@ -223,38 +223,6 @@ as short-form boolean values, and passed to plugins as <code class="docutils lit
 However, short-form booleans are deprecated and full explicit <code class="docutils literal notranslate"><span class="pre">arg_name=on</span></code>
 form is preferred.</p>
 </section>
-<section id="smp-unsupported-parameter-1-smp-configurations-since-9-0">
-<h3><code class="docutils literal notranslate"><span class="pre">-smp</span></code> (Unsupported “parameter=1” SMP configurations) (since 9.0)<a class="headerlink" href="#smp-unsupported-parameter-1-smp-configurations-since-9-0" title="Link to this heading"></a></h3>
-<p>Specified CPU topology parameters must be supported by the machine.</p>
-<p>In the SMP configuration, users should provide the CPU topology parameters that
-are supported by the target machine.</p>
-<p>However, historically it was allowed for users to specify the unsupported
-topology parameter as “1”, which is meaningless. So support for this kind of
-configurations (e.g. -smp drawers=1,books=1,clusters=1 for x86 PC machine) is
-marked deprecated since 9.0, users have to ensure that all the topology members
-described with -smp are supported by the target machine.</p>
-</section>
-<section id="old-param-option-for-booting-arm-kernels-via-param-struct-since-10-0">
-<h3><code class="docutils literal notranslate"><span class="pre">-old-param</span></code> option for booting Arm kernels via param_struct (since 10.0)<a class="headerlink" href="#old-param-option-for-booting-arm-kernels-via-param-struct-since-10-0" title="Link to this heading"></a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">-old-param</span></code> command line option is specific to Arm targets:
-it is used when directly booting a guest kernel to pass it the
-command line and other information via the old <code class="docutils literal notranslate"><span class="pre">param_struct</span></code> ABI,
-rather than the newer ATAGS or DTB mechanisms. This option was only
-ever needed to support ancient kernels on some old board types
-like the <code class="docutils literal notranslate"><span class="pre">akita</span></code> or <code class="docutils literal notranslate"><span class="pre">terrier</span></code>; it has been deprecated in the
-kernel since 2001. None of the board types QEMU supports need
-<code class="docutils literal notranslate"><span class="pre">param_struct</span></code> support, so this option has been deprecated and will
-be removed in a future QEMU version.</p>
-</section>
-</section>
-<section id="user-mode-emulator-command-line-arguments">
-<h2>User-mode emulator command line arguments<a class="headerlink" href="#user-mode-emulator-command-line-arguments" title="Link to this heading"></a></h2>
-<section id="p-since-9-0">
-<h3><code class="docutils literal notranslate"><span class="pre">-p</span></code> (since 9.0)<a class="headerlink" href="#p-since-9-0" title="Link to this heading"></a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">-p</span></code> option pretends to control the host page size.  However,
-it is not possible to change the host page size, and using the
-option only causes failures.</p>
-</section>
 </section>
 <section id="qemu-machine-protocol-qmp-commands">
 <h2>QEMU Machine Protocol (QMP) commands<a class="headerlink" href="#qemu-machine-protocol-qmp-commands" title="Link to this heading"></a></h2>
@@ -341,18 +309,30 @@ DeviceNotActive when block-job is not found.</p>
 <p>This argument has always been ignored.</p>
 </section>
 </section>
+<section id="human-machine-protocol-hmp-commands">
+<h2>Human Machine Protocol (HMP) commands<a class="headerlink" href="#human-machine-protocol-hmp-commands" title="Link to this heading"></a></h2>
+<section id="wavcapture-since-10-2">
+<h3><code class="docutils literal notranslate"><span class="pre">wavcapture</span></code> (since 10.2)<a class="headerlink" href="#wavcapture-since-10-2" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">wavcapture</span></code> command is deprecated and will be removed in a future release.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">-audiodev</span> <span class="pre">wav</span></code> or your host audio system to capture audio.</p>
+</section>
+<section id="stopcapture-since-10-2">
+<h3><code class="docutils literal notranslate"><span class="pre">stopcapture</span></code> (since 10.2)<a class="headerlink" href="#stopcapture-since-10-2" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">stopcapture</span></code> command is deprecated and will be removed in a future release.</p>
+</section>
+<section id="info-argument-capture-since-10-2">
+<h3><code class="docutils literal notranslate"><span class="pre">info</span></code> argument <code class="docutils literal notranslate"><span class="pre">capture</span></code> (since 10.2)<a class="headerlink" href="#info-argument-capture-since-10-2" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">info</span> <span class="pre">capture</span></code> command is deprecated and will be removed in a future release.</p>
+</section>
+</section>
 <section id="host-architectures">
 <h2>Host Architectures<a class="headerlink" href="#host-architectures" title="Link to this heading"></a></h2>
-<section id="big-endian-mips-since-7-2-32-bit-little-endian-mips-since-9-2">
-<h3>Big endian MIPS since 7.2; 32-bit little endian MIPS since 9.2<a class="headerlink" href="#big-endian-mips-since-7-2-32-bit-little-endian-mips-since-9-2" title="Link to this heading"></a></h3>
-<p>As Debian 10 (“Buster”) moved into LTS the big endian 32 bit version of
-MIPS moved out of support making it hard to maintain our
-cross-compilation CI tests of the architecture. As we no longer have
-CI coverage support may bitrot away before the deprecation process
+<section id="mips-since-10-2">
+<h3>MIPS (since 10.2)<a class="headerlink" href="#mips-since-10-2" title="Link to this heading"></a></h3>
+<p>MIPS is not supported by Debian 13 (“Trixie”) and newer, making it hard to
+maintain our cross-compilation CI tests of the architecture. As we no longer
+have CI coverage support may bitrot away before the deprecation process
 completes.</p>
-<p>Likewise, the little endian variant of 32 bit MIPS is not supported by
-Debian 13 (“Trixie”) and newer.</p>
-<p>64 bit little endian MIPS is still a supported host architecture.</p>
 </section>
 <section id="system-emulation-on-32-bit-x86-hosts-since-8-0">
 <h3>System emulation on 32-bit x86 hosts (since 8.0)<a class="headerlink" href="#system-emulation-on-32-bit-x86-hosts-since-8-0" title="Link to this heading"></a></h3>
@@ -388,25 +368,6 @@ QEMU project.  Thus QEMU will in future drop the support for all
 32-bit host systems.</p>
 </section>
 </section>
-<section id="linux-user-mode-cpus">
-<h2>linux-user mode CPUs<a class="headerlink" href="#linux-user-mode-cpus" title="Link to this heading"></a></h2>
-<section id="iwmmxt-emulation-and-the-pxa-cpus-since-10-0">
-<h3>iwMMXt emulation and the <code class="docutils literal notranslate"><span class="pre">pxa</span></code> CPUs (since 10.0)<a class="headerlink" href="#iwmmxt-emulation-and-the-pxa-cpus-since-10-0" title="Link to this heading"></a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">pxa</span></code> CPU family (<code class="docutils literal notranslate"><span class="pre">pxa250</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa255</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa260</span></code>,
-<code class="docutils literal notranslate"><span class="pre">pxa261</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa262</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa270-a0</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa270-a1</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa270</span></code>,
-<code class="docutils literal notranslate"><span class="pre">pxa270-b0</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa270-b1</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa270-c0</span></code>, <code class="docutils literal notranslate"><span class="pre">pxa270-c5</span></code>) are no
-longer used in system emulation, because all the machine types which
-used these CPUs were removed in the QEMU 9.2 release. These CPUs can
-now only be used in linux-user mode, and to do that you would have to
-explicitly select one of these CPUs with the <code class="docutils literal notranslate"><span class="pre">-cpu</span></code> command line
-option or the <code class="docutils literal notranslate"><span class="pre">QEMU_CPU</span></code> environment variable.</p>
-<p>We don’t believe that anybody is using the iwMMXt emulation, and we do
-not have any tests to validate it or any real hardware or similar
-known-good implementation to test against. GCC is in the process of
-dropping their support for iwMMXt codegen. These CPU types are
-therefore deprecated in QEMU, and will be removed in a future release.</p>
-</section>
-</section>
 <section id="system-emulator-cpus">
 <h2>System emulator CPUs<a class="headerlink" href="#system-emulator-cpus" title="Link to this heading"></a></h2>
 <section id="power5-and-power7-cpu-names-since-9-0">
@@ -433,13 +394,20 @@ embedded 405 for power management (OCC) and other internal tasks, it
 is theoretically possible to use QEMU to model them. Let’s keep the
 CPU implementation for a while before removing all support.</p>
 </section>
+<section id="power8e-and-power8nvl-cpus-and-corresponding-pnv-chips-since-10-1">
+<h3>Power8E and Power8NVL CPUs and corresponding Pnv chips (since 10.1)<a class="headerlink" href="#power8e-and-power8nvl-cpus-and-corresponding-pnv-chips-since-10-1" title="Link to this heading"></a></h3>
+<p>The Power8E and Power8NVL variants of Power8 are not really useful anymore
+in qemu, and are old and unmaintained now.</p>
+<p>The CPUs as well as corresponding Power8NVL and Power8E PnvChips will also
+be considered deprecated.</p>
+</section>
 </section>
 <section id="system-emulator-machines">
 <h2>System emulator machines<a class="headerlink" href="#system-emulator-machines" title="Link to this heading"></a></h2>
 <section id="versioned-machine-types-aarch64-arm-i386-m68k-ppc64-s390x-x86-64">
 <h3>Versioned machine types (aarch64, arm, i386, m68k, ppc64, s390x, x86_64)<a class="headerlink" href="#versioned-machine-types-aarch64-arm-i386-m68k-ppc64-s390x-x86-64" title="Link to this heading"></a></h3>
 <p>In accordance with our versioned machine type deprecation policy, all machine
-types with version <code class="docutils literal notranslate"><span class="pre">7.1.0</span></code>, or older, have been
+types with version <code class="docutils literal notranslate"><span class="pre">7.2.0</span></code>, or older, have been
 deprecated.</p>
 </section>
 <section id="arm-virt-machine-dtb-kaslr-seed-property-since-7-1">
@@ -456,16 +424,38 @@ and serves as the initial engineering sample rather than a production version.
 A newer revision, A1, is now supported, and the <code class="docutils literal notranslate"><span class="pre">ast2700a1-evb</span></code> should
 replace the older A0 version.</p>
 </section>
-<section id="mips-mipssim-machine-since-10-0">
-<h3>Mips <code class="docutils literal notranslate"><span class="pre">mipssim</span></code> machine (since 10.0)<a class="headerlink" href="#mips-mipssim-machine-since-10-0" title="Link to this heading"></a></h3>
-<p>Linux dropped support for this virtual machine type in kernel v3.7, and
-there does not seem to be anybody around who is still using this board
-in QEMU: Most former MIPS-related people are working on other architectures
-in their everyday job nowadays, and we are also not aware of anybody still
-using old binaries with this board (i.e. there is also no binary available
-online to check that this board did not completely bitrot yet). It is
-recommended to use another MIPS machine for future MIPS code development
-instead.</p>
+<section id="arm-sonorapass-bmc-machine-since-10-2">
+<h3>Arm <code class="docutils literal notranslate"><span class="pre">sonorapass-bmc</span></code> machine (since 10.2)<a class="headerlink" href="#arm-sonorapass-bmc-machine-since-10-2" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">sonorapass-bmc</span></code> machine represents a lab server that never
+entered production. Since it does not rely on any specific device
+models, it can be replaced by the <code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code> machine using the
+<code class="docutils literal notranslate"><span class="pre">fmc-model</span></code> option to specify the flash type. The I2C devices
+connected to the board can be defined via the QEMU command line.</p>
+</section>
+<section id="arm-qcom-dc-scm-v1-bmc-and-qcom-firework-bmc-machine-since-10-2">
+<h3>Arm <code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code> and <code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code> machine (since 10.2)<a class="headerlink" href="#arm-qcom-dc-scm-v1-bmc-and-qcom-firework-bmc-machine-since-10-2" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">qcom-dc-scm-v1-bmc</span></code> and <code class="docutils literal notranslate"><span class="pre">qcom-firework-bmc</span></code> represent lab
+servers that never entered production. Since they do not rely on any
+specific device models, they can be replaced by the <code class="docutils literal notranslate"><span class="pre">ast2600-evb</span></code>
+machine using the <code class="docutils literal notranslate"><span class="pre">fmc-model</span></code> option to specify the flash type. The
+I2C devices connected to the board can be defined via the QEMU command
+line.</p>
+</section>
+<section id="arm-fp5280g2-bmc-machine-since-10-2">
+<h3>Arm <code class="docutils literal notranslate"><span class="pre">fp5280g2-bmc</span></code> machine (since 10.2)<a class="headerlink" href="#arm-fp5280g2-bmc-machine-since-10-2" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">fp5280g2-bmc</span></code> machine does not rely on any specific device
+models, it can be replaced by the <code class="docutils literal notranslate"><span class="pre">ast2500-evb</span></code> machine using the
+<code class="docutils literal notranslate"><span class="pre">fmc-model</span></code> option to specify the flash type. The I2C devices
+connected to the board can be defined via the QEMU command line.</p>
+</section>
+<section id="arm-fby35-machine-since-10-2">
+<h3>Arm <code class="docutils literal notranslate"><span class="pre">fby35</span></code> machine (since 10.2)<a class="headerlink" href="#arm-fby35-machine-since-10-2" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">fby35</span></code> machine was originally added as an example of a
+multi-SoC system, with the expectation the models would evolve over
+time in an heterogeneous system. This hasn’t happened and no public
+firmware is available to boot it. It can be replaced by the
+<code class="docutils literal notranslate"><span class="pre">ast2700fc</span></code>, another multi-SoC machine based on the newer AST2700
+SoCs which are excepted to receive better support in the future.</p>
 </section>
 <section id="risc-v-default-machine-option-since-10-0">
 <h3>RISC-V default machine option (since 10.0)<a class="headerlink" href="#risc-v-default-machine-option-since-10-0" title="Link to this heading"></a></h3>
@@ -519,6 +509,14 @@ Options are:</p>
 </ul>
 </div></blockquote>
 </section>
+<section id="using-an-external-dh-diffie-hellman-parameters-file-since-10-2">
+<h3>Using an external DH (Diffie-Hellman) parameters file (since 10.2)<a class="headerlink" href="#using-an-external-dh-diffie-hellman-parameters-file-since-10-2" title="Link to this heading"></a></h3>
+<p>Loading of external Diffie-Hellman parameters from a ‘dh-params.pem’
+file is deprecated and will be removed with no replacement in a
+future release. Where no ‘dh-params.pem’ file is provided, the DH
+parameters will be automatically negotiated in accordance with
+RFC7919.</p>
+</section>
 </section>
 <section id="device-options">
 <h2>Device options<a class="headerlink" href="#device-options" title="Link to this heading"></a></h2>
@@ -566,11 +564,6 @@ recommending to switch to their stable counterparts:</p>
 <li><p>“Zve64d” should be replaced with “zve64d”</p></li>
 </ul>
 </section>
-<section id="device-sd-card-spec-version-1-since-9-1">
-<h4><code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">sd-card,spec_version=1</span></code> (since 9.1)<a class="headerlink" href="#device-sd-card-spec-version-1-since-9-1" title="Link to this heading"></a></h4>
-<p>SD physical layer specification v2.00 supersedes the v1.10 one.
-v2.00 is the default since QEMU 3.0.0.</p>
-</section>
 </section>
 <section id="block-device-options">
 <h3>Block device options<a class="headerlink" href="#block-device-options" title="Link to this heading"></a></h3>
@@ -614,44 +607,6 @@ in a future release.</p>
 <section id="backend-memory-since-9-0">
 <h4>Backend <code class="docutils literal notranslate"><span class="pre">memory</span></code> (since 9.0)<a class="headerlink" href="#backend-memory-since-9-0" title="Link to this heading"></a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">memory</span></code> is a deprecated synonym for <code class="docutils literal notranslate"><span class="pre">ringbuf</span></code>.</p>
-</section>
-<section id="reconnect-since-9-2">
-<h4><code class="docutils literal notranslate"><span class="pre">reconnect</span></code> (since 9.2)<a class="headerlink" href="#reconnect-since-9-2" title="Link to this heading"></a></h4>
-<p>The <code class="docutils literal notranslate"><span class="pre">reconnect</span></code> option only allows specifying second granularity timeouts,
-which is not enough for all types of use cases, use <code class="docutils literal notranslate"><span class="pre">reconnect-ms</span></code> instead.</p>
-</section>
-</section>
-<section id="net-device-options">
-<h3>Net device options<a class="headerlink" href="#net-device-options" title="Link to this heading"></a></h3>
-<section id="stream-reconnect-since-9-2">
-<h4>Stream <code class="docutils literal notranslate"><span class="pre">reconnect</span></code> (since 9.2)<a class="headerlink" href="#stream-reconnect-since-9-2" title="Link to this heading"></a></h4>
-<p>The <code class="docutils literal notranslate"><span class="pre">reconnect</span></code> option only allows specifying second granularity timeouts,
-which is not enough for all types of use cases, use <code class="docutils literal notranslate"><span class="pre">reconnect-ms</span></code> instead.</p>
-</section>
-</section>
-<section id="vfio-device-options">
-<h3>VFIO device options<a class="headerlink" href="#vfio-device-options" title="Link to this heading"></a></h3>
-<section id="device-vfio-calxeda-xgmac-since-10-0">
-<h4><code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">vfio-calxeda-xgmac</span></code> (since 10.0)<a class="headerlink" href="#device-vfio-calxeda-xgmac-since-10-0" title="Link to this heading"></a></h4>
-<p>The vfio-calxeda-xgmac device allows to assign a host Calxeda Highbank
-10Gb XGMAC Ethernet controller device (“calxeda,hb-xgmac” compatibility
-string) to a guest. Calxeda HW has been ewasted now and there is no point
-keeping that device.</p>
-</section>
-<section id="device-vfio-amd-xgbe-since-10-0">
-<h4><code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">vfio-amd-xgbe</span></code> (since 10.0)<a class="headerlink" href="#device-vfio-amd-xgbe-since-10-0" title="Link to this heading"></a></h4>
-<p>The vfio-amd-xgbe device allows to assign a host AMD 10GbE controller
-to a guest (“amd,xgbe-seattle-v1a” compatibility string). AMD “Seattle”
-is not supported anymore and there is no point keeping that device.</p>
-</section>
-<section id="device-vfio-platform-since-10-0">
-<h4><code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">vfio-platform</span></code> (since 10.0)<a class="headerlink" href="#device-vfio-platform-since-10-0" title="Link to this heading"></a></h4>
-<p>The vfio-platform device allows to assign a host platform device
-to a guest in a generic manner. Integrating a new device into
-the vfio-platform infrastructure requires some adaptation at
-both kernel and qemu level. No such attempt has been done for years
-and the conclusion is that vfio-platform has not got any traction.
-PCIe passthrough shall be the mainline solution.</p>
 </section>
 </section>
 <section id="cpu-device-properties">
@@ -707,6 +662,18 @@ available firmwares that are using the current (wrong) name.  The
 property is kept as is in 9.1, together with “riscv,delegation”, to
 give more time for firmware developers to change their code.</p>
 </section>
+<section id="x86-isapc-board-use-of-modern-x86-cpus-since-10-2">
+<h3>x86 “isapc” board use of modern x86 CPUs (since 10.2)<a class="headerlink" href="#x86-isapc-board-use-of-modern-x86-cpus-since-10-2" title="Link to this heading"></a></h3>
+<p>The “isapc” board represents a historical x86 ISA PC and is intended for
+older 32-bit x86 CPU models, defaulting to a 486 CPU model.  Previously it
+was possible (but non-sensical) to specify a more modern x86 CPU, including
+<code class="docutils literal notranslate"><span class="pre">-cpu</span> <span class="pre">host</span></code> or <code class="docutils literal notranslate"><span class="pre">-cpu</span> <span class="pre">max</span></code> even if the features were incompatible with many
+of the intended guest OSs.</p>
+<p>If the user requests a modern x86 CPU model (i.e. not one of <code class="docutils literal notranslate"><span class="pre">486</span></code>,
+<code class="docutils literal notranslate"><span class="pre">athlon</span></code>, <code class="docutils literal notranslate"><span class="pre">kvm32</span></code>, <code class="docutils literal notranslate"><span class="pre">pentium</span></code>, <code class="docutils literal notranslate"><span class="pre">pentium2</span></code>, <code class="docutils literal notranslate"><span class="pre">pentium3``or</span> <span class="pre">``qemu32</span></code>)
+a warning will be displayed until a future QEMU version when such CPUs will
+be rejected.</p>
+</section>
 </section>
 <section id="migration">
 <h2>Migration<a class="headerlink" href="#migration" title="Link to this heading"></a></h2>
@@ -750,7 +717,7 @@ doesn’t exist anymore since it was removed in QEMU v9.1.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 10.1.0.</p>
+<p>This documentation is for QEMU version 10.2.0.</p>
 
 
 <p><a href="license.html">QEMU and this manual are released under the

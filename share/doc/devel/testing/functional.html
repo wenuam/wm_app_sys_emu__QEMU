@@ -9,7 +9,7 @@
   <title>Functional testing with Python &mdash; QEMU  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
-      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=b3ae9cc8" />
 
   
     <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
@@ -394,6 +394,8 @@ the assets without running the tests, you can do so by running:</p>
 <p>The cache is populated in the <code class="docutils literal notranslate"><span class="pre">~/.cache/qemu/download</span></code> directory by
 default, but the location can be changed by setting the
 <code class="docutils literal notranslate"><span class="pre">QEMU_TEST_CACHE_DIR</span></code> environment variable.</p>
+<p>To force the test suite to re-download the cache, even if still valid,
+set the <code class="docutils literal notranslate"><span class="pre">QEMU_TEST_REFRESH_CACHE</span></code> environment variable.</p>
 </section>
 <section id="skipping-tests">
 <h2>Skipping tests<a class="headerlink" href="#skipping-tests" title="Link to this heading"></a></h2>
@@ -477,7 +479,7 @@ the QEMU_TEST_ALLOW_SLOW environment variable has been set.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 10.1.0.</p>
+<p>This documentation is for QEMU version 10.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

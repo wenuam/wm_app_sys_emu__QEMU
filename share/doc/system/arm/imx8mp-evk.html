@@ -9,7 +9,7 @@
   <title>NXP i.MX 8M Plus Evaluation Kit (imx8mp-evk) &mdash; QEMU  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
-      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=b3ae9cc8" />
 
   
     <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
@@ -100,7 +100,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Composable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -194,6 +194,24 @@ it and resize the SD card image to a power of two:</p>
 </div>
 </section>
 </section>
+<section id="kvm-acceleration">
+<h2>KVM Acceleration<a class="headerlink" href="#kvm-acceleration" title="Link to this heading"></a></h2>
+<p>To enable hardware-assisted acceleration via KVM, append
+<code class="docutils literal notranslate"><span class="pre">-accel</span> <span class="pre">kvm</span> <span class="pre">-cpu</span> <span class="pre">host</span></code> to the command line. While this speeds up performance
+significantly, be aware of the following limitations:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">imx8mp-evk</span></code> machine is not included under the “virtualization use case”
+of <a class="reference internal" href="../security.html"><span class="doc">QEMU’s security policy</span></a>. This means that you
+should not trust that it can contain malicious guests, whether it is run
+using TCG or KVM. If you don’t trust your guests and you’re relying on QEMU to
+be the security boundary, you want to choose another machine such as <code class="docutils literal notranslate"><span class="pre">virt</span></code>.</p></li>
+<li><p>Rather than Cortex-A53 CPUs, the same CPU type as the host’s will be used.
+This is a limitation of KVM and may not work with guests with a tight
+dependency on Cortex-A53.</p></li>
+<li><p>No EL2 and EL3 exception levels are available which is also a KVM limitation.
+Direct kernel boot should work but running U-Boot, TF-A, etc. won’t succeed.</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -218,7 +236,7 @@ it and resize the SD card image to a power of two:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 10.1.0.</p>
+<p>This documentation is for QEMU version 10.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

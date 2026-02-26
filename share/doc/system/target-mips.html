@@ -9,7 +9,7 @@
   <title>MIPS System emulator &mdash; QEMU  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
-      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=b3ae9cc8" />
 
   
     <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
@@ -98,7 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="confidential-guest-support.html">Confidential Guest Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vm-templating.html">QEMU VM templating</a></li>
-<li class="toctree-l2"><a class="reference internal" href="sriov.html">Compsable SR-IOV device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sriov.html">Composable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../user/index.html">User Mode Emulation</a></li>
@@ -144,7 +144,6 @@ machine types are emulated:</p>
 <ul class="simple">
 <li><p>The MIPS Malta prototype board &quot;malta&quot;</p></li>
 <li><p>An ACER Pica &quot;pica61&quot;. This machine needs the 64-bit emulator.</p></li>
-<li><p>MIPS emulator pseudo board &quot;mipssim&quot;</p></li>
 <li><p>A MIPS Magnum R4000 machine &quot;magnum&quot;. This machine needs the
 64-bit emulator.</p></li>
 </ul>
@@ -191,13 +190,6 @@ is emulated</p></li>
 <li><p>LIOINTC as interrupt controller</p></li>
 <li><p>GPEX and virtio as peripheral devices</p></li>
 <li><p>Both KVM and TCG supported</p></li>
-</ul>
-<p>The mipssim pseudo board emulation provides an environment similar to
-what the proprietary MIPS emulator uses for running Linux. It supports:</p>
-<ul class="simple">
-<li><p>A range of MIPS CPUs, default is the 24Kf</p></li>
-<li><p>PC style serial port</p></li>
-<li><p>MIPSnet network emulation</p></li>
 </ul>
 <section id="supported-cpu-model-configurations-on-mips-hosts">
 <h2>Supported CPU model configurations on MIPS hosts<a class="headerlink" href="#supported-cpu-model-configurations-on-mips-hosts" title="Link to this heading"></a></h2>
@@ -331,7 +323,7 @@ nanoMIPS system in little endian mode:</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 10.1.0.</p>
+<p>This documentation is for QEMU version 10.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

@@ -9,7 +9,7 @@
   <title>Vhost-user Protocol &mdash; QEMU  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=f5127f15" />
-      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=197ba1a6" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=b3ae9cc8" />
 
   
     <link rel="shortcut icon" href="../_static/qemu_32x32.png"/>
@@ -762,6 +762,12 @@ in the ancillary data:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">VHOST_USER_SET_INFLIGHT_FD</span></code> (if <code class="docutils literal notranslate"><span class="pre">VHOST_USER_PROTOCOL_F_INFLIGHT_SHMFD</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">VHOST_USER_SET_DEVICE_STATE_FD</span></code></p></li>
 </ul>
+<p>When sending file descriptors in ancilliary data, <em>front-end</em> should
+associate the ancilliary data with a <code class="docutils literal notranslate"><span class="pre">sendmsg</span></code> operation (or
+equivalent) that sends bytes starting with the first byte of the
+message header.  <em>back-end</em> can therefore expect that file descriptors
+will only be received in the first <code class="docutils literal notranslate"><span class="pre">recvmsg</span></code> operation for a message
+header.</p>
 <p>If <em>front-end</em> is unable to send the full message or receives a wrong
 reply it will close the connection. An optional reconnection mechanism
 can be implemented.</p>
@@ -2647,7 +2653,7 @@ capabilities.</p>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 10.1.0.</p>
+<p>This documentation is for QEMU version 10.2.0.</p>
 
 
 <p><a href="../about/license.html">QEMU and this manual are released under the

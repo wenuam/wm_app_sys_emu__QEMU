@@ -1,3 +1,0 @@
-share/edk2-aarch64-code.fd filter=lfs diff=lfs merge=lfs -text
-share/edk2-arm-code.fd filter=lfs diff=lfs merge=lfs -text
-share/edk2-arm-vars.fd filter=lfs diff=lfs merge=lfs -text

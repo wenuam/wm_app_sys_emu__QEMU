@@ -9,7 +9,7 @@
   <title>‘virt’ generic virtual platform (virt) &mdash; QEMU  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=f5127f15" />
-      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=197ba1a6" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=b3ae9cc8" />
 
   
     <link rel="shortcut icon" href="../../_static/qemu_32x32.png"/>
@@ -100,7 +100,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../confidential-guest-support.html">Confidential Guest Support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../igvm.html">Independent Guest Virtual Machine (IGVM) support</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vm-templating.html">QEMU VM templating</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Compsable SR-IOV device</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sriov.html">Composable SR-IOV device</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../user/index.html">User Mode Emulation</a></li>
@@ -170,7 +170,8 @@ migrated, it is recommended to use another cpu model instead.</p>
 <li><p>An RTC</p></li>
 <li><p>The fw_cfg device that allows a guest to obtain data from QEMU</p></li>
 <li><p>A PL061 GPIO controller</p></li>
-<li><p>An optional SMMUv3 IOMMU</p></li>
+<li><p>An optional machine-wide SMMUv3 IOMMU</p></li>
+<li><p>User-creatable SMMUv3 devices (see below for example)</p></li>
 <li><p>hotpluggable DIMMs</p></li>
 <li><p>hotpluggable NVDIMMs</p></li>
 <li><p>An MSI controller (GICv2M or ITS). GICv2M is selected by default along
@@ -293,7 +294,7 @@ for machine types later than <code class="docutils literal notranslate"><span cl
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">none</span></code></dt><dd><p>Don’t create an IOMMU (the default)</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">smmuv3</span></code></dt><dd><p>Create an SMMUv3</p>
+<dt><code class="docutils literal notranslate"><span class="pre">smmuv3</span></code></dt><dd><p>Create a machine-wide SMMUv3.</p>
 </dd>
 </dl>
 </dd>
@@ -327,6 +328,34 @@ table header.</p>
 </dd>
 <dt>x-oem-table-id</dt><dd><p>Set string (up to 8 bytes) to override the default value of field OEM Table ID
 in ACPI table header.</p>
+</dd>
+</dl>
+</section>
+<section id="smmu-configuration">
+<h2>SMMU configuration<a class="headerlink" href="#smmu-configuration" title="Link to this heading"></a></h2>
+<dl>
+<dt>Machine-wide SMMUv3 IOMMU</dt><dd><p>Setting the machine-specific option <code class="docutils literal notranslate"><span class="pre">iommu=smmuv3</span></code> causes QEMU to
+create a single, machine-wide SMMUv3 instance that applies to all
+devices in the PCIe topology.</p>
+<p>For information about selectively bypassing devices, refer to
+<code class="docutils literal notranslate"><span class="pre">docs/bypass-iommu.txt</span></code>.</p>
+</dd>
+<dt>User-creatable SMMUv3 devices</dt><dd><p>You can use the <code class="docutils literal notranslate"><span class="pre">-device</span> <span class="pre">arm-smmuv3</span></code> option to create multiple
+user-defined SMMUv3 devices, each associated with a separate PCIe
+root complex. This is only permitted if the machine-wide SMMUv3
+(<code class="docutils literal notranslate"><span class="pre">iommu=smmuv3</span></code>) option is not used. Each <code class="docutils literal notranslate"><span class="pre">arm-smmuv3</span></code> device
+uses the <code class="docutils literal notranslate"><span class="pre">primary-bus</span></code> sub-option to specify which PCIe root
+complex it is associated with.</p>
+<p>This model is useful when you want to mirror a host configuration where
+each NUMA node typically has its own SMMU, allowing the VM topology to
+align more closely with the host’s hardware layout.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="n">device</span> <span class="n">arm</span><span class="o">-</span><span class="n">smmuv3</span><span class="p">,</span><span class="n">primary</span><span class="o">-</span><span class="n">bus</span><span class="o">=</span><span class="n">pcie</span><span class="mf">.0</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">smmuv3</span><span class="mf">.0</span>
+<span class="o">...</span>
+<span class="o">-</span><span class="n">device</span> <span class="n">pxb</span><span class="o">-</span><span class="n">pcie</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">pcie</span><span class="mf">.1</span><span class="p">,</span><span class="n">numa_node</span><span class="o">=</span><span class="mi">1</span>
+<span class="o">-</span><span class="n">device</span> <span class="n">arm</span><span class="o">-</span><span class="n">smmuv3</span><span class="p">,</span><span class="n">primary</span><span class="o">-</span><span class="n">bus</span><span class="o">=</span><span class="n">pcie</span><span class="mf">.1</span><span class="p">,</span><span class="nb">id</span><span class="o">=</span><span class="n">smmuv3</span><span class="mf">.1</span>
+</pre></div>
+</div>
 </dd>
 </dl>
 </section>
@@ -397,7 +426,7 @@ the DTB is at the start of RAM (0x4000_0000)</p></li>
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 10.1.0.</p>
+<p>This documentation is for QEMU version 10.2.0.</p>
 
 
 <p><a href="../../about/license.html">QEMU and this manual are released under the

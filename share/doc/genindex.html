@@ -8,7 +8,7 @@
   <title>Index &mdash; QEMU  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=f5127f15" />
-      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=197ba1a6" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=b3ae9cc8" />
 
   
     <link rel="shortcut icon" href="_static/qemu_32x32.png"/>
@@ -937,9 +937,15 @@
 </li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-transaction.AbortWrapper">AbortWrapper (QMP object)</a>, <a href="interop/qemu-storage-daemon-qmp-ref.html#object-QSD-transaction.AbortWrapper">[1]</a>
 </li>
+      <li><a href="interop/qemu-qmp-ref.html#enum-QMP-accelerator.Accelerator">Accelerator (QMP enum)</a>
+</li>
       <li><a href="interop/qemu-qmp-ref.html#module-QMP-accelerator">accelerator (QMP module)</a>
 </li>
+      <li><a href="interop/qemu-qmp-ref.html#object-QMP-accelerator.AcceleratorInfo">AcceleratorInfo (QMP object)</a>
+</li>
       <li><a href="interop/qemu-qmp-ref.html#module-QMP-acpi">acpi (QMP module)</a>
+</li>
+      <li><a href="interop/qemu-qmp-ref.html#module-QMP-acpi-hest">acpi-hest (QMP module)</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#event-QMP-acpi.ACPI_DEVICE_OST">ACPI_DEVICE_OST (QMP event)</a>
 </li>
@@ -969,7 +975,11 @@
 </li>
       <li><a href="devel/memory.html#c.address_space_destroy">address_space_destroy (C function)</a>
 </li>
+      <li><a href="devel/memory.html#c.address_space_destroy_free">address_space_destroy_free (C function)</a>
+</li>
       <li><a href="devel/memory.html#c.address_space_init">address_space_init (C function)</a>
+</li>
+      <li><a href="devel/memory.html#c.address_space_is_io">address_space_is_io (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.address_space_read">address_space_read (C function)</a>
 </li>
@@ -991,6 +1001,8 @@
 </li>
       <li><a href="interop/qemu-qmp-ref.html#enum-QMP-net.AFXDPMode">AFXDPMode (QMP enum)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     amend
 
@@ -1000,8 +1012,6 @@
         <li><a href="tools/qemu-img.html#cmdoption-qemu-img-commands-arg-amend">qemu-img-commands command line option</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-net.announce-self">announce-self (QMP command)</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-net.AnnounceParameters">AnnounceParameters (QMP object)</a>
@@ -1483,6 +1493,8 @@
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-block-core.BlockJobInfoMirror">BlockJobInfoMirror (QMP object)</a>, <a href="interop/qemu-storage-daemon-qmp-ref.html#object-QSD-block-core.BlockJobInfoMirror">[1]</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-block-core.BlockLatencyHistogramInfo">BlockLatencyHistogramInfo (QMP object)</a>, <a href="interop/qemu-storage-daemon-qmp-ref.html#object-QSD-block-core.BlockLatencyHistogramInfo">[1]</a>
+</li>
+      <li><a href="interop/qemu-qmp-ref.html#object-QMP-block-core.BlockLimitsInfo">BlockLimitsInfo (QMP object)</a>, <a href="interop/qemu-storage-daemon-qmp-ref.html#object-QSD-block-core.BlockLimitsInfo">[1]</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-block-core.BlockMeasureInfo">BlockMeasureInfo (QMP object)</a>, <a href="interop/qemu-storage-daemon-qmp-ref.html#object-QSD-block-core.BlockMeasureInfo">[1]</a>
 </li>
@@ -2172,6 +2184,8 @@
         <li><a href="interop/dbus-display.html#org.qemu.Display1.AudioOutListener.Fini">(org.qemu.Display1.AudioOutListener method)</a>
 </li>
       </ul></li>
+      <li><a href="interop/qemu-qmp-ref.html#object-QMP-machine.FirmwareLog">FirmwareLog (QMP object)</a>
+</li>
       <li><a href="devel/memory.html#c.flatview_cb">flatview_cb (C macro)</a>
 </li>
       <li><a href="devel/memory.html#c.flatview_for_each_range">flatview_for_each_range (C function)</a>
@@ -2581,6 +2595,8 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="interop/qemu-qmp-ref.html#command-QMP-acpi-hest.inject-ghes-v2-error">inject-ghes-v2-error (QMP command)</a>
+</li>
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-machine.inject-nmi">inject-nmi (QMP command)</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-ui.input-send-event">input-send-event (QMP command)</a>
@@ -2877,6 +2893,8 @@
       <li><a href="devel/memory.html#c.memory_region_dispatch_read">memory_region_dispatch_read (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_region_dispatch_write">memory_region_dispatch_write (C function)</a>
+</li>
+      <li><a href="devel/memory.html#c.memory_region_enable_lockless_io">memory_region_enable_lockless_io (C function)</a>
 </li>
       <li><a href="devel/memory.html#c.memory_region_find">memory_region_find (C function)</a>
 </li>
@@ -4422,6 +4440,8 @@
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_cond">qemu_plugin_cond (C enum)</a>
 </li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_discon_type">qemu_plugin_discon_type (C enum)</a>
+</li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_end_code">qemu_plugin_end_code (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_entry_code">qemu_plugin_entry_code (C function)</a>
@@ -4479,6 +4499,8 @@
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_reg_descriptor">qemu_plugin_reg_descriptor (C type)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_atexit_cb">qemu_plugin_register_atexit_cb (C function)</a>
+</li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_discon_cb">qemu_plugin_register_vcpu_discon_cb (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_register_vcpu_exit_cb">qemu_plugin_register_vcpu_exit_cb (C function)</a>
 </li>
@@ -4543,6 +4565,8 @@
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_uninstall">qemu_plugin_uninstall (C function)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_update_ns">qemu_plugin_update_ns (C function)</a>
+</li>
+      <li><a href="devel/tcg-plugins.html#c.qemu_plugin_vcpu_discon_cb_t">qemu_plugin_vcpu_discon_cb_t (C macro)</a>
 </li>
       <li><a href="devel/tcg-plugins.html#c.qemu_plugin_vcpu_for_each">qemu_plugin_vcpu_for_each (C function)</a>
 </li>
@@ -4696,6 +4720,8 @@
 </li>
       <li><a href="devel/testing/qtest.html#c.qtest_init">qtest_init (C function)</a>
 </li>
+      <li><a href="devel/testing/qtest.html#c.qtest_init_after_exec">qtest_init_after_exec (C function)</a>
+</li>
       <li><a href="devel/testing/qtest.html#c.qtest_init_ext">qtest_init_ext (C function)</a>
 </li>
       <li><a href="devel/testing/qtest.html#c.qtest_init_with_serial">qtest_init_with_serial (C function)</a>
@@ -4731,6 +4757,10 @@
       <li><a href="devel/testing/qtest.html#c.qtest_pid">qtest_pid (C function)</a>
 </li>
       <li><a href="devel/testing/qtest.html#c.qtest_probe_child">qtest_probe_child (C function)</a>
+</li>
+      <li><a href="devel/testing/qtest.html#c.qtest_qemu_args">qtest_qemu_args (C function)</a>
+</li>
+      <li><a href="devel/testing/qtest.html#c.qtest_qemu_binary">qtest_qemu_binary (C function)</a>
 </li>
       <li><a href="devel/testing/qtest.html#c.qtest_qmp">qtest_qmp (C function)</a>
 </li>
@@ -4838,6 +4868,8 @@
 </li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-qom.QtestProperties">QtestProperties (QMP object)</a>, <a href="interop/qemu-storage-daemon-qmp-ref.html#object-QSD-qom.QtestProperties">[1]</a>
 </li>
+      <li><a href="interop/qemu-qmp-ref.html#command-QMP-accelerator.query-accelerators">query-accelerators (QMP command)</a>
+</li>
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-acpi.query-acpi-ospm-status">query-acpi-ospm-status (QMP command)</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-audio.query-audiodevs">query-audiodevs (QMP command)</a>
@@ -4885,6 +4917,8 @@
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-dump.query-dump-guest-memory-capability">query-dump-guest-memory-capability (QMP command)</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-misc.query-fdsets">query-fdsets (QMP command)</a>
+</li>
+      <li><a href="interop/qemu-qmp-ref.html#command-QMP-machine.query-firmware-log">query-firmware-log (QMP command)</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-misc-arm.query-gic-capabilities">query-gic-capabilities (QMP command)</a>
 </li>
@@ -5237,6 +5271,8 @@
 </li>
       <li><a href="interop/qemu-qmp-ref.html#enum-QMP-introspect.SchemaMetaType">SchemaMetaType (QMP enum)</a>, <a href="interop/qemu-storage-daemon-qmp-ref.html#enum-QSD-introspect.SchemaMetaType">[1]</a>
 </li>
+      <li><a href="interop/qemu-qmp-ref.html#event-QMP-machine-s390x.SCLP_CPI_INFO_AVAILABLE">SCLP_CPI_INFO_AVAILABLE (QMP event)</a>
+</li>
       <li><a href="interop/qemu-qmp-ref.html#command-QMP-ui.screendump">screendump (QMP command)</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-crypto.SecretCommonProperties">SecretCommonProperties (QMP object)</a>, <a href="interop/qemu-storage-daemon-qmp-ref.html#object-QSD-crypto.SecretCommonProperties">[1]</a>
@@ -5325,10 +5361,10 @@
 </li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-machine.SgxEPCDeviceInfo">SgxEPCDeviceInfo (QMP object)</a>
 </li>
-      <li><a href="interop/qemu-qmp-ref.html#object-QMP-machine.SgxEPCDeviceInfoWrapper">SgxEPCDeviceInfoWrapper (QMP object)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="interop/qemu-qmp-ref.html#object-QMP-machine.SgxEPCDeviceInfoWrapper">SgxEPCDeviceInfoWrapper (QMP object)</a>
+</li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-machine.SgxEPCProperties">SgxEPCProperties (QMP object)</a>
 </li>
       <li><a href="interop/qemu-qmp-ref.html#object-QMP-misc-i386.SgxEpcSection">SgxEpcSection (QMP object)</a>
@@ -5910,7 +5946,7 @@
 <!-- Empty para to force a blank line after "Built with Sphinx ..." -->
 <p></p>
 
-<p>This documentation is for QEMU version 10.1.0.</p>
+<p>This documentation is for QEMU version 10.2.0.</p>
 
 
 <p><a href="about/license.html">QEMU and this manual are released under the

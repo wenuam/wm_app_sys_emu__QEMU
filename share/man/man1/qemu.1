@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "QEMU" "1" "Aug 26, 2025" "10.1.0" "QEMU"
+.TH "QEMU" "1" "Dec 24, 2025" "10.2.0" "QEMU"
 .SH NAME
 qemu \- QEMU User Documentation
 .SH SYNOPSIS
@@ -174,10 +174,10 @@ Supported machine properties are:
 .TP
 .B \fBaccel=accels1[:accels2[:...]]\fP
 This is used to enable an accelerator. Depending on the target
-architecture, kvm, xen, hvf, nvmm, whpx or tcg can be available.
-By default, tcg is used. If there is more than one accelerator
-specified, the next one is used if the previous one fails to
-initialize.
+architecture, kvm, xen, hvf, nvmm, whpx, mshv or tcg can be
+available. By default, tcg is used. If there is more than one
+accelerator specified, the next one is used if the previous one
+fails to initialize.
 .TP
 .B \fBvmport=on|off|auto\fP
 Enables emulation of VMWare IO port, for vmmouse etc. auto says
@@ -345,8 +345,8 @@ selection)
 .TP
 .B \fB\-accel name[,prop=value[,...]]\fP
 This is used to enable an accelerator. Depending on the target
-architecture, kvm, xen, hvf, nvmm, whpx or tcg can be available. By
-default, tcg is used. If there is more than one accelerator
+architecture, kvm, xen, hvf, nvmm, whpx, mshv or tcg can be available.
+By default, tcg is used. If there is more than one accelerator
 specified, the next one is used if the previous one fails to
 initialize.
 .INDENT 7.0
@@ -1247,6 +1247,40 @@ virtio\-iommu. If host, the granule matches the host page size.
 .TP
 .B \fBaw\-bits=val\fP (val between 32 and 64, default depends on machine)
 This decides the address width of the IOVA address space.
+.UNINDENT
+.TP
+.B \fB\-device arm\-smmuv3,primary\-bus=id\fP
+This is only supported by \fB\-machine virt\fP (ARM).
+.INDENT 7.0
+.TP
+.B \fBprimary\-bus=id\fP
+Accepts either the default root complex (pcie.0) or a
+pxb\-pcie based root complex.
+.UNINDENT
+.TP
+.B \fB\-device amd\-iommu[,option=...]\fP
+Enables emulation of an AMD\-Vi I/O Memory Management Unit (IOMMU).
+Only available with \fB\-machine q35\fP, it supports the following options:
+.INDENT 7.0
+.TP
+.B \fBdma\-remap=on|off\fP (default: off)
+Support for DMA address translation and access permission checking for
+guests attaching passthrough devices to paging domains, using the AMD v1
+I/O Page Table format. This enables \fB\-device vfio\-pci,...\fP to work
+correctly with a guest using the DMA remapping feature of the vIOMMU.
+.TP
+.B \fBintremap=on|off\fP (default: auto)
+Generic x86 IOMMU functionality implemented by \fBamd\-iommu\fP device.
+Enables interrupt remapping feature in guests, which is also required to
+enable x2apic support.
+Currently only available with \fBkernel\-irqchip=off|split\fP, it is
+automatically enabled when either of those modes is in use, and disabled
+with \fBkernel\-irqchip=on\fP\&.
+.TP
+.B \fBxtsup=on|off\fP (default: off)
+Interrupt remapping table supports x2apic mode, enabling the use of
+128\-bit IRTE format with 32\-bit destination field by the guest. Required
+to support routing interrupts to vCPUs with APIC IDs larger than 0xff.
 .UNINDENT
 .TP
 .B \fB\-name name\fP
@@ -3022,8 +3056,8 @@ Then \fBdir\fP can be accessed in \fB\e\esmbserver\eqemu\fP\&.
 .sp
 Note that a SAMBA server must be installed on the host OS.
 .TP
-.B \fBhostfwd=[tcp|udp]:[hostaddr]:hostport\-[guestaddr]:guestport\fP
-Redirect incoming TCP or UDP connections to the host port
+.B \fBhostfwd=[tcp|udp|unix]:[[hostaddr]:hostport|hostpath]\-[guestaddr]:guestport\fP
+Redirect incoming TCP, UDP or UNIX connections to the host port
 hostport to the guest IP address guestaddr on guest port
 guestport. If guestaddr is not specified, its value is x.x.x.15
 (default first address given by the built\-in DHCP server). By
@@ -3060,6 +3094,18 @@ telnet localhost 5555
 .sp
 Then when you use on the host \fBtelnet localhost 5555\fP, you
 connect to the guest telnet server.
+.sp
+To redirect host unix socket /tmp/vm to guest tcp socket 23 use
+following:
+.INDENT 7.0
+.INDENT 3.5
+.sp
+.EX
+# on the host
+qemu\-system\-x86_64 \-nic user,hostfwd=unix:/tmp/vm\-:23
+.EE
+.UNINDENT
+.UNINDENT
 .TP
 .B \fBguestfwd=[tcp]:server:port\-dev\fP; \fBguestfwd=[tcp]:server:port\-cmd:command\fP
 Forward guest TCP connections to the IP address server on port
@@ -4965,9 +5011,6 @@ specified, the former is passed to semihosting as it always
 takes precedence.
 .UNINDENT
 .TP
-.B \fB\-old\-param\fP
-Old param mode (ARM only).
-.TP
 .B \fB\-sandbox arg[,obsolete=string][,elevateprivileges=string][,spawn=string][,resourcecontrol=string]\fP
 Enable Seccomp mode 2 system call filter. \(aqon\(aq will enable syscall
 filtering and \(aqoff\(aq will disable it. The default is \(aqoff\(aq.
@@ -5045,7 +5088,7 @@ Load the given plugin from a shared library file.
 Argument passed to the plugin. (Can be given multiple times.)
 .UNINDENT
 .TP
-.B \fB\-run\-with [async\-teardown=on|off][,chroot=dir][user=username|uid:gid]\fP
+.B \fB\-run\-with [async\-teardown=on|off][,chroot=dir][,exit\-with\-parent=on|off][,user=username|uid:gid]\fP
 Set QEMU process lifecycle options.
 .sp
 \fBasync\-teardown=on\fP enables asynchronous teardown. A new process called
@@ -5062,6 +5105,12 @@ terminated completely.
 \fBchroot=dir\fP can be used for doing a chroot to the specified directory
 immediately before starting the guest execution. This is especially useful
 in combination with \fBuser=...\fP\&.
+.sp
+\fBexit\-with\-parent=on\fP causes QEMU to exit if the parent process of
+QEMU exits.  This can be used when QEMU runs a captive appliance,
+where the lifetime of the appliance is scoped to the parent process.
+In case the parent process crashes, QEMU is still cleaned up.
+This only works on Linux, FreeBSD and macOS platforms.
 .sp
 \fBuser=username\fP or \fBuser=uid:gid\fP can be used to drop root privileges
 before starting guest execution. QEMU will use the \fBsetuid\fP and \fBsetgid\fP
@@ -6027,7 +6076,7 @@ Shrink the screen
 T}
 _
 T{
-\fBCtrl+Alt+u\fP
+\fBCtrl+Alt+0\fP
 T}	T{
 Restore the screen\(aqs un\-scaled dimensions
 T}
